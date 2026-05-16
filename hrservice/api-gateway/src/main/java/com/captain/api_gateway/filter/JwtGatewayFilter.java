@@ -28,7 +28,8 @@ public class JwtGatewayFilter implements GlobalFilter, Ordered {
         // Check if the path is a public one (e.g., auth)
         String path = request.getURI().getPath();
 
-        if (path.startsWith("/api/auth") || path.startsWith("/auth")) {
+        if (path.startsWith("/api/auth") || path.startsWith("/auth") || 
+            path.startsWith("/api/oauth2") || path.startsWith("/oauth2")) {
             return chain.filter(exchange);
         }
 
