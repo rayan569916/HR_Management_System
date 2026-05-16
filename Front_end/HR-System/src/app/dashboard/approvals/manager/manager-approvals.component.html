@@ -1,0 +1,119 @@
+<div class="max-w-7xl mx-auto h-full flex flex-col relative">
+      <!-- Header -->
+      <div class="mb-6 sm:mb-8">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Department Approvals</h2>
+        <p class="text-white/60 text-xs sm:text-sm mt-1">Review and approve requests from your department employees.</p>
+      </div>
+
+      <!-- Top Stats -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
+        <app-glass-card customClass="p-4 sm:p-6 flex items-center gap-4">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 flex-shrink-0 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-400">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </div>
+          <div>
+            <div class="text-white/60 text-[10px] sm:text-xs font-bold uppercase tracking-wider">Pending Action</div>
+            <div class="text-xl sm:text-2xl font-bold text-white">{{ pendingCount() }}</div>
+          </div>
+        </app-glass-card>
+        
+        <app-glass-card customClass="p-4 sm:p-6 flex items-center gap-4">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 flex-shrink-0 rounded-full bg-green-500/20 flex items-center justify-center text-green-400">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </div>
+          <div>
+            <div class="text-white/60 text-[10px] sm:text-xs font-bold uppercase tracking-wider">Approved Today</div>
+            <div class="text-xl sm:text-2xl font-bold text-white">4</div>
+          </div>
+        </app-glass-card>
+
+        <app-glass-card customClass="p-4 sm:p-6 flex items-center gap-4">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 flex-shrink-0 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400">
+             <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+          </div>
+          <div>
+            <div class="text-white/60 text-[10px] sm:text-xs font-bold uppercase tracking-wider">Total Reviewed</div>
+            <div class="text-xl sm:text-2xl font-bold text-white">28</div>
+          </div>
+        </app-glass-card>
+      </div>
+
+      <!-- Loading State -->
+      <div *ngIf="isLoading()" class="py-12 text-center w-full">
+        <div class="inline-block animate-spin w-8 h-8 border-4 border-purple-400/30 border-t-purple-400 rounded-full"></div>
+        <p class="mt-2 text-white/50 text-xs font-medium">Loading approval queue...</p>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="!isLoading() && requests().length === 0" class="py-16 text-center text-white/50 bg-white/5 rounded-3xl border border-white/10 backdrop-blur-md">
+        <svg class="mx-auto h-12 w-12 opacity-50 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <p>You're all caught up! No pending approvals.</p>
+      </div>
+
+      <!-- Card Grid View (Responsive) -->
+      <div *ngIf="!isLoading() && requests().length > 0" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
+        <app-glass-card *ngFor="let req of requests()" customClass="p-4 sm:p-5 flex flex-col gap-4 hover:bg-white/10 transition-colors group">
+          <div class="flex justify-between items-start gap-2">
+            <div class="min-w-0">
+              <div class="text-white/50 text-xs font-mono mb-1">REQ-{{ req.id }}</div>
+              <h3 class="font-semibold text-white text-base leading-tight truncate" [title]="req.title">{{ req.title }}</h3>
+            </div>
+            <span class="flex items-center gap-1.5 text-xs font-medium text-white/90 bg-white/10 px-2.5 py-1 rounded-full whitespace-nowrap border border-white/10 shadow-sm">
+              <span class="w-2 h-2 rounded-full flex-shrink-0" 
+                    [ngClass]="{
+                      'bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.6)]': req.priority === 'URGENT',
+                      'bg-orange-500 shadow-[0_0_8px_rgba(249,115,22,0.6)]': req.priority === 'HIGH',
+                      'bg-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.6)]': req.priority === 'MEDIUM',
+                      'bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.6)]': req.priority === 'LOW'
+                    }"></span>
+              {{ req.priority }}
+            </span>
+          </div>
+          
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center gap-3 text-sm">
+              <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-500/50 to-pink-500/50 flex items-center justify-center text-white font-bold text-xs border border-white/20">
+                EN
+              </div>
+              <div class="flex flex-col">
+                <span class="text-white/60 text-[10px] uppercase tracking-wider font-semibold">Requester</span>
+                <span class="text-white font-medium truncate">Employee Name</span>
+              </div>
+            </div>
+            
+            <div class="bg-white/5 rounded-xl p-3 border border-white/5 flex items-center justify-between">
+               <div class="flex flex-col">
+                 <span class="text-white/50 text-[10px] uppercase tracking-wider font-semibold mb-0.5">Target Dept</span>
+                 <span class="text-white text-sm font-semibold flex items-center gap-2">
+                   <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                   {{ req.department }}
+                 </span>
+               </div>
+            </div>
+          </div>
+          
+          <div class="mt-auto pt-3 flex gap-3">
+             <button (click)="openModal(req.id, 'REJECT')" class="flex-1 py-2.5 bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-bold uppercase tracking-wider rounded-xl transition-all border border-red-500/20 flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+              Reject
+            </button>
+            <button (click)="openModal(req.id, 'APPROVE')" class="flex-1 py-2.5 bg-green-500/10 hover:bg-green-500/20 text-green-400 text-xs font-bold uppercase tracking-wider rounded-xl transition-all border border-green-500/20 flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              Approve
+            </button>
+          </div>
+        </app-glass-card>
+      </div>
+
+      <!-- Remarks Modal -->
+      <app-remarks-modal 
+        [isOpen]="isModalOpen"
+        [title]="modalTitle"
+        [description]="modalDescription"
+        [confirmText]="modalAction === 'APPROVE' ? 'Approve Request' : 'Reject Request'"
+        [actionType]="modalAction"
+        [isSubmitting]="isSubmitting"
+        (confirmAction)="handleModalConfirm($event)"
+        (cancelAction)="closeModal()">
+      </app-remarks-modal>
+    </div>

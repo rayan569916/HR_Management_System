@@ -1,0 +1,122 @@
+import { Component, OnInit, inject, signal, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../environment/environment';
+import { GlassCardComponent } from '../../../shared/components/glass-card/glass-card.component';
+
+@Component({
+  selector: 'app-user-management',
+  standalone: true,
+  imports: [CommonModule, FormsModule, GlassCardComponent],
+  templateUrl: './users.component.html'
+})
+export class UserManagementComponent implements OnInit {
+  http = inject(HttpClient);
+  platformId = inject(PLATFORM_ID);
+  users = signal<any[]>([]);
+  departments = signal<any[]>([]);
+  view = signal<'list' | 'form'>('list');
+  isEditing = signal(false);
+  isSaving = signal(false);
+  previewImage: string | null = null;
+  
+  currentUser: any = {
+    email: '',
+    fullName: '',
+    password: '',
+    role: 'EMPLOYEE',
+    departmentId: null,
+    profilePicture: null
+  };
+
+  ngOnInit() {
+    if (isPlatformBrowser(this.platformId)) {
+      this.fetchUsers();
+      this.fetchDepartments();
+    }
+  }
+
+  fetchUsers() {
+    this.http.get<any[]>(`${environment.apiUrl}/admin/users`).subscribe(data => {
+      this.users.set(data);
+    });
+  }
+
+  fetchDepartments() {
+    this.http.get<any[]>(`${environment.apiUrl}/admin/departments`).subscribe(data => {
+      this.departments.set(data);
+    });
+  }
+
+  openAddForm() {
+    this.currentUser = { email: '', fullName: '', password: '', role: 'EMPLOYEE', departmentId: null, profilePicture: null };
+    this.previewImage = null;
+    this.isEditing.set(false);
+    this.isSaving.set(false);
+    this.view.set('form');
+  }
+
+  editUser(user: any) {
+    this.currentUser = { ...user, departmentId: user.department?.id };
+    this.previewImage = user.profilePicture ? 'data:image/webp;base64,' + user.profilePicture : null;
+    this.isEditing.set(true);
+    this.view.set('form');
+  }
+
+  onFileSelected(event: any) {
+    const file = event.target.files[0];
+    if (file) {
+      this.convertToWebP(file).then(webpBase64 => {
+        this.previewImage = 'data:image/webp;base64,' + webpBase64;
+        this.currentUser.profilePicture = webpBase64;
+      });
+    }
+  }
+
+  private convertToWebP(file: File): Promise<string> {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (e: any) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d')!;
+          // Resize to reasonable size
+          const MAX_WIDTH = 400;
+          const scale = MAX_WIDTH / img.width;
+          canvas.width = MAX_WIDTH;
+          canvas.height = img.height * scale;
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          // Convert to WebP Lossy
+          const dataUrl = canvas.toDataURL('image/webp', 0.7);
+          resolve(dataUrl.split(',')[1]);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  saveUser() {
+    if (this.isSaving()) return;
+    this.isSaving.set(true);
+
+    const request = this.isEditing() 
+      ? this.http.put(`${environment.apiUrl}/admin/users/${this.currentUser.id}`, this.currentUser)
+      : this.http.post(`${environment.apiUrl}/admin/users`, this.currentUser);
+
+    request.subscribe({
+      next: () => {
+        this.fetchUsers();
+        this.view.set('list');
+        this.isSaving.set(false);
+      },
+      error: (err) => {
+        console.error('Failed to save user', err);
+        alert(err.error?.message || 'Failed to save user. Check if email already exists.');
+        this.isSaving.set(false);
+      }
+    });
+  }
+}

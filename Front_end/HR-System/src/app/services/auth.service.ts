@@ -1,0 +1,117 @@
+import { inject, Injectable, PLATFORM_ID } from "@angular/core";
+import { isPlatformBrowser } from "@angular/common";
+import { environment } from "../environment/environment";
+import { HttpClient } from "@angular/common/http";
+import { Router } from "@angular/router";
+import { Observable, of, tap } from 'rxjs';
+
+
+@Injectable({
+    providedIn: 'root'
+})
+export class AuthService {
+    http = inject(HttpClient);
+    router = inject(Router);
+    BaseUrl = environment.apiUrl;
+    platformId = inject(PLATFORM_ID);
+    get isBrowser(): boolean {
+        return isPlatformBrowser(this.platformId);
+    }
+
+    loginwithGoogle() {
+    // OAuth2 must bypass the API Gateway (JWT filter would block it)
+    // Redirect directly to authservice
+    window.location.href = `${environment.googleUrl}/oauth2/authorization/google`;
+    }
+
+    login(email: string, password: string) {
+        return this.http.post<any>(`${this.BaseUrl}/auth/login`, { email, password });
+    }
+
+    verifyOtp(token: string, code: number) {
+        return this.http.post(`${this.BaseUrl}/auth/verify-otp`, {}, { params: { token, code } });
+    }
+
+    getToken(): string | null {
+        if (!this.isBrowser) return null;
+        return localStorage.getItem('accessToken');
+    }
+
+    logout() {
+        if (!this.isBrowser) return;
+        localStorage.removeItem('accessToken');
+        localStorage.removeItem('refreshToken');
+        localStorage.removeItem('jwt');
+        this.router.navigate(['/login']);
+    }
+
+    isLoggedIn() {
+        if (!this.isBrowser) return false;
+        return localStorage.getItem('accessToken') !== null;
+    }
+
+    saveToken(accessToken: string, refreshToken: string) {
+        if (!this.isBrowser) {
+            console.warn('AuthService: saveToken called outside of browser context, skipping.');
+            return;
+        }
+        console.log('AuthService: Saving tokens to localStorage');
+        localStorage.setItem('accessToken', accessToken);
+        localStorage.setItem('refreshToken', refreshToken);
+    }
+
+    enable2FA(){
+        return this.http.post(`${this.BaseUrl}/auth/enable-2fa`,{})
+    }
+
+    refreshToken() {
+        const refreshToken = localStorage.getItem('refreshToken');
+        return this.http.post(`${this.BaseUrl}/auth/refresh`, { refreshToken }).pipe(
+            tap(res => console.log('AuthService: refreshToken response received:', res))
+        );
+    }
+
+    getUserRole(): string | null {
+        if (!this.isBrowser) return null;
+        const token = localStorage.getItem('accessToken');
+        if (!token) return null;
+        try {
+            let payload = token.split('.')[1];
+            // Fix base64url to base64
+            payload = payload.replace(/-/g, '+').replace(/_/g, '/');
+            const decoded = JSON.parse(window.atob(payload));
+            return decoded.role;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    getUserEmail(): string | null {
+        if (!this.isBrowser) return null;
+        const token = localStorage.getItem('accessToken');
+        if (!token) return null;
+        try {
+            let payload = token.split('.')[1];
+            // Fix base64url to base64
+            payload = payload.replace(/-/g, '+').replace(/_/g, '/');
+            const decoded = JSON.parse(window.atob(payload));
+            return decoded.sub;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    getUserFullName(): string | null {
+        if (!this.isBrowser) return null;
+        const token = localStorage.getItem('accessToken');
+        if (!token) return null;
+        try {
+            let payload = token.split('.')[1];
+            payload = payload.replace(/-/g, '+').replace(/_/g, '/');
+            const decoded = JSON.parse(window.atob(payload));
+            return decoded.fullName;
+        } catch (e) {
+            return null;
+        }
+    }
+}

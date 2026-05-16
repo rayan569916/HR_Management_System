@@ -1,0 +1,26 @@
+<div
+  style="
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+  "
+>
+  <div>
+    <h1>Turn on 2FA</h1>
+    <div class="bg-blue-500">
+      <button (click)="enable2FA()" style="padding: 10px 20px; font-size: 16px; cursor: pointer">
+        On
+      </button>
+    </div>
+    @if (qrCodeUrl) {
+      <div>
+        <qrcode [qrdata]="qrCodeUrl"></qrcode>
+      </div>
+    }
+  </div>
+  <div class="bg-red-500 mt-1">
+    <button (click)="router.navigate(['/dashboard/panel'])" class="">Skip for now</button>
+  </div>
+</div>

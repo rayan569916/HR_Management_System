@@ -1,0 +1,84 @@
+import { Injectable, inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../environment/environment';
+import { Observable, of } from 'rxjs';
+
+export interface ServiceRequest {
+  id: number;
+  title: string;
+  assignee: string;
+  department: string;
+  priority: string;
+  status: string;
+  dueDate: string;
+  createdAt: string;
+}
+
+export interface User{
+  id: number;
+  name: string;
+  role: string;
+  department: string;
+  email: string;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ServiceRequestService {
+  http = inject(HttpClient);
+  platformId = inject(PLATFORM_ID);
+  // BaseUrl resolves to: http://localhost:9000/api/requests
+  private BaseUrl = environment.apiUrl + '/requests';
+
+  // No manual headers needed — the authInterceptor handles Authorization automatically
+
+  createRequest(data: any): Observable<any> {
+    return this.http.post(`${this.BaseUrl}`, data);
+  }
+
+  getMyRequests(): Observable<ServiceRequest[]> {
+    if (!isPlatformBrowser(this.platformId)) return of([]);
+    return this.http.get<ServiceRequest[]>(`${this.BaseUrl}/my`);
+  }
+
+  getPendingApprovals(role: string): Observable<ServiceRequest[]> {
+    if (!isPlatformBrowser(this.platformId)) return of([]);
+    const endpoint = role === 'DEPARTMENT_MANAGER' ? 'DEPARTMENT_MANAGER' : 'ADMINISTRATOR';
+    return this.http.get<ServiceRequest[]>(`${this.BaseUrl}/approvals/${endpoint}`);
+  }
+
+  approveRequest(id: number, remarks?: string): Observable<any> {
+    return this.http.post(`${this.BaseUrl}/${id}/approve`, { remarks });
+  }
+
+  rejectRequest(id: number, remarks: string): Observable<any> {
+    return this.http.post(`${this.BaseUrl}/${id}/reject`, { remarks });
+  }
+
+  getMyTasks(): Observable<ServiceRequest[]> {
+    if (!isPlatformBrowser(this.platformId)) return of([]);
+    return this.http.get<ServiceRequest[]>(`${this.BaseUrl}/tasks/my`);
+  }
+
+  startTask(id: number): Observable<any> {
+    return this.http.post(`${this.BaseUrl}/tasks/${id}/start`, {});
+  }
+
+  updateTaskProgress(id: number, note: string): Observable<any> {
+    return this.http.post(`${this.BaseUrl}/tasks/${id}/progress`, { note });
+  }
+
+  completeTask(id: number): Observable<any> {
+    return this.http.post(`${this.BaseUrl}/tasks/${id}/complete`, {});
+  }
+
+  getAllUsers(): Observable<any> {
+    return this.http.get(`${environment.apiUrl}/auth/username`); 
+  }
+
+  getAllDepartments(): Observable<any> {
+    return this.http.get(`${environment.apiUrl}/all-users/alldepartments`);
+  }
+}

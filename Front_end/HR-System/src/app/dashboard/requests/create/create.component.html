@@ -1,0 +1,97 @@
+    <div class="max-w-4xl mx-auto">
+      <div class="mb-8">
+        <h2 class="text-3xl font-bold text-white tracking-tight">Create New Request</h2>
+        <p class="text-white/60 text-sm mt-1">Submit a new service or task request to another department.</p>
+      </div>
+
+      <app-glass-card customClass="p-8">
+        <form [formGroup]="requestForm" (ngSubmit)="onSubmit()" class="space-y-6">
+          
+          <!-- Row 1: Title & Priority -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <label class="text-white/80 text-xs font-semibold uppercase tracking-wider ml-1">Request Title *</label>
+              <input type="text" formControlName="title" 
+                     class="w-full bg-white/10 border border-white/20 rounded-2xl px-5 py-3 text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-purple-400/50 transition-all"
+                     placeholder="e.g. Need new software license">
+              <div *ngIf="requestForm.get('title')?.touched && requestForm.get('title')?.invalid" class="text-red-400 text-xs ml-1">
+                Title is required.
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="text-white/80 text-xs font-semibold uppercase tracking-wider ml-1">Priority *</label>
+              <select formControlName="priority" 
+                      class="w-full bg-white/10 border border-white/20 rounded-2xl px-5 py-3 text-white focus:outline-none focus:ring-2 focus:ring-purple-400/50 transition-all appearance-none">
+                <option value="LOW" class="text-gray-900">Low</option>
+                <option value="MEDIUM" class="text-gray-900">Medium</option>
+                <option value="HIGH" class="text-gray-900">High</option>
+                <option value="URGENT" class="text-gray-900">Urgent</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Row 2: Department & Assignee -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <label class="text-white/80 text-xs font-semibold uppercase tracking-wider ml-1">Target Department *</label>
+              <select formControlName="department" 
+                      class="w-full bg-white/10 border border-white/20 rounded-2xl px-5 py-3 text-white focus:outline-none focus:ring-2 focus:ring-purple-400/50 transition-all appearance-none">
+                <option value="" disabled selected class="text-gray-900">Select Department</option>
+                @for(department of departments; track department?.id){
+                  <option value="{{ department?.id }}" class="text-gray-900">{{ department?.name }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="space-y-2">
+              <label class="text-white/80 text-xs font-semibold uppercase tracking-wider ml-1">Assignee (Optional)</label>
+              <select formControlName="assignee" class="w-full bg-white/10 border border-white/20 rounded-2xl px-5 py-3 text-white focus:outline-none focus:ring-2 focus:ring-purple-400/50 transition-all appearance-none">
+                <option value="" disabled selected class="text-gray-900">Select Assignee</option>
+                @for(user of users; track user?.id){
+                  <option value="{{ user?.id }}" class="text-gray-900">{{ user?.name }} - {{ user?.role }}</option>
+                }
+              </select>
+            </div>
+          </div>
+
+          <!-- Row 3: Due Date -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <label class="text-white/80 text-xs font-semibold uppercase tracking-wider ml-1">Due Date</label>
+              <input type="date" formControlName="dueDate" 
+                     class="w-full bg-white/10 border border-white/20 rounded-2xl px-5 py-3 text-white focus:outline-none focus:ring-2 focus:ring-purple-400/50 transition-all [color-scheme:dark]">
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="space-y-2">
+            <label class="text-white/80 text-xs font-semibold uppercase tracking-wider ml-1">Detailed Description *</label>
+            <textarea formControlName="description" rows="4"
+                      class="w-full bg-white/10 border border-white/20 rounded-2xl px-5 py-3 text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-purple-400/50 transition-all"
+                      placeholder="Provide detailed information about your request..."></textarea>
+          </div>
+
+          <!-- Attachments -->
+          <div class="space-y-2">
+            <label class="text-white/80 text-xs font-semibold uppercase tracking-wider ml-1">Attachments</label>
+            <div class="w-full border-2 border-dashed border-white/30 rounded-2xl p-6 text-center hover:bg-white/5 transition-colors cursor-pointer">
+              <svg class="mx-auto h-12 w-12 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+              <p class="mt-2 text-sm text-white/70">Drag and drop files here, or <span class="text-purple-300 font-semibold">browse</span></p>
+              <p class="text-xs text-white/50 mt-1">PNG, JPG, PDF up to 10MB</p>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex items-center justify-end gap-4 pt-4 border-t border-white/10">
+            <button type="button" routerLink="/dashboard/requests/my-requests" class="px-6 py-3 rounded-2xl text-white font-semibold hover:bg-white/10 transition-colors">
+              Cancel
+            </button>
+            <button type="submit" [disabled]="requestForm.invalid || isSubmitting" 
+                    class="bg-white text-purple-900 font-bold px-8 py-3 rounded-2xl shadow-lg hover:shadow-white/20 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+              {{ isSubmitting ? 'Submitting...' : 'Submit Request' }}
+            </button>
+          </div>
+        </form>
+      </app-glass-card>
+    </div>
