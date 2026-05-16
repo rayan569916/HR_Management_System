@@ -23,6 +23,18 @@ export interface User{
   email: string;
 }
 
+export interface MyRequest {
+  id: number;
+  title: string;
+  description: string;
+  assignee: string | null;
+  department: string | null;
+  priority: string;
+  dueDate: string | null;
+  status: string;
+  createdAt: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -38,9 +50,9 @@ export class ServiceRequestService {
     return this.http.post(`${this.BaseUrl}`, data);
   }
 
-  getMyRequests(): Observable<ServiceRequest[]> {
+  getMyRequests(): Observable<MyRequest[]> {
     if (!isPlatformBrowser(this.platformId)) return of([]);
-    return this.http.get<ServiceRequest[]>(`${this.BaseUrl}/my`);
+    return this.http.get<MyRequest[]>(`${this.BaseUrl}/my`);
   }
 
   getPendingApprovals(role: string): Observable<ServiceRequest[]> {

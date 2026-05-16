@@ -3,6 +3,9 @@ package com.captain.requestservice.controller;
 import com.captain.requestservice.dto.CreateServiceRequestDto;
 import com.captain.requestservice.entity.ServiceRequest;
 import com.captain.requestservice.service.ServiceRequestService;
+
+import com.captain.requestservice.dto.MyRequestsDto;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -32,7 +35,7 @@ public class ServiceRequestController {
     }
 
     @GetMapping("/my")
-    public ResponseEntity<List<ServiceRequest>> getMyRequests() {
+    public ResponseEntity<List<MyRequestsDto>> getMyRequests() {
         return ResponseEntity.ok(service.getMyRequests(getCurrentUserId())); 
     }
 

@@ -27,10 +27,10 @@ public class SecurityConfig {
                 )
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/internal/**").permitAll()
-                        .requestMatchers("/requests/approvals/admin/**").hasAnyRole("ADMIN", "SUPER_ADMIN")
+                        .requestMatchers("/requests/approvals/admin/**").hasAnyRole("ADMINISTRATOR", "SUPER_ADMIN")
                         .requestMatchers("/requests/approvals/department/**").hasAnyRole("DEPARTMENT_MANAGER", "SUPER_ADMIN")
                         .requestMatchers("/requests/**").authenticated()
-                        .requestMatchers("/all-users/**").hasAnyRole("ADMIN", "SUPER_ADMIN", "DEPARTMENT_MANAGER", "EMPLOYEE")
+                        .requestMatchers("/all-users/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex

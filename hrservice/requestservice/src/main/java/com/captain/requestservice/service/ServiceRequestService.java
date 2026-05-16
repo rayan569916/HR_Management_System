@@ -3,6 +3,9 @@ package com.captain.requestservice.service;
 import com.captain.requestservice.entity.ServiceRequest;
 import com.captain.requestservice.enums.RequestStatus;
 import com.captain.requestservice.repository.ServiceRequestRepository;
+
+import com.captain.requestservice.dto.MyRequestsDto;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -58,8 +61,19 @@ public class ServiceRequestService {
         return List.of();
     }
 
-    public List<ServiceRequest> getMyRequests(Long userId) {
-        return repository.findByRequesterId(userId);
+    public List<MyRequestsDto> getMyRequests(Long userId) {
+        return repository.findByRequesterId(userId).stream()
+        .map(req -> new MyRequestsDto(
+            req.getId(),
+            req.getTitle(),
+            req.getDescription(),
+            req.getAssignee() != null ? req.getAssignee().getFullName() : null,
+            req.getDepartment() != null ? req.getDepartment().getName() : null,
+            req.getPriority().name(),
+            req.getDueDate(),
+            req.getStatus().name(),
+            req.getCreatedAt()
+        )).toList();
     }
 
     public List<ServiceRequest> getMyTasks(Long userId) {

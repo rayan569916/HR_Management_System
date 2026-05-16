@@ -1,0 +1,24 @@
+package com.captain.requestservice.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.time.LocalDateTime;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class MyRequestsDto {
+    private Long id;
+    private String title;
+    private String description;
+    private String assignee;
+    private String department;
+    private String priority;
+    private LocalDateTime dueDate;
+    private String status;
+    private LocalDateTime createdAt;
+}
