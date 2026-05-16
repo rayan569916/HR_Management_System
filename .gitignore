@@ -1,0 +1,23 @@
+# Secrets
+.env
+
+# Maven
+target/
+*.jar
+*.war
+*.ear
+
+# Node
+node_modules/
+
+# Angular
+dist/
+.angular/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# OS Files
+.DS_Store

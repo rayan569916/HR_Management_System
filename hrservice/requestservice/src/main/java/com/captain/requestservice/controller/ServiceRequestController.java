@@ -1,0 +1,87 @@
+package com.captain.requestservice.controller;
+
+import com.captain.requestservice.dto.CreateServiceRequestDto;
+import com.captain.requestservice.entity.ServiceRequest;
+import com.captain.requestservice.service.ServiceRequestService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/requests")
+public class ServiceRequestController {
+
+    @Autowired
+    private ServiceRequestService service;
+
+    @Autowired
+    private com.captain.requestservice.service.UserService userService;
+
+    @PostMapping
+    public ResponseEntity<ServiceRequest> createRequest(@RequestBody CreateServiceRequestDto dto) {
+        String email = (String) org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        return ResponseEntity.ok(service.createRequest(dto, email));
+    }
+
+    @GetMapping
+    public ResponseEntity<List<ServiceRequest>> getRequests() {
+        // TODO: Implement with filters and pagination
+        return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/my")
+    public ResponseEntity<List<ServiceRequest>> getMyRequests() {
+        return ResponseEntity.ok(service.getMyRequests(getCurrentUserId())); 
+    }
+
+    @GetMapping("/tasks/my")
+    public ResponseEntity<List<ServiceRequest>> getMyTasks() {
+        return ResponseEntity.ok(service.getMyTasks(getCurrentUserId()));
+    }
+
+    private Long getCurrentUserId() {
+        Object details = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getDetails();
+        if (details instanceof java.util.Map) {
+            Long userId = (Long) ((java.util.Map<?, ?>) details).get("userId");
+            if (userId != null) return userId;
+        }
+        
+        // Fallback: look up by email if ID not in token
+        String email = (String) org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        return userService.findByEmail(email).getId();
+    }
+
+    @GetMapping("/approvals/{role}")
+    public ResponseEntity<List<ServiceRequest>> getPendingApprovals(@PathVariable String role) {
+        System.out.println("Fetching pending approvals for role: " + role);
+        List<ServiceRequest> list = service.getPendingApprovals(role);
+        System.out.println("Found " + list.size() + " pending requests");
+        return ResponseEntity.ok(list);
+    }
+
+    @PostMapping("/tasks/{id}/start")
+    public ResponseEntity<Void> startTask(@PathVariable Long id) {
+        service.startTask(id);
+        return ResponseEntity.ok().build();
+    }
+
+    @PostMapping("/tasks/{id}/progress")
+    public ResponseEntity<Void> updateTaskProgress(@PathVariable Long id, @RequestBody java.util.Map<String, String> body) {
+        service.updateTaskProgress(id, body.get("note"));
+        return ResponseEntity.ok().build();
+    }
+
+    @PostMapping("/tasks/{id}/complete")
+    public ResponseEntity<Void> completeTask(@PathVariable Long id) {
+        service.completeTask(id);
+        return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ServiceRequest> getRequestById(@PathVariable Long id) {
+        // TODO: Implement
+        return ResponseEntity.ok().build();
+    }
+}

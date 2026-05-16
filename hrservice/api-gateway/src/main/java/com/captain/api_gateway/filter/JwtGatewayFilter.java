@@ -1,0 +1,67 @@
+package com.captain.api_gateway.filter;
+
+import com.captain.api_gateway.util.JwtUtlil;
+import org.springframework.cloud.gateway.filter.*;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.server.reactive.ServerHttpRequest;
+import org.springframework.stereotype.Component;
+import org.springframework.web.server.ServerWebExchange;
+import org.springframework.core.Ordered;
+import reactor.core.publisher.Mono;
+
+@Component
+public class JwtGatewayFilter implements GlobalFilter, Ordered {
+    @Autowired
+    private JwtUtlil jwtUtlil;
+
+    @Override
+    public int getOrder() {
+        return -1; // Run before other filters
+    }
+
+    @Override
+    public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
+        ServerHttpRequest request = exchange.getRequest();
+
+        // Check if the path is a public one (e.g., auth)
+        String path = request.getURI().getPath();
+
+        if (path.startsWith("/api/auth") || path.startsWith("/auth")) {
+            return chain.filter(exchange);
+        }
+
+        // Validate JWT for other routes
+        if (!request.getHeaders().containsKey(HttpHeaders.AUTHORIZATION)) {
+            System.out.println("Gateway: Missing Authorization header for path: " + path);
+            exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED);
+            return exchange.getResponse().setComplete();
+        }
+
+        String authHeader = request.getHeaders().getFirst(HttpHeaders.AUTHORIZATION);
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            System.out.println("Gateway: Invalid Authorization header format for path: " + path);
+            exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED);
+            return exchange.getResponse().setComplete();
+        }
+
+        String token = authHeader.substring(7);
+        if (!jwtUtlil.validateToken(token)) {
+            System.out.println("Gateway: Token validation failed for path: " + path);
+            exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED);
+            return exchange.getResponse().setComplete();
+        }
+
+        // Extract information and pass to downstream
+        String email = jwtUtlil.extractEmail(token);
+        String type = jwtUtlil.getType(token);
+
+        ServerHttpRequest mutatedRequest = request.mutate()
+                .header("X-User-Email", email)
+                .header("X-Token-Type", type)
+                .build();
+
+        return chain.filter(exchange.mutate().request(mutatedRequest).build());
+    }
+}

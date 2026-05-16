@@ -1,0 +1,68 @@
+package com.captain.requestservice.security;
+
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
+import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
+
+import java.io.IOException;
+import java.util.Collections;
+
+@Component
+public class JwtFilter extends OncePerRequestFilter {
+
+    @Autowired
+    private JwtUtil jwtUtil;
+
+    @Override
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+            throws ServletException, IOException {
+
+        String authHeader = request.getHeader("Authorization");
+        String token = null;
+        String email = null;
+
+        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+            token = authHeader.substring(7);
+            try {
+                if (jwtUtil.validateToken(token)) {
+                    email = jwtUtil.extractEmail(token);
+                    System.out.println("JwtFilter: Token validated for " + email);
+                } else {
+                    System.out.println("JwtFilter: Token validation failed for token starting with: " + token.substring(0, 10));
+                }
+            } catch (Exception e) {
+                System.out.println("JwtFilter: ERROR during token processing: " + e.getMessage());
+                e.printStackTrace();
+            }
+        } else {
+            System.out.println("JwtFilter: No valid Authorization header found");
+        }
+
+        if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+            String role = jwtUtil.extractRole(token);
+            if (role == null) role = "USER";
+            System.out.println("JwtFilter: Setting authentication for " + email + " with role " + role);
+            
+            Long userId = jwtUtil.extractUserId(token);
+            UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
+                    email, null, Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + role)));
+            
+            java.util.Map<String, Object> details = new java.util.HashMap<>();
+            details.put("userId", userId);
+            details.put("remoteAddress", new WebAuthenticationDetailsSource().buildDetails(request).getRemoteAddress());
+            
+            authToken.setDetails(details);
+            SecurityContextHolder.getContext().setAuthentication(authToken);
+        }
+
+        filterChain.doFilter(request, response);
+    }
+}

@@ -1,0 +1,15 @@
+package com.captain.requestservice.enums;
+
+public enum RequestStatus {
+    PENDING_DEPARTMENT_APPROVAL,
+    REJECTED_BY_MANAGER,
+    PENDING_ADMIN_APPROVAL,
+    REJECTED_BY_ADMIN,
+    PENDING_SUPER_ADMIN_APPROVAL,
+    REJECTED_BY_SUPER_ADMIN,
+    APPROVED,
+    IN_PROGRESS,
+    COMPLETED,
+    CLOSED,
+    REOPENED
+}
