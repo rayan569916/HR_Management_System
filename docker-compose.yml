@@ -71,7 +71,7 @@ services:
       dockerfile: Dockerfile
     container_name: hr-frontend
     ports:
-      - "80:80"
+      - "8080:80"
     depends_on:
       - api-gateway
     restart: unless-stopped
