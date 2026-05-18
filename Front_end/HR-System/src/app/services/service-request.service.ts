@@ -66,11 +66,15 @@ export class ServiceRequestService {
   }
 
   approveRequest(id: number, remarks?: string): Observable<any> {
-    return this.http.post(`${this.BaseUrl}/${id}/approve`, { remarks });
+    const params: any = {};
+    if (remarks) {
+      params.remarks = remarks;
+    }
+    return this.http.post(`${this.BaseUrl}/${id}/approve`, null, { params });
   }
 
   rejectRequest(id: number, remarks: string): Observable<any> {
-    return this.http.post(`${this.BaseUrl}/${id}/reject`, { remarks });
+    return this.http.post(`${this.BaseUrl}/${id}/reject`, null, { params: { remarks } });
   }
 
   getMyTasks(): Observable<ServiceRequest[]> {
