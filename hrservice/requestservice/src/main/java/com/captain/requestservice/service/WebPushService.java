@@ -87,7 +87,7 @@ public class WebPushService {
         Map<String, Object> notificationData = new HashMap<>();
         notificationData.put("title", title);
         notificationData.put("body", body);
-        notificationData.put("vibrate", new int[]{100, 50, 100}); // Vibration pattern
+        notificationData.put("vibrate", new int[]{1000, 200, 1000, 200, 600}); // Premium 3-second haptic pattern
         
         Map<String, Object> customData = new HashMap<>();
         customData.put("url", actionUrl);

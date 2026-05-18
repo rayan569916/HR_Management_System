@@ -12,7 +12,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideHttpClient(withInterceptors([authInterceptor])),
-    provideClientHydration(withEventReplay()), provideServiceWorker('ngsw-worker.js', {
+    provideClientHydration(withEventReplay()), provideServiceWorker('custom-sw.js', {
             enabled: !isDevMode(),
             registrationStrategy: 'registerWhenStable:30000'
           })
