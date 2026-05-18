@@ -61,7 +61,9 @@ export class AuthService {
         console.log('AuthService: Saving tokens to localStorage');
         localStorage.setItem('accessToken', accessToken);
         localStorage.setItem('refreshToken', refreshToken);
-        this.pushService.subscribeToPush();
+        setTimeout(() => {
+            this.pushService.subscribeToPush();
+        }, 1500);
     }
 
     enable2FA(){
