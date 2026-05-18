@@ -39,10 +39,6 @@ public class User {
     @Column(nullable = false)
     private Role role;
 
-    @Lob
-    @Column(name = "profile_picture", length = 100000)
-    @com.fasterxml.jackson.annotation.JsonIgnore
-    private byte[] profilePicture;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "department_id")
