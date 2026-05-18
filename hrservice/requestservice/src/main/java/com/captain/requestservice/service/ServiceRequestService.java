@@ -52,7 +52,7 @@ public class ServiceRequestService {
         return repository.save(request);
     }
 
-    public List<ServiceRequest> getPendingApprovals(String role) {
+    public List<ServiceRequest>     getPendingApprovals(String role) {
         if ("department".equals(role) || "DEPARTMENT_MANAGER".equals(role)) {
             return repository.findByStatus(RequestStatus.PENDING_DEPARTMENT_APPROVAL);
         } else if ("admin".equals(role) || "ADMINISTRATOR".equals(role)) {
