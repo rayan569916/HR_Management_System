@@ -40,24 +40,30 @@ export class PushNotificationService {
         });
       } catch (subError) {
         console.warn('PushNotificationService: Initial subscription request failed. Attempting cleanup...', subError);
-        // If there's an old subscription with a different key, get it and unsubscribe
-        const existingSub = await firstValueFrom(this.swPush.subscription);
-        if (existingSub) {
-          await existingSub.unsubscribe();
-          console.log('PushNotificationService: Unsubscribed from old VAPID subscription key.');
+        try {
+          const reg = await navigator.serviceWorker.ready;
+          const existingSub = await reg.pushManager.getSubscription();
+          if (existingSub) {
+            await existingSub.unsubscribe();
+            console.log('PushNotificationService: Unsubscribed from old VAPID subscription key.');
+          }
+          // Retry subscription
+          subscription = await this.swPush.requestSubscription({
+            serverPublicKey: vapidPublicKey
+          });
+        } catch (retryError) {
+          console.error('PushNotificationService: Retry subscription failed:', retryError);
+          return; // Exit early safely without throwing unhandled promise rejection
         }
-        // Retry subscription
-        subscription = await this.swPush.requestSubscription({
-          serverPublicKey: vapidPublicKey
-        });
       }
 
-      // 3. Register subscription on the backend (re-binds to logged-in user session)
-      await firstValueFrom(
-        this.http.post(this.BaseUrl + '/register-subscription', subscription)
-      );
-
-      console.log('✅ PushNotificationService: Successfully registered device subscription.');
+      if (subscription) {
+        // 3. Register subscription on the backend (re-binds to logged-in user session)
+        await firstValueFrom(
+          this.http.post(this.BaseUrl + '/register-subscription', subscription)
+        );
+        console.log('✅ PushNotificationService: Successfully registered device subscription.');
+      }
     } catch (err) {
       console.error('❌ PushNotificationService: Failed to subscribe to push notifications:', err);
     }
