@@ -33,10 +33,24 @@ export class PushNotificationService {
         return;
       }
 
-      // 2. Request push subscription from browser SwPush
-      const subscription = await this.swPush.requestSubscription({
-        serverPublicKey: vapidPublicKey
-      });
+      let subscription;
+      try {
+        subscription = await this.swPush.requestSubscription({
+          serverPublicKey: vapidPublicKey
+        });
+      } catch (subError) {
+        console.warn('PushNotificationService: Initial subscription request failed. Attempting cleanup...', subError);
+        // If there's an old subscription with a different key, get it and unsubscribe
+        const existingSub = await firstValueFrom(this.swPush.subscription);
+        if (existingSub) {
+          await existingSub.unsubscribe();
+          console.log('PushNotificationService: Unsubscribed from old VAPID subscription key.');
+        }
+        // Retry subscription
+        subscription = await this.swPush.requestSubscription({
+          serverPublicKey: vapidPublicKey
+        });
+      }
 
       // 3. Register subscription on the backend (re-binds to logged-in user session)
       await firstValueFrom(
