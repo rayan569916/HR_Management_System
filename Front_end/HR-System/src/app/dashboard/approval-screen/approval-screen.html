@@ -1,9 +1,8 @@
 <div class="max-w-7xl mx-auto flex flex-col gap-8 pb-32 sm:pb-20">
   <!-- Premium Tab Navigation -->
-  @if (UserRole() === 'SUPER_ADMIN') {
-    <div
-      class="inline-flex p-1.5 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-xl shadow-2xl"
-    >
+  <div class="flex flex-wrap gap-2 p-1.5 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-xl shadow-2xl w-fit">
+    
+    @if (UserRole() === 'DEPARTMENT_MANAGER' || UserRole() === 'SUPER_ADMIN') {
       <button
         (click)="activeTab.set('department')"
         [class.bg-gradient-to-r]="activeTab() === 'department'"
@@ -15,16 +14,12 @@
         [class.text-white/40]="activeTab() !== 'department'"
         [class.hover:text-white]="activeTab() !== 'department'"
       >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
-          ></path>
-        </svg>
-        Department Approval
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+        Dept Approval
       </button>
+    }
+
+    @if (UserRole() === 'ADMINISTRATOR' || UserRole() === 'SUPER_ADMIN') {
       <button
         (click)="activeTab.set('admin')"
         [class.bg-gradient-to-r]="activeTab() === 'admin'"
@@ -36,34 +31,67 @@
         [class.text-white/40]="activeTab() !== 'admin'"
         [class.hover:text-white]="activeTab() !== 'admin'"
       >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-          ></path>
-        </svg>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
         Admin Approval
       </button>
-    </div>
-  }
+    }
+
+    @if (UserRole() === 'SUPER_ADMIN') {
+      <button
+        (click)="activeTab.set('super_admin')"
+        [class.bg-gradient-to-r]="activeTab() === 'super_admin'"
+        [class.from-purple-600]="activeTab() === 'super_admin'"
+        [class.to-pink-600]="activeTab() === 'super_admin'"
+        [class.text-white]="activeTab() === 'super_admin'"
+        [class.shadow-lg]="activeTab() === 'super_admin'"
+        class="px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 flex items-center gap-2"
+        [class.text-white/40]="activeTab() !== 'super_admin'"
+        [class.hover:text-white]="activeTab() !== 'super_admin'"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        Super Admin
+      </button>
+    }
+
+    <!-- History Tab (visible to all managers and admins) -->
+    @if (UserRole() === 'DEPARTMENT_MANAGER' || UserRole() === 'ADMINISTRATOR' || UserRole() === 'SUPER_ADMIN') {
+      <button
+        (click)="activeTab.set('history')"
+        [class.bg-gradient-to-r]="activeTab() === 'history'"
+        [class.from-purple-600]="activeTab() === 'history'"
+        [class.to-pink-600]="activeTab() === 'history'"
+        [class.text-white]="activeTab() === 'history'"
+        [class.shadow-lg]="activeTab() === 'history'"
+        class="px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 flex items-center gap-2"
+        [class.text-white/40]="activeTab() !== 'history'"
+        [class.hover:text-white]="activeTab() !== 'history'"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        History
+      </button>
+    }
+  </div>
 
   <!-- Content Area -->
   <div class="relative min-h-[500px]">
-    @if (
-      activeTab() === 'department' &&
-      (UserRole() === 'DEPARTMENT_MANAGER' || UserRole() === 'SUPER_ADMIN')
-    ) {
+    @if (activeTab() === 'department' && (UserRole() === 'DEPARTMENT_MANAGER' || UserRole() === 'SUPER_ADMIN')) {
       <div class="animate-in fade-in slide-in-from-bottom-8 duration-700">
         <app-manager-approvals></app-manager-approvals>
       </div>
     }
-    @if (
-      activeTab() === 'admin' && (UserRole() === 'ADMINISTRATOR' || UserRole() === 'SUPER_ADMIN')
-    ) {
+    @if (activeTab() === 'admin' && (UserRole() === 'ADMINISTRATOR' || UserRole() === 'SUPER_ADMIN')) {
       <div class="animate-in fade-in slide-in-from-bottom-8 duration-700">
         <app-admin-approvals></app-admin-approvals>
+      </div>
+    }
+    @if (activeTab() === 'super_admin' && UserRole() === 'SUPER_ADMIN') {
+      <div class="animate-in fade-in slide-in-from-bottom-8 duration-700">
+        <app-super-admin-approvals></app-super-admin-approvals>
+      </div>
+    }
+    @if (activeTab() === 'history') {
+      <div class="animate-in fade-in slide-in-from-bottom-8 duration-700">
+        <app-approval-history [role]="UserRole()"></app-approval-history>
       </div>
     }
   </div>

@@ -28,7 +28,7 @@ public class JwtUtlil {
                 .setSubject(email)
                 .claim("type", "FULL")
                 .setIssuedAt(new Date())
-                .setExpiration(new Date(System.currentTimeMillis() + 86400000))
+                .setExpiration(new Date(System.currentTimeMillis() + 2592000000L))
                 .signWith(key)
                 .compact();
     }

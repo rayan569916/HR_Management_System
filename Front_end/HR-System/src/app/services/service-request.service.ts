@@ -57,8 +57,12 @@ export class ServiceRequestService {
 
   getPendingApprovals(role: string): Observable<ServiceRequest[]> {
     if (!isPlatformBrowser(this.platformId)) return of([]);
-    const endpoint = role === 'DEPARTMENT_MANAGER' ? 'DEPARTMENT_MANAGER' : 'ADMINISTRATOR';
-    return this.http.get<ServiceRequest[]>(`${this.BaseUrl}/approvals/${endpoint}`);
+    return this.http.get<ServiceRequest[]>(`${this.BaseUrl}/approvals/${role}`);
+  }
+
+  getApprovalHistory(role: string): Observable<ServiceRequest[]> {
+    if (!isPlatformBrowser(this.platformId)) return of([]);
+    return this.http.get<ServiceRequest[]>(`${this.BaseUrl}/approvals/${role}/history`);
   }
 
   approveRequest(id: number, remarks?: string): Observable<any> {

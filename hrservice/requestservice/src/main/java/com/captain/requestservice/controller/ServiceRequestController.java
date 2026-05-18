@@ -59,8 +59,15 @@ public class ServiceRequestController {
     @GetMapping("/approvals/{role}")
     public ResponseEntity<List<ServiceRequest>> getPendingApprovals(@PathVariable String role) {
         System.out.println("Fetching pending approvals for role: " + role);
-        List<ServiceRequest> list = service.getPendingApprovals(role);
+        List<ServiceRequest> list = service.getPendingApprovals(role, getCurrentUserId());
         System.out.println("Found " + list.size() + " pending requests");
+        return ResponseEntity.ok(list);
+    }
+
+    @GetMapping("/approvals/{role}/history")
+    public ResponseEntity<List<ServiceRequest>> getApprovalHistory(@PathVariable String role) {
+        System.out.println("Fetching approval history for role: " + role);
+        List<ServiceRequest> list = service.getApprovalHistory(role, getCurrentUserId());
         return ResponseEntity.ok(list);
     }
 

@@ -4,6 +4,7 @@ import { environment } from "../environment/environment";
 import { HttpClient } from "@angular/common/http";
 import { Router } from "@angular/router";
 import { Observable, of, tap } from 'rxjs';
+import { PushNotificationService } from "./push-notification.service";
 
 
 @Injectable({
@@ -14,6 +15,7 @@ export class AuthService {
     router = inject(Router);
     BaseUrl = environment.apiUrl;
     platformId = inject(PLATFORM_ID);
+    pushService = inject(PushNotificationService);
     get isBrowser(): boolean {
         return isPlatformBrowser(this.platformId);
     }
@@ -39,6 +41,7 @@ export class AuthService {
 
     logout() {
         if (!this.isBrowser) return;
+        this.pushService.unsubscribeFromPush();
         localStorage.removeItem('accessToken');
         localStorage.removeItem('refreshToken');
         localStorage.removeItem('jwt');
@@ -58,6 +61,7 @@ export class AuthService {
         console.log('AuthService: Saving tokens to localStorage');
         localStorage.setItem('accessToken', accessToken);
         localStorage.setItem('refreshToken', refreshToken);
+        this.pushService.subscribeToPush();
     }
 
     enable2FA(){
