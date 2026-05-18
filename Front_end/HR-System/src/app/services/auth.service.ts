@@ -39,9 +39,13 @@ export class AuthService {
         return localStorage.getItem('accessToken');
     }
 
-    logout() {
+    async logout() {
         if (!this.isBrowser) return;
-        this.pushService.unsubscribeFromPush();
+        try {
+            await this.pushService.unsubscribeFromPush();
+        } catch (err) {
+            console.warn('AuthService: Failed to unsubscribe from push on logout', err);
+        }
         localStorage.removeItem('accessToken');
         localStorage.removeItem('refreshToken');
         localStorage.removeItem('jwt');
