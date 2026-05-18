@@ -1,7 +1,7 @@
 import { Component, OnInit, inject, signal, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { GlassCardComponent } from '../../../shared/components/glass-card/glass-card.component';
-import { ServiceRequestService, ServiceRequest } from '../../../services/service-request.service';
+import { ServiceRequestService, HistoryRequest } from '../../../services/service-request.service';
 import { RemarksModalComponent } from '../../../shared/components/remarks-modal/remarks-modal.component';
 
 @Component({
@@ -14,9 +14,11 @@ export class ManagerApprovalsComponent implements OnInit {
   requestService = inject(ServiceRequestService);
   platformId = inject(PLATFORM_ID);
   
-  requests = signal<ServiceRequest[]>([]);
+  requests = signal<HistoryRequest[]>([]);
   isLoading = signal<boolean>(true);
   pendingCount = signal<number>(0);
+  approvedToday = signal<number>(0);
+  totalReviewed = signal<number>(0);
 
   // Modal State
   isModalOpen = false;
@@ -29,6 +31,7 @@ export class ManagerApprovalsComponent implements OnInit {
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
       this.fetchRequests();
+      this.fetchStats();
     }
   }
 
@@ -43,6 +46,19 @@ export class ManagerApprovalsComponent implements OnInit {
       error: (err) => {
         console.error('Failed to load approvals', err);
         this.isLoading.set(false);
+      }
+    });
+  }
+
+  fetchStats() {
+    this.requestService.getApprovalStats('DEPARTMENT_MANAGER').subscribe({
+      next: (stats) => {
+        this.pendingCount.set(stats.pendingCount);
+        this.approvedToday.set(stats.approvedToday);
+        this.totalReviewed.set(stats.totalReviewed);
+      },
+      error: (err) => {
+        console.error('Failed to load stats', err);
       }
     });
   }
@@ -77,10 +93,12 @@ export class ManagerApprovalsComponent implements OnInit {
     requestObservable.subscribe({
       next: () => {
         this.isSubmitting = false;
+        const targetId = this.selectedRequestId;
         this.closeModal();
         // Remove the item from the local list
-        this.requests.set(this.requests().filter(r => r.id !== this.selectedRequestId));
+        this.requests.set(this.requests().filter(r => r.id !== targetId));
         this.pendingCount.set(this.requests().length);
+        this.fetchStats();
       },
       error: () => {
         this.isSubmitting = false;

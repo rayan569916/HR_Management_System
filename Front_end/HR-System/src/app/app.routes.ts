@@ -2,13 +2,14 @@ import { Routes } from '@angular/router';
 import { SignUp } from './auth/sign-up/sign-up';
 import { Login } from './auth/login/login';
 import { VerifyOtp } from './auth/verify-otp/verify-otp';
+import { authGuard, redirectIfLoggedInGuard, roleGuard } from './auth.guard';
 import path from 'path';
 
 export const routes: Routes = [
-    { path: 'signup', component: SignUp },
-    { path: 'login', component: Login },
-    { path: 'verify-otp', component: VerifyOtp },
-    { path: 'dashboard', loadComponent: () => import('./dashboard/overview/overview').then(m => m.Overview),
+    { path: 'signup', component: SignUp, canActivate: [redirectIfLoggedInGuard] },
+    { path: 'login', component: Login, canActivate: [redirectIfLoggedInGuard] },
+    { path: 'verify-otp', component: VerifyOtp, canActivate: [redirectIfLoggedInGuard] },
+    { path: 'dashboard', loadComponent: () => import('./dashboard/overview/overview').then(m => m.Overview), canActivate: [authGuard],
         children:[{
             path: '',
             redirectTo: 'home',
@@ -21,8 +22,8 @@ export const routes: Routes = [
         // { path: 'approvals/department', loadComponent: () => import('./dashboard/approvals/manager/manager-approvals.component').then(c => c.ManagerApprovalsComponent) },
         // { path: 'approvals/admin', loadComponent: () => import('./dashboard/approvals/admin/admin-approvals.component').then(c => c.AdminApprovalsComponent) },
         { path: 'tasks/my-tasks', loadComponent: () => import('./dashboard/tasks/my-tasks/my-tasks.component').then(c => c.MyTasksComponent) },
-        { path: 'admin', loadComponent: () => import('./dashboard/admin/admin').then(c => c.Admin) },
-        { path: 'approval-screen', loadComponent: () => import('./dashboard/approval-screen/approval-screen').then(c => c.ApprovalScreen) },
+        { path: 'admin', loadComponent: () => import('./dashboard/admin/admin').then(c => c.Admin), canActivate: [roleGuard], data: { expectedRoles: ['SUPER_ADMIN'] } },
+        { path: 'approval-screen', loadComponent: () => import('./dashboard/approval-screen/approval-screen').then(c => c.ApprovalScreen), canActivate: [roleGuard], data: { expectedRoles: ['DEPARTMENT_MANAGER', 'SUPER_ADMIN', 'ADMINISTRATOR'] } },
         ]
      },
     { path: '', redirectTo: 'login', pathMatch: 'full' }

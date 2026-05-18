@@ -7,11 +7,13 @@ import { Observable, of } from 'rxjs';
 export interface ServiceRequest {
   id: number;
   title: string;
-  assignee: string;
-  department: string;
+  description: string;
+  requesterName: string | null;
+  assignee: string | null;
+  department: string | null;
   priority: string;
   status: string;
-  dueDate: string;
+  dueDate: string | null;
   createdAt: string;
 }
 
@@ -35,6 +37,25 @@ export interface MyRequest {
   createdAt: string;
 }
 
+export interface HistoryRequest {
+  id: number;
+  title: string;
+  description: string;
+  assignee: string | null;
+  requesterName: string | null;
+  department: string | null;
+  priority: string;
+  dueDate: string | null;
+  status: string;
+  createdAt: string;
+}
+
+export interface ApprovalStats {
+  pendingCount: number;
+  approvedToday: number;
+  totalReviewed: number;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -55,14 +76,19 @@ export class ServiceRequestService {
     return this.http.get<MyRequest[]>(`${this.BaseUrl}/my`);
   }
 
-  getPendingApprovals(role: string): Observable<ServiceRequest[]> {
+  getPendingApprovals(role: string): Observable<HistoryRequest[]> {
     if (!isPlatformBrowser(this.platformId)) return of([]);
-    return this.http.get<ServiceRequest[]>(`${this.BaseUrl}/approvals/${role}`);
+    return this.http.get<HistoryRequest[]>(`${this.BaseUrl}/approvals/${role}`);
   }
 
-  getApprovalHistory(role: string): Observable<ServiceRequest[]> {
+  getApprovalStats(role: string): Observable<ApprovalStats> {
+    if (!isPlatformBrowser(this.platformId)) return of({ pendingCount: 0, approvedToday: 0, totalReviewed: 0 });
+    return this.http.get<ApprovalStats>(`${this.BaseUrl}/approvals/${role}/stats`);
+  }
+
+  getApprovalHistory(role: string): Observable<HistoryRequest[]> {
     if (!isPlatformBrowser(this.platformId)) return of([]);
-    return this.http.get<ServiceRequest[]>(`${this.BaseUrl}/approvals/${role}/history`);
+    return this.http.get<HistoryRequest[]>(`${this.BaseUrl}/approvals/${role}/history`);
   }
 
   approveRequest(id: number, remarks?: string): Observable<any> {
@@ -77,9 +103,9 @@ export class ServiceRequestService {
     return this.http.post(`${this.BaseUrl}/${id}/reject`, null, { params: { remarks } });
   }
 
-  getMyTasks(): Observable<ServiceRequest[]> {
+  getMyTasks(): Observable<HistoryRequest[]> {
     if (!isPlatformBrowser(this.platformId)) return of([]);
-    return this.http.get<ServiceRequest[]>(`${this.BaseUrl}/tasks/my`);
+    return this.http.get<HistoryRequest[]>(`${this.BaseUrl}/tasks/my`);
   }
 
   startTask(id: number): Observable<any> {

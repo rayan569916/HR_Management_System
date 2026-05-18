@@ -23,7 +23,7 @@
           </div>
           <div>
             <div class="text-white/60 text-[10px] sm:text-xs font-bold uppercase tracking-wider">Approved Today</div>
-            <div class="text-xl sm:text-2xl font-bold text-white">4</div>
+            <div class="text-xl sm:text-2xl font-bold text-white">{{ approvedToday() }}</div>
           </div>
         </app-glass-card>
 
@@ -33,7 +33,7 @@
           </div>
           <div>
             <div class="text-white/60 text-[10px] sm:text-xs font-bold uppercase tracking-wider">Total Reviewed</div>
-            <div class="text-xl sm:text-2xl font-bold text-white">28</div>
+            <div class="text-xl sm:text-2xl font-bold text-white">{{ totalReviewed() }}</div>
           </div>
         </app-glass-card>
       </div>
@@ -77,7 +77,7 @@
               </div>
               <div class="flex flex-col">
                 <span class="text-white/60 text-[10px] uppercase tracking-wider font-semibold">Requester</span>
-                <span class="text-white font-medium truncate">Employee Name</span>
+                <span class="text-white font-medium truncate">{{ req.requesterName }}</span>
               </div>
             </div>
             

@@ -4,11 +4,13 @@ import com.captain.requestservice.entity.ServiceRequest;
 import com.captain.requestservice.enums.RequestStatus;
 import com.captain.requestservice.repository.ServiceRequestRepository;
 
+import com.captain.requestservice.dto.ApprovalStatsDto;
+import com.captain.requestservice.dto.HistoryDto;
 import com.captain.requestservice.dto.MyRequestsDto;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -34,7 +36,7 @@ public class ServiceRequestService {
                         request.getAssignee().getId(),
                         "New Task Assigned",
                         "You have been assigned: '" + request.getTitle() + "'",
-                        "/dashboard/tasks"
+                        "/dashboard/tasks/my-tasks"
                     );
                 }
             } else if (request.getStatus() == RequestStatus.PENDING_DEPARTMENT_APPROVAL) {
@@ -119,23 +121,61 @@ public class ServiceRequestService {
         return saved;
     }
 
-    public List<ServiceRequest> getPendingApprovals(String role, Long currentUserId) {
+    public ApprovalStatsDto getApprovalStats(String role, Long currentUserId) {
+        List<RequestStatus> reviewedStatuses = List.of(
+            RequestStatus.APPROVED, RequestStatus.REJECTED_BY_MANAGER,
+            RequestStatus.REJECTED_BY_ADMIN, RequestStatus.REJECTED_BY_SUPER_ADMIN,
+            RequestStatus.IN_PROGRESS, RequestStatus.COMPLETED, RequestStatus.CLOSED
+        );
+        List<RequestStatus> approvedStatuses = List.of(
+            RequestStatus.APPROVED, RequestStatus.IN_PROGRESS,
+            RequestStatus.COMPLETED, RequestStatus.CLOSED
+        );
+        LocalDateTime todayStart = LocalDate.now().atStartOfDay();
+        LocalDateTime todayEnd = LocalDate.now().atTime(23, 59, 59);
+
+        if ("department".equals(role) || "DEPARTMENT_MANAGER".equals(role)) {
+            com.captain.requestservice.entity.User manager = userRepository.findById(currentUserId).orElseThrow();
+            if (manager.getDepartment() == null) return new ApprovalStatsDto(0, 0, 0);
+            Long deptId = manager.getDepartment().getId();
+            long pending = repository.countByStatusAndRequesterDepartmentId(RequestStatus.PENDING_DEPARTMENT_APPROVAL, deptId);
+            long approvedToday = repository.countByDepartmentIdAndStatusInAndUpdatedAtBetween(deptId, approvedStatuses, todayStart, todayEnd);
+            long totalReviewed = repository.countByDepartmentIdAndStatusIn(deptId, reviewedStatuses);
+            return new ApprovalStatsDto(pending, approvedToday, totalReviewed);
+        } else if ("admin".equals(role) || "ADMINISTRATOR".equals(role)) {
+            long pending = repository.countByStatus(RequestStatus.PENDING_ADMIN_APPROVAL);
+            long approvedToday = repository.countByStatusInAndUpdatedAtBetween(approvedStatuses, todayStart, todayEnd);
+            long totalReviewed = repository.countByStatusIn(reviewedStatuses);
+            return new ApprovalStatsDto(pending, approvedToday, totalReviewed);
+        } else if ("super_admin".equals(role) || "SUPER_ADMIN".equals(role)) {
+            long pending = repository.countByStatus(RequestStatus.PENDING_SUPER_ADMIN_APPROVAL);
+            long approvedToday = repository.countByStatusInAndUpdatedAtBetween(approvedStatuses, todayStart, todayEnd);
+            long totalReviewed = repository.countByStatusIn(reviewedStatuses);
+            return new ApprovalStatsDto(pending, approvedToday, totalReviewed);
+        }
+        return new ApprovalStatsDto(0, 0, 0);
+    }
+
+    public List<HistoryDto> getPendingApprovals(String role, Long currentUserId) {
+        List<ServiceRequest> raw;
         if ("department".equals(role) || "DEPARTMENT_MANAGER".equals(role)) {
             com.captain.requestservice.entity.User manager = userRepository.findById(currentUserId).orElseThrow();
             if (manager.getDepartment() != null) {
-                return repository.findByStatusAndRequesterDepartmentId(RequestStatus.PENDING_DEPARTMENT_APPROVAL, manager.getDepartment().getId());
+                raw = repository.findByStatusAndRequesterDepartmentId(RequestStatus.PENDING_DEPARTMENT_APPROVAL, manager.getDepartment().getId());
             } else {
                 return List.of();
             }
         } else if ("admin".equals(role) || "ADMINISTRATOR".equals(role)) {
-            return repository.findByStatus(RequestStatus.PENDING_ADMIN_APPROVAL);
+            raw = repository.findByStatus(RequestStatus.PENDING_ADMIN_APPROVAL);
         } else if ("super_admin".equals(role) || "SUPER_ADMIN".equals(role)) {
-            return repository.findByStatus(RequestStatus.PENDING_SUPER_ADMIN_APPROVAL);
+            raw = repository.findByStatus(RequestStatus.PENDING_SUPER_ADMIN_APPROVAL);
+        } else {
+            return List.of();
         }
-        return List.of();
+        return raw.stream().map(req -> toHistoryDto(req)).collect(java.util.stream.Collectors.toList());
     }
 
-    public List<ServiceRequest> getApprovalHistory(String role, Long currentUserId) {
+    public List<HistoryDto> getApprovalHistory(String role, Long currentUserId) {
         List<RequestStatus> historyStatuses = List.of(
             RequestStatus.APPROVED, RequestStatus.REJECTED_BY_MANAGER, 
             RequestStatus.REJECTED_BY_ADMIN, RequestStatus.REJECTED_BY_SUPER_ADMIN, 
@@ -145,13 +185,16 @@ public class ServiceRequestService {
         if ("department".equals(role) || "DEPARTMENT_MANAGER".equals(role)) {
             com.captain.requestservice.entity.User manager = userRepository.findById(currentUserId).orElseThrow();
             if (manager.getDepartment() != null) {
-                return repository.findByDepartmentIdAndStatusIn(manager.getDepartment().getId(), historyStatuses);
+                return repository.findByDepartmentIdAndStatusIn(manager.getDepartment().getId(), historyStatuses)
+                    .stream().map(req -> toHistoryDto(req)).collect(java.util.stream.Collectors.toList());
             }
         } else if ("admin".equals(role) || "ADMINISTRATOR".equals(role) || "super_admin".equals(role) || "SUPER_ADMIN".equals(role)) {
-            return repository.findByStatusIn(historyStatuses);
+            return repository.findByStatusIn(historyStatuses)
+                .stream().map(req -> toHistoryDto(req)).collect(java.util.stream.Collectors.toList());
         }
         return List.of();
     }
+
 
     public List<MyRequestsDto> getMyRequests(Long userId) {
         return repository.findByRequesterId(userId).stream()
@@ -168,8 +211,24 @@ public class ServiceRequestService {
         )).toList();
     }
 
-    public List<ServiceRequest> getMyTasks(Long userId) {
-        return repository.findByAssigneeId(userId);
+    public List<HistoryDto> getMyTasks(Long userId) {
+        return repository.findByAssigneeId(userId)
+            .stream().map(req -> toHistoryDto(req)).collect(java.util.stream.Collectors.toList());
+    }
+
+    private HistoryDto toHistoryDto(ServiceRequest req) {
+        HistoryDto hd = new HistoryDto();
+        hd.setId(req.getId());
+        hd.setTitle(req.getTitle());
+        hd.setDescription(req.getDescription());
+        hd.setRequesterName(req.getRequester() != null ? req.getRequester().getFullName() : null);
+        hd.setAssignee(req.getAssignee() != null ? req.getAssignee().getFullName() : null);
+        hd.setDepartment(req.getDepartment() != null ? req.getDepartment().getName() : null);
+        hd.setPriority(req.getPriority().name());
+        hd.setDueDate(req.getDueDate());
+        hd.setStatus(req.getStatus().name());
+        hd.setCreatedAt(req.getCreatedAt());
+        return hd;
     }
 
     public void approveRequest(Long id, String remarks) {
@@ -203,7 +262,7 @@ public class ServiceRequestService {
                     request.getRequester().getId(),
                     "Request Rejected",
                     "Your request '" + request.getTitle() + "' was rejected.",
-                    "/dashboard/requests"
+                    "/dashboard/requests/my-requests"
                 );
             }
         } catch (Exception ex) {

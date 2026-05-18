@@ -3,9 +3,9 @@ package com.captain.requestservice.controller;
 import com.captain.requestservice.dto.CreateServiceRequestDto;
 import com.captain.requestservice.entity.ServiceRequest;
 import com.captain.requestservice.service.ServiceRequestService;
-
 import com.captain.requestservice.dto.MyRequestsDto;
-
+import com.captain.requestservice.dto.HistoryDto;
+import com.captain.requestservice.dto.ApprovalStatsDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -40,7 +40,7 @@ public class ServiceRequestController {
     }
 
     @GetMapping("/tasks/my")
-    public ResponseEntity<List<ServiceRequest>> getMyTasks() {
+    public ResponseEntity<List<HistoryDto>> getMyTasks() {
         return ResponseEntity.ok(service.getMyTasks(getCurrentUserId()));
     }
 
@@ -57,17 +57,22 @@ public class ServiceRequestController {
     }
 
     @GetMapping("/approvals/{role}")
-    public ResponseEntity<List<ServiceRequest>> getPendingApprovals(@PathVariable String role) {
+    public ResponseEntity<List<HistoryDto>> getPendingApprovals(@PathVariable String role) {
         System.out.println("Fetching pending approvals for role: " + role);
-        List<ServiceRequest> list = service.getPendingApprovals(role, getCurrentUserId());
+        List<HistoryDto> list = service.getPendingApprovals(role, getCurrentUserId());
         System.out.println("Found " + list.size() + " pending requests");
         return ResponseEntity.ok(list);
     }
 
+    @GetMapping("/approvals/{role}/stats")
+    public ResponseEntity<ApprovalStatsDto> getApprovalStats(@PathVariable String role) {
+        return ResponseEntity.ok(service.getApprovalStats(role, getCurrentUserId()));
+    }
+
     @GetMapping("/approvals/{role}/history")
-    public ResponseEntity<List<ServiceRequest>> getApprovalHistory(@PathVariable String role) {
+    public ResponseEntity<List<HistoryDto>> getApprovalHistory(@PathVariable String role) {
         System.out.println("Fetching approval history for role: " + role);
-        List<ServiceRequest> list = service.getApprovalHistory(role, getCurrentUserId());
+        List<HistoryDto> list = service.getApprovalHistory(role, getCurrentUserId());
         return ResponseEntity.ok(list);
     }
 
