@@ -106,7 +106,11 @@ public class ServiceRequestService {
 
         request.setStatus(RequestStatus.PENDING_DEPARTMENT_APPROVAL);
 
-        if (requester.getRole() == com.captain.requestservice.enums.Role.DEPARTMENT_MANAGER) {
+        if (requester.getRole() == com.captain.requestservice.enums.Role.SUPER_ADMIN) {
+            request.setStatus(RequestStatus.APPROVED);
+        } else if (requester.getRole() == com.captain.requestservice.enums.Role.ADMINISTRATOR) {
+            request.setStatus(RequestStatus.PENDING_SUPER_ADMIN_APPROVAL);
+        } else if (requester.getRole() == com.captain.requestservice.enums.Role.DEPARTMENT_MANAGER) {
             if (request.getAssignee() != null && request.getDepartment() != null && requester.getDepartment() != null) {
                 if (request.getDepartment().getId().equals(requester.getDepartment().getId()) && 
                     request.getAssignee().getDepartment() != null && 
@@ -176,13 +180,7 @@ public class ServiceRequestService {
     }
 
     public List<HistoryDto> getApprovalHistory(String role, Long currentUserId) {
-        List<RequestStatus> historyStatuses = List.of(
-            RequestStatus.APPROVED, RequestStatus.REJECTED_BY_MANAGER, 
-            RequestStatus.REJECTED_BY_ADMIN, RequestStatus.REJECTED_BY_SUPER_ADMIN, 
-            RequestStatus.IN_PROGRESS, RequestStatus.COMPLETED, RequestStatus.CLOSED,
-            RequestStatus.PENDING_DEPARTMENT_APPROVAL, RequestStatus.PENDING_ADMIN_APPROVAL, 
-            RequestStatus.PENDING_SUPER_ADMIN_APPROVAL, RequestStatus.REOPENED
-        );
+        List<RequestStatus> historyStatuses = java.util.Arrays.asList(RequestStatus.values());
         
         if ("department".equals(role) || "DEPARTMENT_MANAGER".equals(role)) {
             com.captain.requestservice.entity.User manager = userRepository.findById(currentUserId).orElseThrow();

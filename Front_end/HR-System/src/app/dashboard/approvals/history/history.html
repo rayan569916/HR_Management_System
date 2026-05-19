@@ -25,7 +25,13 @@
               <div class="text-[#9CA3AF] text-xs font-mono mb-0.5">REQ-{{ req.id }}</div>
               <h3 class="font-bold text-[#111827] leading-tight">{{ req.title }}</h3>
             </div>
-            <span class="flex items-center gap-1.5 text-xs text-[#111827] font-semibold bg-white/20 px-2 py-1 rounded-lg border border-[rgba(255,255,255,0.35)]">
+            <span class="flex items-center gap-1.5 text-xs font-bold px-2 py-1 rounded-md"
+                  [ngClass]="{
+                    'bg-green-500/10 text-[#16A34A] border border-[#16A34A]/20': req.status === 'APPROVED' || req.status === 'COMPLETED' || req.status === 'CLOSED',
+                    'bg-red-500/10 text-[#DC2626] border border-[#DC2626]/20': req.status.includes('REJECTED'),
+                    'bg-blue-500/10 text-blue-600 border border-blue-500/20': req.status === 'IN_PROGRESS' || req.status === 'REOPENED',
+                    'bg-orange-500/10 text-orange-600 border border-orange-500/20': req.status.includes('PENDING')
+                  }">
               {{ req.status.replace('_', ' ') }}
             </span>
           </div>
@@ -62,7 +68,8 @@
                         [ngClass]="{
                           'bg-green-500/10 text-[#16A34A] border border-[#16A34A]/20': req.status === 'APPROVED' || req.status === 'COMPLETED' || req.status === 'CLOSED',
                           'bg-red-500/10 text-[#DC2626] border border-[#DC2626]/20': req.status.includes('REJECTED'),
-                          'bg-blue-500/10 text-blue-600 border border-blue-500/20': req.status === 'IN_PROGRESS'
+                          'bg-blue-500/10 text-blue-600 border border-blue-500/20': req.status === 'IN_PROGRESS' || req.status === 'REOPENED',
+                          'bg-orange-500/10 text-orange-600 border border-orange-500/20': req.status.includes('PENDING')
                         }">
                     {{ req.status.replace(/_/g, ' ') }}
                   </span>
