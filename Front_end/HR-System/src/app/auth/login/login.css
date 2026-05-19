@@ -1,0 +1,25 @@
+.floating-label-group {
+    position: relative;
+}
+
+.floating-label-group .floating-input {
+    padding: 15px 10px 5px 10px;
+    outline: none;
+}
+
+.floating-label-group .floating-label {
+    position: absolute;
+    left: 10px;
+    top: 15px;
+    transition: 0.2s all ease;
+}
+
+.floating-label-group .floating-input:focus ~ .floating-label,
+.floating-label-group .floating-input:not(:placeholder-shown) ~ .floating-label {
+    top: 5px;
+    font-size: 12px;
+}
+.floating-label-group .floating-input:focus,
+.floating-label-group .floating-input:not(:placeholder-shown) {
+    padding-top: 20px;
+}
