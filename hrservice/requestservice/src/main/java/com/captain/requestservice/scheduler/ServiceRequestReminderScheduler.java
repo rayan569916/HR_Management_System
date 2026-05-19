@@ -48,16 +48,16 @@ public class ServiceRequestReminderScheduler {
 
                 switch (request.getStatus()) {
                     case PENDING_DEPARTMENT_APPROVAL:
-                        if (request.getDepartment() != null) {
+                        if (request.getRequester() != null && request.getRequester().getDepartment() != null) {
                             List<User> managers = userRepository.findByRoleAndDepartmentId(Role.DEPARTMENT_MANAGER,
-                                    request.getDepartment().getId());
-                            log.info("Found {} managers for department {}", managers.size(), request.getDepartment().getId());
+                                    request.getRequester().getDepartment().getId());
+                            log.info("Found {} managers for department {}", managers.size(), request.getRequester().getDepartment().getId());
                             for (User manager : managers) {
                                 log.info("Sending push to manager ID: {}", manager.getId());
                                 webPushService.sendPush(manager.getId(), title, body, actionUrl);
                             }
                         } else {
-                            log.warn("Request {} has no department", request.getId());
+                            log.warn("Request {} has no requester or requester has no department", request.getId());
                         }
                         break;
                     case PENDING_ADMIN_APPROVAL:
