@@ -42,7 +42,7 @@ public class ServiceRequestReminderScheduler {
             try {
                 String title = "Action Required: " + request.getTitle();
                 String body = "A service request is waiting for your action. Please review it.";
-                String actionUrl = "/manager/requests";
+                String actionUrl = "/dashboard";
 
                 log.info("Processing request ID: {}, Status: {}", request.getId(), request.getStatus());
 
@@ -51,6 +51,7 @@ public class ServiceRequestReminderScheduler {
                         if (request.getRequester() != null && request.getRequester().getDepartment() != null) {
                             List<User> managers = userRepository.findByRoleAndDepartmentId(Role.DEPARTMENT_MANAGER,
                                     request.getRequester().getDepartment().getId());
+                            actionUrl = actionUrl + "/approval-screen";
                             log.info("Found {} managers for department {}", managers.size(), request.getRequester().getDepartment().getId());
                             for (User manager : managers) {
                                 log.info("Sending push to manager ID: {}", manager.getId());
@@ -62,6 +63,7 @@ public class ServiceRequestReminderScheduler {
                         break;
                     case PENDING_ADMIN_APPROVAL:
                         List<User> admins = userRepository.findByRole(Role.ADMINISTRATOR);
+                        actionUrl = actionUrl + "/approval-screen";
                         log.info("Found {} admins", admins.size());
                         for (User admin : admins) {
                             log.info("Sending push to admin ID: {}", admin.getId());
@@ -70,6 +72,7 @@ public class ServiceRequestReminderScheduler {
                         break;
                     case PENDING_SUPER_ADMIN_APPROVAL:
                         List<User> superAdmins = userRepository.findByRole(Role.SUPER_ADMIN);
+                        actionUrl = actionUrl + "/approval-screen";
                         log.info("Found {} superAdmins", superAdmins.size());
                         for (User superAdmin : superAdmins) {
                             log.info("Sending push to superAdmin ID: {}", superAdmin.getId());
@@ -79,10 +82,11 @@ public class ServiceRequestReminderScheduler {
                     case APPROVED:
                         // If APPROVED and assignee didn't start the project (didn't update the status
                         // to IN_PROGRESS), send remainder to assignee
+                        actionUrl = actionUrl + "/tasks/my-tasks";
                         if (request.getAssignee() != null) {
                             log.info("Sending push to assignee ID: {}", request.getAssignee().getId());
                             body = "Your assigned request is APPROVED. Please start the project and update the status to IN_PROGRESS.";
-                            webPushService.sendPush(request.getAssignee().getId(), title, body, "/employee/requests");
+                            webPushService.sendPush(request.getAssignee().getId(), title, body, actionUrl);
                         } else {
                             log.info("Request {} is APPROVED but has no assignee", request.getId());
                         }
