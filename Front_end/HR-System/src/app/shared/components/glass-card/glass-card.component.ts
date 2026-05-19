@@ -4,7 +4,7 @@ import { Component, Input } from '@angular/core';
   selector: 'app-glass-card',
   standalone: true,
   template: `
-    <div [class]="'bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl shadow-xl overflow-hidden ' + customClass">
+    <div [class]="'bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl shadow-xl overflow-hidden ' + customClass">
       <ng-content></ng-content>
     </div>
   `,

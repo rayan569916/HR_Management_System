@@ -179,7 +179,9 @@ public class ServiceRequestService {
         List<RequestStatus> historyStatuses = List.of(
             RequestStatus.APPROVED, RequestStatus.REJECTED_BY_MANAGER, 
             RequestStatus.REJECTED_BY_ADMIN, RequestStatus.REJECTED_BY_SUPER_ADMIN, 
-            RequestStatus.IN_PROGRESS, RequestStatus.COMPLETED, RequestStatus.CLOSED
+            RequestStatus.IN_PROGRESS, RequestStatus.COMPLETED, RequestStatus.CLOSED,
+            RequestStatus.PENDING_DEPARTMENT_APPROVAL, RequestStatus.PENDING_ADMIN_APPROVAL, 
+            RequestStatus.PENDING_SUPER_ADMIN_APPROVAL, RequestStatus.REOPENED
         );
         
         if ("department".equals(role) || "DEPARTMENT_MANAGER".equals(role)) {

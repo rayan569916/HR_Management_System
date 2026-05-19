@@ -24,7 +24,7 @@ import { AuthService } from '../../services/auth.service';
         
         <div class="flex-1">
           <h3 class="text-2xl font-bold text-white mb-1">{{ userName }}</h3>
-          <p class="text-purple-300 font-medium mb-4">{{ authService.getUserRole() }}</p>
+          <p class="text-[#F5192B] font-medium mb-4">{{ authService.getUserRole() }}</p>
           
           <div class="flex flex-wrap justify-center sm:justify-start gap-4 text-sm text-white/70">
             <div class="flex items-center gap-2">
