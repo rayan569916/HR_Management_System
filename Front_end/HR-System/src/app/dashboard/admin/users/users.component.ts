@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal, PLATFORM_ID } from '@angular/core';
+import { Component, OnInit, inject, signal, PLATFORM_ID, computed } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
@@ -14,8 +14,19 @@ import { GlassCardComponent } from '../../../shared/components/glass-card/glass-
 export class UserManagementComponent implements OnInit {
   http = inject(HttpClient);
   platformId = inject(PLATFORM_ID);
-  users = signal<any[]>([]);
+  
+  rawUsers = signal<any[]>([]);
   departments = signal<any[]>([]);
+  
+  users = computed(() => {
+    const usersList = this.rawUsers();
+    const depts = this.departments();
+    return usersList.map(user => ({
+      ...user,
+      department: depts.find((d: any) => d.id === user.departmentId)
+    }));
+  });
+
   view = signal<'list' | 'form'>('list');
   isEditing = signal(false);
   isSaving = signal(false);
@@ -39,7 +50,7 @@ export class UserManagementComponent implements OnInit {
 
   fetchUsers() {
     this.http.get<any[]>(`${environment.apiUrl}/admin/users`).subscribe(data => {
-      this.users.set(data);
+      this.rawUsers.set(data);
     });
   }
 

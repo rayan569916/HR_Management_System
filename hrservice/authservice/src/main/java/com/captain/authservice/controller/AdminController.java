@@ -1,11 +1,13 @@
 package com.captain.authservice.controller;
 
+import com.captain.authservice.dto.UsersDto;
 import com.captain.authservice.entity.User;
 import com.captain.authservice.service.AuthService;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 import com.captain.authservice.repository.UserRepository;
 
@@ -35,12 +37,23 @@ public class AdminController {
         user.setRole(userDetails.getRole());
         user.setDepartmentId(userDetails.getDepartmentId());
         user.setProfilePicture(userDetails.getProfilePicture());
-        
+
         return userRepository.save(user);
     }
 
     @GetMapping("/users")
-    public List<User> getAllUsers() {
-        return userRepository.findAll();
+    public List<UsersDto> getAllUsers() {
+        List<User> userList = userRepository.findAll();
+        List<UsersDto> usersDtoList = new ArrayList<>();
+        for (User user : userList) {
+            UsersDto usersDto = new UsersDto();
+            usersDto.setId(user.getId().intValue());
+            usersDto.setEmail(user.getEmail());
+            usersDto.setFullName(user.getFullName());
+            usersDto.setRole(user.getRole());
+            usersDto.setDepartmentId(user.getDepartmentId());
+            usersDtoList.add(usersDto);
+        }
+        return usersDtoList;
     }
 }

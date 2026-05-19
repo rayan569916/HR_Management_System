@@ -1,4 +1,5 @@
 package com.captain.authservice.entity;
+
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -23,7 +24,7 @@ public class User {
     @com.fasterxml.jackson.annotation.JsonIgnore
     private byte[] profilePicture;
 
-    private boolean is2faEnabled =false;
+    private boolean is2faEnabled = false;
     private String secret;
 
     private String provider;
