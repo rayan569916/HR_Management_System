@@ -1,33 +1,33 @@
     <div class="flex flex-col gap-6">
       <!-- Header Actions (Only shown in list view) -->
       <div *ngIf="view() === 'list'" class="flex justify-end">
-        <button (click)="openAddForm()" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:scale-105 transition-transform flex items-center justify-center gap-2 border border-white/10">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
+        <button (click)="openAddForm()" class="w-full sm:w-auto bg-white/20 hover:bg-white/35 text-[#111827] px-6 py-3 rounded-xl font-bold shadow-lg hover:scale-105 transition-transform flex items-center justify-center gap-2 border border-[rgba(255,255,255,0.35)]">
+          <svg class="w-5 h-5 text-[#7C3AED]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
           Create New User
         </button>
       </div>
 
       <!-- User Grid (List View) -->
       <div *ngIf="view() === 'list'" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-        <app-glass-card *ngFor="let user of users()" customClass="p-5 sm:p-6 relative group overflow-hidden">
-          <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-white/5 rounded-full blur-2xl group-hover:bg-purple-500/10 transition-colors"></div>
+        <app-glass-card *ngFor="let user of users()" customClass="p-5 sm:p-6 relative group overflow-hidden hover:bg-white/40 transition-all duration-300">
+          <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-white/5 rounded-full blur-2xl group-hover:bg-[#7C3AED]/10 transition-colors"></div>
           <div class="relative z-10 flex flex-col items-center text-center">
             <div class="relative mb-4">
               <img [src]="user.profilePicture ? 'data:image/webp;base64,' + user.profilePicture : 'https://ui-avatars.com/api/?name=' + user.email + '&background=random'" 
-                   class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover ring-4 ring-white/10 shadow-2xl" alt="Avatar">
-              <div class="absolute -bottom-2 -right-2 px-2 py-1 bg-white/10 backdrop-blur-md border border-white/20 rounded-lg text-[9px] font-bold text-white uppercase tracking-widest">
+                   class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover ring-4 ring-[rgba(255,255,255,0.35)] shadow-2xl" alt="Avatar">
+              <div class="absolute -bottom-2 -right-2 px-2 py-1 bg-white/30 backdrop-blur-md border border-[rgba(255,255,255,0.35)] rounded-lg text-[9px] font-bold text-[#111827] uppercase tracking-widest">
                 {{ user.role }}
               </div>
             </div>
-            <h3 class="text-lg sm:text-xl font-bold text-white mb-0.5">{{ user.fullName || user.email.split('@')[0] }}</h3>
-            <p class="text-white/50 text-xs sm:text-sm mb-4 truncate w-full">{{ user.email }}</p>
+            <h3 class="text-lg sm:text-xl font-bold text-[#111827] mb-0.5">{{ user.fullName || user.email.split('@')[0] }}</h3>
+            <p class="text-[#6B7280] text-xs sm:text-sm mb-4 truncate w-full">{{ user.email }}</p>
             <div class="flex items-center gap-2 mb-6">
-                <span class="px-3 py-1 bg-white/5 rounded-full text-[10px] text-white/70 border border-white/10">
+                <span class="px-3 py-1 bg-white/20 rounded-full text-[10px] text-[#111827] font-semibold border border-[rgba(255,255,255,0.35)]">
                     {{ user.department?.name || 'No Dept' }}
                 </span>
             </div>
             <div class="w-full">
-                <button (click)="editUser(user)" class="w-full bg-white/10 hover:bg-white/20 text-white py-2.5 rounded-xl transition-all text-xs sm:text-sm font-semibold border border-white/10">
+                <button (click)="editUser(user)" class="w-full bg-white/20 hover:bg-white/35 text-[#111827] py-2.5 rounded-xl transition-all text-xs sm:text-sm font-semibold border border-[rgba(255,255,255,0.35)]">
                     Edit Profile
                 </button>
             </div>
@@ -38,48 +38,48 @@
       <!-- User Form (Form View) -->
       <div *ngIf="view() === 'form'" class="animate-in slide-in-from-right-8 duration-500">
         <div class="mb-8 flex items-center gap-4">
-          <button (click)="view.set('list')" class="p-2 bg-white/5 hover:bg-white/10 rounded-xl text-white/50 hover:text-white transition-all border border-white/10">
+          <button (click)="view.set('list')" class="p-2 bg-white/20 hover:bg-white/35 rounded-xl text-[#6B7280] hover:text-[#111827] transition-all border border-[rgba(255,255,255,0.35)]">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
           </button>
           <div>
-            <h2 class="text-2xl font-bold text-white">{{ isEditing() ? 'Update' : 'Create' }} User Account</h2>
-            <p class="text-white/40 text-sm">Fill in the details below to manage employee access.</p>
+            <h2 class="text-2xl font-bold text-[#111827]">{{ isEditing() ? 'Update' : 'Create' }} User Account</h2>
+            <p class="text-[#6B7280] text-sm">Fill in the details below to manage employee access.</p>
           </div>
         </div>
 
         <app-glass-card customClass="p-6 sm:p-10">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
             <!-- Profile Picture Section -->
-            <div class="md:col-span-2 flex flex-col items-center border-b border-white/10 pb-8 mb-4">
+            <div class="md:col-span-2 flex flex-col items-center border-b border-[rgba(255,255,255,0.2)] pb-8 mb-4">
                 <div class="relative group cursor-pointer" (click)="fileInput.click()">
                     <img [src]="previewImage || 'https://ui-avatars.com/api/?name=New+User&size=200'" 
-                         class="w-32 h-32 rounded-[2rem] object-cover ring-4 ring-purple-500/30 group-hover:ring-purple-500/60 transition-all shadow-2xl">
+                         class="w-32 h-32 rounded-[2rem] object-cover ring-4 ring-[#7C3AED]/30 group-hover:ring-[#7C3AED]/60 transition-all shadow-2xl">
                     <div class="absolute inset-0 bg-black/40 rounded-[2rem] opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all">
                         <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                     </div>
                     <input #fileInput type="file" (change)="onFileSelected($event)" hidden accept="image/*">
                 </div>
-                <p class="text-[10px] text-white/40 mt-4 font-bold uppercase tracking-[0.2em]">Click to upload profile photo</p>
+                <p class="text-[10px] text-[#6B7280] mt-4 font-bold uppercase tracking-[0.2em]">Click to upload profile photo</p>
             </div>
 
             <div class="space-y-2">
-              <label class="text-sm font-bold text-white/60 ml-1">Full Name</label>
-              <input [(ngModel)]="currentUser.fullName" type="text" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white focus:ring-2 focus:ring-purple-500/50 outline-none transition-all" placeholder="John Doe">
+              <label class="text-sm font-bold text-[#6B7280] ml-1">Full Name</label>
+              <input [(ngModel)]="currentUser.fullName" type="text" class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-6 py-4 text-[#111827] focus:ring-2 focus:ring-[#7C3AED]/50 outline-none transition-all placeholder-[#9CA3AF] font-semibold" placeholder="John Doe">
             </div>
 
             <div class="space-y-2">
-              <label class="text-sm font-bold text-white/60 ml-1">Email Address</label>
-              <input [(ngModel)]="currentUser.email" type="email" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white focus:ring-2 focus:ring-purple-500/50 outline-none transition-all" placeholder="employee@company.info">
+              <label class="text-sm font-bold text-[#6B7280] ml-1">Email Address</label>
+              <input [(ngModel)]="currentUser.email" type="email" class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-6 py-4 text-[#111827] focus:ring-2 focus:ring-[#7C3AED]/50 outline-none transition-all placeholder-[#9CA3AF] font-semibold" placeholder="employee@company.info">
             </div>
 
             <div *ngIf="!isEditing()" class="space-y-2">
-              <label class="text-sm font-bold text-white/60 ml-1">Temporary Password</label>
-              <input [(ngModel)]="currentUser.password" type="password" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white focus:ring-2 focus:ring-purple-500/50 outline-none transition-all" placeholder="••••••••">
+              <label class="text-sm font-bold text-[#6B7280] ml-1">Temporary Password</label>
+              <input [(ngModel)]="currentUser.password" type="password" class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-6 py-4 text-[#111827] focus:ring-2 focus:ring-[#7C3AED]/50 outline-none transition-all placeholder-[#9CA3AF] font-semibold" placeholder="••••••••">
             </div>
 
             <div class="space-y-2">
-              <label class="text-sm font-bold text-white/60 ml-1">Organizational Role</label>
-              <select [(ngModel)]="currentUser.role" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white focus:ring-2 focus:ring-purple-500/50 outline-none transition-all appearance-none">
+              <label class="text-sm font-bold text-[#6B7280] ml-1">Organizational Role</label>
+              <select [(ngModel)]="currentUser.role" class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-6 py-4 text-[#111827] focus:ring-2 focus:ring-[#7C3AED]/50 outline-none transition-all appearance-none font-semibold">
                 <option value="EMPLOYEE">Standard Employee</option>
                 <option value="DEPARTMENT_MANAGER">Department Manager</option>
                 <option value="ADMINISTRATOR">System Administrator</option>
@@ -88,19 +88,19 @@
             </div>
 
             <div class="space-y-2">
-              <label class="text-sm font-bold text-white/60 ml-1">Primary Department</label>
-              <select [(ngModel)]="currentUser.departmentId" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white focus:ring-2 focus:ring-purple-500/50 outline-none transition-all appearance-none">
+              <label class="text-sm font-bold text-[#6B7280] ml-1">Primary Department</label>
+              <select [(ngModel)]="currentUser.departmentId" class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-6 py-4 text-[#111827] focus:ring-2 focus:ring-[#7C3AED]/50 outline-none transition-all appearance-none font-semibold">
                 <option [ngValue]="null">Not Assigned to Department</option>
                 <option *ngFor="let dept of departments()" [value]="dept.id">{{ dept.name }}</option>
               </select>
             </div>
 
             <div class="md:col-span-2 pt-6 flex flex-col sm:flex-row gap-4">
-              <button (click)="saveUser()" [disabled]="isSaving()" class="flex-[2] bg-gradient-to-r from-purple-600 to-pink-600 text-white py-5 rounded-2xl font-bold text-lg shadow-2xl hover:scale-[1.01] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+              <button (click)="saveUser()" [disabled]="isSaving()" class="flex-[2] bg-gradient-to-r from-[#7C3AED] to-[#EC4899] text-white py-5 rounded-2xl font-bold text-lg shadow-2xl hover:scale-[1.01] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
                 <span *ngIf="isSaving()" class="animate-spin h-5 w-5 border-2 border-white/30 border-t-white rounded-full"></span>
                 {{ isSaving() ? 'Saving...' : (isEditing() ? 'Save Changes' : 'Initialize Account') }}
               </button>
-              <button (click)="view.set('list')" class="flex-1 bg-white/5 hover:bg-white/10 text-white/60 hover:text-white py-5 rounded-2xl font-bold text-lg border border-white/10 transition-all">
+              <button (click)="view.set('list')" class="flex-1 bg-white/20 hover:bg-white/35 text-[#111827] py-5 rounded-2xl font-bold text-lg border border-[rgba(255,255,255,0.35)] transition-all">
                 Discard
               </button>
             </div>

@@ -2,35 +2,35 @@
   <!-- Page Header -->
   <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
     <div>
-      <h1 class="text-4xl font-bold text-white tracking-tight mb-2">System <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">Admin</span></h1>
-      <p class="text-white/50 text-sm sm:text-base max-w-xl">Configure global system settings, manage the employee directory, and oversee organizational departments.</p>
+      <h1 class="text-4xl font-bold text-[#111827] tracking-tight mb-2">System <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#7C3AED] to-[#EC4899]">Admin</span></h1>
+      <p class="text-[#6B7280] text-sm sm:text-base max-w-xl">Configure global system settings, manage the employee directory, and oversee organizational departments.</p>
     </div>
     
     <!-- Premium Tab Navigation -->
-    <div class="inline-flex p-1.5 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-xl shadow-2xl">
+    <div class="inline-flex p-1.5 bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl backdrop-blur-xl shadow-2xl">
       <button 
         (click)="activeTab.set('users')"
         [class.bg-gradient-to-r]="activeTab() === 'users'"
-        [class.from-purple-600]="activeTab() === 'users'"
-        [class.to-pink-600]="activeTab() === 'users'"
+        [class.from-[#7C3AED]]="activeTab() === 'users'"
+        [class.to-[#EC4899]]="activeTab() === 'users'"
         [class.text-white]="activeTab() === 'users'"
         [class.shadow-lg]="activeTab() === 'users'"
         class="px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 flex items-center gap-2"
-        [class.text-white/40]="activeTab() !== 'users'"
-        [class.hover:text-white]="activeTab() !== 'users'">
+        [class.text-[#6B7280]]="activeTab() !== 'users'"
+        [class.hover:text-[#111827]]="activeTab() !== 'users'">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
         Users
       </button>
       <button 
         (click)="activeTab.set('departments')"
         [class.bg-gradient-to-r]="activeTab() === 'departments'"
-        [class.from-purple-600]="activeTab() === 'departments'"
-        [class.to-pink-600]="activeTab() === 'departments'"
+        [class.from-[#7C3AED]]="activeTab() === 'departments'"
+        [class.to-[#EC4899]]="activeTab() === 'departments'"
         [class.text-white]="activeTab() === 'departments'"
         [class.shadow-lg]="activeTab() === 'departments'"
         class="px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 flex items-center gap-2"
-        [class.text-white/40]="activeTab() !== 'departments'"
-        [class.hover:text-white]="activeTab() !== 'departments'">
+        [class.text-[#6B7280]]="activeTab() !== 'departments'"
+        [class.hover:text-[#111827]]="activeTab() !== 'departments'">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
         Departments
       </button>

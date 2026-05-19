@@ -1,52 +1,52 @@
     <div class="max-w-7xl mx-auto h-full flex flex-col relative">
       <!-- Header -->
       <div class="mb-6 sm:mb-8">
-        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">System Admin Approvals</h2>
-        <p class="text-white/60 text-xs sm:text-sm mt-1">Review and approve escalated or cross-department requests.</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#111827] tracking-tight">System Admin Approvals</h2>
+        <p class="text-[#6B7280] text-xs sm:text-sm mt-1">Review and approve escalated or cross-department requests.</p>
       </div>
 
       <!-- Loading State -->
       <div *ngIf="isLoading()" class="py-12 text-center w-full">
-        <div class="inline-block animate-spin w-8 h-8 border-4 border-purple-400/30 border-t-purple-400 rounded-full"></div>
-        <p class="mt-2 text-white/50 text-xs font-medium">Loading admin queue...</p>
+        <div class="inline-block animate-spin w-8 h-8 border-4 border-[#7C3AED]/30 border-t-[#7C3AED] rounded-full"></div>
+        <p class="mt-2 text-[#9CA3AF] text-xs font-medium">Loading admin queue...</p>
       </div>
 
       <!-- Empty State -->
-      <div *ngIf="!isLoading() && requests().length === 0" class="py-16 text-center text-white/50 bg-white/5 rounded-3xl border border-white/10 backdrop-blur-md">
-        <svg class="mx-auto h-12 w-12 opacity-50 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+      <div *ngIf="!isLoading() && requests().length === 0" class="py-16 text-center text-[#6B7280] bg-white/20 rounded-3xl border border-[rgba(255,255,255,0.35)] backdrop-blur-md">
+        <svg class="mx-auto h-12 w-12 opacity-50 mb-4 text-[#9CA3AF]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
         <p>All clear! No pending admin approvals.</p>
       </div>
 
       <!-- Mobile Cards (Hidden on Desktop) -->
       <div *ngIf="!isLoading() && requests().length > 0" class="flex flex-col gap-4 md:hidden">
-        <app-glass-card *ngFor="let req of requests()" customClass="p-4 flex flex-col gap-3 group">
+        <app-glass-card *ngFor="let req of requests()" customClass="p-4 flex flex-col gap-3 group hover:bg-white/40 transition-all duration-300">
           <div class="flex justify-between items-start">
             <div>
-              <div class="text-white/50 text-xs font-mono mb-0.5">REQ-{{ req.id }}</div>
-              <h3 class="font-semibold text-white leading-tight">{{ req.title }}</h3>
+              <div class="text-[#9CA3AF] text-xs font-mono mb-0.5">REQ-{{ req.id }}</div>
+              <h3 class="font-bold text-[#111827] leading-tight">{{ req.title }}</h3>
             </div>
-            <span class="flex items-center gap-1.5 text-xs text-white/80 bg-white/5 px-2 py-1 rounded-lg">
+            <span class="flex items-center gap-1.5 text-xs text-[#111827] font-semibold bg-white/20 px-2 py-1 rounded-lg border border-[rgba(255,255,255,0.35)]">
               <span class="w-2 h-2 rounded-full flex-shrink-0" 
                     [ngClass]="{
-                      'bg-red-400': req.priority === 'URGENT',
-                      'bg-orange-400': req.priority === 'HIGH',
-                      'bg-yellow-400': req.priority === 'MEDIUM',
-                      'bg-blue-400': req.priority === 'LOW'
+                      'bg-[#DC2626]': req.priority === 'URGENT',
+                      'bg-orange-500': req.priority === 'HIGH',
+                      'bg-yellow-500': req.priority === 'MEDIUM',
+                      'bg-blue-500': req.priority === 'LOW'
                     }"></span>
               {{ req.priority }}
             </span>
           </div>
           
-          <div class="grid grid-cols-2 gap-2 text-xs text-white/60">
-            <div>Requester: <span class="text-white block truncate">{{ req.requesterName}}</span></div>
-            <div>Dept: <span class="text-white block truncate">{{ req.department }}</span></div>
+          <div class="grid grid-cols-2 gap-2 text-xs text-[#6B7280]">
+            <div>Requester: <span class="text-[#111827] font-semibold block truncate">{{ req.requesterName}}</span></div>
+            <div>Dept: <span class="text-[#111827] font-semibold block truncate">{{ req.department }}</span></div>
           </div>
           
-          <div class="mt-2 pt-3 border-t border-white/10 flex gap-2">
-            <button (click)="openModal(req.id, 'REJECT')" class="flex-1 py-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-bold uppercase tracking-wider rounded-lg transition-all border border-red-500/20">
+          <div class="mt-2 pt-3 border-t border-[rgba(255,255,255,0.2)] flex gap-2">
+            <button (click)="openModal(req.id, 'REJECT')" class="flex-1 py-2 bg-red-500/10 hover:bg-red-500/20 text-[#DC2626] text-xs font-bold uppercase tracking-wider rounded-lg transition-all border border-[#DC2626]/20">
               Reject
             </button>
-            <button (click)="openModal(req.id, 'APPROVE')" class="flex-1 py-2 bg-green-500/10 hover:bg-green-500/20 text-green-400 text-xs font-bold uppercase tracking-wider rounded-lg transition-all border border-green-500/20">
+            <button (click)="openModal(req.id, 'APPROVE')" class="flex-1 py-2 bg-green-500/10 hover:bg-green-500/20 text-[#16A34A] text-xs font-bold uppercase tracking-wider rounded-lg transition-all border border-[#16A34A]/20">
               Approve
             </button>
           </div>
@@ -58,41 +58,41 @@
         <div class="overflow-x-auto w-full">
           <table class="w-full text-left border-collapse min-w-full">
             <thead>
-              <tr class="border-b border-white/10 bg-white/5">
-                <th class="py-4 px-6 text-white/50 text-xs font-bold uppercase tracking-wider">ID</th>
-                <th class="py-4 px-6 text-white/50 text-xs font-bold uppercase tracking-wider">Requester</th>
-                <th class="py-4 px-6 text-white/50 text-xs font-bold uppercase tracking-wider">Title</th>
-                <th class="py-4 px-6 text-white/50 text-xs font-bold uppercase tracking-wider">Priority</th>
-                <th class="py-4 px-6 text-white/50 text-xs font-bold uppercase tracking-wider">Source Dept</th>
-                <th class="py-4 px-6 text-white/50 text-xs font-bold uppercase tracking-wider">Target Dept</th>
-                <th class="py-4 px-6 text-white/50 text-xs font-bold uppercase tracking-wider text-right">Actions</th>
+              <tr class="border-b border-[rgba(255,255,255,0.35)] bg-white/20">
+                <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">ID</th>
+                <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">Requester</th>
+                <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">Title</th>
+                <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">Priority</th>
+                <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">Source Dept</th>
+                <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">Target Dept</th>
+                <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider text-right">Actions</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-white/5 text-sm text-white/80">
-              <tr *ngFor="let req of requests()" class="hover:bg-white/5 transition-colors group">
-                <td class="py-4 px-6 font-mono text-white/60">REQ-{{ req.id }}</td>
-                <td class="py-4 px-6 font-medium text-white">{{ req.requesterName}}</td>
-                <td class="py-4 px-6">{{ req.title }}</td>
+            <tbody class="divide-y divide-[rgba(255,255,255,0.2)] text-sm text-[#111827]">
+              <tr *ngFor="let req of requests()" class="hover:bg-white/40 transition-colors duration-200 group">
+                <td class="py-4 px-6 font-mono text-[#6B7280]">REQ-{{ req.id }}</td>
+                <td class="py-4 px-6 font-semibold text-[#111827]">{{ req.requesterName}}</td>
+                <td class="py-4 px-6 font-medium">{{ req.title }}</td>
                 <td class="py-4 px-6">
-                  <span class="flex items-center gap-1.5">
+                  <span class="flex items-center gap-1.5 font-semibold">
                     <span class="w-2 h-2 rounded-full" 
                           [ngClass]="{
-                            'bg-red-400': req.priority === 'URGENT',
-                            'bg-orange-400': req.priority === 'HIGH',
-                            'bg-yellow-400': req.priority === 'MEDIUM',
-                            'bg-blue-400': req.priority === 'LOW'
+                            'bg-[#DC2626]': req.priority === 'URGENT',
+                            'bg-orange-500': req.priority === 'HIGH',
+                            'bg-yellow-500': req.priority === 'MEDIUM',
+                            'bg-blue-500': req.priority === 'LOW'
                           }"></span>
                     {{ req.priority }}
                   </span>
                 </td>
-                <td class="py-4 px-6 text-white/60">HR</td>
-                <td class="py-4 px-6 font-semibold">{{ req.department }}</td>
+                <td class="py-4 px-6 text-[#6B7280]">HR</td>
+                <td class="py-4 px-6 font-bold text-[#7C3AED]">{{ req.department }}</td>
                 <td class="py-4 px-6 text-right">
                   <div class="flex items-center justify-end gap-2">
-                    <button (click)="openModal(req.id, 'APPROVE')" class="p-2 rounded-lg bg-green-500/10 text-green-400 hover:bg-green-500/20 hover:text-green-300 transition-colors tooltip-btn" title="Approve">
+                    <button (click)="openModal(req.id, 'APPROVE')" class="p-2 rounded-lg bg-green-500/10 text-[#16A34A] hover:bg-green-500/20 transition-colors tooltip-btn" title="Approve">
                       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
                     </button>
-                    <button (click)="openModal(req.id, 'REJECT')" class="p-2 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 hover:text-red-300 transition-colors tooltip-btn" title="Reject">
+                    <button (click)="openModal(req.id, 'REJECT')" class="p-2 rounded-lg bg-red-500/10 text-[#DC2626] hover:bg-red-500/20 transition-colors tooltip-btn" title="Reject">
                       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                     </button>
                   </div>
