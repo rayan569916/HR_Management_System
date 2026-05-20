@@ -19,7 +19,7 @@
 
       <!-- Mobile Cards (Hidden on Desktop) -->
       <div *ngIf="!isLoading() && requests().length > 0" class="flex flex-col gap-4 md:hidden">
-        <app-glass-card *ngFor="let req of requests()" customClass="p-4 flex flex-col gap-3 group hover:bg-white/40 transition-all duration-300">
+        <app-glass-card *ngFor="let req of requests()" customClass="p-4 flex flex-col gap-3 group hover:bg-white/40 transition-all duration-300 cursor-pointer" (click)="openDetails(req)">
           <div class="flex justify-between items-start">
             <div>
               <div class="text-[#9CA3AF] text-xs font-mono mb-0.5">REQ-{{ req.id }}</div>
@@ -42,7 +42,7 @@
             <div>Dept: <span class="text-[#111827] font-semibold block truncate">{{ req.department }}</span></div>
           </div>
           
-          <div class="mt-2 pt-3 border-t border-[rgba(255,255,255,0.2)] flex gap-2">
+          <div class="mt-2 pt-3 border-t border-[rgba(255,255,255,0.2)] flex gap-2" (click)="$event.stopPropagation()">
             <button (click)="openModal(req.id, 'REJECT')" class="flex-1 py-2 bg-red-500/10 hover:bg-red-500/20 text-[#DC2626] text-xs font-bold uppercase tracking-wider rounded-lg transition-all border border-[#DC2626]/20">
               Reject
             </button>
@@ -69,7 +69,7 @@
               </tr>
             </thead>
             <tbody class="divide-y divide-[rgba(255,255,255,0.2)] text-sm text-[#111827]">
-              <tr *ngFor="let req of requests()" class="hover:bg-white/40 transition-colors duration-200 group">
+              <tr *ngFor="let req of requests()" class="hover:bg-white/40 transition-colors duration-200 group cursor-pointer" (click)="openDetails(req)">
                 <td class="py-4 px-6 font-mono text-[#6B7280]">REQ-{{ req.id }}</td>
                 <td class="py-4 px-6 font-semibold text-[#111827]">{{ req.requesterName }}</td>
                 <td class="py-4 px-6 font-medium">{{ req.title }}</td>
@@ -88,7 +88,7 @@
                 <td class="py-4 px-6 text-[#6B7280]">HR</td>
                 <td class="py-4 px-6 font-bold text-[#7C3AED]">{{ req.department }}</td>
                 <td class="py-4 px-6 text-right">
-                  <div class="flex items-center justify-end gap-2">
+                  <div class="flex items-center justify-end gap-2" (click)="$event.stopPropagation()">
                     <button (click)="openModal(req.id, 'APPROVE')" class="p-2 rounded-lg bg-green-500/10 text-[#16A34A] hover:bg-green-500/20 transition-colors tooltip-btn" title="Approve">
                       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
                     </button>
@@ -114,4 +114,72 @@
         (confirmAction)="handleModalConfirm($event)"
         (cancelAction)="closeModal()">
       </app-remarks-modal>
+
+      <!-- Details Modal -->
+      <div *ngIf="showDetailsModal() && selectedRequest()" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 backdrop-blur-sm bg-black/40">
+        <app-glass-card customClass="w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl relative border-[rgba(255,255,255,0.5)]">
+          <button (click)="closeDetails()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-800 transition-colors z-10">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+          
+          <div class="p-6 border-b border-[rgba(255,255,255,0.3)] bg-white/30 backdrop-blur-md">
+            <div class="text-[#6B7280] font-mono text-xs mb-1">REQ-{{ selectedRequest()?.id }}</div>
+            <h3 class="text-xl font-bold text-[#111827]">{{ selectedRequest()?.title }}</h3>
+            <div class="mt-4 flex flex-wrap gap-4 text-sm text-[#4B5563]">
+              <div><span class="font-semibold">Requester:</span> {{ selectedRequest()?.requesterName || 'N/A' }}</div>
+              <div><span class="font-semibold">Assignee:</span> {{ selectedRequest()?.assignee || 'Unassigned' }}</div>
+              <div><span class="font-semibold">Department:</span> {{ selectedRequest()?.department || 'N/A' }}</div>
+              <div><span class="font-semibold">Status:</span> {{ selectedRequest()?.status?.replace('_', ' ') }}</div>
+            </div>
+            <div class="mt-4 pt-4 border-t border-[rgba(255,255,255,0.3)]">
+              <h4 class="font-semibold text-[#111827] text-sm mb-2">Description</h4>
+              <p class="text-sm text-[#4B5563] whitespace-pre-wrap">{{ selectedRequest()?.description }}</p>
+            </div>
+          </div>
+          
+          <div class="flex-1 overflow-y-auto p-6 space-y-8 bg-white/10">
+            
+            <!-- Task Progress -->
+            <div *ngIf="selectedRequest()?.taskProgress?.length">
+              <h4 class="font-bold text-[#111827] mb-4 flex items-center gap-2">
+                <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                Task Progress Updates
+              </h4>
+              <div class="space-y-4">
+                <div *ngFor="let prog of selectedRequest()?.taskProgress" class="bg-white/40 rounded-xl p-4 border border-white/50 shadow-sm relative pl-10">
+                  <div class="absolute left-3 top-5 bottom-0 w-px bg-purple-200"></div>
+                  <div class="absolute left-[9px] top-5 w-2 h-2 rounded-full bg-purple-500"></div>
+                  <div class="flex justify-between items-start mb-2">
+                    <span class="font-semibold text-sm text-[#111827]">{{ prog.updatedBy }}</span>
+                    <span class="text-xs text-gray-500">{{ prog.createdAt | date:'short' }}</span>
+                  </div>
+                  <p class="text-sm text-[#4B5563] whitespace-pre-wrap">{{ prog.progressNote }}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Request Comments -->
+            <div *ngIf="selectedRequest()?.requestComments?.length">
+              <h4 class="font-bold text-[#111827] mb-4 flex items-center gap-2">
+                <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+                Approval & Rejection Remarks
+              </h4>
+              <div class="space-y-3">
+                <div *ngFor="let comm of selectedRequest()?.requestComments" class="bg-white/30 rounded-lg p-3 border border-white/40">
+                  <div class="flex justify-between items-start mb-1">
+                    <span class="font-medium text-sm text-[#111827]">{{ comm.userName }}</span>
+                    <span class="text-xs text-gray-500">{{ comm.createdAt | date:'short' }}</span>
+                  </div>
+                  <p class="text-sm text-[#4B5563]">{{ comm.comment }}</p>
+                </div>
+              </div>
+            </div>
+            
+            <div *ngIf="!selectedRequest()?.taskProgress?.length && !selectedRequest()?.requestComments?.length" class="text-center py-8 text-gray-500">
+              No additional comments or progress notes for this request.
+            </div>
+            
+          </div>
+        </app-glass-card>
+      </div>
     </div>

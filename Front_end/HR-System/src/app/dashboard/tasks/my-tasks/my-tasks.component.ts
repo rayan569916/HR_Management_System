@@ -24,6 +24,9 @@ export class MyTasksComponent implements OnInit {
   selectedTaskId: number | null = null;
   isSubmitting = false;
 
+  selectedRequest = signal<HistoryRequest | null>(null);
+  showDetailsModal = signal<boolean>(false);
+
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
       this.fetchTasks();
@@ -102,5 +105,15 @@ export class MyTasksComponent implements OnInit {
         alert('Failed to log progress');
       }
     });
+  }
+
+  openDetails(req: HistoryRequest) {
+    this.selectedRequest.set(req);
+    this.showDetailsModal.set(true);
+  }
+
+  closeDetails() {
+    this.showDetailsModal.set(false);
+    this.selectedRequest.set(null);
   }
 }

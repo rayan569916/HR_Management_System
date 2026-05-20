@@ -21,4 +21,6 @@ public class MyRequestsDto {
     private LocalDateTime dueDate;
     private String status;
     private LocalDateTime createdAt;
+    private java.util.List<RequestCommentDto> requestComments;
+    private java.util.List<TaskProgressDto> taskProgress;
 }

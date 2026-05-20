@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface TaskProgressRepository extends JpaRepository<TaskProgress, Long> {
+    java.util.List<TaskProgress> findByRequestId(Long requestId);
 }

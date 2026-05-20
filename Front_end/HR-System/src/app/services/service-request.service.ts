@@ -15,6 +15,22 @@ export interface ServiceRequest {
   status: string;
   dueDate: string | null;
   createdAt: string;
+  requestComments?: RequestComment[];
+  taskProgress?: TaskProgress[];
+}
+
+export interface RequestComment {
+  id: number;
+  userName: string;
+  comment: string;
+  createdAt: string;
+}
+
+export interface TaskProgress {
+  id: number;
+  updatedBy: string;
+  progressNote: string;
+  createdAt: string;
 }
 
 export interface User{
@@ -35,6 +51,8 @@ export interface MyRequest {
   dueDate: string | null;
   status: string;
   createdAt: string;
+  requestComments?: RequestComment[];
+  taskProgress?: TaskProgress[];
 }
 
 export interface HistoryRequest {
@@ -48,6 +66,8 @@ export interface HistoryRequest {
   dueDate: string | null;
   status: string;
   createdAt: string;
+  requestComments?: RequestComment[];
+  taskProgress?: TaskProgress[];
 }
 
 export interface ApprovalStats {

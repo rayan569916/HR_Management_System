@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface RequestCommentRepository extends JpaRepository<RequestComment, Long> {
+    java.util.List<RequestComment> findByRequestId(Long requestId);
 }

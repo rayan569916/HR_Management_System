@@ -17,6 +17,9 @@ export class ListRequestsComponent implements OnInit {
   
   requests = signal<MyRequest[]>([]);
   isLoading = signal<boolean>(true);
+  
+  selectedRequest = signal<MyRequest | null>(null);
+  showDetailsModal = signal<boolean>(false);
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
@@ -36,5 +39,15 @@ export class ListRequestsComponent implements OnInit {
         this.isLoading.set(false);
       }
     });
+  }
+
+  openDetails(req: MyRequest) {
+    this.selectedRequest.set(req);
+    this.showDetailsModal.set(true);
+  }
+
+  closeDetails() {
+    this.showDetailsModal.set(false);
+    this.selectedRequest.set(null);
   }
 }

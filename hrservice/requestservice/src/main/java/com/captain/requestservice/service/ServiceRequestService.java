@@ -26,6 +26,12 @@ public class ServiceRequestService {
     private com.captain.requestservice.repository.UserRepository userRepository;
 
     @Autowired
+    private com.captain.requestservice.repository.RequestCommentRepository requestCommentRepository;
+
+    @Autowired
+    private com.captain.requestservice.repository.TaskProgressRepository taskProgressRepository;
+
+    @Autowired
     private WebPushService webPushService;
 
     private void sendWorkflowNotification(ServiceRequest request) {
@@ -198,17 +204,26 @@ public class ServiceRequestService {
 
     public List<MyRequestsDto> getMyRequests(Long userId) {
         return repository.findByRequesterId(userId).stream()
-        .map(req -> new MyRequestsDto(
-            req.getId(),
-            req.getTitle(),
-            req.getDescription(),
-            req.getAssignee() != null ? req.getAssignee().getFullName() : null,
-            req.getDepartment() != null ? req.getDepartment().getName() : null,
-            req.getPriority().name(),
-            req.getDueDate(),
-            req.getStatus().name(),
-            req.getCreatedAt()
-        )).toList();
+        .map(req -> {
+            MyRequestsDto dto = new MyRequestsDto(
+                req.getId(),
+                req.getTitle(),
+                req.getDescription(),
+                req.getAssignee() != null ? req.getAssignee().getFullName() : null,
+                req.getDepartment() != null ? req.getDepartment().getName() : null,
+                req.getPriority().name(),
+                req.getDueDate(),
+                req.getStatus().name(),
+                req.getCreatedAt(),
+                null,
+                null
+            );
+            dto.setRequestComments(requestCommentRepository.findByRequestId(req.getId()).stream()
+                .map(c -> new com.captain.requestservice.dto.RequestCommentDto(c.getId(), c.getUser().getFullName(), c.getComment(), c.getCreatedAt())).toList());
+            dto.setTaskProgress(taskProgressRepository.findByRequestId(req.getId()).stream()
+                .map(p -> new com.captain.requestservice.dto.TaskProgressDto(p.getId(), p.getUpdatedBy().getFullName(), p.getProgressNote(), p.getCreatedAt())).toList());
+            return dto;
+        }).toList();
     }
 
     public List<HistoryDto> getMyTasks(Long userId) {
@@ -228,6 +243,10 @@ public class ServiceRequestService {
         hd.setDueDate(req.getDueDate());
         hd.setStatus(req.getStatus().name());
         hd.setCreatedAt(req.getCreatedAt());
+        hd.setRequestComments(requestCommentRepository.findByRequestId(req.getId()).stream()
+            .map(c -> new com.captain.requestservice.dto.RequestCommentDto(c.getId(), c.getUser().getFullName(), c.getComment(), c.getCreatedAt())).toList());
+        hd.setTaskProgress(taskProgressRepository.findByRequestId(req.getId()).stream()
+            .map(p -> new com.captain.requestservice.dto.TaskProgressDto(p.getId(), p.getUpdatedBy().getFullName(), p.getProgressNote(), p.getCreatedAt())).toList());
         return hd;
     }
 
@@ -240,6 +259,16 @@ public class ServiceRequestService {
         } else if (request.getStatus() == RequestStatus.PENDING_SUPER_ADMIN_APPROVAL) {
             request.setStatus(RequestStatus.APPROVED);
         }
+        
+        if (remarks != null && !remarks.trim().isEmpty()) {
+            com.captain.requestservice.entity.User user = getCurrentUser();
+            com.captain.requestservice.entity.RequestComment comment = new com.captain.requestservice.entity.RequestComment();
+            comment.setRequest(request);
+            comment.setUser(user);
+            comment.setComment(remarks);
+            requestCommentRepository.save(comment);
+        }
+        
         // TODO: Save remarks if we add a field for it
         repository.save(request);
         sendWorkflowNotification(request);
@@ -254,6 +283,16 @@ public class ServiceRequestService {
         } else if (request.getStatus() == RequestStatus.PENDING_SUPER_ADMIN_APPROVAL) {
             request.setStatus(RequestStatus.REJECTED_BY_SUPER_ADMIN);
         }
+        
+        if (remarks != null && !remarks.trim().isEmpty()) {
+            com.captain.requestservice.entity.User user = getCurrentUser();
+            com.captain.requestservice.entity.RequestComment comment = new com.captain.requestservice.entity.RequestComment();
+            comment.setRequest(request);
+            comment.setUser(user);
+            comment.setComment(remarks);
+            requestCommentRepository.save(comment);
+        }
+        
         repository.save(request);
         
         try {
@@ -279,7 +318,24 @@ public class ServiceRequestService {
     public void updateTaskProgress(Long id, String note) {
         ServiceRequest request = repository.findById(id).orElseThrow();
         System.out.println("Task " + id + " progress update: " + note);
+        
+        if (note != null && !note.trim().isEmpty()) {
+            com.captain.requestservice.entity.TaskProgress progress = new com.captain.requestservice.entity.TaskProgress();
+            progress.setRequest(request);
+            progress.setUpdatedBy(getCurrentUser());
+            progress.setProgressNote(note);
+            taskProgressRepository.save(progress);
+        }
+        
         repository.save(request);
+    }
+
+    private com.captain.requestservice.entity.User getCurrentUser() {
+        Object principal = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        if (principal instanceof String) {
+            return userRepository.findByEmail((String) principal).orElseThrow(() -> new RuntimeException("User not found"));
+        }
+        throw new RuntimeException("Could not determine current user");
     }
 
     public void completeTask(Long id) {
