@@ -56,6 +56,8 @@ public class AuthController {
             obj.put("name", user.getFullName());
             obj.put("role", user.getRole());
             obj.put("email", user.getEmail());
+            obj.put("departmentId", user.getDepartmentId());
+            obj.put("positionDescription", user.getPositionDescription());
             names.add(obj);
         }
         return names;

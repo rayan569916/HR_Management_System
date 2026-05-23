@@ -38,7 +38,7 @@
               <select formControlName="department" 
                       class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-5 py-3 text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50 transition-all appearance-none font-bold">
                 <option value="" disabled selected class="text-[#111827]">Select Department</option>
-                @for(department of departments; track department?.id){
+                @for(department of AllDepartments(); track department?.id){
                   <option value="{{ department?.id }}" class="text-[#111827]">{{ department?.name }}</option>
                 }
               </select>
@@ -48,8 +48,8 @@
               <label class="text-[#6B7280] text-xs font-bold uppercase tracking-wider ml-1">Assignee (Optional)</label>
               <select formControlName="assignee" class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-5 py-3 text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50 transition-all appearance-none font-bold">
                 <option value="" disabled selected class="text-[#111827]">Select Assignee</option>
-                @for(user of users; track user?.id){
-                  <option value="{{ user?.id }}" class="text-[#111827]">{{ user?.name }} - {{ user?.role }}</option>
+                @for(user of UserBasedOnDep(); track user?.id){
+                  <option value="{{ user?.id }}" class="text-[#111827]">{{ user?.name }} - {{ user?.positionDescription || 'No Description'}}</option>
                 }
               </select>
             </div>

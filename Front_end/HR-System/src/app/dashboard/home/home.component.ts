@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal, PLATFORM_ID } from '@angular/core';
+import { Component, OnInit, inject, signal, PLATFORM_ID, computed } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { GlassCardComponent } from '../../shared/components/glass-card/glass-card.component';
@@ -25,14 +25,13 @@ export class HomeComponent implements OnInit {
   totalRequests = signal<number>(0);
   pendingRequests = signal<number>(0);
   approvedRequests = signal<number>(0);
-
-  get userName(): string {
-    const email = this.authService.getUserEmail();
-    return email ? email.split('@')[0] : '';
-  }
+  user = signal<any>(null);
+  userName = computed(() => this.user()?.fullName);
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
+      const stored = localStorage.getItem('user');
+      if (stored) this.user.set(JSON.parse(stored));
       this.fetchDashboardData();
     }
   }

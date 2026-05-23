@@ -16,7 +16,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+@JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -39,9 +39,12 @@ public class User {
     @Column(nullable = false)
     private Role role;
 
-
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "department_id")
     @com.fasterxml.jackson.annotation.JsonIgnoreProperties("employees")
     private Department department;
+
+    @Column(name = "position_description")
+    private String positionDescription;
+
 }

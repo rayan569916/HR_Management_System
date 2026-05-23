@@ -21,11 +21,13 @@ public class User {
 
     @Lob
     @Column(name = "profile_picture", length = 100000)
-    @com.fasterxml.jackson.annotation.JsonIgnore
     private byte[] profilePicture;
 
     private boolean is2faEnabled = false;
     private String secret;
 
     private String provider;
+
+    @Column(name = "position_description")
+    private String positionDescription;
 }

@@ -21,7 +21,7 @@ public class TwoFactorController {
     private JwtUtil jwtUtil;
 
     @PostMapping("/verify-otp")
-    public Map<String,String> verifyOtp(@RequestParam String token, @RequestParam int code){
+    public Map<String,Object> verifyOtp(@RequestParam String token, @RequestParam int code){
 //        String validatedToken = service.verifyOtp(token,code);
 //        Map<String,String> response = new HashMap();
 //        response.put("token",validatedToken);

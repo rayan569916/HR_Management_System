@@ -44,6 +44,11 @@ public class ServiceRequestController {
         return ResponseEntity.ok(service.getMyTasks(getCurrentUserId()));
     }
 
+    @GetMapping("/tasks/user/{userId}")
+    public ResponseEntity<List<HistoryDto>> getUserTasks(@PathVariable Long userId) {
+        return ResponseEntity.ok(service.getMyTasks(userId));
+    }
+
     private Long getCurrentUserId() {
         Object details = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getDetails();
         if (details instanceof java.util.Map) {

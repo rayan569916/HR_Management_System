@@ -7,7 +7,7 @@
         <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-[#EC4899]/15 rounded-full blur-3xl"></div>
         
         <div class="relative z-10">
-          <h1 class="text-2xl sm:text-4xl font-bold text-[#111827] mb-2 tracking-tight leading-snug">Welcome back{{ userName ? ', ' + userName : '' }}! 👋</h1>
+          <h1 class="text-2xl sm:text-4xl font-bold text-[#111827] mb-2 tracking-tight leading-snug">Welcome back{{ userName() ? ', ' + userName() : '' }}! 👋</h1>
           <p class="text-[#6B7280] text-sm sm:text-base max-w-xl">
             Here's what's happening with your service requests and approvals today, {{ currentDate | date:'fullDate' }}.
           </p>
@@ -25,8 +25,9 @@
       </div>
 
       <!-- Overview Stats -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 flex-shrink-0">
-        <app-glass-card customClass="p-5 flex flex-col justify-between hover:-translate-y-1 transition-transform">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 flex-shrink-0" >
+        <app-glass-card customClass="p-5 flex flex-col justify-between hover:-translate-y-1 transition-transform"
+        routerLink="/dashboard/requests/my-requests">
           <div class="flex justify-between items-start mb-4">
             <div class="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center text-blue-600">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
@@ -38,7 +39,8 @@
           </div>
         </app-glass-card>
  
-        <app-glass-card customClass="p-5 flex flex-col justify-between hover:-translate-y-1 transition-transform">
+        <app-glass-card customClass="p-5 flex flex-col justify-between hover:-translate-y-1 transition-transform"
+        routerLink="/dashboard/requests/my-requests">
           <div class="flex justify-between items-start mb-4">
             <div class="w-10 h-10 rounded-xl bg-yellow-500/20 flex items-center justify-center text-[#B45309]">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -50,7 +52,8 @@
           </div>
         </app-glass-card>
  
-        <app-glass-card customClass="p-5 flex flex-col justify-between hover:-translate-y-1 transition-transform">
+        <app-glass-card customClass="p-5 flex flex-col justify-between hover:-translate-y-1 transition-transform"
+        routerLink="/dashboard/requests/my-requests">
           <div class="flex justify-between items-start mb-4">
             <div class="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center text-[#16A34A]">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -62,7 +65,8 @@
           </div>
         </app-glass-card>
         
-        <app-glass-card customClass="p-5 flex flex-col justify-between hover:-translate-y-1 transition-transform">
+        <app-glass-card customClass="p-5 flex flex-col justify-between hover:-translate-y-1 transition-transform"
+        routerLink="/dashboard/requests/my-requests">
           <div class="flex justify-between items-start mb-4">
             <div class="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center text-[#7C3AED]">
                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>

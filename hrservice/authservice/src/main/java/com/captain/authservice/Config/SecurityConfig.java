@@ -46,6 +46,10 @@ public class SecurityConfig {
                 )
                 .oauth2Login(oauth -> oauth
                         .successHandler(successHandler)
+                        .failureHandler((request, response, exception) -> {
+                            System.out.println("OAuth Failure: " + exception.getMessage());
+                            response.sendRedirect(frontendUrl + "/login?error");
+                        })
                 )
                 // IF_REQUIRED: needed for OAuth2 state parameter storage during Google redirect
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))

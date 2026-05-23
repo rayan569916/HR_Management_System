@@ -4,11 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environment/environment';
 import { GlassCardComponent } from '../../../shared/components/glass-card/glass-card.component';
+import { StatusBadgeComponent } from '../../../shared/components/status-badge/status-badge.component';
 
 @Component({
   selector: 'app-user-management',
   standalone: true,
-  imports: [CommonModule, FormsModule, GlassCardComponent],
+  imports: [CommonModule, FormsModule, GlassCardComponent, StatusBadgeComponent],
   templateUrl: './users.component.html'
 })
 export class UserManagementComponent implements OnInit {
@@ -27,10 +28,13 @@ export class UserManagementComponent implements OnInit {
     }));
   });
 
-  view = signal<'list' | 'form'>('list');
+  view = signal<'list' | 'form' | 'tasks'>('list');
   isEditing = signal(false);
   isSaving = signal(false);
   previewImage: string | null = null;
+  
+  selectedUserForTasks = signal<any>(null);
+  selectedUserTasks = signal<any[]>([]);
   
   currentUser: any = {
     email: '',
@@ -38,7 +42,8 @@ export class UserManagementComponent implements OnInit {
     password: '',
     role: 'EMPLOYEE',
     departmentId: null,
-    profilePicture: null
+    profilePicture: null,
+    positionDescription: ''
   };
 
   ngOnInit() {
@@ -73,6 +78,15 @@ export class UserManagementComponent implements OnInit {
     this.previewImage = user.profilePicture ? 'data:image/webp;base64,' + user.profilePicture : null;
     this.isEditing.set(true);
     this.view.set('form');
+  }
+
+  viewTasks(user: any) {
+    this.selectedUserForTasks.set(user);
+    this.view.set('tasks');
+    this.http.get<any[]>(`${environment.apiUrl}/requests/tasks/user/${user.id}`).subscribe({
+      next: (tasks) => this.selectedUserTasks.set(tasks),
+      error: (err) => console.error('Failed to fetch tasks', err)
+    });
   }
 
   onFileSelected(event: any) {

@@ -3,7 +3,8 @@ import { isPlatformBrowser } from "@angular/common";
 import { environment } from "../environment/environment";
 import { HttpClient } from "@angular/common/http";
 import { Router } from "@angular/router";
-import { Observable, of, tap } from 'rxjs';
+import { Observable, of } from 'rxjs';
+import { tap } from 'rxjs/operators';
 import { PushNotificationService } from "./push-notification.service";
 
 
@@ -49,7 +50,33 @@ export class AuthService {
         localStorage.removeItem('accessToken');
         localStorage.removeItem('refreshToken');
         localStorage.removeItem('jwt');
+        localStorage.removeItem('user');
         this.router.navigate(['/login']);
+    }
+
+    saveUser(user: any) {
+        if (!this.isBrowser) return;
+        localStorage.setItem('user', JSON.stringify(user));
+    }
+
+    getUser(): any {
+        if (!this.isBrowser) return null;
+        const u = localStorage.getItem('user');
+        return u ? JSON.parse(u) : null;
+    }
+
+    fetchAndSaveUser() {
+        return this.http.get<any>(`${this.BaseUrl}/users/me`).pipe(
+            tap(user => {
+                const userMap = {
+                    email: user.email,
+                    role: user.role,
+                    fullName: user.fullName,
+                    profilePicture: user.profilePicture
+                };
+                this.saveUser(userMap);
+            })
+        );
     }
 
     isLoggedIn() {

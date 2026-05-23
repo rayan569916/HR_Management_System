@@ -28,6 +28,7 @@ export class VerifyOtp {
         next: (response: any) => {
           alert('OTP Verified successfully');
           this.auth.saveToken(response.accessToken,response.refreshToken);
+          if (response.user) this.auth.saveUser(response.user);
           this.router.navigate(['/dashboard']);
         },
         error: () => {

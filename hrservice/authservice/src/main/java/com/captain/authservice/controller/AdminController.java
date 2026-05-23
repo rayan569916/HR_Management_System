@@ -13,6 +13,7 @@ import com.captain.authservice.repository.UserRepository;
 
 @RestController
 @RequestMapping("/admin")
+@org.springframework.transaction.annotation.Transactional
 public class AdminController {
 
     @Autowired
@@ -37,6 +38,8 @@ public class AdminController {
         user.setRole(userDetails.getRole());
         user.setDepartmentId(userDetails.getDepartmentId());
         user.setProfilePicture(userDetails.getProfilePicture());
+        user.setPositionDescription(userDetails.getPositionDescription());
+        user.setPositionDescription(userDetails.getPositionDescription());
 
         return userRepository.save(user);
     }
@@ -52,6 +55,8 @@ public class AdminController {
             usersDto.setFullName(user.getFullName());
             usersDto.setRole(user.getRole());
             usersDto.setDepartmentId(user.getDepartmentId());
+            usersDto.setProfilePicture(user.getProfilePicture());
+            usersDto.setPositionDescription(user.getPositionDescription());
             usersDtoList.add(usersDto);
         }
         return usersDtoList;

@@ -33,11 +33,19 @@ export class Login implements OnInit {
           console.log('Login component: Tokens detected in URL via observable. AccessToken length:', accessToken.length);
           this.auth.saveToken(accessToken, refreshToken);
           
-          // Brief delay to ensure storage is settled before navigation
-          console.log('Login component: Navigating to dashboard in 100ms...');
-          setTimeout(() => {
-            this.router.navigate(['/dashboard']);
-          }, 100);
+          this.auth.fetchAndSaveUser().subscribe({
+            next: () => {
+              setTimeout(() => {
+                this.router.navigate(['/dashboard']);
+              }, 100);
+            },
+            error: (err) => {
+              console.error('Failed to fetch user profile after Google login', err);
+              setTimeout(() => {
+                this.router.navigate(['/dashboard']);
+              }, 100);
+            }
+          });
         } else if (error === 'no_account') {
           console.error('Login component: Error in URL: no_account');
           this.errorMessage.set('No account found for this Google email. Please contact your administrator.');
@@ -54,6 +62,7 @@ export class Login implements OnInit {
       next: (res: any) => {
         if (res.accessToken && res.refreshToken) {
           this.auth.saveToken(res.accessToken, res.refreshToken);
+          if (res.user) this.auth.saveUser(res.user);
           this.router.navigate(['/dashboard']);
         } else if (res.tempToken) {
           this.router.navigate(['/verify-otp'], { queryParams: { token: res.tempToken } });

@@ -1,9 +1,10 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { GlassCardComponent } from '../../../shared/components/glass-card/glass-card.component';
 import { ServiceRequestService, User } from '../../../services/service-request.service';
 import { Router } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-create-request',
@@ -11,12 +12,12 @@ import { Router } from '@angular/router';
   imports: [CommonModule, ReactiveFormsModule, GlassCardComponent],
   templateUrl: './create.component.html',
 })
-export class CreateRequestComponent implements OnInit {
+export class CreateRequestComponent{
   fb = inject(FormBuilder);
   requestService = inject(ServiceRequestService);
   router = inject(Router);
-  users: User[] = [];
-  departments:any[]=[];
+  // users: User[] = [];
+  // departments: any[] = [];
 
   isSubmitting = false;
 
@@ -29,32 +30,26 @@ export class CreateRequestComponent implements OnInit {
     description: ['', Validators.required]
   });
 
-  ngOnInit(): void {
-    this.getAllUsers();
-    this.getAllDepartments();
-  }
+  AllUsers = toSignal(this.requestService.getAllUsers(), {
+    initialValue: [] as any[]
+  });
 
-  getAllUsers(){
-    this.requestService.getAllUsers().subscribe({
-      next: (res:User[])=>{
-        this.users=res;
-      },
-      error: ()=>{
-        this.users=[];
-      }
-    })
-  }
+  AllDepartments = toSignal(this.requestService.getAllDepartments(), {
+    initialValue: [] as any[]
+  });
 
-  getAllDepartments(){
-    this.requestService.getAllDepartments().subscribe({
-      next: (res:any[])=>{
-        this.departments=res;
-      },
-      error: ()=>{
-        this.departments=[];
-      }
-    })
-  }
+  // Track the selected department reactively so computed() re-runs on change
+  selectedDepartment = toSignal(
+    this.requestForm.controls['department'].valueChanges,
+    { initialValue: '' }
+  );
+
+  UserBasedOnDep = computed(() => {
+    const depId = Number(this.selectedDepartment());
+    if (!depId) return [];
+    return this.AllUsers().filter((user: any) => user.departmentId === depId);
+  });
+    
 
   onSubmit() {
     if (this.requestForm.valid) {

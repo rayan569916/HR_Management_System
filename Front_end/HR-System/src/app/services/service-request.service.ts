@@ -141,10 +141,12 @@ export class ServiceRequestService {
   }
 
   getAllUsers(): Observable<any> {
-    return this.http.get(`${environment.apiUrl}/auth/username`); 
+    if (!isPlatformBrowser(this.platformId)) return of([]);
+    return this.http.get(`${environment.apiUrl}/auth/username`);
   }
 
   getAllDepartments(): Observable<any> {
+    if (!isPlatformBrowser(this.platformId)) return of([]);
     return this.http.get(`${environment.apiUrl}/all-users/alldepartments`);
   }
 }

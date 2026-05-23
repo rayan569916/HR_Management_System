@@ -89,4 +89,13 @@ export class PushNotificationService {
       console.error('⚠️ PushNotificationService: Error unregistering subscription:', err);
     }
   }
+
+  getNotifications() {
+    return this.http.get<any[]>(this.BaseUrl);
+  }
+
+  markAsRead(id: number) {
+    return this.http.put(`${this.BaseUrl}/${id}/read`, {});
+  }
 }
+

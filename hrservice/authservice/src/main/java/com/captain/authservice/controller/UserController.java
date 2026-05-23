@@ -1,0 +1,64 @@
+package com.captain.authservice.controller;
+
+import com.captain.authservice.entity.User;
+import com.captain.authservice.service.AuthService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.web.bind.annotation.*;
+import com.captain.authservice.repository.UserRepository;
+import com.captain.authservice.dto.UsersDto;
+
+@RestController
+@RequestMapping("/users")
+@org.springframework.transaction.annotation.Transactional
+public class UserController {
+
+    @Autowired
+    private AuthService authService;
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @GetMapping("/me")
+    @org.springframework.transaction.annotation.Transactional(readOnly = true)
+    public UsersDto getCurrentUser() {
+        String email = SecurityContextHolder.getContext().getAuthentication().getName();
+        User user = userRepository.findByEmail(email).orElseThrow(() -> new RuntimeException("User not found"));
+        return mapToDto(user);
+    }
+
+    @PutMapping("/profile")
+    public UsersDto updateProfile(@RequestBody User userDetails) {
+        String email = SecurityContextHolder.getContext().getAuthentication().getName();
+        User user = userRepository.findByEmail(email).orElseThrow(() -> new RuntimeException("User not found"));
+        
+        // Update allowed fields
+        if (userDetails.getFullName() != null) {
+            user.setFullName(userDetails.getFullName());
+        }
+        if (userDetails.getEmail() != null) {
+            user.setEmail(userDetails.getEmail());
+        }
+        if (userDetails.getPassword() != null && !userDetails.getPassword().isEmpty()) {
+            user.setPassword(authService.encodePassword(userDetails.getPassword()));
+        }
+        if (userDetails.getProfilePicture() != null) {
+            user.setProfilePicture(userDetails.getProfilePicture());
+        }
+        // Role and Department are NOT updated here to prevent privilege escalation
+        
+        User savedUser = userRepository.save(user);
+        return mapToDto(savedUser);
+    }
+
+    private UsersDto mapToDto(User user) {
+        UsersDto dto = new UsersDto();
+        if (user.getId() != null) dto.setId(user.getId().intValue());
+        dto.setEmail(user.getEmail());
+        dto.setFullName(user.getFullName());
+        dto.setRole(user.getRole());
+        dto.setDepartmentId(user.getDepartmentId());
+        dto.setProfilePicture(user.getProfilePicture());
+        return dto;
+    }
+}

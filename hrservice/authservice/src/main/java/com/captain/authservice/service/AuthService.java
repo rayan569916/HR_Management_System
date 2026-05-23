@@ -6,6 +6,9 @@ import com.captain.authservice.security.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.lang.reflect.Array;
+import java.util.HashMap;
 import java.util.Map;
 
 import com.captain.authservice.dto.AuthResponse;
@@ -73,11 +76,16 @@ public class AuthService {
 
         if (user.is2faEnabled()) {
             String tempToken = jwtUtil.generateTempToken(email);
-            return new AuthResponse(null, null, tempToken);
+            return new AuthResponse(null, null, tempToken,null);
         }
         String accessToken = jwtUtil.generateToken(user.getId(), user.getEmail(), user.getRole(), user.getFullName());
         String refreshToken = jwtUtil.generateRefreshToken(email);
+        Map <String, Object> userMap = new HashMap<>();
+        userMap.put("email", user.getEmail());
+        userMap.put("role", user.getRole());
+        userMap.put("fullName", user.getFullName());
+        userMap.put("profilePicture", user.getProfilePicture());
 
-        return new AuthResponse(accessToken, refreshToken, null);
+        return new AuthResponse(accessToken, refreshToken, null,userMap);
     }
 }

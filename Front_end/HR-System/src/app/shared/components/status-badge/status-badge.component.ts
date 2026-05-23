@@ -27,18 +27,18 @@ export class StatusBadgeComponent {
       case 'APPROVED':
       case 'COMPLETED':
       case 'CLOSED':
-        return 'bg-green-500/20 text-green-300 border border-green-500/30';
+        return 'bg-green-500/20 text-green-900 border border-green-500/30';
       case 'REJECTED_BY_MANAGER':
       case 'REJECTED_BY_ADMIN':
       case 'REJECTED_BY_SUPER_ADMIN':
-        return 'bg-red-500/20 text-red-300 border border-red-500/30';
+        return 'bg-red-500/20 text-red-900 border border-red-500/30';
       case 'IN_PROGRESS':
-        return 'bg-blue-500/20 text-blue-300 border border-blue-500/30';
+        return 'bg-blue-500/20 text-blue-900 border border-blue-500/30';
       case 'REOPENED':
-        return 'bg-purple-500/20 text-purple-300 border border-purple-500/30';
+        return 'bg-purple-500/20 text-purple-900 border border-purple-500/30';
       default:
         // Pending states
-        return 'bg-yellow-500/20 text-yellow-300 border border-yellow-500/30';
+        return 'bg-yellow-500/20 text-yellow-900 border border-yellow-500/30';
     }
   });
 }

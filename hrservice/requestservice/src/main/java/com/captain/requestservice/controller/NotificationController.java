@@ -28,15 +28,79 @@ public class NotificationController {
     @Autowired
     private UserService userService;
 
+    @Autowired
+    private com.captain.requestservice.repository.ServiceRequestRepository serviceRequestRepository;
+
     @GetMapping
     public ResponseEntity<List<Notification>> getUserNotifications() {
-        // TODO: Implement fetching notifications for current user
-        return ResponseEntity.ok().build();
+        String email = (String) org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        User currentUser = userService.findByEmail(email);
+        if (currentUser == null) {
+            return ResponseEntity.status(401).build();
+        }
+
+        List<com.captain.requestservice.enums.RequestStatus> targetStatuses = java.util.Arrays.asList(
+                com.captain.requestservice.enums.RequestStatus.PENDING_DEPARTMENT_APPROVAL,
+                com.captain.requestservice.enums.RequestStatus.PENDING_ADMIN_APPROVAL,
+                com.captain.requestservice.enums.RequestStatus.PENDING_SUPER_ADMIN_APPROVAL,
+                com.captain.requestservice.enums.RequestStatus.APPROVED);
+
+        List<com.captain.requestservice.entity.ServiceRequest> requests = serviceRequestRepository.findByStatusIn(targetStatuses);
+        List<Notification> notifications = new java.util.ArrayList<>();
+
+        for (com.captain.requestservice.entity.ServiceRequest request : requests) {
+            boolean matchesUser = false;
+            String message = "";
+
+            switch (request.getStatus()) {
+                case PENDING_DEPARTMENT_APPROVAL:
+                    if (request.getRequester() != null && request.getRequester().getDepartment() != null) {
+                        boolean isManager = currentUser.getRole() == com.captain.requestservice.enums.Role.DEPARTMENT_MANAGER;
+                        boolean sameDept = currentUser.getDepartment() != null && 
+                                           currentUser.getDepartment().getId().equals(request.getRequester().getDepartment().getId());
+                        if (isManager && sameDept) {
+                            matchesUser = true;
+                            message = "Action Required: " + request.getTitle() + " - A service request is waiting for your action. Please review it.";
+                        }
+                    }
+                    break;
+                case PENDING_ADMIN_APPROVAL:
+                    if (currentUser.getRole() == com.captain.requestservice.enums.Role.ADMINISTRATOR) {
+                        matchesUser = true;
+                        message = "Action Required: " + request.getTitle() + " - A service request is waiting for your action. Please review it.";
+                    }
+                    break;
+                case PENDING_SUPER_ADMIN_APPROVAL:
+                    if (currentUser.getRole() == com.captain.requestservice.enums.Role.SUPER_ADMIN) {
+                        matchesUser = true;
+                        message = "Action Required: " + request.getTitle() + " - A service request is waiting for your action. Please review it.";
+                    }
+                    break;
+                case APPROVED:
+                    if (request.getAssignee() != null && request.getAssignee().getId().equals(currentUser.getId())) {
+                        matchesUser = true;
+                        message = "Action Required: " + request.getTitle() + " - Your assigned request is APPROVED. Please start the project and update the status to IN_PROGRESS.";
+                    }
+                    break;
+            }
+
+            if (matchesUser) {
+                notifications.add(Notification.builder()
+                        .id(request.getId())
+                        .user(currentUser)
+                        .message(message)
+                        .type("ACTION_REQUIRED")
+                        .isRead(false)
+                        .createdAt(request.getUpdatedAt() != null ? request.getUpdatedAt() : request.getCreatedAt())
+                        .build());
+            }
+        }
+
+        return ResponseEntity.ok(notifications);
     }
 
     @PutMapping("/{id}/read")
     public ResponseEntity<Void> markAsRead(@PathVariable Long id) {
-        // TODO: Implement marking notification as read
         return ResponseEntity.ok().build();
     }
 

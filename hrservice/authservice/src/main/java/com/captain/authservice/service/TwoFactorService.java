@@ -6,6 +6,8 @@ import com.captain.authservice.security.JwtUtil;
 import com.captain.authservice.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import com.captain.authservice.entity.User;
+
+import java.util.HashMap;
 import java.util.Map;
 
 @Service
@@ -48,7 +50,7 @@ public class TwoFactorService {
     }
 
     @org.springframework.transaction.annotation.Transactional
-    public Map<String,String> verifyOtp(String token, int code){
+    public Map<String,Object> verifyOtp(String token, int code){
         if(!jwtUtil.validateToken(token) || !"TEMP".equals(jwtUtil.getType(token))){
             throw new RuntimeException("Invalid token");
         }
@@ -64,8 +66,15 @@ public class TwoFactorService {
         String accessToken=jwtUtil.generateToken(user.getId(), email, user.getRole(), user.getFullName());
         String refreshToken=jwtUtil.generateRefreshToken(email);
 
+        Map <String, Object> userMap = new HashMap<>();
+        userMap.put("email", user.getEmail());
+        userMap.put("role", user.getRole());
+        userMap.put("fullName", user.getFullName());
+        userMap.put("profilePicture", user.getProfilePicture());
+
         return Map.of(
                 "accessToken",accessToken,
-                "refreshToken",refreshToken);
+                "refreshToken",refreshToken,
+                "user",userMap);
     }
 }
