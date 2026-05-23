@@ -33,7 +33,10 @@ public class ServiceRequestReminderScheduler {
                 RequestStatus.PENDING_DEPARTMENT_APPROVAL,
                 RequestStatus.PENDING_ADMIN_APPROVAL,
                 RequestStatus.PENDING_SUPER_ADMIN_APPROVAL,
-                RequestStatus.APPROVED);
+                RequestStatus.APPROVED,
+                RequestStatus.USER_COMPLETED_WAITING_REQUESTER_APPROVAL,
+                RequestStatus.REOPENED,
+                RequestStatus.CLOSED);
 
         List<ServiceRequest> requests = serviceRequestRepository.findByStatusIn(targetStatuses);
         log.info("Found {} requests in target statuses", requests.size());
@@ -89,6 +92,36 @@ public class ServiceRequestReminderScheduler {
                             webPushService.sendPush(request.getAssignee().getId(), title, body, actionUrl);
                         } else {
                             log.info("Request {} is APPROVED but has no assignee", request.getId());
+                        }
+                        break;
+                    case USER_COMPLETED_WAITING_REQUESTER_APPROVAL:
+                        actionUrl = actionUrl + "/requests/my-requests";
+                        if (request.getRequester() != null) {
+                            log.info("Sending requester approval push to requester ID: {}", request.getRequester().getId());
+                            body = "Your request was marked complete. Please close or reopen it.";
+                            webPushService.sendPush(request.getRequester().getId(), "Requester Approval Needed: " + request.getTitle(), body, actionUrl);
+                        } else {
+                            log.info("Request {} is waiting requester approval but has no requester", request.getId());
+                        }
+                        break;
+                    case REOPENED:
+                        actionUrl = actionUrl + "/tasks/my-tasks";
+                        if (request.getAssignee() != null) {
+                            log.info("Sending reopened reminder to assignee ID: {}", request.getAssignee().getId());
+                            body = "This request was reopened by the requester. Please continue the work.";
+                            webPushService.sendPush(request.getAssignee().getId(), "Request Reopened: " + request.getTitle(), body, actionUrl);
+                        } else {
+                            log.info("Request {} is REOPENED but has no assignee", request.getId());
+                        }
+                        break;
+                    case CLOSED:
+                        actionUrl = actionUrl + "/tasks/my-tasks";
+                        if (request.getAssignee() != null) {
+                            log.info("Sending closed notice to assignee ID: {}", request.getAssignee().getId());
+                            body = "This request was accepted and closed by the requester.";
+                            webPushService.sendPush(request.getAssignee().getId(), "Request Closed: " + request.getTitle(), body, actionUrl);
+                        } else {
+                            log.info("Request {} is CLOSED but has no assignee", request.getId());
                         }
                         break;
                     default:

@@ -27,12 +27,13 @@
             </div>
             <span class="flex items-center gap-1.5 text-xs font-bold px-2 py-1 rounded-md"
                   [ngClass]="{
-                    'bg-green-500/10 text-[#16A34A] border border-[#16A34A]/20': req.status === 'APPROVED' || req.status === 'COMPLETED' || req.status === 'CLOSED',
+                    'bg-green-500/10 text-[#16A34A] border border-[#16A34A]/20': req.status === 'APPROVED' || req.status === 'CLOSED',
+                    'bg-amber-500/10 text-amber-700 border border-amber-500/20': req.status === 'USER_COMPLETED_WAITING_REQUESTER_APPROVAL',
                     'bg-red-500/10 text-[#DC2626] border border-[#DC2626]/20': req.status.includes('REJECTED'),
                     'bg-blue-500/10 text-blue-600 border border-blue-500/20': req.status === 'IN_PROGRESS' || req.status === 'REOPENED',
                     'bg-orange-500/10 text-orange-600 border border-orange-500/20': req.status.includes('PENDING')
                   }">
-              {{ req.status.replace('_', ' ') }}
+              {{ req.status.replaceAll('_', ' ') }}
             </span>
           </div>
           
@@ -66,7 +67,8 @@
                 <td class="py-4 px-6">
                   <span class="px-2 py-1 rounded-md text-xs font-bold" 
                         [ngClass]="{
-                          'bg-green-500/10 text-[#16A34A] border border-[#16A34A]/20': req.status === 'APPROVED' || req.status === 'COMPLETED' || req.status === 'CLOSED',
+                          'bg-green-500/10 text-[#16A34A] border border-[#16A34A]/20': req.status === 'APPROVED' || req.status === 'CLOSED',
+                          'bg-amber-500/10 text-amber-700 border border-amber-500/20': req.status === 'USER_COMPLETED_WAITING_REQUESTER_APPROVAL',
                           'bg-red-500/10 text-[#DC2626] border border-[#DC2626]/20': req.status.includes('REJECTED'),
                           'bg-blue-500/10 text-blue-600 border border-blue-500/20': req.status === 'IN_PROGRESS' || req.status === 'REOPENED',
                           'bg-orange-500/10 text-orange-600 border border-orange-500/20': req.status.includes('PENDING')
@@ -94,7 +96,7 @@
               <div><span class="font-semibold">Requester:</span> {{ selectedRequest()?.requesterName || 'N/A' }}</div>
               <div><span class="font-semibold">Assignee:</span> {{ selectedRequest()?.assignee || 'Unassigned' }}</div>
               <div><span class="font-semibold">Department:</span> {{ selectedRequest()?.department || 'N/A' }}</div>
-              <div><span class="font-semibold">Status:</span> {{ selectedRequest()?.status?.replace('_', ' ') }}</div>
+              <div><span class="font-semibold">Status:</span> {{ selectedRequest()?.status?.replaceAll('_', ' ') }}</div>
             </div>
             <div class="mt-4 pt-4 border-t border-[rgba(255,255,255,0.3)]">
               <h4 class="font-semibold text-[#111827] text-sm mb-2">Description</h4>

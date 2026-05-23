@@ -43,7 +43,10 @@ public class NotificationController {
                 com.captain.requestservice.enums.RequestStatus.PENDING_DEPARTMENT_APPROVAL,
                 com.captain.requestservice.enums.RequestStatus.PENDING_ADMIN_APPROVAL,
                 com.captain.requestservice.enums.RequestStatus.PENDING_SUPER_ADMIN_APPROVAL,
-                com.captain.requestservice.enums.RequestStatus.APPROVED);
+                com.captain.requestservice.enums.RequestStatus.APPROVED,
+                com.captain.requestservice.enums.RequestStatus.USER_COMPLETED_WAITING_REQUESTER_APPROVAL,
+                com.captain.requestservice.enums.RequestStatus.CLOSED,
+                com.captain.requestservice.enums.RequestStatus.REOPENED);
 
         List<com.captain.requestservice.entity.ServiceRequest> requests = serviceRequestRepository.findByStatusIn(targetStatuses);
         List<Notification> notifications = new java.util.ArrayList<>();
@@ -80,6 +83,24 @@ public class NotificationController {
                     if (request.getAssignee() != null && request.getAssignee().getId().equals(currentUser.getId())) {
                         matchesUser = true;
                         message = "Action Required: " + request.getTitle() + " - Your assigned request is APPROVED. Please start the project and update the status to IN_PROGRESS.";
+                    }
+                    break;
+                case USER_COMPLETED_WAITING_REQUESTER_APPROVAL:
+                    if (request.getRequester() != null && request.getRequester().getId().equals(currentUser.getId())) {
+                        matchesUser = true;
+                        message = "Requester Approval Needed: " + request.getTitle() + " - The assignee marked this request complete. Please close or reopen it.";
+                    }
+                    break;
+                case REOPENED:
+                    if (request.getAssignee() != null && request.getAssignee().getId().equals(currentUser.getId())) {
+                        matchesUser = true;
+                        message = "Request Reopened: " + request.getTitle() + " - Please continue working on this request.";
+                    }
+                    break;
+                case CLOSED:
+                    if (request.getAssignee() != null && request.getAssignee().getId().equals(currentUser.getId())) {
+                        matchesUser = true;
+                        message = "Request Closed: " + request.getTitle() + " - The requester accepted and closed this request.";
                     }
                     break;
             }

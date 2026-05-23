@@ -25,9 +25,10 @@ export class StatusBadgeComponent {
   badgeClasses = computed(() => {
     switch (this._status()) {
       case 'APPROVED':
-      case 'COMPLETED':
       case 'CLOSED':
         return 'bg-green-500/20 text-green-900 border border-green-500/30';
+      case 'USER_COMPLETED_WAITING_REQUESTER_APPROVAL':
+        return 'bg-amber-500/20 text-amber-900 border border-amber-500/30';
       case 'REJECTED_BY_MANAGER':
       case 'REJECTED_BY_ADMIN':
       case 'REJECTED_BY_SUPER_ADMIN':

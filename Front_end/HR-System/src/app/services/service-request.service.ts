@@ -140,6 +140,14 @@ export class ServiceRequestService {
     return this.http.post(`${this.BaseUrl}/tasks/${id}/complete`, {});
   }
 
+  confirmCompletion(id: number, feedback: string): Observable<any> {
+    return this.http.post(`${this.BaseUrl}/${id}/confirm`, { feedback });
+  }
+
+  reopenRequest(id: number, reason: string): Observable<any> {
+    return this.http.post(`${this.BaseUrl}/${id}/reopen`, { reason });
+  }
+
   getAllUsers(): Observable<any> {
     if (!isPlatformBrowser(this.platformId)) return of([]);
     return this.http.get(`${environment.apiUrl}/auth/username`);

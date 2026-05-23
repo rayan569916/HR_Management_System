@@ -135,11 +135,11 @@ public class ServiceRequestService {
         List<RequestStatus> reviewedStatuses = List.of(
             RequestStatus.APPROVED, RequestStatus.REJECTED_BY_MANAGER,
             RequestStatus.REJECTED_BY_ADMIN, RequestStatus.REJECTED_BY_SUPER_ADMIN,
-            RequestStatus.IN_PROGRESS, RequestStatus.COMPLETED, RequestStatus.CLOSED
+            RequestStatus.IN_PROGRESS, RequestStatus.USER_COMPLETED_WAITING_REQUESTER_APPROVAL, RequestStatus.CLOSED
         );
         List<RequestStatus> approvedStatuses = List.of(
             RequestStatus.APPROVED, RequestStatus.IN_PROGRESS,
-            RequestStatus.COMPLETED, RequestStatus.CLOSED
+            RequestStatus.USER_COMPLETED_WAITING_REQUESTER_APPROVAL, RequestStatus.CLOSED
         );
         LocalDateTime todayStart = LocalDate.now().atStartOfDay();
         LocalDateTime todayEnd = LocalDate.now().atTime(23, 59, 59);
@@ -340,7 +340,81 @@ public class ServiceRequestService {
 
     public void completeTask(Long id) {
         ServiceRequest request = repository.findById(id).orElseThrow();
-        request.setStatus(RequestStatus.COMPLETED);
+        request.setStatus(RequestStatus.USER_COMPLETED_WAITING_REQUESTER_APPROVAL);
+        addTaskProgress(request, getCurrentUser(), "Marked complete. Waiting for requester approval.");
         repository.save(request);
+        sendRequesterCompletionNotification(request);
+    }
+
+    public void confirmCompletion(Long id, String feedback) {
+        ServiceRequest request = repository.findById(id).orElseThrow();
+        request.setStatus(RequestStatus.CLOSED);
+        addRequestComment(request, getCurrentUser(), feedback, "Requester closed the request.");
+        repository.save(request);
+        sendAssigneeStatusNotification(
+            request,
+            "Request Closed",
+            "The requester closed '" + request.getTitle() + "'.",
+            "/dashboard/tasks/my-tasks"
+        );
+    }
+
+    public void reopenRequest(Long id, String reason) {
+        ServiceRequest request = repository.findById(id).orElseThrow();
+        request.setStatus(RequestStatus.IN_PROGRESS);
+        addRequestComment(request, getCurrentUser(), reason, "Requester reopened the request.");
+        addTaskProgress(request, getCurrentUser(), "Request reopened by requester: " + normalizeComment(reason, "No reason provided."));
+        repository.save(request);
+        sendAssigneeStatusNotification(
+            request,
+            "Request Reopened",
+            "The requester reopened '" + request.getTitle() + "'. Please continue the work.",
+            "/dashboard/tasks/my-tasks"
+        );
+    }
+
+    private void addRequestComment(ServiceRequest request, com.captain.requestservice.entity.User user, String commentText, String fallbackText) {
+        com.captain.requestservice.entity.RequestComment comment = new com.captain.requestservice.entity.RequestComment();
+        comment.setRequest(request);
+        comment.setUser(user);
+        comment.setComment(normalizeComment(commentText, fallbackText));
+        requestCommentRepository.save(comment);
+    }
+
+    private void addTaskProgress(ServiceRequest request, com.captain.requestservice.entity.User user, String progressNote) {
+        com.captain.requestservice.entity.TaskProgress progress = new com.captain.requestservice.entity.TaskProgress();
+        progress.setRequest(request);
+        progress.setUpdatedBy(user);
+        progress.setProgressNote(progressNote);
+        taskProgressRepository.save(progress);
+    }
+
+    private String normalizeComment(String text, String fallbackText) {
+        return text != null && !text.trim().isEmpty() ? text.trim() : fallbackText;
+    }
+
+    private void sendRequesterCompletionNotification(ServiceRequest request) {
+        try {
+            if (request.getRequester() != null) {
+                webPushService.sendPush(
+                    request.getRequester().getId(),
+                    "Requester Approval Needed",
+                    "Your request '" + request.getTitle() + "' was marked complete. Please close or reopen it.",
+                    "/dashboard/requests/my-requests"
+                );
+            }
+        } catch (Exception ex) {
+            System.err.println("Completion Push Notification Failed: " + ex.getMessage());
+        }
+    }
+
+    private void sendAssigneeStatusNotification(ServiceRequest request, String title, String body, String actionUrl) {
+        try {
+            if (request.getAssignee() != null) {
+                webPushService.sendPush(request.getAssignee().getId(), title, body, actionUrl);
+            }
+        } catch (Exception ex) {
+            System.err.println("Assignee Push Notification Failed: " + ex.getMessage());
+        }
     }
 }

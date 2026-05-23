@@ -99,6 +99,18 @@ public class ServiceRequestController {
         return ResponseEntity.ok().build();
     }
 
+    @PostMapping("/{id}/confirm")
+    public ResponseEntity<Void> confirmCompletion(@PathVariable Long id, @RequestBody(required = false) java.util.Map<String, String> body) {
+        service.confirmCompletion(id, body != null ? body.get("feedback") : null);
+        return ResponseEntity.ok().build();
+    }
+
+    @PostMapping("/{id}/reopen")
+    public ResponseEntity<Void> reopenRequest(@PathVariable Long id, @RequestBody java.util.Map<String, String> body) {
+        service.reopenRequest(id, body != null ? body.get("reason") : null);
+        return ResponseEntity.ok().build();
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<ServiceRequest> getRequestById(@PathVariable Long id) {
         // TODO: Implement

@@ -54,7 +54,9 @@ export class NotificationsComponent implements OnInit {
     });
 
     // Navigate to correct route based on notification content
-    if (notification.message.includes('APPROVED')) {
+    if (notification.message.includes('Requester Approval Needed')) {
+      this.router.navigate(['/dashboard/requests/my-requests']);
+    } else if (notification.message.includes('APPROVED') || notification.message.includes('Reopened') || notification.message.includes('Closed')) {
       this.router.navigate(['/dashboard/tasks/my-tasks']);
     } else {
       this.router.navigate(['/dashboard/approval-screen']);
