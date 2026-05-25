@@ -2,6 +2,7 @@ package com.captain.authservice.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "users")
@@ -30,4 +31,18 @@ public class User {
 
     @Column(name = "position_description")
     private String positionDescription;
+
+    @Column(name = "deleted")
+    private Boolean deleted = false;
+
+    @Column(name = "deleted_at")
+    private LocalDateTime deletedAt;
+
+    public boolean isDeleted() {
+        return Boolean.TRUE.equals(deleted);
+    }
+
+    public void setDeleted(Boolean deleted) {
+        this.deleted = Boolean.TRUE.equals(deleted);
+    }
 }

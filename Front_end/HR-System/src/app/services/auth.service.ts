@@ -4,7 +4,7 @@ import { environment } from "../environment/environment";
 import { HttpClient } from "@angular/common/http";
 import { Router } from "@angular/router";
 import { Observable, of } from 'rxjs';
-import { tap } from 'rxjs/operators';
+import { catchError, map, tap } from 'rxjs/operators';
 import { PushNotificationService } from "./push-notification.service";
 
 
@@ -47,11 +47,16 @@ export class AuthService {
         } catch (err) {
             console.warn('AuthService: Failed to unsubscribe from push on logout', err);
         }
+        this.clearSession();
+        this.router.navigate(['/login']);
+    }
+
+    clearSession() {
+        if (!this.isBrowser) return;
         localStorage.removeItem('accessToken');
         localStorage.removeItem('refreshToken');
         localStorage.removeItem('jwt');
         localStorage.removeItem('user');
-        this.router.navigate(['/login']);
     }
 
     saveUser(user: any) {
@@ -75,6 +80,22 @@ export class AuthService {
                     profilePicture: user.profilePicture
                 };
                 this.saveUser(userMap);
+            })
+        );
+    }
+
+    ensureActiveSession(): Observable<boolean> {
+        if (!this.isBrowser || !this.isLoggedIn()) {
+            return of(false);
+        }
+
+        return this.fetchAndSaveUser().pipe(
+            map(() => true),
+            catchError((err) => {
+                console.warn('AuthService: Active session check failed', err);
+                this.clearSession();
+                this.router.navigate(['/login']);
+                return of(false);
             })
         );
     }

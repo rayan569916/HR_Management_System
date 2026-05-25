@@ -38,7 +38,10 @@ export interface User{
   name: string;
   role: string;
   department: string;
+  departmentId?: number | null;
   email: string;
+  positionDescription?: string | null;
+  profilePicture?: string | null;
 }
 
 export interface MyRequest {
@@ -150,7 +153,7 @@ export class ServiceRequestService {
 
   getAllUsers(): Observable<any> {
     if (!isPlatformBrowser(this.platformId)) return of([]);
-    return this.http.get(`${environment.apiUrl}/auth/username`);
+    return this.http.get(`${environment.apiUrl}/all-users/users`);
   }
 
   getAllDepartments(): Observable<any> {

@@ -51,6 +51,12 @@ public class OAuthSuccessHandler extends SimpleUrlAuthenticationSuccessHandler {
             return;
         }
 
+        if (dbUser.isDeleted()) {
+            System.out.println("OAuth Error: Account is disabled: " + email);
+            response.sendRedirect(FrontendUrl + "/login?error=account_disabled");
+            return;
+        }
+
         // Sync missing info from Google
         boolean changed = false;
         if (dbUser.getFullName() == null || dbUser.getFullName().isEmpty()) {

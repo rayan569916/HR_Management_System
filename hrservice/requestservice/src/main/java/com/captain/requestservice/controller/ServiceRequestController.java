@@ -23,9 +23,10 @@ public class ServiceRequestController {
     private com.captain.requestservice.service.UserService userService;
 
     @PostMapping
-    public ResponseEntity<ServiceRequest> createRequest(@RequestBody CreateServiceRequestDto dto) {
+    public ResponseEntity<List<Long>> createRequest(@RequestBody CreateServiceRequestDto dto) {
         String email = (String) org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        return ResponseEntity.ok(service.createRequest(dto, email));
+        List<ServiceRequest> savedRequests = service.createRequests(dto, email);
+        return ResponseEntity.ok(savedRequests.stream().map(ServiceRequest::getId).toList());
     }
 
     @GetMapping

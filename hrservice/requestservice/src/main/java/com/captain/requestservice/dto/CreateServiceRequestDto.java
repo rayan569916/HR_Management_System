@@ -10,6 +10,7 @@ public class CreateServiceRequestDto {
     private String title;
     private String description;
     private Long assignee;
+    private java.util.List<Long> assignees;
     private Long department;
     private Priority priority;
     private java.time.LocalDate dueDate;

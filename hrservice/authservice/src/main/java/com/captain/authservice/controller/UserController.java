@@ -23,14 +23,14 @@ public class UserController {
     @org.springframework.transaction.annotation.Transactional(readOnly = true)
     public UsersDto getCurrentUser() {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
-        User user = userRepository.findByEmail(email).orElseThrow(() -> new RuntimeException("User not found"));
+        User user = userRepository.findActiveByEmail(email).orElseThrow(() -> new RuntimeException("User not found"));
         return mapToDto(user);
     }
 
     @PutMapping("/profile")
     public UsersDto updateProfile(@RequestBody User userDetails) {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
-        User user = userRepository.findByEmail(email).orElseThrow(() -> new RuntimeException("User not found"));
+        User user = userRepository.findActiveByEmail(email).orElseThrow(() -> new RuntimeException("User not found"));
         
         // Update allowed fields
         if (userDetails.getFullName() != null) {
@@ -59,6 +59,8 @@ public class UserController {
         dto.setRole(user.getRole());
         dto.setDepartmentId(user.getDepartmentId());
         dto.setProfilePicture(user.getProfilePicture());
+        dto.setPositionDescription(user.getPositionDescription());
+        dto.setDeleted(user.isDeleted());
         return dto;
     }
 }

@@ -16,4 +16,5 @@ public class UsersDto {
     private Long departmentId;
     private byte[] profilePicture;
     private String positionDescription;
+    private boolean deleted;
 }

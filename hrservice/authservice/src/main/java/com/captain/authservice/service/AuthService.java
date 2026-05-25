@@ -36,7 +36,7 @@ public class AuthService {
 
     @org.springframework.transaction.annotation.Transactional(readOnly = true)
     public User getUserByEmail(String email) {
-        return repo.findByEmail(email).orElseThrow(() -> new RuntimeException("User not found"));
+        return repo.findActiveByEmail(email).orElseThrow(() -> new RuntimeException("User not found"));
     }
 
     public String encodePassword(String password) {
@@ -53,6 +53,8 @@ public class AuthService {
         }
         user.setPassword(encoder.encode(user.getPassword()));
         user.setProvider("LOCAL");
+        user.setDeleted(false);
+        user.setDeletedAt(null);
         return repo.save(user);
     }
 
@@ -61,6 +63,10 @@ public class AuthService {
     public AuthResponse login(String email, String password) {
         User user = repo.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found"));
+
+        if (user.isDeleted()) {
+            throw new RuntimeException("This account has been disabled. Please contact administrator.");
+        }
 
         if (user.getPassword() == null || user.getPassword().isEmpty()) {
             if ("GOOGLE".equals(user.getProvider())) {

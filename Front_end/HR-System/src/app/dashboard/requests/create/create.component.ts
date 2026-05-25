@@ -1,10 +1,9 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { GlassCardComponent } from '../../../shared/components/glass-card/glass-card.component';
 import { ServiceRequestService, User } from '../../../services/service-request.service';
 import { Router } from '@angular/router';
-import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-create-request',
@@ -12,49 +11,120 @@ import { toSignal } from '@angular/core/rxjs-interop';
   imports: [CommonModule, ReactiveFormsModule, GlassCardComponent],
   templateUrl: './create.component.html',
 })
-export class CreateRequestComponent{
+export class CreateRequestComponent implements OnInit {
   fb = inject(FormBuilder);
   requestService = inject(ServiceRequestService);
   router = inject(Router);
-  // users: User[] = [];
-  // departments: any[] = [];
 
   isSubmitting = false;
+  isLoadingUsers = signal(false);
+  userLoadError = signal('');
+  AllUsers = signal<User[]>([]);
+  isAssigneeLookupOpen = signal(false);
+  assigneeSearch = signal('');
+
+  /** Single source of truth for selected IDs — kept in sync with the form control */
+  assigneeIds = signal<number[]>([]);
 
   requestForm = this.fb.group({
     title: ['', Validators.required],
     priority: ['MEDIUM', Validators.required],
-    department: ['', Validators.required],
-    assignee: [''],
+    assignees: this.fb.control<number[]>([], Validators.required),
     dueDate: [''],
     description: ['', Validators.required]
   });
 
-  AllUsers = toSignal(this.requestService.getAllUsers(), {
-    initialValue: [] as any[]
+  ngOnInit() {
+    this.loadUsers();
+  }
+
+  loadUsers() {
+    this.isLoadingUsers.set(true);
+    this.userLoadError.set('');
+    this.requestService.getAllUsers().subscribe({
+      next: users => {
+        this.AllUsers.set(users || []);
+        this.isLoadingUsers.set(false);
+      },
+      error: err => {
+        console.error('Failed to load assignees', err);
+        this.AllUsers.set([]);
+        this.userLoadError.set('Could not load assignees. Please refresh or try again.');
+        this.isLoadingUsers.set(false);
+      }
+    });
+  }
+
+  isAssigneeSelected(userId: number | null | undefined): boolean {
+    if (userId == null) return false;
+    return this.assigneeIds().includes(userId);
+  }
+
+  /** Reactive: re-runs whenever assigneeIds or AllUsers changes */
+  selectedAssignees = computed(() => {
+    const selectedSet = new Set(this.assigneeIds());
+    return this.AllUsers().filter(user => selectedSet.has(user.id));
   });
 
-  AllDepartments = toSignal(this.requestService.getAllDepartments(), {
-    initialValue: [] as any[]
+  filteredAssignees = computed(() => {
+    const search = this.assigneeSearch().trim().toLowerCase();
+    return this.AllUsers()
+      .filter(user => !this.isAssigneeSelected(user.id))
+      .filter(user => {
+        if (!search) return true;
+        return [
+          user.name,
+          user.email,
+          user.positionDescription,
+          user.role
+        ].some(value => String(value || '').toLowerCase().includes(search));
+      })
+      .slice(0, 12);
   });
 
-  // Track the selected department reactively so computed() re-runs on change
-  selectedDepartment = toSignal(
-    this.requestForm.controls['department'].valueChanges,
-    { initialValue: '' }
-  );
+  toggleAssignee(userId: number | null | undefined, checked: boolean) {
+    if (userId == null) return;
+    const control = this.requestForm.controls.assignees;
+    const current = control.value || [];
+    const next = checked
+      ? Array.from(new Set([...current, userId]))
+      : current.filter(id => id !== userId);
 
-  UserBasedOnDep = computed(() => {
-    const depId = Number(this.selectedDepartment());
-    if (!depId) return [];
-    return this.AllUsers().filter((user: any) => user.departmentId === depId);
-  });
-    
+    control.setValue(next);
+    control.markAsTouched();
+    control.updateValueAndValidity();
+
+    // Keep the signal in sync so computed panels update immediately
+    this.assigneeIds.set(next);
+
+    if (checked) {
+      this.assigneeSearch.set('');
+    }
+  }
+
+  removeAssignee(userId: number) {
+    this.toggleAssignee(userId, false);
+  }
+
+  openAssigneeLookup() {
+    this.isAssigneeLookupOpen.set(true);
+  }
+
+  toggleAssigneeLookup() {
+    this.isAssigneeLookupOpen.update(value => !value);
+  }
+
+  selectedAssigneeCount = computed(() => this.assigneeIds().length);
 
   onSubmit() {
     if (this.requestForm.valid) {
       this.isSubmitting = true;
-      this.requestService.createRequest(this.requestForm.value).subscribe({
+      const payload = {
+        ...this.requestForm.value,
+        assignees: this.requestForm.controls.assignees.value || []
+      };
+
+      this.requestService.createRequest(payload).subscribe({
         next: () => {
           this.isSubmitting = false;
           // Optionally show toast notification here

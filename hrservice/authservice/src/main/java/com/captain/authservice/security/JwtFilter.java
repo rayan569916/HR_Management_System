@@ -1,5 +1,6 @@
 package com.captain.authservice.security;
 
+import com.captain.authservice.repository.UserRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -21,6 +22,9 @@ public class JwtFilter extends OncePerRequestFilter {
     @Autowired
     private JwtUtil jwtUtil;
 
+    @Autowired
+    private UserRepository userRepository;
+
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
@@ -41,6 +45,10 @@ public class JwtFilter extends OncePerRequestFilter {
         }
 
         if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+            if (userRepository.countActiveByEmail(email) == 0) {
+                response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Account is disabled");
+                return;
+            }
             String role = jwtUtil.extractRole(token);
             if (role == null) role = "USER"; // Fallback
             

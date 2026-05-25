@@ -3,18 +3,25 @@ package com.captain.api_gateway.filter;
 import com.captain.api_gateway.util.JwtUtlil;
 import org.springframework.cloud.gateway.filter.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.server.reactive.ServerHttpRequest;
 import org.springframework.stereotype.Component;
+import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.server.ServerWebExchange;
 import org.springframework.core.Ordered;
 import reactor.core.publisher.Mono;
+
+import java.time.Duration;
 
 @Component
 public class JwtGatewayFilter implements GlobalFilter, Ordered {
     @Autowired
     private JwtUtlil jwtUtlil;
+
+    @Value("http://${AUTH_SERVICE_HOST:localhost}:${AUTH_SERVICE_PORT:8080}")
+    private String authServiceUrl;
 
     @Override
     public int getOrder() {
@@ -59,11 +66,46 @@ public class JwtGatewayFilter implements GlobalFilter, Ordered {
         String email = jwtUtlil.extractEmail(token);
         String type = jwtUtlil.getType(token);
 
-        ServerHttpRequest mutatedRequest = request.mutate()
-                .header("X-User-Email", email)
-                .header("X-Token-Type", type)
-                .build();
+        if (path.startsWith("/api/admin") || path.startsWith("/admin") ||
+            path.startsWith("/api/users") || path.startsWith("/users")) {
+            ServerHttpRequest mutatedRequest = request.mutate()
+                    .header("X-User-Email", email)
+                    .header("X-Token-Type", type)
+                    .build();
 
-        return chain.filter(exchange.mutate().request(mutatedRequest).build());
+            return chain.filter(exchange.mutate().request(mutatedRequest).build());
+        }
+
+        return WebClient.create(authServiceUrl)
+                .get()
+                .uri(uriBuilder -> uriBuilder
+                        .path("/auth/account-status")
+                        .queryParam("email", email)
+                        .build())
+                .retrieve()
+                .bodyToMono(AccountStatusResponse.class)
+                .timeout(Duration.ofSeconds(2))
+                .flatMap(status -> {
+                    if (status == null || !status.active()) {
+                        System.out.println("Gateway: Account is disabled for email: " + email);
+                        exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED);
+                        return exchange.getResponse().setComplete();
+                    }
+
+                    ServerHttpRequest mutatedRequest = request.mutate()
+                            .header("X-User-Email", email)
+                            .header("X-Token-Type", type)
+                            .build();
+
+                    return chain.filter(exchange.mutate().request(mutatedRequest).build());
+                })
+                .onErrorResume(error -> {
+                    System.out.println("Gateway: Failed to validate account status: " + error.getMessage());
+                    exchange.getResponse().setStatusCode(HttpStatus.SERVICE_UNAVAILABLE);
+                    return exchange.getResponse().setComplete();
+                });
+    }
+
+    private record AccountStatusResponse(boolean active) {
     }
 }

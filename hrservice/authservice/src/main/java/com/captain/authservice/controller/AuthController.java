@@ -46,9 +46,15 @@ public class AuthController {
         return Map.of("accessToken", newAccessToken);
     }
 
+    @GetMapping("/account-status")
+    public Map<String, Boolean> getAccountStatus(@RequestParam String email) {
+        boolean active = userRepository.countActiveByEmail(email) > 0;
+        return Map.of("active", active);
+    }
+
     @GetMapping("/username")
     public List<Map<String, Object>> getAllUsernames(){
-        List<User> users = userRepository.findAll();
+        List<User> users = userRepository.findActiveUsers();
         List<Map<String, Object>> names = new java.util.ArrayList<>();
         for(User user: users){
             Map<String, Object> obj = new java.util.HashMap<>();

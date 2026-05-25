@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.captain.requestservice.entity.Department;
 import com.captain.requestservice.repository.DepartmentRepository;
+import com.captain.requestservice.repository.UserRepository;
 
 @RestController
 @RequestMapping("/all-users")
@@ -19,6 +20,9 @@ public class AllUserController {
 
     @Autowired
     private DepartmentRepository departmentRepository;
+
+    @Autowired
+    private UserRepository userRepository;
 
     @GetMapping("/alldepartments")
     public List<Map<String, Object>> getAllDepartments() {
@@ -31,5 +35,22 @@ public class AllUserController {
             departmentNames.add(map);
         }
         return departmentNames;
+    }
+
+    @GetMapping("/users")
+    public List<Map<String, Object>> getAllUsers() {
+        List<com.captain.requestservice.entity.User> users = userRepository.findAll();
+        List<Map<String, Object>> userList = new ArrayList<>();
+        for (com.captain.requestservice.entity.User user : users) {
+            Map<String, Object> map = new HashMap<>();
+            map.put("id", user.getId());
+            map.put("name", user.getFullName() != null && !user.getFullName().isBlank() ? user.getFullName() : user.getName());
+            map.put("role", user.getRole());
+            map.put("email", user.getEmail());
+            map.put("departmentId", user.getDepartment() != null ? user.getDepartment().getId() : null);
+            map.put("positionDescription", user.getPositionDescription());
+            userList.add(map);
+        }
+        return userList;
     }
 }

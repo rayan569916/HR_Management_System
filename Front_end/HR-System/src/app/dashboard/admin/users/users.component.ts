@@ -5,6 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environment/environment';
 import { GlassCardComponent } from '../../../shared/components/glass-card/glass-card.component';
 import { StatusBadgeComponent } from '../../../shared/components/status-badge/status-badge.component';
+import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-user-management',
@@ -15,8 +16,10 @@ import { StatusBadgeComponent } from '../../../shared/components/status-badge/st
 export class UserManagementComponent implements OnInit {
   http = inject(HttpClient);
   platformId = inject(PLATFORM_ID);
+  authService = inject(AuthService);
   
   rawUsers = signal<any[]>([]);
+  rawDeletedUsers = signal<any[]>([]);
   departments = signal<any[]>([]);
   
   users = computed(() => {
@@ -28,13 +31,25 @@ export class UserManagementComponent implements OnInit {
     }));
   });
 
-  view = signal<'list' | 'form' | 'tasks'>('list');
+  binUsers = computed(() => {
+    const usersList = this.rawDeletedUsers();
+    const depts = this.departments();
+    return usersList.map(user => ({
+      ...user,
+      department: depts.find((d: any) => d.id === user.departmentId)
+    }));
+  });
+
+  view = signal<'list' | 'profile' | 'form' | 'tasks' | 'bin'>('list');
   isEditing = signal(false);
   isSaving = signal(false);
+  isBinLoading = signal(false);
   previewImage: string | null = null;
+  isSuperAdmin = computed(() => this.authService.getUserRole() === 'SUPER_ADMIN');
   
   selectedUserForTasks = signal<any>(null);
   selectedUserTasks = signal<any[]>([]);
+  selectedUser = signal<any>(null);
   
   currentUser: any = {
     email: '',
@@ -59,6 +74,20 @@ export class UserManagementComponent implements OnInit {
     });
   }
 
+  fetchDeletedUsers() {
+    this.isBinLoading.set(true);
+    this.http.get<any[]>(`${environment.apiUrl}/admin/users-bin`).subscribe({
+      next: data => {
+        this.rawDeletedUsers.set(data);
+        this.isBinLoading.set(false);
+      },
+      error: err => {
+        console.error('Failed to fetch user bin', err);
+        this.isBinLoading.set(false);
+      }
+    });
+  }
+
   fetchDepartments() {
     this.http.get<any[]>(`${environment.apiUrl}/admin/departments`).subscribe(data => {
       this.departments.set(data);
@@ -73,6 +102,16 @@ export class UserManagementComponent implements OnInit {
     this.view.set('form');
   }
 
+  openBin() {
+    this.fetchDeletedUsers();
+    this.view.set('bin');
+  }
+
+  openProfile(user: any) {
+    this.selectedUser.set(user);
+    this.view.set('profile');
+  }
+
   editUser(user: any) {
     this.currentUser = { ...user, departmentId: user.department?.id };
     this.previewImage = user.profilePicture ? 'data:image/webp;base64,' + user.profilePicture : null;
@@ -81,6 +120,7 @@ export class UserManagementComponent implements OnInit {
   }
 
   viewTasks(user: any) {
+    this.selectedUser.set(user);
     this.selectedUserForTasks.set(user);
     this.view.set('tasks');
     this.http.get<any[]>(`${environment.apiUrl}/requests/tasks/user/${user.id}`).subscribe({
@@ -141,6 +181,43 @@ export class UserManagementComponent implements OnInit {
         console.error('Failed to save user', err);
         alert(err.error?.message || 'Failed to save user. Check if email already exists.');
         this.isSaving.set(false);
+      }
+    });
+  }
+
+  moveToBin(user: any) {
+    if (!this.isSuperAdmin()) return;
+    const displayName = user.fullName || user.email;
+    if (!confirm(`Move ${displayName} to the bin? This user will not be able to access the application.`)) {
+      return;
+    }
+
+    this.http.patch(`${environment.apiUrl}/admin/users/${user.id}/bin`, {}).subscribe({
+      next: () => {
+        this.fetchUsers();
+        this.fetchDeletedUsers();
+        if (this.selectedUser()?.id === user.id) {
+          this.selectedUser.set(null);
+          this.view.set('list');
+        }
+      },
+      error: (err) => {
+        console.error('Failed to move user to bin', err);
+        alert(err.error?.message || 'Failed to move user to bin.');
+      }
+    });
+  }
+
+  restoreUser(user: any) {
+    if (!this.isSuperAdmin()) return;
+    this.http.post(`${environment.apiUrl}/admin/users/${user.id}/restore`, {}).subscribe({
+      next: () => {
+        this.fetchUsers();
+        this.fetchDeletedUsers();
+      },
+      error: (err) => {
+        console.error('Failed to restore user', err);
+        alert(err.error?.message || 'Failed to restore user.');
       }
     });
   }

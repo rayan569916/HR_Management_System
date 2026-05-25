@@ -9,8 +9,10 @@ import com.captain.requestservice.dto.HistoryDto;
 import com.captain.requestservice.dto.MyRequestsDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -18,9 +20,6 @@ public class ServiceRequestService {
 
     @Autowired
     private ServiceRequestRepository repository;
-
-    @Autowired
-    private com.captain.requestservice.repository.DepartmentRepository departmentRepository;
 
     @Autowired
     private com.captain.requestservice.repository.UserRepository userRepository;
@@ -201,9 +200,47 @@ public class ServiceRequestService {
         }
     }
 
-    public ServiceRequest createRequest(com.captain.requestservice.dto.CreateServiceRequestDto dto, String requesterEmail) {
+    @Transactional
+    public List<ServiceRequest> createRequests(com.captain.requestservice.dto.CreateServiceRequestDto dto, String requesterEmail) {
+        List<Long> assigneeIds = dto.getAssignees();
+        if ((assigneeIds == null || assigneeIds.isEmpty()) && dto.getAssignee() != null) {
+            assigneeIds = List.of(dto.getAssignee());
+        }
+
+        if (assigneeIds == null || assigneeIds.isEmpty()) {
+            throw new RuntimeException("At least one assignee is required");
+        }
+
         com.captain.requestservice.entity.User requester = userRepository.findByEmail(requesterEmail)
                 .orElseThrow(() -> new RuntimeException("Requester not found"));
+
+        List<ServiceRequest> requests = new ArrayList<>();
+        for (Long assigneeId : assigneeIds) {
+            requests.add(buildRequestForAssignee(dto, requester, assigneeId));
+        }
+
+        List<ServiceRequest> savedRequests = repository.saveAll(requests);
+        for (ServiceRequest saved : savedRequests) {
+            sendWorkflowNotification(saved);
+        }
+
+        return savedRequests;
+    }
+
+    public ServiceRequest createRequest(com.captain.requestservice.dto.CreateServiceRequestDto dto, String requesterEmail) {
+        return createRequests(dto, requesterEmail).get(0);
+    }
+
+    private ServiceRequest buildRequestForAssignee(
+            com.captain.requestservice.dto.CreateServiceRequestDto dto,
+            com.captain.requestservice.entity.User requester,
+            Long assigneeId) {
+        com.captain.requestservice.entity.User assignee = userRepository.findById(assigneeId)
+                .orElseThrow(() -> new RuntimeException("Assignee not found: " + assigneeId));
+
+        if (assignee.getDepartment() == null) {
+            throw new RuntimeException("Assignee " + assignee.getFullName() + " has no department assigned");
+        }
 
         ServiceRequest request = new ServiceRequest();
         request.setTitle(dto.getTitle());
@@ -215,21 +252,10 @@ public class ServiceRequestService {
         }
 
         request.setRequester(requester);
-        
-        if (dto.getDepartment() != null) {
-            request.setDepartment(departmentRepository.findById(dto.getDepartment())
-                    .orElseThrow(() -> new RuntimeException("Department not found")));
-        }
-
-        if (dto.getAssignee() != null) {
-            request.setAssignee(userRepository.findById(dto.getAssignee()).orElse(null));
-        }
-
+        request.setDepartment(assignee.getDepartment());
+        request.setAssignee(assignee);
         request.setStatus(RequestStatus.APPROVED);
-
-        ServiceRequest saved = repository.save(request);
-        sendWorkflowNotification(saved);
-        return saved;
+        return request;
     }
 
     public ApprovalStatsDto getApprovalStats(String role, Long currentUserId) {

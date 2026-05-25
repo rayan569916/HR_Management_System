@@ -1,6 +1,7 @@
 import { inject } from "@angular/core";
 import { CanActivateFn, Router } from "@angular/router";
 import { AuthService } from "./services/auth.service";
+import { catchError, map, of } from "rxjs";
 
 export const authGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
@@ -12,12 +13,12 @@ export const authGuard: CanActivateFn = () => {
     return true;
   }
   
-  if (auth.isLoggedIn()) {
-    return true;
+  if (!auth.isLoggedIn()) {
+    router.navigate(['/login']);
+    return false;
   }
-  
-  router.navigate(['/login']);
-  return false;
+
+  return auth.ensureActiveSession();
 };
 
 export const redirectIfLoggedInGuard: CanActivateFn = () => {
@@ -49,14 +50,24 @@ export const roleGuard: CanActivateFn = (route) => {
     return false;
   }
   
-  const userRole = auth.getUserRole();
-  const expectedRoles = route.data?.['expectedRoles'] as string[];
-  
-  if (userRole && expectedRoles && expectedRoles.includes(userRole)) {
-    return true;
-  }
-  
-  // If role is not allowed, redirect to default dashboard home
-  router.navigate(['/dashboard/home']);
-  return false;
+  return auth.ensureActiveSession().pipe(
+    map((isActive) => {
+      if (!isActive) return false;
+
+      const userRole = auth.getUserRole();
+      const expectedRoles = route.data?.['expectedRoles'] as string[];
+
+      if (userRole && expectedRoles && expectedRoles.includes(userRole)) {
+        return true;
+      }
+
+      // If role is not allowed, redirect to default dashboard home
+      router.navigate(['/dashboard/home']);
+      return false;
+    }),
+    catchError(() => {
+      router.navigate(['/login']);
+      return of(false);
+    })
+  );
 };
