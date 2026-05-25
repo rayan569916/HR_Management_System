@@ -1,4 +1,4 @@
-package com.captain.authservice.config;
+package com.captain.authservice.Config;
 
 import com.captain.authservice.entity.User;
 import com.captain.authservice.repository.UserRepository;

@@ -93,14 +93,10 @@
           </div>
           
           <!-- Actions -->
-          <div class="mt-2 pt-3 border-t border-[rgba(255,255,255,0.2)] grid grid-cols-2 gap-2" (click)="$event.stopPropagation()">
-            <button (click)="openModal(req.id, 'REJECT')" class="w-full py-2 bg-red-500/10 hover:bg-red-500/20 text-[#DC2626] border border-[#DC2626]/20 text-xs font-bold uppercase tracking-wider rounded-lg transition-all flex items-center justify-center gap-1.5">
+          <div class="mt-2 pt-3 border-t border-[rgba(255,255,255,0.2)] flex gap-2" (click)="$event.stopPropagation()">
+            <button (click)="openModal(req.id, 'REJECT')" class="w-full py-3 bg-red-500/10 hover:bg-red-500/20 text-[#DC2626] border border-[#DC2626]/20 text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-sm">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-              Reject
-            </button>
-            <button (click)="openModal(req.id, 'APPROVE')" class="w-full py-2 bg-green-500/10 hover:bg-green-500/20 text-[#16A34A] border border-[#16A34A]/20 text-xs font-bold uppercase tracking-wider rounded-lg transition-all flex items-center justify-center gap-1.5">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-              Approve
+              Reject Request
             </button>
           </div>
         </app-glass-card>
@@ -149,13 +145,9 @@
           </div>
           
           <div class="mt-auto pt-3 flex gap-3" (click)="$event.stopPropagation()">
-             <button (click)="openModal(req.id, 'REJECT')" class="flex-1 py-2.5 bg-red-500/10 hover:bg-red-500/20 text-[#DC2626] text-xs font-bold uppercase tracking-wider rounded-xl transition-all border border-[#DC2626]/20 flex items-center justify-center gap-2">
+            <button (click)="openModal(req.id, 'REJECT')" class="w-full py-3 bg-red-500/10 hover:bg-red-500/20 text-[#DC2626] text-xs font-bold uppercase tracking-wider rounded-xl transition-all border border-[#DC2626]/20 flex items-center justify-center gap-2 shadow-sm">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-              Reject
-            </button>
-            <button (click)="openModal(req.id, 'APPROVE')" class="flex-1 py-2.5 bg-green-500/10 hover:bg-green-500/20 text-[#16A34A] text-xs font-bold uppercase tracking-wider rounded-xl transition-all border border-[#16A34A]/20 flex items-center justify-center gap-2">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-              Approve
+              Reject Request
             </button>
           </div>
         </app-glass-card>

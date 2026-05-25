@@ -34,9 +34,146 @@ public class ServiceRequestService {
     @Autowired
     private WebPushService webPushService;
 
+    public boolean isRejectableBy(ServiceRequest request, com.captain.requestservice.entity.User currentUser, String roleParam) {
+        if (request.getStatus() != RequestStatus.APPROVED) {
+            return false;
+        }
+
+        com.captain.requestservice.entity.User requester = request.getRequester();
+        if (requester == null) {
+            return false;
+        }
+
+        com.captain.requestservice.enums.Role requesterRole = requester.getRole();
+        com.captain.requestservice.entity.User assignee = request.getAssignee();
+        com.captain.requestservice.enums.Role assigneeRole = assignee != null ? assignee.getRole() : null;
+
+        String normalizedRole = roleParam != null ? roleParam.toLowerCase() : "";
+
+        // ── Super Admin Approvals tab (checked FIRST — SUPER_ADMIN overrides all guards)
+        if (normalizedRole.contains("super")) {
+            // Only a SUPER_ADMIN can view/reject on this tab
+            return currentUser.getRole() == com.captain.requestservice.enums.Role.SUPER_ADMIN;
+        }
+
+        // For all other tabs: if the requester is SUPER_ADMIN, no one else can reject.
+        if (requesterRole == com.captain.requestservice.enums.Role.SUPER_ADMIN) {
+            return false;
+        }
+
+        // ── Department Manager Approvals tab ──────────────────────────────────────
+        if (normalizedRole.contains("department") || normalizedRole.contains("manager")) {
+
+            if (currentUser.getRole() == com.captain.requestservice.enums.Role.SUPER_ADMIN) {
+                return true; // SUPER_ADMIN can always act on the manager tab
+            }
+
+            if (currentUser.getRole() != com.captain.requestservice.enums.Role.DEPARTMENT_MANAGER) {
+                return false;
+            }
+
+            Long mgrDeptId = currentUser.getDepartment() != null ? currentUser.getDepartment().getId() : null;
+            if (mgrDeptId == null) return false;
+
+            Long requesterDeptId = requester.getDepartment() != null ? requester.getDepartment().getId() : null;
+            Long assigneeDeptId  = assignee  != null && assignee.getDepartment()  != null ? assignee.getDepartment().getId()  : null;
+
+            boolean assigneeInMgrDept   = mgrDeptId.equals(assigneeDeptId);
+            boolean assigneeIsManager   = assignee != null && assignee.getId().equals(currentUser.getId());
+            boolean requesterIsEmployee = requesterRole == com.captain.requestservice.enums.Role.EMPLOYEE;
+
+            // Case 1: requester=ADMINISTRATION_ASSISTANT, assignee=EMPLOYEE of mgr dept
+            if (requesterRole == com.captain.requestservice.enums.Role.ADMINISTRATION_ASSISTANT && assigneeInMgrDept) {
+                return true;
+            }
+
+            // Case 2: requester=DEPARTMENT_MANAGER (another dept), assignee=EMPLOYEE of mgr dept
+            if (requesterRole == com.captain.requestservice.enums.Role.DEPARTMENT_MANAGER
+                    && !mgrDeptId.equals(requesterDeptId)
+                    && assigneeInMgrDept) {
+                return true;
+            }
+
+            // Case 3: requester=EMPLOYEE (different dept), assignee=the DM himself
+            if (requesterIsEmployee
+                    && assigneeIsManager
+                    && !mgrDeptId.equals(requesterDeptId)) {
+                return true;
+            }
+
+            // Case 4 & 5: requester=EMPLOYEE (any dept), assignee=EMPLOYEE of mgr dept
+            // Case 4: requester from different dept; Case 5: requester from same dept
+            if (requesterIsEmployee && assigneeInMgrDept) {
+                return true;
+            }
+
+            return false;
+        }
+
+        // ── Administrator Approvals tab ───────────────────────────────────────────
+        if (normalizedRole.contains("admin") && !normalizedRole.contains("super")) {
+            if (currentUser.getRole() != com.captain.requestservice.enums.Role.ADMINISTRATOR
+                    && currentUser.getRole() != com.captain.requestservice.enums.Role.SUPER_ADMIN) {
+                return false;
+            }
+
+            Long requesterDeptId = requester.getDepartment() != null ? requester.getDepartment().getId() : null;
+            Long assigneeDeptId  = assignee  != null && assignee.getDepartment()  != null ? assignee.getDepartment().getId()  : null;
+            // Two depts are considered "different" when at least one is null or they differ
+            boolean differentDept = requesterDeptId == null || assigneeDeptId == null
+                    || !requesterDeptId.equals(assigneeDeptId);
+
+            // Cases 1–3: requester=ADMINISTRATION_ASSISTANT
+            if (requesterRole == com.captain.requestservice.enums.Role.ADMINISTRATION_ASSISTANT) {
+                return assigneeRole == com.captain.requestservice.enums.Role.ADMINISTRATOR
+                    || assigneeRole == com.captain.requestservice.enums.Role.ADMINISTRATION_ASSISTANT
+                    || assigneeRole == com.captain.requestservice.enums.Role.EMPLOYEE;
+            }
+
+            // Cases 4–7: requester=DEPARTMENT_MANAGER
+            if (requesterRole == com.captain.requestservice.enums.Role.DEPARTMENT_MANAGER) {
+                if (assigneeRole == com.captain.requestservice.enums.Role.ADMINISTRATOR
+                        || assigneeRole == com.captain.requestservice.enums.Role.ADMINISTRATION_ASSISTANT
+                        || assigneeRole == com.captain.requestservice.enums.Role.DEPARTMENT_MANAGER) {
+                    return true; // Cases 4, 5, 6
+                }
+                // Case 7: assignee=EMPLOYEE of a DIFFERENT department
+                if (assigneeRole == com.captain.requestservice.enums.Role.EMPLOYEE) {
+                    return differentDept;
+                }
+                return false;
+            }
+
+            // Cases 8–11: requester=EMPLOYEE
+            if (requesterRole == com.captain.requestservice.enums.Role.EMPLOYEE) {
+                if (assigneeRole == com.captain.requestservice.enums.Role.ADMINISTRATOR
+                        || assigneeRole == com.captain.requestservice.enums.Role.ADMINISTRATION_ASSISTANT
+                        || assigneeRole == com.captain.requestservice.enums.Role.DEPARTMENT_MANAGER) {
+                    return true; // Cases 8, 9, 10
+                }
+                // Case 11: assignee=EMPLOYEE of a DIFFERENT department
+                if (assigneeRole == com.captain.requestservice.enums.Role.EMPLOYEE) {
+                    return differentDept;
+                }
+                return false;
+            }
+
+            return false;
+        }
+
+        return false;
+    }
+
+    public boolean isRejectableBy(ServiceRequest request, com.captain.requestservice.entity.User currentUser) {
+        return isRejectableBy(request, currentUser, "department") ||
+               isRejectableBy(request, currentUser, "admin") ||
+               isRejectableBy(request, currentUser, "super_admin");
+    }
+
     private void sendWorkflowNotification(ServiceRequest request) {
         try {
             if (request.getStatus() == RequestStatus.APPROVED) {
+                // 1. Notify Assignee
                 if (request.getAssignee() != null) {
                     webPushService.sendPush(
                         request.getAssignee().getId(),
@@ -45,40 +182,18 @@ public class ServiceRequestService {
                         "/dashboard/tasks/my-tasks"
                     );
                 }
-            } else if (request.getStatus() == RequestStatus.PENDING_DEPARTMENT_APPROVAL) {
-                if (request.getRequester() != null && request.getRequester().getDepartment() != null) {
-                    List<com.captain.requestservice.entity.User> managers = userRepository.findByRoleAndDepartmentId(
-                        com.captain.requestservice.enums.Role.DEPARTMENT_MANAGER,
-                        request.getRequester().getDepartment().getId()
-                    );
-                    for (com.captain.requestservice.entity.User m : managers) {
+
+                // 2. Notify Reviewers who are authorized to reject it
+                List<com.captain.requestservice.entity.User> potentialReviewers = userRepository.findAll();
+                for (com.captain.requestservice.entity.User reviewer : potentialReviewers) {
+                    if (isRejectableBy(request, reviewer)) {
                         webPushService.sendPush(
-                            m.getId(),
-                            "Approval Required",
-                            "A task created by " + request.getRequester().getFullName() + " requires department manager approval.",
+                            reviewer.getId(),
+                            "Action Required",
+                            "A task created by " + request.getRequester().getFullName() + " is available for review.",
                             "/dashboard/approval-screen"
                         );
                     }
-                }
-            } else if (request.getStatus() == RequestStatus.PENDING_ADMIN_APPROVAL) {
-                List<com.captain.requestservice.entity.User> admins = userRepository.findByRole(com.captain.requestservice.enums.Role.ADMINISTRATOR);
-                for (com.captain.requestservice.entity.User a : admins) {
-                    webPushService.sendPush(
-                        a.getId(),
-                        "Admin Action Required",
-                        "A request requires administrator authorization.",
-                        "/dashboard/approval-screen"
-                    );
-                }
-            } else if (request.getStatus() == RequestStatus.PENDING_SUPER_ADMIN_APPROVAL) {
-                List<com.captain.requestservice.entity.User> superAdmins = userRepository.findByRole(com.captain.requestservice.enums.Role.SUPER_ADMIN);
-                for (com.captain.requestservice.entity.User sa : superAdmins) {
-                    webPushService.sendPush(
-                        sa.getId(),
-                        "Super Admin Action Required",
-                        "A request requires final super admin approval.",
-                        "/dashboard/approval-screen"
-                    );
                 }
             }
         } catch (Exception e) {
@@ -110,21 +225,7 @@ public class ServiceRequestService {
             request.setAssignee(userRepository.findById(dto.getAssignee()).orElse(null));
         }
 
-        request.setStatus(RequestStatus.PENDING_DEPARTMENT_APPROVAL);
-
-        if (requester.getRole() == com.captain.requestservice.enums.Role.SUPER_ADMIN) {
-            request.setStatus(RequestStatus.APPROVED);
-        } else if (requester.getRole() == com.captain.requestservice.enums.Role.ADMINISTRATOR) {
-            request.setStatus(RequestStatus.PENDING_SUPER_ADMIN_APPROVAL);
-        } else if (requester.getRole() == com.captain.requestservice.enums.Role.DEPARTMENT_MANAGER) {
-            if (request.getAssignee() != null && request.getDepartment() != null && requester.getDepartment() != null) {
-                if (request.getDepartment().getId().equals(requester.getDepartment().getId()) && 
-                    request.getAssignee().getDepartment() != null && 
-                    request.getAssignee().getDepartment().getId().equals(request.getDepartment().getId())) {
-                    request.setStatus(RequestStatus.APPROVED);
-                }
-            }
-        }
+        request.setStatus(RequestStatus.APPROVED);
 
         ServiceRequest saved = repository.save(request);
         sendWorkflowNotification(saved);
@@ -141,25 +242,24 @@ public class ServiceRequestService {
             RequestStatus.APPROVED, RequestStatus.IN_PROGRESS,
             RequestStatus.USER_COMPLETED_WAITING_REQUESTER_APPROVAL, RequestStatus.CLOSED
         );
-        LocalDateTime todayStart = LocalDate.now().atStartOfDay();
-        LocalDateTime todayEnd = LocalDate.now().atTime(23, 59, 59);
+        // LocalDateTime todayStart = LocalDate.now().atStartOfDay();
+        // LocalDateTime todayEnd = LocalDate.now().atTime(23, 59, 59);
+
+        long pending = getPendingApprovals(role, currentUserId).size();
 
         if ("department".equals(role) || "DEPARTMENT_MANAGER".equals(role)) {
             com.captain.requestservice.entity.User manager = userRepository.findById(currentUserId).orElseThrow();
             if (manager.getDepartment() == null) return new ApprovalStatsDto(0, 0, 0);
             Long deptId = manager.getDepartment().getId();
-            long pending = repository.countByStatusAndRequesterDepartmentId(RequestStatus.PENDING_DEPARTMENT_APPROVAL, deptId);
-            long approvedToday = repository.countByDepartmentIdAndStatusInAndUpdatedAtBetween(deptId, approvedStatuses, todayStart, todayEnd);
+            long approvedToday = repository.countByDepartmentIdAndStatusInAndUpdatedAtBetween(deptId, approvedStatuses);
             long totalReviewed = repository.countByDepartmentIdAndStatusIn(deptId, reviewedStatuses);
             return new ApprovalStatsDto(pending, approvedToday, totalReviewed);
         } else if ("admin".equals(role) || "ADMINISTRATOR".equals(role)) {
-            long pending = repository.countByStatus(RequestStatus.PENDING_ADMIN_APPROVAL);
-            long approvedToday = repository.countByStatusInAndUpdatedAtBetween(approvedStatuses, todayStart, todayEnd);
+            long approvedToday = repository.countByStatusInAndUpdatedAtBetween(approvedStatuses);
             long totalReviewed = repository.countByStatusIn(reviewedStatuses);
             return new ApprovalStatsDto(pending, approvedToday, totalReviewed);
         } else if ("super_admin".equals(role) || "SUPER_ADMIN".equals(role)) {
-            long pending = repository.countByStatus(RequestStatus.PENDING_SUPER_ADMIN_APPROVAL);
-            long approvedToday = repository.countByStatusInAndUpdatedAtBetween(approvedStatuses, todayStart, todayEnd);
+            long approvedToday = repository.countByStatusInAndUpdatedAtBetween(approvedStatuses);
             long totalReviewed = repository.countByStatusIn(reviewedStatuses);
             return new ApprovalStatsDto(pending, approvedToday, totalReviewed);
         }
@@ -167,22 +267,15 @@ public class ServiceRequestService {
     }
 
     public List<HistoryDto> getPendingApprovals(String role, Long currentUserId) {
-        List<ServiceRequest> raw;
-        if ("department".equals(role) || "DEPARTMENT_MANAGER".equals(role)) {
-            com.captain.requestservice.entity.User manager = userRepository.findById(currentUserId).orElseThrow();
-            if (manager.getDepartment() != null) {
-                raw = repository.findByStatusAndRequesterDepartmentId(RequestStatus.PENDING_DEPARTMENT_APPROVAL, manager.getDepartment().getId());
-            } else {
-                return List.of();
-            }
-        } else if ("admin".equals(role) || "ADMINISTRATOR".equals(role)) {
-            raw = repository.findByStatus(RequestStatus.PENDING_ADMIN_APPROVAL);
-        } else if ("super_admin".equals(role) || "SUPER_ADMIN".equals(role)) {
-            raw = repository.findByStatus(RequestStatus.PENDING_SUPER_ADMIN_APPROVAL);
-        } else {
-            return List.of();
-        }
-        return raw.stream().map(req -> toHistoryDto(req)).collect(java.util.stream.Collectors.toList());
+        com.captain.requestservice.entity.User currentUser = userRepository.findById(currentUserId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        
+        List<ServiceRequest> approvedRequests = repository.findByStatus(RequestStatus.APPROVED);
+        
+        return approvedRequests.stream()
+                .filter(req -> isRejectableBy(req, currentUser, role))
+                .map(this::toHistoryDto)
+                .collect(java.util.stream.Collectors.toList());
     }
 
     public List<HistoryDto> getApprovalHistory(String role, Long currentUserId) {
@@ -252,13 +345,7 @@ public class ServiceRequestService {
 
     public void approveRequest(Long id, String remarks) {
         ServiceRequest request = repository.findById(id).orElseThrow();
-        if (request.getStatus() == RequestStatus.PENDING_DEPARTMENT_APPROVAL) {
-            request.setStatus(RequestStatus.PENDING_ADMIN_APPROVAL);
-        } else if (request.getStatus() == RequestStatus.PENDING_ADMIN_APPROVAL) {
-            request.setStatus(RequestStatus.PENDING_SUPER_ADMIN_APPROVAL);
-        } else if (request.getStatus() == RequestStatus.PENDING_SUPER_ADMIN_APPROVAL) {
-            request.setStatus(RequestStatus.APPROVED);
-        }
+        request.setStatus(RequestStatus.APPROVED);
         
         if (remarks != null && !remarks.trim().isEmpty()) {
             com.captain.requestservice.entity.User user = getCurrentUser();
@@ -269,26 +356,30 @@ public class ServiceRequestService {
             requestCommentRepository.save(comment);
         }
         
-        // TODO: Save remarks if we add a field for it
         repository.save(request);
         sendWorkflowNotification(request);
     }
 
     public void rejectRequest(Long id, String remarks) {
         ServiceRequest request = repository.findById(id).orElseThrow();
-        if (request.getStatus() == RequestStatus.PENDING_DEPARTMENT_APPROVAL) {
-            request.setStatus(RequestStatus.REJECTED_BY_MANAGER);
-        } else if (request.getStatus() == RequestStatus.PENDING_ADMIN_APPROVAL) {
-            request.setStatus(RequestStatus.REJECTED_BY_ADMIN);
-        } else if (request.getStatus() == RequestStatus.PENDING_SUPER_ADMIN_APPROVAL) {
+        com.captain.requestservice.entity.User currentUser = getCurrentUser();
+        
+        if (!isRejectableBy(request, currentUser)) {
+            throw new RuntimeException("You are not authorized to reject this request.");
+        }
+        
+        if (currentUser.getRole() == com.captain.requestservice.enums.Role.SUPER_ADMIN) {
             request.setStatus(RequestStatus.REJECTED_BY_SUPER_ADMIN);
+        } else if (currentUser.getRole() == com.captain.requestservice.enums.Role.ADMINISTRATOR) {
+            request.setStatus(RequestStatus.REJECTED_BY_ADMIN);
+        } else if (currentUser.getRole() == com.captain.requestservice.enums.Role.DEPARTMENT_MANAGER) {
+            request.setStatus(RequestStatus.REJECTED_BY_MANAGER);
         }
         
         if (remarks != null && !remarks.trim().isEmpty()) {
-            com.captain.requestservice.entity.User user = getCurrentUser();
             com.captain.requestservice.entity.RequestComment comment = new com.captain.requestservice.entity.RequestComment();
             comment.setRequest(request);
-            comment.setUser(user);
+            comment.setUser(currentUser);
             comment.setComment(remarks);
             requestCommentRepository.save(comment);
         }

@@ -25,9 +25,9 @@ public interface ServiceRequestRepository extends JpaRepository<ServiceRequest, 
     long countByDepartmentIdAndStatusIn(Long departmentId, List<RequestStatus> statuses);
     long countByStatusIn(List<RequestStatus> statuses);
 
-    @Query("SELECT COUNT(r) FROM ServiceRequest r WHERE r.department.id = :deptId AND r.status IN :statuses AND r.updatedAt >= :from AND r.updatedAt <= :to")
-    long countByDepartmentIdAndStatusInAndUpdatedAtBetween(@Param("deptId") Long deptId, @Param("statuses") List<RequestStatus> statuses, @Param("from") LocalDateTime from, @Param("to") LocalDateTime to);
+    @Query("SELECT COUNT(r) FROM ServiceRequest r WHERE r.department.id = :deptId AND r.status IN :statuses")
+    long countByDepartmentIdAndStatusInAndUpdatedAtBetween(@Param("deptId") Long deptId, @Param("statuses") List<RequestStatus> statuses);
 
-    @Query("SELECT COUNT(r) FROM ServiceRequest r WHERE r.status IN :statuses AND r.updatedAt >= :from AND r.updatedAt <= :to")
-    long countByStatusInAndUpdatedAtBetween(@Param("statuses") List<RequestStatus> statuses, @Param("from") LocalDateTime from, @Param("to") LocalDateTime to);
+    @Query("SELECT COUNT(r) FROM ServiceRequest r WHERE r.status IN :statuses")
+    long countByStatusInAndUpdatedAtBetween(@Param("statuses") List<RequestStatus> statuses);
 }

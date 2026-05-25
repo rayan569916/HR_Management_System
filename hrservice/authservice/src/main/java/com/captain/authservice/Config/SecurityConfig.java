@@ -1,4 +1,4 @@
-package com.captain.authservice.config;
+package com.captain.authservice.Config;
 
 
 import org.springframework.context.annotation.Bean;
