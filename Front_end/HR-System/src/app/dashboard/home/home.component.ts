@@ -3,7 +3,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { GlassCardComponent } from '../../shared/components/glass-card/glass-card.component';
 import { StatusBadgeComponent } from '../../shared/components/status-badge/status-badge.component';
-import { ServiceRequestService, MyRequest } from '../../services/service-request.service';
+import { ServiceRequestService, MyRequest, SystemBanner } from '../../services/service-request.service';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
@@ -27,6 +27,7 @@ export class HomeComponent implements OnInit {
   approvedRequests = signal<number>(0);
   user = signal<any>(null);
   userName = computed(() => this.user()?.fullName);
+  activeBanners = signal<SystemBanner[]>([]);
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
@@ -38,6 +39,13 @@ export class HomeComponent implements OnInit {
 
   fetchDashboardData() {
     this.isLoading.set(true);
+    
+    // Fetch banners
+    this.requestService.getActiveBanners().subscribe({
+      next: (banners) => this.activeBanners.set(banners || []),
+      error: (err) => console.error('Failed to load banners', err)
+    });
+
     this.requestService.getMyRequests().subscribe({
       next: (data) => {
         // Take top 3 for recent

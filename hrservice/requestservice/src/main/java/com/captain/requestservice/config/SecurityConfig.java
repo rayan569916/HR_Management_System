@@ -29,6 +29,8 @@ public class SecurityConfig {
                         .requestMatchers("/internal/**").permitAll()
                         .requestMatchers("/requests/approvals/admin/**").hasAnyRole("ADMINISTRATOR", "SUPER_ADMIN")
                         .requestMatchers("/requests/approvals/department/**").hasAnyRole("DEPARTMENT_MANAGER", "SUPER_ADMIN")
+                        .requestMatchers("/requests/banners/active").permitAll()
+                        .requestMatchers("/requests/banners/**").hasRole("SUPER_ADMIN")
                         .requestMatchers("/requests/**").authenticated()
                         .requestMatchers("/all-users/**").permitAll()
                         .anyRequest().authenticated()

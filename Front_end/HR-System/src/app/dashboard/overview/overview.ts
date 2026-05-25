@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal, PLATFORM_ID } from '@angular/core';
+import { Component, OnInit, inject, signal, PLATFORM_ID, HostListener, ElementRef } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { AuthService } from '../../services/auth.service';
@@ -15,6 +15,7 @@ export class Overview implements OnInit {
   authService = inject(AuthService);
   pushNotificationService = inject(PushNotificationService);
   platformId = inject(PLATFORM_ID);
+  elementRef = inject(ElementRef);
   
   notificationCount = signal(0);
   
@@ -63,6 +64,17 @@ export class Overview implements OnInit {
   
   toggleProfile() {
     this.isProfileOpen.update(v => !v);
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent) {
+    if (this.isProfileOpen()) {
+      const target = event.target as HTMLElement;
+      // If the click is not inside the profile section
+      if (!target.closest('.profile-dropdown-container')) {
+        this.isProfileOpen.set(false);
+      }
+    }
   }
 
   logout() {

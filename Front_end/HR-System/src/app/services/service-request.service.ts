@@ -73,6 +73,15 @@ export interface HistoryRequest {
   taskProgress?: TaskProgress[];
 }
 
+export interface SystemBanner {
+  id: number;
+  title: string;
+  message: string;
+  isActive: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
 export interface ApprovalStats {
   pendingCount: number;
   approvedToday: number;
@@ -159,5 +168,29 @@ export class ServiceRequestService {
   getAllDepartments(): Observable<any> {
     if (!isPlatformBrowser(this.platformId)) return of([]);
     return this.http.get(`${environment.apiUrl}/all-users/alldepartments`);
+  }
+
+  // --- System Banners ---
+
+  getActiveBanners(): Observable<SystemBanner[]> {
+    if (!isPlatformBrowser(this.platformId)) return of([]);
+    return this.http.get<SystemBanner[]>(`${this.BaseUrl}/banners/active`);
+  }
+
+  getAllBanners(): Observable<SystemBanner[]> {
+    if (!isPlatformBrowser(this.platformId)) return of([]);
+    return this.http.get<SystemBanner[]>(`${this.BaseUrl}/banners`);
+  }
+
+  createBanner(banner: Partial<SystemBanner>): Observable<SystemBanner> {
+    return this.http.post<SystemBanner>(`${this.BaseUrl}/banners`, banner);
+  }
+
+  updateBanner(id: number, banner: Partial<SystemBanner>): Observable<SystemBanner> {
+    return this.http.put<SystemBanner>(`${this.BaseUrl}/banners/${id}`, banner);
+  }
+
+  deleteBanner(id: number): Observable<any> {
+    return this.http.delete(`${this.BaseUrl}/banners/${id}`);
   }
 }
