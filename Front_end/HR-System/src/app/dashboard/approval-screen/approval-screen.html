@@ -2,7 +2,7 @@
   <!-- Premium Tab Navigation -->
   <div class="flex flex-wrap gap-2 p-1.5 bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl backdrop-blur-xl shadow-2xl w-fit">
     
-    @if (UserRole() === 'DEPARTMENT_MANAGER' || UserRole() === 'SUPER_ADMIN') {
+    @if (UserRole() === 'DEPARTMENT_MANAGER') {
       <button
         (click)="activeTab.set('department')"
         [class.bg-gradient-to-r]="activeTab() === 'department'"
@@ -19,7 +19,7 @@
       </button>
     }
 
-    @if (UserRole() === 'ADMINISTRATOR' || UserRole() === 'SUPER_ADMIN') {
+    @if (UserRole() === 'ADMINISTRATOR') {
       <button
         (click)="activeTab.set('admin')"
         [class.bg-gradient-to-r]="activeTab() === 'admin'"

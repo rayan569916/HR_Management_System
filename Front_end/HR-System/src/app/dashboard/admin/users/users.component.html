@@ -1,179 +1,426 @@
-    <div class="flex flex-col gap-6">
-      <!-- Header Actions (Only shown in list view) -->
-      <div *ngIf="view() === 'list'" class="flex justify-end">
-        <button (click)="openAddForm()" class="w-full sm:w-auto bg-white/20 hover:bg-white/35 text-[#111827] px-6 py-3 rounded-xl font-bold shadow-lg hover:scale-105 transition-transform flex items-center justify-center gap-2 border border-[rgba(255,255,255,0.35)]">
-          <svg class="w-5 h-5 text-[#7C3AED]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
-          Create New User
-        </button>
-      </div>
+<div class="flex flex-col gap-6">
+  <!-- Header Actions (Only shown in list view) -->
+  <div *ngIf="view() === 'list'" class="flex justify-end">
+    <button
+      (click)="openAddForm()"
+      class="w-full sm:w-auto bg-white/20 hover:bg-white/35 text-[#111827] px-6 py-3 rounded-xl font-bold shadow-lg hover:scale-105 transition-transform flex items-center justify-center gap-2 border border-[rgba(255,255,255,0.35)]"
+    >
+      <svg class="w-5 h-5 text-[#7C3AED]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"
+        ></path>
+      </svg>
+      Create New User
+    </button>
+  </div>
 
-      <!-- User Grid (List View) -->
-      <div *ngIf="view() === 'list'" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-        <app-glass-card *ngFor="let user of users()" customClass="p-5 sm:p-6 relative group overflow-hidden hover:bg-white/40 transition-all duration-300">
-          <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-white/5 rounded-full blur-2xl group-hover:bg-[#7C3AED]/10 transition-colors"></div>
-          <div class="relative z-10 flex flex-col items-center text-center">
-            <div class="relative mb-4">
-              <img [src]="user.profilePicture ? 'data:image/webp;base64,' + user.profilePicture : 'https://ui-avatars.com/api/?name=' + user.email + '&background=random'" 
-                   class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover ring-4 ring-[rgba(255,255,255,0.35)] shadow-2xl" alt="Avatar">
-              <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-2 py-1 bg-white/30 backdrop-blur-md border border-[rgba(255,255,255,0.35)] rounded-lg text-[9px] font-bold text-[#111827] uppercase tracking-widest">
-                {{ user.role }}
-              </div>
-            </div>
-            <h3 class="text-lg sm:text-xl font-bold text-[#111827] mb-0.5">{{ user.fullName || user.email.split('@')[0] }}</h3>
-            <p class="text-[#6B7280] text-xs sm:text-sm mb-4 truncate w-full">{{ user.email }}</p>
-            <div class="flex items-center gap-2 mb-6">
-                <span class="px-3 py-1 bg-white/20 rounded-full text-[10px] text-[#111827] font-semibold border border-[rgba(255,255,255,0.35)]">
-                    {{ user.department?.name || 'No Dept' }}
-                </span>
-            </div>
-            <div class="w-full flex gap-2">
-                <button (click)="editUser(user)" class="flex-1 bg-white/20 hover:bg-white/35 text-[#111827] py-2.5 rounded-xl transition-all text-xs sm:text-sm font-semibold border border-[rgba(255,255,255,0.35)]">
-                    Edit
-                </button>
-                <button (click)="viewTasks(user)" class="flex-1 bg-[#7C3AED]/20 hover:bg-[#7C3AED]/30 text-[#7C3AED] py-2.5 rounded-xl transition-all text-xs sm:text-sm font-semibold border border-[#7C3AED]/30">
-                    Tasks
-                </button>
-            </div>
+  <!-- User Grid (Cards View) -->
+  <div
+    *ngIf="view() === 'list'"
+    class="grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 hidden md:grid"
+  >
+    <app-glass-card
+      *ngFor="let user of users()"
+      customClass="p-5 sm:p-6 relative group overflow-hidden hover:bg-white/40 transition-all duration-300"
+    >
+      <div
+        class="absolute -right-4 -bottom-4 w-24 h-24 bg-white/5 rounded-full blur-2xl group-hover:bg-[#7C3AED]/10 transition-colors"
+      ></div>
+      <div class="relative z-10 flex flex-col items-center text-center">
+        <div class="relative mb-4">
+          <img
+            [src]="
+              user.profilePicture
+                ? 'data:image/webp;base64,' + user.profilePicture
+                : 'https://ui-avatars.com/api/?name=' + user.email + '&background=random'
+            "
+            class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover ring-4 ring-[rgba(255,255,255,0.35)] shadow-2xl"
+            alt="Avatar"
+          />
+          <div
+            class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-2 py-1 bg-white/30 backdrop-blur-md border border-[rgba(255,255,255,0.35)] rounded-lg text-[9px] font-bold text-[#111827] uppercase tracking-widest"
+          >
+            {{ user.role }}
           </div>
-        </app-glass-card>
-      </div>
-
-      <!-- User Form (Form View) -->
-      <div *ngIf="view() === 'form'" class="animate-in slide-in-from-right-8 duration-500">
-        <div class="mb-8 flex items-center gap-4">
-          <button (click)="view.set('list')" class="p-2 bg-white/20 hover:bg-white/35 rounded-xl text-[#6B7280] hover:text-[#111827] transition-all border border-[rgba(255,255,255,0.35)]">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+        </div>
+        <h3 class="text-lg sm:text-xl font-bold text-[#111827] mb-0.5">
+          {{ user.fullName || user.email.split('@')[0] }}
+        </h3>
+        <p class="text-[#6B7280] text-xs sm:text-sm mb-4 truncate w-full">{{ user.email }}</p>
+        <div class="flex items-center gap-2 mb-6">
+          <span
+            class="px-3 py-1 bg-white/20 rounded-full text-[10px] text-[#111827] font-semibold border border-[rgba(255,255,255,0.35)]"
+          >
+            {{ user.department?.name || 'No Dept' }}
+          </span>
+        </div>
+        <div class="w-full flex gap-2">
+          <button
+            (click)="editUser(user)"
+            class="flex-1 bg-white/20 hover:bg-white/35 text-[#111827] py-2.5 rounded-xl transition-all text-xs sm:text-sm font-semibold border border-[rgba(255,255,255,0.35)]"
+          >
+            Edit
           </button>
-          <div>
-            <h2 class="text-2xl font-bold text-[#111827]">{{ isEditing() ? 'Update' : 'Create' }} User Account</h2>
-            <p class="text-[#6B7280] text-sm">Fill in the details below to manage employee access.</p>
-          </div>
-        </div>
-
-        <app-glass-card customClass="p-6 sm:p-10">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <!-- Profile Picture Section -->
-            <div class="md:col-span-2 flex flex-col items-center border-b border-[rgba(255,255,255,0.2)] pb-8 mb-4">
-                <div class="relative group cursor-pointer" (click)="fileInput.click()">
-                    <img [src]="previewImage || 'https://ui-avatars.com/api/?name=New+User&size=200'" 
-                         class="w-32 h-32 rounded-[2rem] object-cover ring-4 ring-[#7C3AED]/30 group-hover:ring-[#7C3AED]/60 transition-all shadow-2xl">
-                    <div class="absolute inset-0 bg-black/40 rounded-[2rem] opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all">
-                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                    </div>
-                    <input #fileInput type="file" (change)="onFileSelected($event)" hidden accept="image/*">
-                </div>
-                <p class="text-[10px] text-[#6B7280] mt-4 font-bold uppercase tracking-[0.2em]">Click to upload profile photo</p>
-            </div>
-
-            <div class="space-y-2">
-              <label class="text-sm font-bold text-[#6B7280] ml-1">Full Name</label>
-              <input [(ngModel)]="currentUser.fullName" type="text" class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-6 py-4 text-[#111827] focus:ring-2 focus:ring-[#7C3AED]/50 outline-none transition-all placeholder-[#9CA3AF] font-semibold" placeholder="John Doe">
-            </div>
-
-            <div class="space-y-2">
-              <label class="text-sm font-bold text-[#6B7280] ml-1">Email Address</label>
-              <input [(ngModel)]="currentUser.email" type="email" class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-6 py-4 text-[#111827] focus:ring-2 focus:ring-[#7C3AED]/50 outline-none transition-all placeholder-[#9CA3AF] font-semibold" placeholder="employee@company.info">
-            </div>
-
-            <div *ngIf="!isEditing()" class="space-y-2">
-              <label class="text-sm font-bold text-[#6B7280] ml-1">Temporary Password</label>
-              <input [(ngModel)]="currentUser.password" type="password" class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-6 py-4 text-[#111827] focus:ring-2 focus:ring-[#7C3AED]/50 outline-none transition-all placeholder-[#9CA3AF] font-semibold" placeholder="••••••••">
-            </div>
-
-            <div class="space-y-2">
-              <label class="text-sm font-bold text-[#6B7280] ml-1">Organizational Role</label>
-              <select [(ngModel)]="currentUser.role" class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-6 py-4 text-[#111827] focus:ring-2 focus:ring-[#7C3AED]/50 outline-none transition-all appearance-none font-semibold">
-                <option value="EMPLOYEE">Standard Employee</option>
-                <option value="DEPARTMENT_MANAGER">Department Manager</option>
-                <option value="ADMINISTRATOR">System Administrator</option>
-                <option value="SUPER_ADMIN">Super Administrator</option>
-                <option value="ADMINISTRATION_ASSISTANT">Administration Assistant</option>
-              </select>
-            </div>
-
-            <div class="space-y-2">
-              <label class="text-sm font-bold text-[#6B7280] ml-1">Position Description</label>
-              <input [(ngModel)]="currentUser.positionDescription" type="text" class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-6 py-4 text-[#111827] focus:ring-2 focus:ring-[#7C3AED]/50 outline-none transition-all placeholder-[#9CA3AF] font-semibold" placeholder="Position Description">
-            </div>
-
-            <div class="space-y-2">
-              <label class="text-sm font-bold text-[#6B7280] ml-1">Primary Department</label>
-              <select [(ngModel)]="currentUser.departmentId" class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-6 py-4 text-[#111827] focus:ring-2 focus:ring-[#7C3AED]/50 outline-none transition-all appearance-none font-semibold">
-                <option [ngValue]="null">Not Assigned to Department</option>
-                <option *ngFor="let dept of departments()" [value]="dept.id">{{ dept.name }}</option>
-              </select>
-            </div>
-
-            <div class="md:col-span-2 pt-6 flex flex-col sm:flex-row gap-4">
-              <button (click)="saveUser()" [disabled]="isSaving()" class="flex-[2] bg-gradient-to-r from-[#7C3AED] to-[#EC4899] text-white py-5 rounded-2xl font-bold text-lg shadow-2xl hover:scale-[1.01] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
-                <span *ngIf="isSaving()" class="animate-spin h-5 w-5 border-2 border-white/30 border-t-white rounded-full"></span>
-                {{ isSaving() ? 'Saving...' : (isEditing() ? 'Save Changes' : 'Initialize Account') }}
-              </button>
-              <button (click)="view.set('list')" class="flex-1 bg-white/20 hover:bg-white/35 text-[#111827] py-5 rounded-2xl font-bold text-lg border border-[rgba(255,255,255,0.35)] transition-all">
-                Discard
-              </button>
-            </div>
-          </div>
-        </app-glass-card>
-      </div>
-
-      <!-- User Tasks (Tasks View) -->
-      <div *ngIf="view() === 'tasks'" class="animate-in slide-in-from-right-8 duration-500">
-        <div class="mb-8 flex items-center gap-4">
-          <button (click)="view.set('list')" class="p-2 bg-white/20 hover:bg-white/35 rounded-xl text-[#6B7280] hover:text-[#111827] transition-all border border-[rgba(255,255,255,0.35)]">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+          <button
+            (click)="viewTasks(user)"
+            class="flex-1 bg-[#7C3AED]/20 hover:bg-[#7C3AED]/30 text-[#7C3AED] py-2.5 rounded-xl transition-all text-xs sm:text-sm font-semibold border border-[#7C3AED]/30"
+          >
+            Tasks
           </button>
-          <div>
-            <h2 class="text-2xl font-bold text-[#111827]">Tasks for {{ selectedUserForTasks()?.fullName || selectedUserForTasks()?.email?.split('@')[0] }}</h2>
-            <p class="text-[#6B7280] text-sm">Viewing assigned tasks and their current progress.</p>
+        </div>
+      </div>
+    </app-glass-card>
+  </div>
+
+  <!-- User Grid (List View) -->
+  <div *ngIf="view() === 'list'" class="space-y-3 md:hidden">
+    <app-glass-card
+      *ngFor="let user of users()"
+      customClass="px-4 mb-2 py-4 sm:px-5 sm:py-4 group hover:bg-white/35 transition-all duration-300"
+    >
+      <div class="flex items-center gap-4">
+        <!-- Avatar -->
+        <div class="shrink-0">
+          <img
+            [src]="
+              user.profilePicture
+                ? 'data:image/webp;base64,' + user.profilePicture
+                : 'https://ui-avatars.com/api/?name=' + user.email + '&background=random'
+            "
+            class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover ring-2 ring-white/30 shadow-lg"
+            alt="Avatar"
+          />
+        </div>
+
+        <!-- Info -->
+        <div class="flex-1 min-w-0">
+          <h3 class="text-sm sm:text-base font-bold text-[#111827] truncate">
+            {{ user.fullName || user.email.split('@')[0] }}
+          </h3>
+
+          <p class="text-xs sm:text-sm text-[#6B7280] truncate">
+            {{ user.email }}
+          </p>
+
+          <!-- Role + Department -->
+          <div class="flex flex-wrap gap-2 mt-2">
+            <span
+              class="px-2.5 py-1 bg-[#7C3AED]/15 text-[#7C3AED] rounded-full text-[10px] font-semibold border border-[#7C3AED]/20"
+            >
+              {{ user.role }}
+            </span>
+
+            <span
+              class="px-2.5 py-1 bg-white/20 text-[#111827] rounded-full text-[10px] font-medium border border-white/30"
+            >
+              {{ user.department?.name || 'No Department' }}
+            </span>
           </div>
         </div>
 
-        <div *ngIf="selectedUserTasks().length === 0" class="flex flex-col items-center justify-center p-12 text-center">
-            <div class="w-20 h-20 bg-white/30 rounded-2xl flex items-center justify-center mb-4 shadow-inner border border-white/40">
-                <svg class="w-10 h-10 text-[#7C3AED]/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
-            </div>
-            <h3 class="text-xl font-bold text-[#111827] mb-2">No Tasks Assigned</h3>
-            <p class="text-[#6B7280]">This user currently has no assigned tasks.</p>
+        <!-- Actions -->
+        <div class="flex flex-col gap-2 shrink-0">
+          <button
+            (click)="editUser(user)"
+            class="px-4 py-2 bg-white/20 hover:bg-white/35 text-[#111827] rounded-xl transition-all text-xs font-semibold border border-white/30"
+          >
+            Edit
+          </button>
+
+          <button
+            (click)="viewTasks(user)"
+            class="px-4 py-2 bg-[#7C3AED]/20 hover:bg-[#7C3AED]/30 text-[#7C3AED] rounded-xl transition-all text-xs font-semibold border border-[#7C3AED]/30"
+          >
+            Tasks
+          </button>
         </div>
+      </div>
+    </app-glass-card>
+  </div>
 
-        <div *ngIf="selectedUserTasks().length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <app-glass-card *ngFor="let task of selectedUserTasks()" customClass="p-5 flex flex-col gap-3 relative overflow-hidden group hover:-translate-y-1 transition-all">
-                <div class="flex justify-between items-start">
-                    <h3 class="font-bold text-lg text-[#111827] leading-tight pr-2">{{ task.title }}</h3>
-                    <app-status-badge [statusValue]="task.status" class="shrink-0"></app-status-badge>
-                </div>
-                <p class="text-sm text-[#4B5563] line-clamp-2 mt-1">{{ task.description }}</p>
-                
-                <div class="flex items-center gap-3 text-xs font-bold text-[#6B7280] mt-3">
-                    <div class="flex items-center gap-1.5 bg-white/40 px-2.5 py-1.5 rounded-lg border border-white/50">
-                        <svg class="w-3.5 h-3.5 text-[#7C3AED]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                        Due: {{ task.dueDate | date:'MMM d, y' }}
-                    </div>
-                </div>
-
-                <!-- Progress History -->
-                <div class="mt-4 pt-4 border-t border-[rgba(255,255,255,0.2)]">
-                    <h4 class="text-[10px] font-extrabold text-[#9CA3AF] mb-3 uppercase tracking-widest">Progress Updates</h4>
-                    
-                    <div *ngIf="!task.taskProgress || task.taskProgress.length === 0" class="text-xs text-[#6B7280] italic">
-                        No progress updates yet.
-                    </div>
-
-                    <div *ngIf="task.taskProgress && task.taskProgress.length > 0" class="space-y-4 max-h-[150px] overflow-y-auto pr-2 custom-scrollbar">
-                        <div *ngFor="let progress of task.taskProgress" class="flex gap-3">
-                            <div class="flex flex-col items-center">
-                                <div class="w-2.5 h-2.5 bg-[#7C3AED] rounded-full shadow-[0_0_8px_rgba(124,58,237,0.5)]"></div>
-                                <div class="w-px h-full bg-gradient-to-b from-[#7C3AED]/40 to-transparent mt-1"></div>
-                            </div>
-                            <div class="pb-1 flex-1">
-                                <p class="text-sm text-[#111827] font-medium">{{ progress.progressNote }}</p>
-                                <span class="text-[10px] text-[#6B7280] font-bold">{{ progress.createdAt | date:'short' }}</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </app-glass-card>
-        </div>
+  <!-- User Form (Form View) -->
+  <div *ngIf="view() === 'form'" class="animate-in slide-in-from-right-8 duration-500">
+    <div class="mb-8 flex items-center gap-4">
+      <button
+        (click)="view.set('list')"
+        class="p-2 bg-white/20 hover:bg-white/35 rounded-xl text-[#6B7280] hover:text-[#111827] transition-all border border-[rgba(255,255,255,0.35)]"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M15 19l-7-7 7-7"
+          ></path>
+        </svg>
+      </button>
+      <div>
+        <h2 class="text-2xl font-bold text-[#111827]">
+          {{ isEditing() ? 'Update' : 'Create' }} User Account
+        </h2>
+        <p class="text-[#6B7280] text-sm">Fill in the details below to manage employee access.</p>
       </div>
     </div>
+
+    <app-glass-card customClass="p-6 sm:p-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Profile Picture Section -->
+        <div
+          class="md:col-span-2 flex flex-col items-center border-b border-[rgba(255,255,255,0.2)] pb-8 mb-4"
+        >
+          <div class="relative group cursor-pointer" (click)="fileInput.click()">
+            <img
+              [src]="previewImage || 'https://ui-avatars.com/api/?name=New+User&size=200'"
+              class="w-32 h-32 rounded-[2rem] object-cover ring-4 ring-[#7C3AED]/30 group-hover:ring-[#7C3AED]/60 transition-all shadow-2xl"
+            />
+            <div
+              class="absolute inset-0 bg-black/40 rounded-[2rem] opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all"
+            >
+              <svg
+                class="w-10 h-10 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
+                ></path>
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"
+                ></path>
+              </svg>
+            </div>
+            <input
+              #fileInput
+              type="file"
+              (change)="onFileSelected($event)"
+              hidden
+              accept="image/*"
+            />
+          </div>
+          <p class="text-[10px] text-[#6B7280] mt-4 font-bold uppercase tracking-[0.2em]">
+            Click to upload profile photo
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <label class="text-sm font-bold text-[#6B7280] ml-1">Full Name</label>
+          <input
+            [(ngModel)]="currentUser.fullName"
+            type="text"
+            class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-6 py-4 text-[#111827] focus:ring-2 focus:ring-[#7C3AED]/50 outline-none transition-all placeholder-[#9CA3AF] font-semibold"
+            placeholder="John Doe"
+          />
+        </div>
+
+        <div class="space-y-2">
+          <label class="text-sm font-bold text-[#6B7280] ml-1">Email Address</label>
+          <input
+            [(ngModel)]="currentUser.email"
+            type="email"
+            class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-6 py-4 text-[#111827] focus:ring-2 focus:ring-[#7C3AED]/50 outline-none transition-all placeholder-[#9CA3AF] font-semibold"
+            placeholder="employee@company.info"
+          />
+        </div>
+
+        <div *ngIf="!isEditing()" class="space-y-2">
+          <label class="text-sm font-bold text-[#6B7280] ml-1">Temporary Password</label>
+          <input
+            [(ngModel)]="currentUser.password"
+            type="password"
+            class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-6 py-4 text-[#111827] focus:ring-2 focus:ring-[#7C3AED]/50 outline-none transition-all placeholder-[#9CA3AF] font-semibold"
+            placeholder="••••••••"
+          />
+        </div>
+
+        <div class="space-y-2">
+          <label class="text-sm font-bold text-[#6B7280] ml-1">Organizational Role</label>
+          <select
+            [(ngModel)]="currentUser.role"
+            class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-6 py-4 text-[#111827] focus:ring-2 focus:ring-[#7C3AED]/50 outline-none transition-all appearance-none font-semibold"
+          >
+            <option value="EMPLOYEE">Standard Employee</option>
+            <option value="DEPARTMENT_MANAGER">Department Manager</option>
+            <option value="ADMINISTRATOR">System Administrator</option>
+            <option value="SUPER_ADMIN">Super Administrator</option>
+            <option value="ADMINISTRATION_ASSISTANT">Administration Assistant</option>
+          </select>
+        </div>
+
+        <div class="space-y-2">
+          <label class="text-sm font-bold text-[#6B7280] ml-1">Position Description</label>
+          <input
+            [(ngModel)]="currentUser.positionDescription"
+            type="text"
+            class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-6 py-4 text-[#111827] focus:ring-2 focus:ring-[#7C3AED]/50 outline-none transition-all placeholder-[#9CA3AF] font-semibold"
+            placeholder="Position Description"
+          />
+        </div>
+
+        <div class="space-y-2">
+          <label class="text-sm font-bold text-[#6B7280] ml-1">Primary Department</label>
+          <select
+            [(ngModel)]="currentUser.departmentId"
+            class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-6 py-4 text-[#111827] focus:ring-2 focus:ring-[#7C3AED]/50 outline-none transition-all appearance-none font-semibold"
+          >
+            <option [ngValue]="null">Not Assigned to Department</option>
+            <option *ngFor="let dept of departments()" [value]="dept.id">{{ dept.name }}</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-2 pt-6 flex flex-col sm:flex-row gap-4">
+          <button
+            (click)="saveUser()"
+            [disabled]="isSaving()"
+            class="flex-[2] bg-gradient-to-r from-[#7C3AED] to-[#EC4899] text-white py-5 rounded-2xl font-bold text-lg shadow-2xl hover:scale-[1.01] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          >
+            <span
+              *ngIf="isSaving()"
+              class="animate-spin h-5 w-5 border-2 border-white/30 border-t-white rounded-full"
+            ></span>
+            {{ isSaving() ? 'Saving...' : isEditing() ? 'Save Changes' : 'Initialize Account' }}
+          </button>
+          <button
+            (click)="view.set('list')"
+            class="flex-1 bg-white/20 hover:bg-white/35 text-[#111827] py-5 rounded-2xl font-bold text-lg border border-[rgba(255,255,255,0.35)] transition-all"
+          >
+            Discard
+          </button>
+        </div>
+      </div>
+    </app-glass-card>
+  </div>
+
+  <!-- User Tasks (Tasks View) -->
+  <div *ngIf="view() === 'tasks'" class="animate-in slide-in-from-right-8 duration-500">
+    <div class="mb-8 flex items-center gap-4">
+      <button
+        (click)="view.set('list')"
+        class="p-2 bg-white/20 hover:bg-white/35 rounded-xl text-[#6B7280] hover:text-[#111827] transition-all border border-[rgba(255,255,255,0.35)]"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M15 19l-7-7 7-7"
+          ></path>
+        </svg>
+      </button>
+      <div>
+        <h2 class="text-2xl font-bold text-[#111827]">
+          Tasks for
+          {{ selectedUserForTasks()?.fullName || selectedUserForTasks()?.email?.split('@')[0] }}
+        </h2>
+        <p class="text-[#6B7280] text-sm">Viewing assigned tasks and their current progress.</p>
+      </div>
+    </div>
+
+    <div
+      *ngIf="selectedUserTasks().length === 0"
+      class="flex flex-col items-center justify-center p-12 text-center"
+    >
+      <div
+        class="w-20 h-20 bg-white/30 rounded-2xl flex items-center justify-center mb-4 shadow-inner border border-white/40"
+      >
+        <svg
+          class="w-10 h-10 text-[#7C3AED]/50"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+          ></path>
+        </svg>
+      </div>
+      <h3 class="text-xl font-bold text-[#111827] mb-2">No Tasks Assigned</h3>
+      <p class="text-[#6B7280]">This user currently has no assigned tasks.</p>
+    </div>
+
+    <div
+      *ngIf="selectedUserTasks().length > 0"
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+    >
+      <app-glass-card
+        *ngFor="let task of selectedUserTasks()"
+        customClass="p-5 flex flex-col gap-3 relative overflow-hidden group hover:-translate-y-1 transition-all"
+      >
+        <div class="flex justify-between items-start">
+          <h3 class="font-bold text-lg text-[#111827] leading-tight pr-2">{{ task.title }}</h3>
+          <app-status-badge [statusValue]="task.status" class="shrink-0"></app-status-badge>
+        </div>
+        <p class="text-sm text-[#4B5563] line-clamp-2 mt-1">{{ task.description }}</p>
+
+        <div class="flex items-center gap-3 text-xs font-bold text-[#6B7280] mt-3">
+          <div
+            class="flex items-center gap-1.5 bg-white/40 px-2.5 py-1.5 rounded-lg border border-white/50"
+          >
+            <svg
+              class="w-3.5 h-3.5 text-[#7C3AED]"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+              ></path>
+            </svg>
+            Due: {{ task.dueDate | date: 'MMM d, y' }}
+          </div>
+        </div>
+
+        <!-- Progress History -->
+        <div class="mt-4 pt-4 border-t border-[rgba(255,255,255,0.2)]">
+          <h4 class="text-[10px] font-extrabold text-[#9CA3AF] mb-3 uppercase tracking-widest">
+            Progress Updates
+          </h4>
+
+          <div
+            *ngIf="!task.taskProgress || task.taskProgress.length === 0"
+            class="text-xs text-[#6B7280] italic"
+          >
+            No progress updates yet.
+          </div>
+
+          <div
+            *ngIf="task.taskProgress && task.taskProgress.length > 0"
+            class="space-y-4 max-h-[150px] overflow-y-auto pr-2 custom-scrollbar"
+          >
+            <div *ngFor="let progress of task.taskProgress" class="flex gap-3">
+              <div class="flex flex-col items-center">
+                <div
+                  class="w-2.5 h-2.5 bg-[#7C3AED] rounded-full shadow-[0_0_8px_rgba(124,58,237,0.5)]"
+                ></div>
+                <div
+                  class="w-px h-full bg-gradient-to-b from-[#7C3AED]/40 to-transparent mt-1"
+                ></div>
+              </div>
+              <div class="pb-1 flex-1">
+                <p class="text-sm text-[#111827] font-medium">{{ progress.progressNote }}</p>
+                <span class="text-[10px] text-[#6B7280] font-bold">{{
+                  progress.createdAt | date: 'short'
+                }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </app-glass-card>
+    </div>
+  </div>
+</div>
