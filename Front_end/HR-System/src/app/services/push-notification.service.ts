@@ -13,7 +13,7 @@ export class PushNotificationService {
   swPush = inject(SwPush);
   platformId = inject(PLATFORM_ID);
 
-  private BaseUrl = environment.apiUrl + '/requests/api/v1/notifications';
+  private BaseUrl = environment.apiUrl + '/requests/notifications';
 
   async subscribeToPush() {
     if (!isPlatformBrowser(this.platformId)) return;

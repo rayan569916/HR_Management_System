@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
-@RequestMapping("/requests/api/v1/notifications")
+@RequestMapping("/requests/notifications")
 public class NotificationController {
 
     @Autowired
