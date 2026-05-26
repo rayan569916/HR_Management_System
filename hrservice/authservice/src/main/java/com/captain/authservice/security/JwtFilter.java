@@ -38,10 +38,16 @@ public class JwtFilter extends OncePerRequestFilter {
             try {
                 if (jwtUtil.validateToken(token)) {
                     email = jwtUtil.extractEmail(token);
+                    System.out.println("authservice JwtFilter: Token validated successfully for " + email);
+                } else {
+                    System.out.println("authservice JwtFilter: validateToken returned false for token");
                 }
             } catch (Exception e) {
-                System.out.println("Token validation failed in authservice: " + e.getMessage());
+                System.out.println("authservice JwtFilter: Token validation failed: " + e.getMessage());
+                e.printStackTrace();
             }
+        } else {
+            System.out.println("authservice JwtFilter: authHeader is null or invalid: " + authHeader);
         }
 
         if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
