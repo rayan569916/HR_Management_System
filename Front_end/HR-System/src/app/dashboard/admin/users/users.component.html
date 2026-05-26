@@ -16,6 +16,7 @@
       </svg>
       Bin
     </button>
+    @if(isSuperAdmin()){
     <button
       (click)="openAddForm()"
       class="w-full sm:w-auto bg-white/20 hover:bg-white/35 text-[#111827] px-6 py-3 rounded-xl font-bold shadow-lg hover:scale-105 transition-transform flex items-center justify-center gap-2 border border-[rgba(255,255,255,0.35)]"
@@ -30,6 +31,7 @@
       </svg>
       Create
     </button>
+  }
   </div>
 
   <!-- User Grid -->
@@ -160,6 +162,7 @@
           <div class="flex justify-center gap-2 pt-2">
             <!-- Edit -->
             <button
+            *ngIf="isSuperAdmin()"
               (click)="editUser(selectedUser())"
               class="p-3 bg-white/25 hover:bg-white/40 text-[#111827] rounded-xl transition-all border border-[rgba(255,255,255,0.35)] shadow-sm"
             >

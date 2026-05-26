@@ -1,8 +1,9 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { UserManagementComponent } from './users/users.component';
 import { DepartmentManagementComponent } from './departments/departments.component';
 import { BannersAdminComponent } from './banners/banners.component';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-admin',
@@ -13,4 +14,6 @@ import { BannersAdminComponent } from './banners/banners.component';
 })
 export class Admin {
   activeTab = signal<'users' | 'departments' | 'banners'>('users');
+  authService=inject(AuthService);
+  userRole = signal<string>(this.authService.getUserRole()!);
 }

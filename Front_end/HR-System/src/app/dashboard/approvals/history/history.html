@@ -85,10 +85,45 @@
             </span>
           </div>
           
-          <div class="grid grid-cols-2 gap-2 text-xs text-[#6B7280]">
-            <div>Requester: <span class="text-[#111827] font-semibold block truncate">{{ req.requesterName || 'Unassigned' }}</span></div>
-            <div>Dept: <span class="text-[#111827] font-semibold block truncate">{{ req.department || 'Unassigned' }}</span></div>
-            <div>Assignee: <span class="text-[#111827] font-semibold block truncate">{{ req.assignee || 'Unassigned' }}</span></div>
+          <div class="flex flex-col gap-2">
+            <div class='flex justify-evenly'>
+            <div class="flex flex-col items-center gap-3 text-sm">
+              <img *ngIf="req.requesterPicture; else noReqPicHist" [src]="'data:image/jpeg;base64,' + req.requesterPicture" class="w-8 h-8 rounded-full object-cover border border-[rgba(255,255,255,0.35)]" alt="Profile">
+              <ng-template #noReqPicHist>
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#7C3AED] to-[#EC4899] flex items-center justify-center text-white font-bold text-xs border border-[rgba(255,255,255,0.35)]">
+                  {{ req.requesterName?.charAt(0) || 'U' | uppercase }}
+                </div>
+              </ng-template>
+              <div class="flex flex-col">
+                <span class="text-[#6B7280] text-[10px] uppercase tracking-wider font-semibold">Requester</span>
+                <span class="text-[#111827] font-semibold truncate">{{ req.requesterName || 'Unassigned' }}</span>
+              </div>
+            </div>
+            
+            <div class="flex  flex-col items-center gap-3 text-sm">
+              <img *ngIf="req.assigneePicture; else noAssigneePicHist" [src]="'data:image/jpeg;base64,' + req.assigneePicture" class="w-8 h-8 rounded-full object-cover border border-[rgba(255,255,255,0.35)]" alt="Profile">
+              <ng-template #noAssigneePicHist>
+                <div *ngIf="req.assignee" class="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-cyan-500 flex items-center justify-center text-white font-bold text-xs border border-[rgba(255,255,255,0.35)]">
+                  {{ req.assignee?.charAt(0) | uppercase }}
+                </div>
+              </ng-template>
+              <div class="flex flex-col">
+                <span class="text-[#6B7280] text-[10px] uppercase tracking-wider font-semibold">Assignee</span>
+                <span class="text-[#111827] font-semibold truncate">{{ req.assignee || 'Unassigned' }}</span>
+              </div>
+            </div>
+            </div>
+
+<!--             
+            <div class="bg-white/20 rounded-xl p-3 border border-[rgba(255,255,255,0.2)] flex items-center justify-between mt-2">
+               <div class="flex flex-col">
+                 <span class="text-[#6B7280] text-[10px] uppercase tracking-wider font-semibold mb-0.5">Target Dept</span>
+                 <span class="text-[#111827] text-sm font-semibold flex items-center gap-2">
+                   <svg class="w-4 h-4 text-[#7C3AED]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                   {{ req.department || 'Unassigned' }}
+                 </span>
+               </div>
+            </div> -->
           </div>
         </app-glass-card>
       </div>
@@ -141,8 +176,26 @@
             <div class="text-[#6B7280] font-mono text-xs mb-1">REQ-{{ selectedRequest()?.id }}</div>
             <h3 class="text-xl font-bold text-[#111827]">{{ selectedRequest()?.title }}</h3>
             <div class="mt-4 flex flex-wrap gap-4 text-sm text-[#4B5563]">
-              <div><span class="font-semibold">Requester:</span> {{ selectedRequest()?.requesterName || 'N/A' }}</div>
-              <div><span class="font-semibold">Assignee:</span> {{ selectedRequest()?.assignee || 'Unassigned' }}</div>
+              <div class="flex items-center gap-2">
+                <span class="font-semibold">Requester:</span> 
+                <img *ngIf="selectedRequest()?.requesterPicture; else noReqPicModal" [src]="'data:image/jpeg;base64,' + selectedRequest()?.requesterPicture" class="w-6 h-6 rounded-full object-cover border border-white/50" alt="Profile">
+                <ng-template #noReqPicModal>
+                  <div class="w-6 h-6 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold text-[10px] shadow-inner flex-shrink-0">
+                    {{ selectedRequest()?.requesterName?.charAt(0) || 'U' | uppercase }}
+                  </div>
+                </ng-template>
+                {{ selectedRequest()?.requesterName || 'N/A' }}
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-semibold">Assignee:</span> 
+                <img *ngIf="selectedRequest()?.assigneePicture; else noAssigneePicModal" [src]="'data:image/jpeg;base64,' + selectedRequest()?.assigneePicture" class="w-6 h-6 rounded-full object-cover border border-white/50" alt="Profile">
+                <ng-template #noAssigneePicModal>
+                  <div *ngIf="selectedRequest()?.assignee" class="w-6 h-6 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-white font-bold text-[10px] shadow-inner flex-shrink-0">
+                    {{ selectedRequest()?.assignee?.charAt(0) | uppercase }}
+                  </div>
+                </ng-template>
+                {{ selectedRequest()?.assignee || 'Unassigned' }}
+              </div>
               <div><span class="font-semibold">Department:</span> {{ selectedRequest()?.department || 'N/A' }}</div>
               <div><span class="font-semibold">Status:</span> {{ selectedRequest()?.status?.replaceAll('_', ' ') }}</div>
             </div>

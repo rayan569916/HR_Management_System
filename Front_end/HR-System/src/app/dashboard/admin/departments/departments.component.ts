@@ -1,9 +1,10 @@
-import { Component, OnInit, inject, signal, PLATFORM_ID } from '@angular/core';
+import { Component, OnInit, inject, signal, PLATFORM_ID, computed } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environment/environment';
 import { GlassCardComponent } from '../../../shared/components/glass-card/glass-card.component';
+import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-department-management',
@@ -19,6 +20,10 @@ export class DepartmentManagementComponent implements OnInit {
   isEditing = signal(false);
   isSaving = signal(false);
   currentDept: any = { name: '', managerId: null };
+  authService = inject(AuthService);
+  isSuperAdmin = computed(() => this.authService.getUserRole() === 'SUPER_ADMIN');
+  
+
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {

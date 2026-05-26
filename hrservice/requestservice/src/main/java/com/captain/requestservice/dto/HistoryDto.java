@@ -17,6 +17,8 @@ public class HistoryDto {
     private String description;
     private String assignee;
     private String requesterName;
+    private byte[] requesterPicture;
+    private byte[] assigneePicture;
     private String department;
     private String priority;
     private LocalDateTime dueDate;

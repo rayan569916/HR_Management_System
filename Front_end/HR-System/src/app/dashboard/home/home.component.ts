@@ -43,13 +43,13 @@ export class HomeComponent implements OnInit {
       error: (err) => console.error('Failed to load banners', err)
     });
 
-    this.requestService.getMyRequests().subscribe({
-      next: (data) => {
-        // Take top 3 for recent
-        this.recentRequests.set(data.slice(0, 3));
-      },
-      error: (err) => console.error('Failed to load recent requests', err)
-    });
+    // this.requestService.getMyRequests().subscribe({
+    //   next: (data) => {
+    //     // Take top 3 for recent
+    //     this.recentRequests.set(data.slice(0, 3));
+    //   },
+    //   error: (err) => console.error('Failed to load recent requests', err)
+    // });
 
     if (this.user() && this.user().role) {
       this.requestService.getTotalTasks(this.user().role).subscribe({

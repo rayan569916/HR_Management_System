@@ -21,6 +21,7 @@ public class User {
     private Long departmentId;
 
     @Lob
+    @Basic(fetch = FetchType.LAZY)
     @Column(name = "profile_picture", length = 100000)
     private byte[] profilePicture;
 

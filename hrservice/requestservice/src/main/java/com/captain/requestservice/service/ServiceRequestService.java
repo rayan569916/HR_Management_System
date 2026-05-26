@@ -258,6 +258,7 @@ public class ServiceRequestService {
         return request;
     }
 
+    @Transactional(readOnly = true)
     public ApprovalStatsDto getApprovalStats(String role, Long currentUserId) {
         List<RequestStatus> reviewedStatuses = List.of(
             RequestStatus.APPROVED, RequestStatus.REJECTED_BY_MANAGER,
@@ -292,6 +293,7 @@ public class ServiceRequestService {
         return new ApprovalStatsDto(0, 0, 0);
     }
 
+    @Transactional(readOnly = true)
     public List<HistoryDto> getPendingApprovals(String role, Long currentUserId) {
         com.captain.requestservice.entity.User currentUser = userRepository.findById(currentUserId)
                 .orElseThrow(() -> new RuntimeException("User not found"));
@@ -304,6 +306,7 @@ public class ServiceRequestService {
                 .collect(java.util.stream.Collectors.toList());
     }
 
+    @Transactional(readOnly = true)
     public List<HistoryDto> getApprovalHistory(String role, Long currentUserId) {
         List<RequestStatus> historyStatuses = java.util.Arrays.asList(RequestStatus.values());
         
@@ -321,6 +324,7 @@ public class ServiceRequestService {
     }
 
 
+    @Transactional(readOnly = true)
     public List<MyRequestsDto> getMyRequests(Long userId) {
         return repository.findByRequesterId(userId).stream()
         .map(req -> {
@@ -329,6 +333,7 @@ public class ServiceRequestService {
                 req.getTitle(),
                 req.getDescription(),
                 req.getAssignee() != null ? req.getAssignee().getFullName() : null,
+                req.getAssignee() != null ? req.getAssignee().getProfilePicture() : null,
                 req.getDepartment() != null ? req.getDepartment().getName() : null,
                 req.getPriority().name(),
                 req.getDueDate(),
@@ -345,6 +350,7 @@ public class ServiceRequestService {
         }).toList();
     }
 
+    @Transactional(readOnly = true)
     public List<HistoryDto> getMyTasks(Long userId) {
         return repository.findByAssigneeId(userId)
             .stream().map(req -> toHistoryDto(req)).collect(java.util.stream.Collectors.toList());
@@ -356,7 +362,9 @@ public class ServiceRequestService {
         hd.setTitle(req.getTitle());
         hd.setDescription(req.getDescription());
         hd.setRequesterName(req.getRequester() != null ? req.getRequester().getFullName() : null);
+        hd.setRequesterPicture(req.getRequester() != null ? req.getRequester().getProfilePicture() : null);
         hd.setAssignee(req.getAssignee() != null ? req.getAssignee().getFullName() : null);
+        hd.setAssigneePicture(req.getAssignee() != null ? req.getAssignee().getProfilePicture() : null);
         hd.setDepartment(req.getDepartment() != null ? req.getDepartment().getName() : null);
         hd.setPriority(req.getPriority().name());
         hd.setDueDate(req.getDueDate());
@@ -535,6 +543,7 @@ public class ServiceRequestService {
         }
     }
 
+    @Transactional(readOnly = true)
     public com.captain.requestservice.dto.DashboardStatsDto getTotalTasks(String role) {
         com.captain.requestservice.dto.DashboardStatsDto stats = new com.captain.requestservice.dto.DashboardStatsDto();
         try {

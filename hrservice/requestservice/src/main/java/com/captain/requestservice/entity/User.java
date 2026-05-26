@@ -47,4 +47,9 @@ public class User {
     @Column(name = "position_description")
     private String positionDescription;
 
+    @Lob
+    @Basic(fetch = FetchType.LAZY)
+    @Column(name = "profile_picture", length = 100000)
+    private byte[] profilePicture;
+
 }

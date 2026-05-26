@@ -64,7 +64,7 @@
 
           Departments
         </button>
-
+@if(userRole()=="SUPER_ADMIN"){
         <button
           (click)="activeTab.set('banners')"
           [class.bg-gradient-to-r]="activeTab() === 'banners'"
@@ -87,6 +87,7 @@
 
           Banners
         </button>
+      }
        </div>
     </div>
 
