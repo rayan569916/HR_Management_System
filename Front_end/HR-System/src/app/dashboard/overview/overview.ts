@@ -3,6 +3,7 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { AuthService } from '../../services/auth.service';
 import { PushNotificationService } from '../../services/push-notification.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-overview',
@@ -16,7 +17,7 @@ export class Overview implements OnInit {
   pushNotificationService = inject(PushNotificationService);
   platformId = inject(PLATFORM_ID);
   elementRef = inject(ElementRef);
-  
+  router = inject(Router);
   notificationCount = signal(0);
   
   // State for desktop sidebar
