@@ -82,6 +82,16 @@ export class CreateRequestComponent implements OnInit {
       .slice(0, 12);
   });
 
+  userInitials(user: User): string {
+    const source = user.name || user.email || '?';
+    return source
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map(part => part[0]?.toUpperCase())
+      .join('') || '?';
+  }
+
   toggleAssignee(userId: number | null | undefined, checked: boolean) {
     if (userId == null) return;
     const control = this.requestForm.controls.assignees;
@@ -104,6 +114,14 @@ export class CreateRequestComponent implements OnInit {
 
   removeAssignee(userId: number) {
     this.toggleAssignee(userId, false);
+  }
+
+  clearAssignees() {
+    const control = this.requestForm.controls.assignees;
+    control.setValue([]);
+    control.markAsTouched();
+    control.updateValueAndValidity();
+    this.assigneeIds.set([]);
   }
 
   openAssigneeLookup() {

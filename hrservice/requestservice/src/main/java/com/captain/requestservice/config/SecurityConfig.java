@@ -36,6 +36,7 @@ public class SecurityConfig {
                         .requestMatchers("/requests/api/v1/notifications/vapid-public-key").permitAll()
                         .requestMatchers("/requests/**").authenticated()
                         .requestMatchers("/all-users/**").permitAll()
+                        .requestMatchers("/users/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex
