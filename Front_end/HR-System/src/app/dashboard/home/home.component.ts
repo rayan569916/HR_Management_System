@@ -10,6 +10,7 @@ import { AuthService } from '../../services/auth.service';
   standalone: true,
   imports: [CommonModule, RouterModule, GlassCardComponent],
   templateUrl: './home.component.html',
+  styleUrls: ['./home.component.css']
 })
 export class HomeComponent implements OnInit {
   requestService = inject(ServiceRequestService);
@@ -37,8 +38,9 @@ export class HomeComponent implements OnInit {
   fetchDashboardData() {
     this.isLoading.set(true);
     
-    // Fetch banners
-    this.requestService.getActiveBanners().subscribe({
+    // Fetch banners — pass userId so backend filters INDIVIDUAL-audience banners correctly
+    const userEmail: string | "" = this.user()?.email;
+    this.requestService.getActiveBanners(userEmail).subscribe({
       next: (banners) => this.activeBanners.set(banners || []),
       error: (err) => console.error('Failed to load banners', err)
     });

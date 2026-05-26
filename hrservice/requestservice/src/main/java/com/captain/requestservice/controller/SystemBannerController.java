@@ -15,13 +15,18 @@ public class SystemBannerController {
     @Autowired
     private SystemBannerService bannerService;
 
-    // Accessible to all users
+    /**
+     * Active banners for a specific user.
+     * The frontend passes ?userId=<id> so the backend can filter
+     * INDIVIDUAL-audience banners to only those that include this user.
+     */
     @GetMapping("/active")
-    public ResponseEntity<List<SystemBanner>> getActiveBanners() {
-        return ResponseEntity.ok(bannerService.getActiveBanners());
+    public ResponseEntity<List<SystemBanner>> getActiveBanners(
+            @RequestParam(required = false) String userEmail) {
+        return ResponseEntity.ok(bannerService.getActiveBannersForUser(userEmail));
     }
 
-    // Accessible to SUPER_ADMIN only (configured in SecurityConfig)
+    // Admin-only: all banners (configured in SecurityConfig)
     @GetMapping
     public ResponseEntity<List<SystemBanner>> getAllBanners() {
         return ResponseEntity.ok(bannerService.getAllBanners());
@@ -33,7 +38,9 @@ public class SystemBannerController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<SystemBanner> updateBanner(@PathVariable Long id, @RequestBody SystemBanner banner) {
+    public ResponseEntity<SystemBanner> updateBanner(
+            @PathVariable Long id,
+            @RequestBody SystemBanner banner) {
         return ResponseEntity.ok(bannerService.updateBanner(id, banner));
     }
 

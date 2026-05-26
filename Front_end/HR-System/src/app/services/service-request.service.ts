@@ -81,6 +81,8 @@ export interface SystemBanner {
   title: string;
   message: string;
   isActive: boolean;
+  targetAudience?: 'ALL' | 'INDIVIDUAL';
+  targetUserIds?: number[];
   createdAt?: string;
   updatedAt?: string;
 }
@@ -195,9 +197,11 @@ export class ServiceRequestService {
 
   // --- System Banners ---
 
-  getActiveBanners(): Observable<SystemBanner[]> {
+  getActiveBanners(userEmail?: string): Observable<SystemBanner[]> {
     if (!isPlatformBrowser(this.platformId)) return of([]);
-    return this.http.get<SystemBanner[]>(`${this.BaseUrl}/banners/active`);
+    const params: any = {};
+    if (userEmail != null) params.userEmail = userEmail;
+    return this.http.get<SystemBanner[]>(`${this.BaseUrl}/banners/active`, { params });
   }
 
   getAllBanners(): Observable<SystemBanner[]> {

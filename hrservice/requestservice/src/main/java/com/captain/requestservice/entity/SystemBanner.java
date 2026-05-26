@@ -11,6 +11,8 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "system_banners")
@@ -20,6 +22,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Builder
 public class SystemBanner {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -34,10 +37,36 @@ public class SystemBanner {
     @Column(nullable = false)
     private boolean isActive;
 
+    /**
+     * ALL  → shown to every authenticated user
+     * INDIVIDUAL → shown only to users whose IDs are in targetUserIds
+     */
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    @Builder.Default
+    private TargetAudience targetAudience = TargetAudience.ALL;
+
+    /**
+     * Populated only when targetAudience = INDIVIDUAL.
+     * Stored in a separate join table: system_banner_target_users.
+     */
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(
+        name = "system_banner_target_users",
+        joinColumns = @JoinColumn(name = "banner_id")
+    )
+    @Column(name = "user_id")
+    @Builder.Default
+    private List<Long> targetUserIds = new ArrayList<>();
+
     @CreationTimestamp
     @Column(updatable = false)
     private LocalDateTime createdAt;
 
     @UpdateTimestamp
     private LocalDateTime updatedAt;
+
+    public enum TargetAudience {
+        ALL, INDIVIDUAL
+    }
 }

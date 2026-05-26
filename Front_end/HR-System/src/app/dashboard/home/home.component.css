@@ -1,0 +1,66 @@
+.alert-banner {
+  animation:
+    alertPulse 2.5s ease-in-out infinite,
+    alertShake 0.6s ease-in-out;
+}
+
+.alert-icon {
+  animation: alertBounce 1.5s infinite;
+}
+
+.alert-shine {
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.18),
+    transparent
+  );
+  transform: skewX(-20deg);
+  animation: shineMove 3s linear infinite;
+}
+
+@keyframes alertPulse {
+  0%, 100% {
+    box-shadow: 0 4px 30px rgba(220, 38, 38, 0.15);
+    transform: translateY(0);
+  }
+
+  50% {
+    box-shadow: 0 6px 40px rgba(220, 38, 38, 0.35);
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes alertShake {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes alertBounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes shineMove {
+  0% {
+    left: -150%;
+  }
+
+  100% {
+    left: 160%;
+  }
+}

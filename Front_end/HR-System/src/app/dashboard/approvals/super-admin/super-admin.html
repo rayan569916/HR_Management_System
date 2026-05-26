@@ -37,19 +37,38 @@
             </span>
           </div>
           
-          <div class="grid grid-cols-2 gap-2 text-xs text-[#6B7280]">
-            <div class="flex items-center gap-2">
-              <img *ngIf="req.requesterPicture; else noReqPicCard" [src]="'data:image/jpeg;base64,' + req.requesterPicture" class="w-6 h-6 rounded-full object-cover border border-white/50" alt="Profile">
-              <ng-template #noReqPicCard>
-                <div class="w-6 h-6 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold text-[10px] shadow-inner flex-shrink-0">
-                  {{ req.requesterName?.charAt(0) || 'U' | uppercase }}
+          <div class="flex flex-col gap-2 text-xs text-[#6B7280]">
+            <div class="flex justify-evenly">
+              <div class="flex flex-col items-center">
+                <img *ngIf="req.requesterPicture; else noReqPicCard" [src]="'data:image/jpeg;base64,' + req.requesterPicture" class="w-8 h-8 rounded-full object-cover border border-white/50" alt="Profile">
+                <ng-template #noReqPicCard>
+                  <div class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold text-[10px] shadow-inner flex-shrink-0">
+                    {{ req.requesterName?.charAt(0) || 'U' | uppercase }}
+                  </div>
+                </ng-template>
+                <div class="flex flex-col mt-1 items-center">
+                  <span class="text-[#6B7280] text-[10px] uppercase tracking-wider font-semibold">Requester</span>
+                  <span class="text-[#111827] font-semibold truncate">{{ req.requesterName }}</span>
                 </div>
-              </ng-template>
-              <div class="truncate">
-                Requester: <span class="text-[#111827] font-semibold block truncate">{{ req.requesterName }}</span>
+              </div>
+
+              <div class="flex flex-col items-center">
+                <img *ngIf="req.assigneePicture; else noAssigneePicCard" [src]="'data:image/jpeg;base64,' + req.assigneePicture" class="w-8 h-8 rounded-full object-cover border border-white/50" alt="Profile">
+                <ng-template #noAssigneePicCard>
+                  <div class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-white font-bold text-[10px] shadow-inner flex-shrink-0">
+                    {{ req.assignee?.charAt(0) || '?' | uppercase }}
+                  </div>
+                </ng-template>
+                <div class="flex flex-col mt-1 items-center">
+                  <span class="text-[#6B7280] text-[10px] uppercase tracking-wider font-semibold">Assignee</span>
+                  <span class="text-[#111827] font-semibold truncate">{{ req.assignee || 'Unassigned' }}</span>
+                </div>
               </div>
             </div>
-            <div>Dept: <span class="text-[#111827] font-semibold block truncate">{{ req.department }}</span></div>
+
+            <div>
+              Dept: <span class="text-[#111827] font-semibold block truncate">{{ req.department }}</span>
+            </div>
           </div>
           
           <div class="mt-2 pt-3 border-t border-[rgba(255,255,255,0.2)] flex gap-2" (click)="$event.stopPropagation()">
