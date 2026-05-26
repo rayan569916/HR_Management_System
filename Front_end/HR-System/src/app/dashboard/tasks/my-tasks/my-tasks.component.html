@@ -48,7 +48,7 @@
           </div>
 
           <!-- Actions -->
-          <div class="mt-6 pt-4 border-t border-[rgba(255,255,255,0.2)] flex justify-end gap-3" (click)="$event.stopPropagation()">
+          <div *ngIf="task.status == 'APPROVED' || task.status == 'IN_PROGRESS'" class="mt-6 pt-4 border-t border-[rgba(255,255,255,0.2)] flex justify-end gap-3" (click)="$event.stopPropagation()">
             <button *ngIf="task.status === 'APPROVED'" 
                     (click)="startTask(task.id)"
                     [disabled]="actionLoading[task.id]"
@@ -77,9 +77,9 @@
 
       <!-- Progress Modal -->
       <app-progress-modal 
-        [isOpen]="isModalOpen"
+        [isOpen]="isModalOpen()"
         [title]="'Update Task REQ-' + selectedTaskId"
-        [isSubmitting]="isSubmitting"
+        [isSubmitting]="isSubmitting()"
         (confirmAction)="handleProgressConfirm($event)"
         (cancelAction)="closeModal()">
       </app-progress-modal>

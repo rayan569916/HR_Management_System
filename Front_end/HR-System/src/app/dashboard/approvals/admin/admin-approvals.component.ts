@@ -38,7 +38,8 @@ export class AdminApprovalsComponent implements OnInit {
     this.isLoading.set(true);
     this.requestService.getPendingApprovals('ADMINISTRATOR').subscribe({
       next: (data) => {
-        this.requests.set(data);
+        const sortedTasks = [...data].sort((a, b) => b.id - a.id);
+        this.requests.set(sortedTasks);
         this.isLoading.set(false);
       },
       error: (err) => {

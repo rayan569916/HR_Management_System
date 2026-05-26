@@ -117,4 +117,9 @@ public class ServiceRequestController {
         // TODO: Implement
         return ResponseEntity.ok().build();
     }
+
+    @GetMapping("/{role}/total-tasks")
+    public ResponseEntity<com.captain.requestservice.dto.DashboardStatsDto> getTotalTasks(@PathVariable String role) {
+        return ResponseEntity.ok(service.getTotalTasks(role));
+    }
 }

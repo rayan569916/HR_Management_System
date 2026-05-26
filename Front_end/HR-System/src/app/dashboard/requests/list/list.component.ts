@@ -34,7 +34,8 @@ export class ListRequestsComponent implements OnInit {
     this.isLoading.set(true);
     this.requestService.getMyRequests().subscribe({
       next: (data) => {
-        this.requests.set(data);
+        const sortedTasks = [...data].sort((a, b) => b.id - a.id);
+        this.requests.set(sortedTasks);
         this.isLoading.set(false);
       },
       error: (err) => {
@@ -70,7 +71,9 @@ export class ListRequestsComponent implements OnInit {
 
     this.requesterActionLoading.set(true);
     this.requestService.confirmCompletion(req.id, this.requesterComment).subscribe({
-      next: () => this.afterRequesterDecision(req.id, 'CLOSED'),
+      next: () => {this.afterRequesterDecision(req.id, 'CLOSED')
+        this.showDetailsModal.set(false);
+      },
       error: () => {
         this.requesterActionLoading.set(false);
         alert('Failed to close request');
@@ -90,7 +93,9 @@ export class ListRequestsComponent implements OnInit {
 
     this.requesterActionLoading.set(true);
     this.requestService.reopenRequest(req.id, reason).subscribe({
-      next: () => this.afterRequesterDecision(req.id, 'IN_PROGRESS'),
+      next: () => { this.afterRequesterDecision(req.id, 'IN_PROGRESS') 
+        this.showDetailsModal.set(false);
+      },
       error: () => {
         this.requesterActionLoading.set(false);
         alert('Failed to reopen request');

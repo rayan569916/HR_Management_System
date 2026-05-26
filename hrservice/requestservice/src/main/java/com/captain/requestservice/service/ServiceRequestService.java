@@ -534,4 +534,61 @@ public class ServiceRequestService {
             System.err.println("Assignee Push Notification Failed: " + ex.getMessage());
         }
     }
+
+    public com.captain.requestservice.dto.DashboardStatsDto getTotalTasks(String role) {
+        com.captain.requestservice.dto.DashboardStatsDto stats = new com.captain.requestservice.dto.DashboardStatsDto();
+        try {
+            com.captain.requestservice.entity.User currentUser = getCurrentUser();
+            Long currentUserId = currentUser.getId();
+            
+            // For admins, we fetch all. For others, maybe we should fetch what they can see.
+            // But since the query metrics are specifically about "requested by me", "assigned to me", we can just fetch all or filter.
+            List<ServiceRequest> allRequests;
+            if (role.equals("SUPER_ADMIN") || role.equals("ADMINISTRATOR")) {
+                allRequests = repository.findAll();
+            } else if (role.equals("DEPARTMENT_MANAGER")) {
+                allRequests = repository.findByDepartmentId(currentUser.getDepartment().getId());
+            } else {
+                allRequests = repository.findAll(); // Employee/Admin Assistant just needs their own stats, filtering in-memory
+            }
+
+            long totalRequests = allRequests.size();
+            long totalInprogressBasedDepartment = allRequests.stream()
+                .filter(r -> r.getStatus() == RequestStatus.IN_PROGRESS && r.getDepartment() != null && r.getDepartment().equals(currentUser.getDepartment()))
+                .count();
+
+            long totalRequestByMe = allRequests.stream().filter(r -> r.getRequester() != null && r.getRequester().getId().equals(currentUserId)).count();
+            long totalAssignedToMe = allRequests.stream().filter(r -> r.getAssignee() != null && r.getAssignee().getId().equals(currentUserId)).count();
+
+            long totalApprovedRequestByMe = allRequests.stream().filter(r -> r.getStatus() == RequestStatus.APPROVED && r.getRequester() != null && r.getRequester().getId().equals(currentUserId)).count();
+            long totalApprovedAssignedToMe = allRequests.stream().filter(r -> r.getStatus() == RequestStatus.APPROVED && r.getAssignee() != null && r.getAssignee().getId().equals(currentUserId)).count();
+
+            long totalInprogressAssignedToMe = allRequests.stream().filter(r -> r.getStatus() == RequestStatus.IN_PROGRESS && r.getAssignee() != null && r.getAssignee().getId().equals(currentUserId)).count();
+            long totalInprogressRequestByMe = allRequests.stream().filter(r -> r.getStatus() == RequestStatus.IN_PROGRESS && r.getRequester() != null && r.getRequester().getId().equals(currentUserId)).count();
+
+            long totalCompletedAssignedToMe = allRequests.stream().filter(r -> r.getStatus() == RequestStatus.CLOSED && r.getAssignee() != null && r.getAssignee().getId().equals(currentUserId)).count();
+            long totalCompletedRequestToMe = allRequests.stream().filter(r -> r.getStatus().name().contains("REJECTED") && r.getRequester() != null && r.getRequester().getId().equals(currentUserId)).count();
+
+            long totalUserCompletedWaitingRequesterApprovalRequestByMe = allRequests.stream().filter(r -> r.getStatus() == RequestStatus.USER_COMPLETED_WAITING_REQUESTER_APPROVAL && r.getRequester() != null && r.getRequester().getId().equals(currentUserId)).count();
+            long totalUserCompletedWaitingRequesterApprovalAssignedToMe = allRequests.stream().filter(r -> r.getStatus() == RequestStatus.USER_COMPLETED_WAITING_REQUESTER_APPROVAL && r.getAssignee() != null && r.getAssignee().getId().equals(currentUserId)).count();
+
+            stats.setTotalRequests(totalRequests);
+            stats.setTotalInprogressBasedDepartment(totalInprogressBasedDepartment);
+            stats.setTotalRequestByMe(totalRequestByMe);
+            stats.setTotalAssignedToMe(totalAssignedToMe);
+            stats.setTotalApprovedRequestByMe(totalApprovedRequestByMe);
+            stats.setTotalApprovedAssignedToMe(totalApprovedAssignedToMe);
+            stats.setTotalInprogressAssignedToMe(totalInprogressAssignedToMe);
+            stats.setTotalInprogressRequestByMe(totalInprogressRequestByMe);
+            stats.setTotalCompletedAssignedToMe(totalCompletedAssignedToMe);
+            stats.setTotalCompletedRequestToMe(totalCompletedRequestToMe);
+            stats.setTotalUserCompletedWaitingRequesterApprovalRequestByMe(totalUserCompletedWaitingRequesterApprovalRequestByMe);
+            stats.setTotalUserCompletedWaitingRequesterApprovalAssignedToMe(totalUserCompletedWaitingRequesterApprovalAssignedToMe);
+
+            return stats;
+        } catch (Exception ex) {
+            System.err.println("Get Total Tasks Failed: " + ex.getMessage());
+            return stats;
+        }
+    }
 }

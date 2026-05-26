@@ -2,14 +2,13 @@ import { Component, OnInit, inject, signal, PLATFORM_ID, computed } from '@angul
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { GlassCardComponent } from '../../shared/components/glass-card/glass-card.component';
-import { StatusBadgeComponent } from '../../shared/components/status-badge/status-badge.component';
-import { ServiceRequestService, MyRequest, SystemBanner } from '../../services/service-request.service';
+import { ServiceRequestService, MyRequest, SystemBanner, DashboardStatsDto } from '../../services/service-request.service';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterModule, GlassCardComponent, StatusBadgeComponent],
+  imports: [CommonModule, RouterModule, GlassCardComponent],
   templateUrl: './home.component.html',
 })
 export class HomeComponent implements OnInit {
@@ -22,9 +21,7 @@ export class HomeComponent implements OnInit {
   currentDate = new Date();
 
   // Metrics
-  totalRequests = signal<number>(0);
-  pendingRequests = signal<number>(0);
-  approvedRequests = signal<number>(0);
+  dashboardStats = signal<DashboardStatsDto | null>(null);
   user = signal<any>(null);
   userName = computed(() => this.user()?.fullName);
   activeBanners = signal<SystemBanner[]>([]);
@@ -50,18 +47,23 @@ export class HomeComponent implements OnInit {
       next: (data) => {
         // Take top 3 for recent
         this.recentRequests.set(data.slice(0, 3));
-
-        // Calculate metrics
-        this.totalRequests.set(data.length);
-        this.pendingRequests.set(data.filter(r => r.status === 'PENDING_DEPARTMENT_APPROVAL' || r.status === 'PENDING_ADMIN_APPROVAL').length);
-        this.approvedRequests.set(data.filter(r => r.status === 'APPROVED').length);
-
-        this.isLoading.set(false);
       },
-      error: (err) => {
-        console.error('Failed to load dashboard data', err);
-        this.isLoading.set(false);
-      }
+      error: (err) => console.error('Failed to load recent requests', err)
     });
+
+    if (this.user() && this.user().role) {
+      this.requestService.getTotalTasks(this.user().role).subscribe({
+        next: (stats) => {
+          this.dashboardStats.set(stats);
+          this.isLoading.set(false);
+        },
+        error: (err) => {
+          console.error('Failed to load dashboard stats', err);
+          this.isLoading.set(false);
+        }
+      });
+    } else {
+       this.isLoading.set(false);
+    }
   }
 }

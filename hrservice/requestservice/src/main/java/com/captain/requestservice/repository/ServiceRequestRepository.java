@@ -15,6 +15,7 @@ public interface ServiceRequestRepository extends JpaRepository<ServiceRequest, 
     List<ServiceRequest> findByStatus(RequestStatus status);
     List<ServiceRequest> findByRequesterId(Long requesterId);
     List<ServiceRequest> findByAssigneeId(Long assigneeId);
+    List<ServiceRequest> findByDepartmentId(Long departmentId);
     List<ServiceRequest> findByStatusAndRequesterDepartmentId(RequestStatus status, Long departmentId);
     List<ServiceRequest> findByDepartmentIdAndStatusIn(Long departmentId, List<RequestStatus> statuses);
     List<ServiceRequest> findByStatusIn(List<RequestStatus> statuses);

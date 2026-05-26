@@ -1,69 +1,117 @@
-<div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-8 h-[calc(100vh-4rem)]">
+<div
+  class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-8 h-[calc(100vh-4rem)]"
+>
   <!-- Page Header -->
   <div class="flex flex-col items-center justify-center gap-6">
     <div class="text-center">
       <h1 class="text-4xl font-bold text-[#111827] tracking-tight">
-        {{ activeTab() === 'users' ? 'User' : (activeTab() === 'departments' ? 'Department' : 'Banner') }} 
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#7C3AED] to-[#EC4899]">Management</span>
+        {{
+          activeTab() === 'users' ? 'User' : activeTab() === 'departments' ? 'Department' : 'Banner'
+        }}
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#7C3AED] to-[#EC4899]"
+          >Management</span
+        >
       </h1>
     </div>
-    
+
     <!-- Premium Tab Navigation -->
-    <div class="inline-flex p-1.5 bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl backdrop-blur-xl shadow-2xl">
-      <button 
-        (click)="activeTab.set('users')"
-        [class.bg-gradient-to-r]="activeTab() === 'users'"
-        [class.from-[#7C3AED]]="activeTab() === 'users'"
-        [class.to-[#EC4899]]="activeTab() === 'users'"
-        [class.text-white]="activeTab() === 'users'"
-        [class.shadow-lg]="activeTab() === 'users'"
-        class="px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 flex items-center gap-2"
-        [class.text-[#6B7280]]="activeTab() !== 'users'"
-        [class.hover:text-[#111827]]="activeTab() !== 'users'">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-        Users
-      </button>
-      <button 
-        (click)="activeTab.set('departments')"
-        [class.bg-gradient-to-r]="activeTab() === 'departments'"
-        [class.from-[#7C3AED]]="activeTab() === 'departments'"
-        [class.to-[#EC4899]]="activeTab() === 'departments'"
-        [class.text-white]="activeTab() === 'departments'"
-        [class.shadow-lg]="activeTab() === 'departments'"
-        class="px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 flex items-center gap-2"
-        [class.text-[#6B7280]]="activeTab() !== 'departments'"
-        [class.hover:text-[#111827]]="activeTab() !== 'departments'">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
-        Departments
-      </button>
-      <button 
-        (click)="activeTab.set('banners')"
-        [class.bg-gradient-to-r]="activeTab() === 'banners'"
-        [class.from-[#7C3AED]]="activeTab() === 'banners'"
-        [class.to-[#EC4899]]="activeTab() === 'banners'"
-        [class.text-white]="activeTab() === 'banners'"
-        [class.shadow-lg]="activeTab() === 'banners'"
-        class="px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 flex items-center gap-2"
-        [class.text-[#6B7280]]="activeTab() !== 'banners'"
-        [class.hover:text-[#111827]]="activeTab() !== 'banners'">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg>
-        Banners
-      </button>
-    </div>
-  </div>
+    <div class="w-full overflow-x-auto scrollbar-hide flex justify-center">
+      <div
+        class="inline-flex p-1 bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl backdrop-blur-xl shadow-2xl min-w-max"
+      >
+        <button
+          (click)="activeTab.set('users')"
+          [class.bg-gradient-to-r]="activeTab() === 'users'"
+          [class.from-[#7C3AED]]="activeTab() === 'users'"
+          [class.to-[#EC4899]]="activeTab() === 'users'"
+          [class.text-white]="activeTab() === 'users'"
+          [class.shadow-lg]="activeTab() === 'users'"
+          class="px-3 sm:px-6 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 flex items-center gap-1.5 sm:gap-2 whitespace-nowrap"
+          [class.text-[#6B7280]]="activeTab() !== 'users'"
+          [class.hover:text-[#111827]]="activeTab() !== 'users'"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
+            ></path>
+          </svg>
 
-  <!-- Content Area -->
-  <div class="relative flex-1 overflow-y-auto pr-2 pb-4">
-    <div *ngIf="activeTab() === 'users'" class="animate-in fade-in slide-in-from-bottom-8 duration-700 h-full">
-      <app-user-management></app-user-management>
-    </div>
-    
-    <div *ngIf="activeTab() === 'departments'" class="animate-in fade-in slide-in-from-bottom-8 duration-700 h-full">
-      <app-department-management></app-department-management>
+          Users
+        </button>
+
+        <button
+          (click)="activeTab.set('departments')"
+          [class.bg-gradient-to-r]="activeTab() === 'departments'"
+          [class.from-[#7C3AED]]="activeTab() === 'departments'"
+          [class.to-[#EC4899]]="activeTab() === 'departments'"
+          [class.text-white]="activeTab() === 'departments'"
+          [class.shadow-lg]="activeTab() === 'departments'"
+          class="px-3 sm:px-6 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 flex items-center gap-1.5 sm:gap-2 whitespace-nowrap"
+          [class.text-[#6B7280]]="activeTab() !== 'departments'"
+          [class.hover:text-[#111827]]="activeTab() !== 'departments'"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+            ></path>
+          </svg>
+
+          Departments
+        </button>
+
+        <button
+          (click)="activeTab.set('banners')"
+          [class.bg-gradient-to-r]="activeTab() === 'banners'"
+          [class.from-[#7C3AED]]="activeTab() === 'banners'"
+          [class.to-[#EC4899]]="activeTab() === 'banners'"
+          [class.text-white]="activeTab() === 'banners'"
+          [class.shadow-lg]="activeTab() === 'banners'"
+          class="px-3 sm:px-6 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 flex items-center gap-1.5 sm:gap-2 whitespace-nowrap"
+          [class.text-[#6B7280]]="activeTab() !== 'banners'"
+          [class.hover:text-[#111827]]="activeTab() !== 'banners'"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"
+            ></path>
+          </svg>
+
+          Banners
+        </button>
+       </div>
     </div>
 
-    <div *ngIf="activeTab() === 'banners'" class="animate-in fade-in slide-in-from-bottom-8 duration-700 h-full">
-      <app-banners></app-banners>
+    <!-- Content Area -->
+    <div class="relative flex-1 overflow-y-auto pr-2 pb-4">
+      <div
+        *ngIf="activeTab() === 'users'"
+        class="animate-in fade-in slide-in-from-bottom-8 duration-700 h-full"
+      >
+        <app-user-management></app-user-management>
+      </div>
+
+      <div
+        *ngIf="activeTab() === 'departments'"
+        class="animate-in fade-in slide-in-from-bottom-8 duration-700 h-full"
+      >
+        <app-department-management></app-department-management>
+      </div>
+
+      <div
+        *ngIf="activeTab() === 'banners'"
+        class="animate-in fade-in slide-in-from-bottom-8 duration-700 h-full"
+      >
+        <app-banners></app-banners>
+      </div>
     </div>
   </div>
 </div>

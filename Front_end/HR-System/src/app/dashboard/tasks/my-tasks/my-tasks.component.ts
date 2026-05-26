@@ -14,15 +14,15 @@ import { ProgressModalComponent } from '../../../shared/components/progress-moda
 export class MyTasksComponent implements OnInit {
   requestService = inject(ServiceRequestService);
   platformId = inject(PLATFORM_ID);
-  
+
   tasks = signal<HistoryRequest[]>([]);
   isLoading = signal<boolean>(true);
   actionLoading: { [id: number]: boolean } = {};
 
   // Modal State
-  isModalOpen = false;
+  isModalOpen = signal(false);
   selectedTaskId: number | null = null;
-  isSubmitting = false;
+  isSubmitting = signal(false);
 
   selectedRequest = signal<HistoryRequest | null>(null);
   showDetailsModal = signal<boolean>(false);
@@ -37,8 +37,8 @@ export class MyTasksComponent implements OnInit {
     this.isLoading.set(true);
     this.requestService.getMyTasks().subscribe({
       next: (data) => {
-        // Only show actionable tasks
-        this.tasks.set(data.filter(t => t.status === 'APPROVED' || t.status === 'IN_PROGRESS'));
+        const sortedTasks = [...data].sort((a, b) => b.id - a.id);
+        this.tasks.set(sortedTasks);
         this.isLoading.set(false);
       },
       error: (err) => {
@@ -70,7 +70,8 @@ export class MyTasksComponent implements OnInit {
       next: () => {
         this.actionLoading[id] = false;
         // Remove from list since it's completed
-        this.tasks.set(this.tasks().filter(t => t.id !== id));
+        // this.tasks.set(this.tasks().filter(t => t.id !== id));
+        this.fetchTasks();
       },
       error: () => {
         this.actionLoading[id] = false;
@@ -81,27 +82,26 @@ export class MyTasksComponent implements OnInit {
 
   openProgressModal(taskId: number) {
     this.selectedTaskId = taskId;
-    this.isModalOpen = true;
+    this.isModalOpen.set(true);
   }
 
   closeModal() {
-    this.isModalOpen = false;
+    this.isModalOpen.set(false);
     this.selectedTaskId = null;
   }
 
   handleProgressConfirm(note: string) {
     if (!this.selectedTaskId) return;
-    
-    this.isSubmitting = true;
+
+    this.isSubmitting.set(true);
     this.requestService.updateTaskProgress(this.selectedTaskId, note).subscribe({
       next: () => {
-        this.isSubmitting = false;
+        this.isSubmitting.set(false);
+        this.fetchTasks();
         this.closeModal();
-        // Here we could show a toast notification that progress was logged.
-        // We don't change the status, so the list remains the same.
       },
       error: () => {
-        this.isSubmitting = false;
+        this.isSubmitting.set(false);
         alert('Failed to log progress');
       }
     });

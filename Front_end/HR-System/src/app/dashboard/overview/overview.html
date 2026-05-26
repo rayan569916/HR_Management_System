@@ -21,22 +21,21 @@
       </h1>
     </div> -->
     <div class="flex items-center gap-2 border-b border-[rgba(255,255,255,0.2)] ml-2">
-        <img src="/icons/logo_hr.png" alt="Logo" class="w-10 h-10">
-    <div
-      class="h-20 items-center justify-center border-b border-[rgba(255,255,255,0.2)] flex flex-col leading-none"
-    >
-      <span
-        class="text-xl text-purple-600 tracking-widest"
-        style="font-family: Broadway, 'Limelight', serif; font-weight: normal"
+      <img src="/icons/logo_hr.png" alt="Logo" class="w-10 h-10" />
+      <div
+        class="h-20 items-center justify-center border-b border-[rgba(255,255,255,0.2)] flex flex-col leading-none"
       >
-        CAPTAIN
-      </span>
-      <div class="flex items-start">
-        <span class="text-xs font-medium text-gray-500 tracking-[0.3em] uppercase"> Staff </span>
+        <span
+          class="text-xl text-purple-600 tracking-widest"
+          style="font-family: Broadway, 'Limelight', serif; font-weight: normal"
+        >
+          CAPTAIN
+        </span>
+        <div class="flex items-start">
+          <span class="text-xs font-medium text-gray-500 tracking-[0.3em] uppercase"> STAFFS </span>
+        </div>
       </div>
     </div>
-    </div>
-
 
     <!-- Navigation Links -->
     <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-2">
@@ -211,7 +210,9 @@
           >
             CAPTAIN
           </span>
-          <span class="text-bold font-medium text-gray-500 tracking-[0.3em] uppercase"> Staff </span>
+          <span class="text-bold font-medium text-gray-500 tracking-[0.3em] uppercase">
+            STAFFS
+          </span>
         </div>
         <div class="text-[#6B7280] hidden sm:block">
           <span class="text-[#111827] font-semibold">Dashboard</span> /
@@ -260,41 +261,41 @@
             *ngIf="isProfileOpen()"
             class="absolute top-12 right-0 w-52 bg-white/40 backdrop-blur-3xl border border-[rgba(255,255,255,0.35)] rounded-xl shadow-2xl py-2 z-50"
           >
-          <div class="px-4 py-2 border-b border-white/25 flex items-center gap-2.5">
-            <div
-              class="w-8 h-8 rounded-full border border-white/30 overflow-hidden relative flex items-center justify-center bg-gradient-to-tr from-[#7C3AED] to-[#EC4899] text-white font-bold text-xs shrink-0"
+            <div class="px-4 py-2 border-b border-white/25 flex items-center gap-2.5">
+              <div
+                class="w-8 h-8 rounded-full border border-white/30 overflow-hidden relative flex items-center justify-center bg-gradient-to-tr from-[#7C3AED] to-[#EC4899] text-white font-bold text-xs shrink-0"
+              >
+                <img
+                  *ngIf="userProfile?.profilePicture"
+                  [src]="'data:image/webp;base64,' + userProfile.profilePicture"
+                  class="w-full h-full object-cover absolute inset-0"
+                  alt="Avatar"
+                />
+                <span *ngIf="!userProfile?.profilePicture">{{ getInitials() }}</span>
+              </div>
+              <div class="overflow-hidden">
+                <p class="text-xs font-bold text-[#111827] truncate">{{ userProfile?.fullName }}</p>
+                <p class="text-[10px] text-[#6B7280] truncate">{{ userEmail }}</p>
+              </div>
+            </div>
+            <button
+              (click)="logout()"
+              class="w-full text-left px-4 py-2 text-[#111827] hover:bg-white/20 hover:text-[#DC2626] transition-colors flex items-center gap-2 text-sm font-semibold mt-1"
             >
-              <img
-                *ngIf="userProfile?.profilePicture"
-                [src]="'data:image/webp;base64,' + userProfile.profilePicture"
-                class="w-full h-full object-cover absolute inset-0"
-                alt="Avatar"
-              />
-              <span *ngIf="!userProfile?.profilePicture">{{ getInitials() }}</span>
-            </div>
-            <div class="overflow-hidden">
-              <p class="text-xs font-bold text-[#111827] truncate">{{ userProfile?.fullName }}</p>
-              <p class="text-[10px] text-[#6B7280] truncate">{{ userEmail }}</p>
-            </div>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                ></path>
+              </svg>
+              Sign Out
+            </button>
           </div>
-          <button
-            (click)="logout()"
-            class="w-full text-left px-4 py-2 text-[#111827] hover:bg-white/20 hover:text-[#DC2626] transition-colors flex items-center gap-2 text-sm font-semibold mt-1"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
-              ></path>
-            </svg>
-            Sign Out
-          </button>
         </div>
       </div>
-    </div>
-  </header>
+    </header>
 
     <!-- Router Outlet Area -->
     <div class="flex-1 overflow-y-auto p-4 sm:p-8 relative">
@@ -378,13 +379,27 @@
       class="nav-item"
     >
       <div class="icon-wrapper">
-        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-          <path
-            fill-rule="evenodd"
-            d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z"
-            clip-rule="evenodd"
-          ></path>
-        </svg>
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+  <path
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="2"
+    d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2"
+  />
+  <circle cx="10" cy="7" r="4" stroke-width="2" />
+  <path
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="2"
+    d="M23 21v-2a4 4 0 00-3-3.87"
+  />
+  <path
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="2"
+    d="M16 3.13a4 4 0 010 7.75"
+  />
+</svg>
       </div>
       <span class="nav-text">User</span>
     </a>

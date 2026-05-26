@@ -42,7 +42,8 @@ export class ManagerApprovalsComponent implements OnInit {
     this.isLoading.set(true);
     this.requestService.getPendingApprovals('DEPARTMENT_MANAGER').subscribe({
       next: (data) => {
-        this.requests.set(data);
+        const sortedTasks = [...data].sort((a, b) => b.id - a.id);
+        this.requests.set(sortedTasks);
         this.pendingCount.set(data.length);
         this.isLoading.set(false);
       },

@@ -88,6 +88,21 @@ export interface ApprovalStats {
   totalReviewed: number;
 }
 
+export interface DashboardStatsDto {
+  totalRequests: number;
+  totalInprogressBasedDepartment: number;
+  totalRequestByMe: number;
+  totalAssignedToMe: number;
+  totalApprovedRequestByMe: number;
+  totalApprovedAssignedToMe: number;
+  totalInprogressAssignedToMe: number;
+  totalInprogressRequestByMe: number;
+  totalCompletedAssignedToMe: number;
+  totalCompletedRequestToMe: number;
+  totalUserCompletedWaitingRequesterApprovalRequestByMe: number;
+  totalUserCompletedWaitingRequesterApprovalAssignedToMe: number;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -106,6 +121,11 @@ export class ServiceRequestService {
   getMyRequests(): Observable<MyRequest[]> {
     if (!isPlatformBrowser(this.platformId)) return of([]);
     return this.http.get<MyRequest[]>(`${this.BaseUrl}/my`);
+  }
+
+  getTotalTasks(role: string): Observable<DashboardStatsDto> {
+    if (!isPlatformBrowser(this.platformId)) return of({} as DashboardStatsDto);
+    return this.http.get<DashboardStatsDto>(`${this.BaseUrl}/${role}/total-tasks`);
   }
 
   getPendingApprovals(role: string): Observable<HistoryRequest[]> {
