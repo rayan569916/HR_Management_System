@@ -39,7 +39,8 @@ public class JwtGatewayFilter implements GlobalFilter, Ordered {
             path.startsWith("/api/oauth2") || path.startsWith("/oauth2") ||
             path.startsWith("/api/login") || path.startsWith("/login") ||
             path.endsWith("/vapid-public-key") ||
-            path.endsWith("/banners/active")) {
+            path.endsWith("/banners/active") ||
+            request.getMethod() == org.springframework.http.HttpMethod.OPTIONS) {
             return chain.filter(exchange);
         }
 
