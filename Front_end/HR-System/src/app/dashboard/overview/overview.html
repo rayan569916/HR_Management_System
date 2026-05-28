@@ -21,7 +21,7 @@
       </h1>
     </div> -->
     <a routerLink="/dashboard/home" class="flex items-center gap-2 border-b border-[rgba(255,255,255,0.2)] ml-2 cursor-pointer hover:opacity-80 transition-opacity">
-      <img src="/icons/logo_hr.png" alt="Logo" class="w-10 h-10" />
+      <img src="/icons/logo-no_bg.png" alt="Logo" class="w-10 h-10" />
       <div
         class="h-20 items-center justify-center flex flex-col leading-none"
       >
@@ -93,7 +93,7 @@
               d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
             ></path>
           </svg>
-          Approval
+          Activities
         </a>
       </ng-container>
 
@@ -195,7 +195,7 @@
           (click)="router.navigate(['/dashboard/home'])"
           class="text-[#111827] hover:text-[#7C3AED] transition-colors md:hidden"
         >
-          <img src="/icons/logo_hr.png" alt="" class="w-12 h-12" />
+          <img src="/icons/logo-no_bg.png" alt="" class="w-12 h-12" />
         </button>
         <!-- <h1
           class="md:hidden text-xl font-normal text-purple-600 tracking-widest"
@@ -305,21 +305,25 @@
 
   <!-- Mobile Bottom Navigation (Exact Attached Design) -->
   <nav class="bottom-nav-container">
-    <!-- Home -->
-    <a routerLink="home" routerLinkActive="active" class="nav-item">
+
+        <!-- Tasks -->
+    <a routerLink="tasks/my-tasks" routerLinkActive="active" class="nav-item">
       <div class="icon-wrapper">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
           <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+            fill-rule="evenodd"
+            d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"
+            clip-rule="evenodd"
+          ></path>
+          <path
+            fill-rule="evenodd"
+            d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z"
+            clip-rule="evenodd"
           ></path>
         </svg>
       </div>
-      <span class="nav-text">Home</span>
+      <span class="nav-text">Tasks</span>
     </a>
-
     <!-- My Requests (Using a chart/history icon to match the reference) -->
     <!-- <a routerLink="requests/my-requests" routerLinkActive="active" class="nav-item">
             <div class="icon-wrapper">
@@ -349,26 +353,23 @@
           ></path>
         </svg>
       </div>
-      <span class="nav-text">Approval</span>
+      <span class="nav-text">Activities</span>
     </a>
 
-    <!-- Tasks -->
-    <a routerLink="tasks/my-tasks" routerLinkActive="active" class="nav-item">
+
+        <!-- Home -->
+    <a routerLink="home" routerLinkActive="active" class="nav-item">
       <div class="icon-wrapper">
-        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
-            fill-rule="evenodd"
-            d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"
-            clip-rule="evenodd"
-          ></path>
-          <path
-            fill-rule="evenodd"
-            d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z"
-            clip-rule="evenodd"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
           ></path>
         </svg>
       </div>
-      <span class="nav-text">Tasks</span>
+      <span class="nav-text">Home</span>
     </a>
 
     <!-- System / Admin -->

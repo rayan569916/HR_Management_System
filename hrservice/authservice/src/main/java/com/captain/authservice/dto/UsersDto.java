@@ -17,4 +17,8 @@ public class UsersDto {
     private byte[] profilePicture;
     private String positionDescription;
     private boolean deleted;
+    private String primaryNumber;
+    private String secondaryNumber;
+    private String qrCodeData;
+    
 }

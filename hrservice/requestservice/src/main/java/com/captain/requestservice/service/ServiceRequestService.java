@@ -394,6 +394,7 @@ public class ServiceRequestService {
         sendWorkflowNotification(request);
     }
 
+    @Transactional
     public void rejectRequest(Long id, String remarks) {
         ServiceRequest request = repository.findById(id).orElseThrow();
         com.captain.requestservice.entity.User currentUser = getCurrentUser();
@@ -440,6 +441,7 @@ public class ServiceRequestService {
         repository.save(request);
     }
 
+    @Transactional
     public void updateTaskProgress(Long id, String note) {
         ServiceRequest request = repository.findById(id).orElseThrow();
         System.out.println("Task " + id + " progress update: " + note);
@@ -463,6 +465,7 @@ public class ServiceRequestService {
         throw new RuntimeException("Could not determine current user");
     }
 
+    @Transactional
     public void completeTask(Long id) {
         ServiceRequest request = repository.findById(id).orElseThrow();
         request.setStatus(RequestStatus.USER_COMPLETED_WAITING_REQUESTER_APPROVAL);
@@ -471,6 +474,7 @@ public class ServiceRequestService {
         sendRequesterCompletionNotification(request);
     }
 
+    @Transactional
     public void confirmCompletion(Long id, String feedback) {
         ServiceRequest request = repository.findById(id).orElseThrow();
         request.setStatus(RequestStatus.CLOSED);
@@ -484,6 +488,7 @@ public class ServiceRequestService {
         );
     }
 
+    @Transactional
     public void reopenRequest(Long id, String reason) {
         ServiceRequest request = repository.findById(id).orElseThrow();
         request.setStatus(RequestStatus.IN_PROGRESS);

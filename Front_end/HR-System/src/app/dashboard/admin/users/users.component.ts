@@ -58,7 +58,10 @@ export class UserManagementComponent implements OnInit {
     role: 'EMPLOYEE',
     departmentId: null,
     profilePicture: null,
-    positionDescription: ''
+    positionDescription: '',
+    primaryNumber: '',
+    secondaryNumber: '',
+    qrCodeData: '',
   };
 
   ngOnInit() {
@@ -70,7 +73,15 @@ export class UserManagementComponent implements OnInit {
 
   fetchUsers() {
     this.http.get<any[]>(`${environment.apiUrl}/admin/users`).subscribe(data => {
-      this.rawUsers.set(data);
+      const rolePriority: Record<string, number> = {
+        SUPER_ADMIN:1,
+        ADMINISTRATOR:2,
+        ADMINISTRATION_ASSISTANT:3,
+        DEPARTMENT_MANAGER:4,
+        EMPLOYEE:5
+      };
+      const sortedUsers = [...data].sort((a,b)=>rolePriority[a.role]-rolePriority[b.role])
+      this.rawUsers.set(sortedUsers);
     });
   }
 
@@ -166,6 +177,10 @@ export class UserManagementComponent implements OnInit {
   saveUser() {
     if (this.isSaving()) return;
     this.isSaving.set(true);
+
+    if(this.currentUser.primaryNumber){
+      this.currentUser.qrCodeData = `https://wa.me/${this.currentUser.primaryNumber}?text=${encodeURIComponent('Hi')}`;
+    }
 
     const request = this.isEditing() 
       ? this.http.put(`${environment.apiUrl}/admin/users/${this.currentUser.id}`, this.currentUser)

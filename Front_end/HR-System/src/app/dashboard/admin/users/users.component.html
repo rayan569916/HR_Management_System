@@ -420,11 +420,11 @@
             [(ngModel)]="currentUser.role"
             class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-6 py-4 text-[#111827] focus:ring-2 focus:ring-[#7C3AED]/50 outline-none transition-all appearance-none font-semibold"
           >
-            <option value="EMPLOYEE">Standard Employee</option>
-            <option value="DEPARTMENT_MANAGER">Department Manager</option>
-            <option value="ADMINISTRATOR">System Administrator</option>
             <option value="SUPER_ADMIN">Super Administrator</option>
+            <option value="ADMINISTRATOR">System Administrator</option>
             <option value="ADMINISTRATION_ASSISTANT">Administration Assistant</option>
+            <option value="DEPARTMENT_MANAGER">Department Manager</option>
+            <option value="EMPLOYEE">Standard Employee</option>
           </select>
         </div>
 
@@ -448,6 +448,36 @@
             <option *ngFor="let dept of departments()" [value]="dept.id">{{ dept.name }}</option>
           </select>
         </div>
+
+        <div class="space-y-2">
+          <label class="text-sm font-bold text-[#6B7280] ml-1">Company Number</label>
+          <input
+            [(ngModel)]="currentUser.primaryNumber"
+            type="text"
+            class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-6 py-4 text-[#111827] focus:ring-2 focus:ring-[#7C3AED]/50 outline-none transition-all placeholder-[#9CA3AF] font-semibold"
+            placeholder="Company Number"
+          />
+        </div>
+
+        <div class="space-y-2">
+          <label class="text-sm font-bold text-[#6B7280] ml-1">Alternate Number</label>
+          <input
+            [(ngModel)]="currentUser.secondaryNumber"
+            type="text"
+            class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-6 py-4 text-[#111827] focus:ring-2 focus:ring-[#7C3AED]/50 outline-none transition-all placeholder-[#9CA3AF] font-semibold"
+            placeholder="Alternate Number"
+          />
+        </div>
+
+        <!-- <div class="space-y-2">
+          <label class="text-sm font-bold text-[#6B7280] ml-1">QR Code Data</label>
+          <input
+            [(ngModel)]="currentUser.qrCodeData"
+            type="text"
+            class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-6 py-4 text-[#111827] focus:ring-2 focus:ring-[#7C3AED]/50 outline-none transition-all placeholder-[#9CA3AF] font-semibold"
+            placeholder="QR Code Data"
+          />
+        </div> -->
 
         <div class="md:col-span-2 pt-6 flex flex-col sm:flex-row gap-4">
           <button

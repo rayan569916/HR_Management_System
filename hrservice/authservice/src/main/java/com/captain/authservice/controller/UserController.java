@@ -45,6 +45,16 @@ public class UserController {
         if (userDetails.getProfilePicture() != null) {
             user.setProfilePicture(userDetails.getProfilePicture());
         }
+
+        if (userDetails.getPrimaryNumber() != null) {
+            user.setPrimaryNumber(userDetails.getPrimaryNumber());
+        }
+        if (userDetails.getSecondaryNumber() != null) {
+            user.setSecondaryNumber(userDetails.getSecondaryNumber());
+        }
+        if (userDetails.getQrCodeData() != null) {
+            user.setQrCodeData(userDetails.getQrCodeData());
+        }
         // Role and Department are NOT updated here to prevent privilege escalation
         
         User savedUser = userRepository.save(user);
@@ -61,6 +71,9 @@ public class UserController {
         dto.setProfilePicture(user.getProfilePicture());
         dto.setPositionDescription(user.getPositionDescription());
         dto.setDeleted(user.isDeleted());
+        dto.setPrimaryNumber(user.getPrimaryNumber());
+        dto.setSecondaryNumber(user.getSecondaryNumber());
+        dto.setQrCodeData(user.getQrCodeData());
         return dto;
     }
 }

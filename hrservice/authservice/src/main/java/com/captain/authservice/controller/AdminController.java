@@ -44,7 +44,9 @@ public class AdminController {
         user.setDepartmentId(userDetails.getDepartmentId());
         user.setProfilePicture(userDetails.getProfilePicture());
         user.setPositionDescription(userDetails.getPositionDescription());
-        user.setPositionDescription(userDetails.getPositionDescription());
+        user.setPrimaryNumber(userDetails.getPrimaryNumber());
+        user.setSecondaryNumber(userDetails.getSecondaryNumber());
+        user.setQrCodeData(userDetails.getQrCodeData());
 
         return userRepository.save(user);
     }
@@ -106,6 +108,9 @@ public class AdminController {
         usersDto.setProfilePicture(user.getProfilePicture());
         usersDto.setPositionDescription(user.getPositionDescription());
         usersDto.setDeleted(user.isDeleted());
+        usersDto.setPrimaryNumber(user.getPrimaryNumber());
+        usersDto.setSecondaryNumber(user.getSecondaryNumber());
+        usersDto.setQrCodeData(user.getQrCodeData());
         return usersDto;
     }
 

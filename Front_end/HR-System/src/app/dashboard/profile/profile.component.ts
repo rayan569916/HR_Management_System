@@ -5,11 +5,12 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environment/environment';
 import { GlassCardComponent } from '../../shared/components/glass-card/glass-card.component';
 import { AuthService } from '../../services/auth.service';
+import { QRCodeComponent } from 'angularx-qrcode';
 
 @Component({
   selector: 'app-profile',
   standalone: true,
-  imports: [CommonModule, FormsModule, GlassCardComponent],
+  imports: [CommonModule, FormsModule, GlassCardComponent,QRCodeComponent],
   templateUrl: './profile.component.html',
   
 })
@@ -21,6 +22,8 @@ export class ProfileComponent implements OnInit {
 
   isEditing = signal(false);
   isSaving = signal(false);
+  isExpanded = signal(false);
+
   
   currentUser: any = {
     email: '',
@@ -33,6 +36,8 @@ export class ProfileComponent implements OnInit {
     email: '',
     fullName: '',
     password: '',
+    primaryNumber: '',
+    secondaryNumber: '',
     profilePicture: null
   };
 
@@ -76,6 +81,8 @@ export class ProfileComponent implements OnInit {
       email: this.currentUser.email,
       fullName: this.currentUser.fullName,
       password: '',
+      primaryNumber: this.currentUser.primaryNumber || '',
+      secondaryNumber: this.currentUser.secondaryNumber || '',
       profilePicture: this.currentUser.profilePicture 
     };
     this.previewImage = this.currentUser.profilePicture ? 'data:image/webp;base64,' + this.currentUser.profilePicture : null;
@@ -125,6 +132,10 @@ export class ProfileComponent implements OnInit {
     if (this.isSaving()) return;
     this.isSaving.set(true);
 
+    if (this.editUser.primaryNumber) {
+      this.editUser.qrCodeData = `https://wa.me/${this.editUser.primaryNumber}?text=${encodeURIComponent('Hi')}`;
+    }
+
     this.http.put(`${environment.apiUrl}/users/profile`, this.editUser).subscribe({
       next: (user: any) => {
         this.currentUser = { ...user };
@@ -142,5 +153,9 @@ export class ProfileComponent implements OnInit {
         this.isSaving.set(false);
       }
     });
+  }
+
+  toggleExpand() {
+    this.isExpanded.set(!this.isExpanded());
   }
 }

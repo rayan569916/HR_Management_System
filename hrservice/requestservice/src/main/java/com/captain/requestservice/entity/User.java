@@ -47,6 +47,15 @@ public class User {
     @Column(name = "position_description")
     private String positionDescription;
 
+    @Column(name = "primary_number")
+    private String primaryNumber;
+    
+    @Column(name = "secondary_number")
+    private String secondaryNumber;
+
+    @Column(name = "qr_code_data", length = 1000)
+    private String qrCodeData;
+    
     @Lob
     @Basic(fetch = FetchType.LAZY)
     @Column(name = "profile_picture", length = 100000)
