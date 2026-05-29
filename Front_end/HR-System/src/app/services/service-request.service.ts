@@ -123,9 +123,9 @@ export class ServiceRequestService {
     return this.http.post(`${this.BaseUrl}`, data);
   }
 
-  getMyRequests(): Observable<MyRequest[]> {
-    if (!isPlatformBrowser(this.platformId)) return of([]);
-    return this.http.get<MyRequest[]>(`${this.BaseUrl}/my`);
+  getMyRequests(params: any = {}): Observable<{content: MyRequest[], totalPages: number, totalElements: number}> {
+    if (!isPlatformBrowser(this.platformId)) return of({content: [], totalPages: 0, totalElements: 0});
+    return this.http.get<{content: MyRequest[], totalPages: number, totalElements: number}>(`${this.BaseUrl}/my`, { params });
   }
 
   getTotalTasks(role: string): Observable<DashboardStatsDto> {
@@ -133,9 +133,9 @@ export class ServiceRequestService {
     return this.http.get<DashboardStatsDto>(`${this.BaseUrl}/${role}/total-tasks`);
   }
 
-  getPendingApprovals(role: string): Observable<HistoryRequest[]> {
-    if (!isPlatformBrowser(this.platformId)) return of([]);
-    return this.http.get<HistoryRequest[]>(`${this.BaseUrl}/approvals/${role}`);
+  getPendingApprovals(role: string, params: any = {}): Observable<{content: HistoryRequest[], totalPages: number, totalElements: number}> {
+    if (!isPlatformBrowser(this.platformId)) return of({content: [], totalPages: 0, totalElements: 0});
+    return this.http.get<{content: HistoryRequest[], totalPages: number, totalElements: number}>(`${this.BaseUrl}/approvals/${role}`, { params });
   }
 
   getApprovalStats(role: string): Observable<ApprovalStats> {
@@ -143,9 +143,9 @@ export class ServiceRequestService {
     return this.http.get<ApprovalStats>(`${this.BaseUrl}/approvals/${role}/stats`);
   }
 
-  getApprovalHistory(role: string): Observable<HistoryRequest[]> {
-    if (!isPlatformBrowser(this.platformId)) return of([]);
-    return this.http.get<HistoryRequest[]>(`${this.BaseUrl}/approvals/${role}/history`);
+  getApprovalHistory(role: string, params: any = {}): Observable<{content: HistoryRequest[], totalPages: number, totalElements: number}> {
+    if (!isPlatformBrowser(this.platformId)) return of({content: [], totalPages: 0, totalElements: 0});
+    return this.http.get<{content: HistoryRequest[], totalPages: number, totalElements: number}>(`${this.BaseUrl}/approvals/${role}/history`, { params });
   }
 
   approveRequest(id: number, remarks?: string): Observable<any> {
@@ -160,9 +160,9 @@ export class ServiceRequestService {
     return this.http.post(`${this.BaseUrl}/${id}/reject`, null, { params: { remarks } });
   }
 
-  getMyTasks(): Observable<HistoryRequest[]> {
-    if (!isPlatformBrowser(this.platformId)) return of([]);
-    return this.http.get<HistoryRequest[]>(`${this.BaseUrl}/tasks/my`);
+  getMyTasks(params?: any): Observable<{content: HistoryRequest[], totalPages: number, totalElements: number}> {
+    if (!isPlatformBrowser(this.platformId)) return of({content: [], totalPages: 0, totalElements: 0});
+    return this.http.get<{content: HistoryRequest[], totalPages: number, totalElements: number}>(`${this.BaseUrl}/tasks/my`, { params });
   }
 
   startTask(id: number): Observable<any> {

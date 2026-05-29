@@ -5,12 +5,20 @@ import com.captain.authservice.entity.User;
 import com.captain.authservice.service.AuthService;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.http.ResponseEntity;
 
+import jakarta.persistence.criteria.Predicate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 import com.captain.authservice.repository.UserRepository;
 
 @RestController
@@ -52,9 +60,31 @@ public class AdminController {
     }
 
     @GetMapping("/users")
-    public List<UsersDto> getAllUsers() {
-        List<User> userList = userRepository.findActiveUsers();
-        return mapUsers(userList);
+    public ResponseEntity<Page<UsersDto>> getAllUsers(
+            @RequestParam(required = false) String roleFilter,
+            @RequestParam(required = false) Long departmentId,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+
+        Specification<User> spec = (root, query, cb) -> {
+            List<Predicate> predicates = new ArrayList<>();
+            predicates.add(cb.or(
+                cb.isFalse(root.get("deleted")),
+                cb.isNull(root.get("deleted"))
+            ));
+            if (roleFilter != null && !roleFilter.isBlank()) {
+                predicates.add(cb.equal(root.get("role"), roleFilter));
+            }
+            if (departmentId != null) {
+                predicates.add(cb.equal(root.get("departmentId"), departmentId));
+            }
+            return cb.and(predicates.toArray(new Predicate[0]));
+        };
+
+        PageRequest pageable = PageRequest.of(page, size, Sort.by("role").ascending().and(Sort.by("fullName").ascending()));
+        Page<User> userPage = userRepository.findAll(spec, pageable);
+        List<UsersDto> dtos = userPage.getContent().stream().map(this::mapToDto).collect(Collectors.toList());
+        return ResponseEntity.ok(new PageImpl<>(dtos, pageable, userPage.getTotalElements()));
     }
 
     @GetMapping({"/users/bin", "/users-bin"})

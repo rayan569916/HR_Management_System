@@ -35,29 +35,12 @@ export class HistoryComponent implements OnInit {
   selectedRequest = signal<HistoryRequest | null>(null);
   showDetailsModal = signal<boolean>(false);
 
-  filteredRequests = computed(() => {
-    let filtered = this.requests();
-    const currentUser = this.authService.getUser();
-    
-    if (this.statusFilter()) {
-      filtered = filtered.filter(r => r.status === this.statusFilter());
-    }
-    if (this.departmentFilter()) {
-      filtered = filtered.filter(r => r.department === this.departmentFilter());
-    }
-    if (this.userFilter()) {
-      filtered = filtered.filter(r => r.requesterName === this.userFilter() || r.assignee === this.userFilter());
-    }
-    if (this.myRoleFilter() && currentUser) {
-      if (this.myRoleFilter() === 'assignee') {
-        filtered = filtered.filter(r => r.assignee === currentUser.fullName);
-      } else if (this.myRoleFilter() === 'requester') {
-        filtered = filtered.filter(r => r.requesterName === currentUser.fullName);
-      }
-    }
-    
-    return filtered;
-  });
+  currentPage = signal<number>(0);
+  totalPages = signal<number>(0);
+  totalElements = signal<number>(0);
+  pageSize = signal<number>(10);
+
+  // We no longer need filteredRequests since filtering is done on the backend.
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId) && this.role) {
@@ -82,11 +65,29 @@ export class HistoryComponent implements OnInit {
     });
   }
 
+  onFilterChange() {
+    this.currentPage.set(0);
+    this.fetchHistory();
+  }
+
   fetchHistory() {
     this.isLoading.set(true);
-    this.requestService.getApprovalHistory(this.role).subscribe({
-      next: (data) => {
-        this.requests.set(data);
+    
+    const params: any = {
+      page: this.currentPage(),
+      size: this.pageSize()
+    };
+    
+    if (this.statusFilter()) params.statusFilter = this.statusFilter();
+    if (this.departmentFilter()) params.departmentFilter = this.departmentFilter();
+    if (this.userFilter()) params.userFilter = this.userFilter();
+    if (this.myRoleFilter()) params.myRoleFilter = this.myRoleFilter();
+
+    this.requestService.getApprovalHistory(this.role, params).subscribe({
+      next: (data: any) => {
+        this.requests.set(data.content);
+        this.totalPages.set(data.totalPages);
+        this.totalElements.set(data.totalElements);
         this.isLoading.set(false);
       },
       error: (err) => {
@@ -94,6 +95,28 @@ export class HistoryComponent implements OnInit {
         this.isLoading.set(false);
       }
     });
+  }
+
+  nextPage() {
+    if (this.currentPage() < this.totalPages() - 1) {
+      this.currentPage.set(this.currentPage() + 1);
+      this.fetchHistory();
+    }
+  }
+
+  previousPage() {
+    if (this.currentPage() > 0) {
+      this.currentPage.set(this.currentPage() - 1);
+      this.fetchHistory();
+    }
+  }
+
+  clearFilters() {
+    this.statusFilter.set('');
+    this.departmentFilter.set('');
+    this.userFilter.set('');
+    this.myRoleFilter.set('');
+    this.onFilterChange();
   }
 
   openDetails(req: HistoryRequest) {

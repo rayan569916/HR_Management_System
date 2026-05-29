@@ -24,36 +24,48 @@
   </div>
 
   <!-- Filters Bar -->
-  <app-glass-card customClass="p-4 mb-6 flex flex-col sm:flex-row gap-4 items-center">
-    <div class="relative w-full sm:flex-grow sm:max-w-xs">
-      <svg
-        class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-[#6B7280]"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-        ></path>
-      </svg>
-      <input
-        type="text"
-        placeholder="Search requests..."
-        class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-xl pl-10 pr-4 py-2 text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50 transition-all text-sm font-semibold"
-      />
+  <div class="mb-6 flex flex-wrap gap-4 items-end bg-white/20 p-4 rounded-2xl border border-[rgba(255,255,255,0.35)] backdrop-blur-md">
+
+    <div class="flex-1 min-w-[150px]">
+      <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1">Status</label>
+      <select [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event); onFilterChange()"
+              class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all">
+        <option value="">All Statuses</option>
+        <option value="IN_PROGRESS">In Progress</option>
+        <option value="APPROVED">Approved</option>
+        <option value="REJECTED_BY_MANAGER">Rejected by Manager</option>
+        <option value="REJECTED_BY_ADMIN">Rejected by Admin</option>
+        <option value="REJECTED_BY_SUPER_ADMIN">Rejected by Super Admin</option>
+        <option value="CLOSED">Closed</option>
+        <option value="USER_COMPLETED_WAITING_REQUESTER_APPROVAL">Waiting Review</option>
+      </select>
     </div>
-    <select
-      class="w-full sm:w-auto bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-xl px-4 py-2 text-[#111827] text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50 appearance-none [&>option]:text-[#111827] cursor-pointer font-bold"
-    >
-      <option value="" disabled selected>Status Filter</option>
-      <option value="ALL">All Statuses</option>
-      <option value="PENDING">Pending</option>
-      <option value="APPROVED">Approved</option>
-    </select>
-  </app-glass-card>
+
+    <div class="flex-1 min-w-[150px]">
+      <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1">Department</label>
+      <select [ngModel]="departmentFilter()" (ngModelChange)="departmentFilter.set($event); onFilterChange()"
+              class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all">
+        <option value="">All Departments</option>
+        <option *ngFor="let dep of departments()" [value]="dep.name">{{ dep.name }}</option>
+      </select>
+    </div>
+
+    <div class="flex-1 min-w-[150px]">
+      <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1">Assignee</label>
+      <select [ngModel]="userFilter()" (ngModelChange)="userFilter.set($event); onFilterChange()"
+              class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all">
+        <option value="">All Assignees</option>
+        <option *ngFor="let u of users()" [value]="u.name">{{ u.name }}</option>
+      </select>
+    </div>
+
+    <div>
+      <button (click)="clearFilters()"
+              class="px-4 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-xl text-sm font-bold transition-colors">
+        Clear
+      </button>
+    </div>
+  </div>
 
   <!-- Loading State -->
   <div *ngIf="isLoading()" class="py-12 text-center w-full">
@@ -129,6 +141,39 @@
       </div>
       <div class="shrink-0 max-w-[120px]">
         <app-status-badge [statusValue]="req.status"></app-status-badge>
+      </div>
+      <!-- Requester & Assignee -->
+      <div class="flex flex-col gap-2 mt-4">
+        <div class='flex justify-evenly'>
+          <!-- <div class="flex flex-col items-center gap-2 text-center">
+            <img *ngIf="req.requesterPicture; else noReqPicList" [src]="'data:image/jpeg;base64,' + req.requesterPicture" class="w-8 h-8 rounded-full object-cover border border-[rgba(255,255,255,0.35)]" alt="Profile">
+            <ng-template #noReqPicList>
+              <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#7C3AED] to-[#EC4899] flex items-center justify-center text-white font-bold text-xs border border-[rgba(255,255,255,0.35)]">
+                {{ req.requesterName?.charAt(0) || 'U' | uppercase }}
+              </div>
+            </ng-template>
+            <div class="flex flex-col">
+              <span class="text-[#6B7280] text-[10px] uppercase tracking-wider font-semibold">Requester</span>
+              <span class="text-[#111827] text-xs font-semibold truncate max-w-[100px]">{{ req.requesterName || 'Unassigned' }}</span>
+            </div>
+          </div> -->
+          
+          <div class="flex flex-col items-center gap-2 text-center">
+            <img *ngIf="req.assigneePicture; else noAssigneePicList" [src]="'data:image/jpeg;base64,' + req.assigneePicture" class="w-8 h-8 rounded-full object-cover border border-[rgba(255,255,255,0.35)]" alt="Profile">
+            <ng-template #noAssigneePicList>
+              <div *ngIf="req.assignee" class="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-cyan-500 flex items-center justify-center text-white font-bold text-xs border border-[rgba(255,255,255,0.35)]">
+                {{ req.assignee?.charAt(0) | uppercase }}
+              </div>
+              <div *ngIf="!req.assignee" class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-gray-500 font-bold text-xs border border-[rgba(255,255,255,0.35)]">
+                ?
+              </div>
+            </ng-template>
+            <div class="flex flex-col">
+              <span class="text-[#6B7280] text-[10px] uppercase tracking-wider font-semibold">Assignee</span>
+              <span class="text-[#111827] text-xs font-semibold truncate max-w-[100px]">{{ req.assignee || 'Unassigned' }}</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Bottom Action -->
@@ -214,6 +259,25 @@
       </table>
     </div>
   </app-glass-card>
+
+  <!-- Pagination Controls -->
+  <div *ngIf="!isLoading() && totalPages() > 0" class="mt-6 flex items-center justify-between bg-white/20 p-4 rounded-2xl border border-[rgba(255,255,255,0.35)] backdrop-blur-md">
+    <div class="text-sm text-[#6B7280] font-medium">
+      Page <span class="font-bold text-[#111827]">{{ currentPage() + 1 }}</span> of
+      <span class="font-bold text-[#111827]">{{ totalPages() }}</span>
+      ({{ totalElements() }} total)
+    </div>
+    <div class="flex gap-2">
+      <button (click)="previousPage()" [disabled]="currentPage() === 0"
+              class="px-4 py-2 bg-white/50 hover:bg-white/80 disabled:opacity-50 disabled:cursor-not-allowed text-[#111827] rounded-xl text-sm font-bold transition-colors">
+        Previous
+      </button>
+      <button (click)="nextPage()" [disabled]="currentPage() >= totalPages() - 1"
+              class="px-4 py-2 bg-white/50 hover:bg-white/80 disabled:opacity-50 disabled:cursor-not-allowed text-[#111827] rounded-xl text-sm font-bold transition-colors">
+        Next
+      </button>
+    </div>
+  </div>
 
   <!-- Details Modal -->
   <div

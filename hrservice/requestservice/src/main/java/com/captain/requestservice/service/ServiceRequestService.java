@@ -10,6 +10,11 @@ import com.captain.requestservice.dto.MyRequestsDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
+import jakarta.persistence.criteria.Predicate;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -272,7 +277,7 @@ public class ServiceRequestService {
         // LocalDateTime todayStart = LocalDate.now().atStartOfDay();
         // LocalDateTime todayEnd = LocalDate.now().atTime(23, 59, 59);
 
-        long pending = getPendingApprovals(role, currentUserId).size();
+        long pending = getPendingApprovals(role, currentUserId, null, null, org.springframework.data.domain.PageRequest.of(0, 1)).getTotalElements();
 
         if ("department".equals(role) || "DEPARTMENT_MANAGER".equals(role)) {
             com.captain.requestservice.entity.User manager = userRepository.findById(currentUserId).orElseThrow();
@@ -294,40 +299,120 @@ public class ServiceRequestService {
     }
 
     @Transactional(readOnly = true)
-    public List<HistoryDto> getPendingApprovals(String role, Long currentUserId) {
+    public Page<HistoryDto> getPendingApprovals(String role, Long currentUserId, String departmentFilter, String userFilter, Pageable pageable) {
         com.captain.requestservice.entity.User currentUser = userRepository.findById(currentUserId)
                 .orElseThrow(() -> new RuntimeException("User not found"));
-        
-        List<ServiceRequest> approvedRequests = repository.findByStatus(RequestStatus.APPROVED);
-        
-        return approvedRequests.stream()
+
+        // Role-scoped base: only APPROVED requests this role can act on
+        Specification<ServiceRequest> spec = (root, query, cb) -> {
+            List<Predicate> predicates = new ArrayList<>();
+            predicates.add(cb.equal(root.get("status"), RequestStatus.APPROVED));
+
+            // Department-scope for managers
+            if (("department".equals(role) || "DEPARTMENT_MANAGER".equals(role)) && currentUser.getDepartment() != null) {
+                predicates.add(cb.equal(root.get("department").get("id"), currentUser.getDepartment().getId()));
+            }
+            if (departmentFilter != null && !departmentFilter.trim().isEmpty()) {
+                predicates.add(cb.equal(root.get("department").get("name"), departmentFilter));
+            }
+            if (userFilter != null && !userFilter.trim().isEmpty()) {
+                Predicate req = cb.equal(root.get("requester").get("fullName"), userFilter);
+                Predicate asgn = cb.equal(root.get("assignee").get("fullName"), userFilter);
+                predicates.add(cb.or(req, asgn));
+            }
+            return cb.and(predicates.toArray(new Predicate[0]));
+        };
+
+        // Fetch page and post-filter by role authorization
+        // Since isRejectableBy is in-memory logic, we fetch all APPROVED (with DB filters applied)
+        // then do role-check and wrap in a PageImpl
+        org.springframework.data.domain.Pageable unpaged = org.springframework.data.domain.Pageable.unpaged();
+        java.util.List<ServiceRequest> allMatching = repository.findAll(spec, org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.DESC, "createdAt"));
+        java.util.List<HistoryDto> filtered = allMatching.stream()
                 .filter(req -> isRejectableBy(req, currentUser, role))
                 .map(this::toHistoryDto)
                 .collect(java.util.stream.Collectors.toList());
+
+        int start = (int) pageable.getOffset();
+        int end = Math.min(start + pageable.getPageSize(), filtered.size());
+        java.util.List<HistoryDto> pageContent = start > filtered.size() ? java.util.List.of() : filtered.subList(start, end);
+        return new org.springframework.data.domain.PageImpl<>(pageContent, pageable, filtered.size());
     }
 
     @Transactional(readOnly = true)
-    public List<HistoryDto> getApprovalHistory(String role, Long currentUserId) {
-        List<RequestStatus> historyStatuses = java.util.Arrays.asList(RequestStatus.values());
-        
-        if ("department".equals(role) || "DEPARTMENT_MANAGER".equals(role)) {
-            com.captain.requestservice.entity.User manager = userRepository.findById(currentUserId).orElseThrow();
-            if (manager.getDepartment() != null) {
-                return repository.findByDepartmentIdAndStatusIn(manager.getDepartment().getId(), historyStatuses)
-                    .stream().map(req -> toHistoryDto(req)).collect(java.util.stream.Collectors.toList());
+    public Page<HistoryDto> getApprovalHistory(
+            String role, Long currentUserId, 
+            String statusFilter, String departmentFilter, 
+            String userFilter, String myRoleFilter, 
+            Pageable pageable) {
+
+        com.captain.requestservice.entity.User currentUser = userRepository.findById(currentUserId).orElseThrow();
+
+        Specification<ServiceRequest> spec = (root, query, cb) -> {
+            List<Predicate> predicates = new ArrayList<>();
+
+            // Base role filtering
+            if ("department".equals(role) || "DEPARTMENT_MANAGER".equals(role)) {
+                if (currentUser.getDepartment() != null) {
+                    predicates.add(cb.equal(root.get("department").get("id"), currentUser.getDepartment().getId()));
+                } else {
+                    predicates.add(cb.disjunction());
+                }
+            } else if (!("admin".equals(role) || "ADMINISTRATOR".equals(role) || "super_admin".equals(role) || "SUPER_ADMIN".equals(role))) {
+                predicates.add(cb.disjunction());
             }
-        } else if ("admin".equals(role) || "ADMINISTRATOR".equals(role) || "super_admin".equals(role) || "SUPER_ADMIN".equals(role)) {
-            return repository.findByStatusIn(historyStatuses)
-                .stream().map(req -> toHistoryDto(req)).collect(java.util.stream.Collectors.toList());
-        }
-        return List.of();
+
+            // Dynamic Filters
+            if (statusFilter != null && !statusFilter.trim().isEmpty()) {
+                try {
+                    predicates.add(cb.equal(root.get("status"), RequestStatus.valueOf(statusFilter)));
+                } catch (Exception e) {}
+            }
+            if (departmentFilter != null && !departmentFilter.trim().isEmpty()) {
+                predicates.add(cb.equal(root.get("department").get("name"), departmentFilter));
+            }
+            if (userFilter != null && !userFilter.trim().isEmpty()) {
+                Predicate requesterMatch = cb.equal(root.get("requester").get("fullName"), userFilter);
+                Predicate assigneeMatch = cb.equal(root.get("assignee").get("fullName"), userFilter);
+                predicates.add(cb.or(requesterMatch, assigneeMatch));
+            }
+            if (myRoleFilter != null && !myRoleFilter.trim().isEmpty()) {
+                if ("assignee".equals(myRoleFilter)) {
+                    predicates.add(cb.equal(root.get("assignee").get("id"), currentUser.getId()));
+                } else if ("requester".equals(myRoleFilter)) {
+                    predicates.add(cb.equal(root.get("requester").get("id"), currentUser.getId()));
+                }
+            }
+
+            return cb.and(predicates.toArray(new Predicate[0]));
+        };
+
+        return repository.findAll(spec, pageable).map(this::toHistoryDto);
     }
 
 
     @Transactional(readOnly = true)
-    public List<MyRequestsDto> getMyRequests(Long userId) {
-        return repository.findByRequesterId(userId).stream()
-        .map(req -> {
+    public Page<MyRequestsDto> getMyRequests(Long userId, String statusFilter, String departmentFilter, String userFilter, Pageable pageable) {
+        Specification<ServiceRequest> spec = (root, query, cb) -> {
+            List<Predicate> predicates = new ArrayList<>();
+            predicates.add(cb.equal(root.get("requester").get("id"), userId));
+
+            if (statusFilter != null && !statusFilter.trim().isEmpty()) {
+                try {
+                    predicates.add(cb.equal(root.get("status"), RequestStatus.valueOf(statusFilter)));
+                } catch (Exception ignored) {}
+            }
+            if (departmentFilter != null && !departmentFilter.trim().isEmpty()) {
+                predicates.add(cb.equal(root.get("department").get("name"), departmentFilter));
+            }
+            if (userFilter != null && !userFilter.trim().isEmpty()) {
+                predicates.add(cb.equal(root.get("assignee").get("fullName"), userFilter));
+            }
+
+            return cb.and(predicates.toArray(new Predicate[0]));
+        };
+
+        return repository.findAll(spec, pageable).map(req -> {
             MyRequestsDto dto = new MyRequestsDto(
                 req.getId(),
                 req.getTitle(),
@@ -347,7 +432,23 @@ public class ServiceRequestService {
             dto.setTaskProgress(taskProgressRepository.findByRequestId(req.getId()).stream()
                 .map(p -> new com.captain.requestservice.dto.TaskProgressDto(p.getId(), p.getUpdatedBy().getFullName(), p.getProgressNote(), p.getCreatedAt())).toList());
             return dto;
-        }).toList();
+        });
+    }
+
+    @Transactional(readOnly = true)
+    public org.springframework.data.domain.Page<HistoryDto> getMyTasks(Long userId, String statusFilter, org.springframework.data.domain.Pageable pageable) {
+        org.springframework.data.jpa.domain.Specification<ServiceRequest> spec = (root, query, cb) -> {
+            java.util.List<jakarta.persistence.criteria.Predicate> predicates = new java.util.ArrayList<>();
+            predicates.add(cb.equal(root.get("assignee").get("id"), userId));
+            
+            if (statusFilter != null && !statusFilter.isBlank()) {
+                predicates.add(cb.equal(root.get("status"), com.captain.requestservice.enums.RequestStatus.valueOf(statusFilter)));
+            }
+            
+            return cb.and(predicates.toArray(new jakarta.persistence.criteria.Predicate[0]));
+        };
+        
+        return repository.findAll(spec, pageable).map(this::toHistoryDto);
     }
 
     @Transactional(readOnly = true)

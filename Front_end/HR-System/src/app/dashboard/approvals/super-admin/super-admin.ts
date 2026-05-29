@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, signal, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { GlassCardComponent } from '../../../shared/components/glass-card/glass-card.component';
 import { ServiceRequestService, HistoryRequest } from '../../../services/service-request.service';
 import { RemarksModalComponent } from '../../../shared/components/remarks-modal/remarks-modal.component';
@@ -7,7 +8,7 @@ import { RemarksModalComponent } from '../../../shared/components/remarks-modal/
 @Component({
   selector: 'app-super-admin-approvals',
   standalone: true,
-  imports: [CommonModule, GlassCardComponent, RemarksModalComponent],
+  imports: [CommonModule, FormsModule, GlassCardComponent, RemarksModalComponent],
   templateUrl: './super-admin.html',
 })
 export class SuperAdminApprovalsComponent implements OnInit {
@@ -16,6 +17,18 @@ export class SuperAdminApprovalsComponent implements OnInit {
   
   requests = signal<HistoryRequest[]>([]);
   isLoading = signal<boolean>(true);
+
+  // Filters
+  departmentFilter = signal<string>('');
+  userFilter = signal<string>('');
+  departments = signal<any[]>([]);
+  users = signal<any[]>([]);
+
+  // Pagination
+  currentPage = signal<number>(0);
+  totalPages = signal<number>(0);
+  totalElements = signal<number>(0);
+  pageSize = 10;
 
   // Modal State
   isModalOpen = false;
@@ -30,16 +43,32 @@ export class SuperAdminApprovalsComponent implements OnInit {
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
+      this.loadFilters();
       this.fetchRequests();
     }
   }
 
+  loadFilters() {
+    this.requestService.getAllDepartments().subscribe({ next: (d) => this.departments.set(d) });
+    this.requestService.getAllUsers().subscribe({ next: (u) => this.users.set(u) });
+  }
+
+  onFilterChange() {
+    this.currentPage.set(0);
+    this.fetchRequests();
+  }
+
   fetchRequests() {
     this.isLoading.set(true);
-    this.requestService.getPendingApprovals('SUPER_ADMIN').subscribe({
-      next: (data) => {
-        const sortedTasks = [...data].sort((a, b) => b.id - a.id);
-        this.requests.set(sortedTasks);
+    const params: any = { page: this.currentPage(), size: this.pageSize };
+    if (this.departmentFilter()) params.departmentFilter = this.departmentFilter();
+    if (this.userFilter()) params.userFilter = this.userFilter();
+
+    this.requestService.getPendingApprovals('SUPER_ADMIN', params).subscribe({
+      next: (data: any) => {
+        this.requests.set(data.content);
+        this.totalPages.set(data.totalPages);
+        this.totalElements.set(data.totalElements);
         this.isLoading.set(false);
       },
       error: (err) => {
@@ -47,6 +76,26 @@ export class SuperAdminApprovalsComponent implements OnInit {
         this.isLoading.set(false);
       }
     });
+  }
+
+  nextPage() {
+    if (this.currentPage() < this.totalPages() - 1) {
+      this.currentPage.set(this.currentPage() + 1);
+      this.fetchRequests();
+    }
+  }
+
+  previousPage() {
+    if (this.currentPage() > 0) {
+      this.currentPage.set(this.currentPage() - 1);
+      this.fetchRequests();
+    }
+  }
+
+  clearFilters() {
+    this.departmentFilter.set('');
+    this.userFilter.set('');
+    this.onFilterChange();
   }
 
   openModal(requestId: number, action: 'APPROVE' | 'REJECT') {

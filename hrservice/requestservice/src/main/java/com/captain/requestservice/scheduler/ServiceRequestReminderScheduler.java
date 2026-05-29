@@ -60,18 +60,18 @@ public class ServiceRequestReminderScheduler {
                         }
 
                         // 2. Send reminder to reviewers who are authorized to reject it
-                        try {
-                            List<User> potentialReviewers = userRepository.findAll();
-                            for (User reviewer : potentialReviewers) {
-                                if (serviceRequestService.isRejectableBy(request, reviewer)) {
-                                    log.info("Sending reviewer approval reminder to user ID: {}", reviewer.getId());
-                                    String reviewerBody = "A task created by " + (request.getRequester() != null ? request.getRequester().getFullName() : "a user") + " is available for review/rejection.";
-                                    webPushService.sendPush(reviewer.getId(), "Action Required: " + request.getTitle(), reviewerBody, actionUrl + "/approval-screen");
-                                }
-                            }
-                        } catch (Exception ex) {
-                            log.error("Failed to send reviewer reminders for request ID: " + request.getId(), ex);
-                        }
+                        // try {
+                        //     List<User> potentialReviewers = userRepository.findAll();
+                        //     for (User reviewer : potentialReviewers) {
+                        //         if (serviceRequestService.isRejectableBy(request, reviewer)) {
+                        //             log.info("Sending reviewer approval reminder to user ID: {}", reviewer.getId());
+                        //             String reviewerBody = "A task created by " + (request.getRequester() != null ? request.getRequester().getFullName() : "a user") + " is available for review/rejection.";
+                        //             webPushService.sendPush(reviewer.getId(), "Action Required: " + request.getTitle(), reviewerBody, actionUrl + "/approval-screen");
+                        //         }
+                        //     }
+                        // } catch (Exception ex) {
+                        //     log.error("Failed to send reviewer reminders for request ID: " + request.getId(), ex);
+                        // }
                         break;
                     case USER_COMPLETED_WAITING_REQUESTER_APPROVAL:
                         actionUrl = actionUrl + "/requests/my-requests";

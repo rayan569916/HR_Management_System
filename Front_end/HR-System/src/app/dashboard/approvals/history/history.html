@@ -10,11 +10,13 @@
         
         <div class="flex-1 min-w-[150px]">
           <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1">Status</label>
-          <select [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event)" class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all">
+          <select [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event); onFilterChange()" class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all">
             <option value="">All Statuses</option>
             <option value="IN_PROGRESS">In Progress</option>
             <option value="APPROVED">Approved</option>
-            <option value="REJECTED">Rejected</option>
+            <option value="REJECTED_BY_SUPER_ADMIN">Rejected by Super Admin</option>
+            <option value="REJECTED_BY_MANAGER">Rejected by Department Manager</option>
+            <option value="REJECTED_BY_ADMIN">Rejected by Adminstrator</option>
             <option value="CLOSED">Closed</option>
             <option value="USER_COMPLETED_WAITING_REQUESTER_APPROVAL">Waiting Review</option>
           </select>
@@ -22,7 +24,7 @@
 
         <div class="flex-1 min-w-[150px]">
           <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1">Department</label>
-          <select [ngModel]="departmentFilter()" (ngModelChange)="departmentFilter.set($event)" class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all">
+          <select [ngModel]="departmentFilter()" (ngModelChange)="departmentFilter.set($event); onFilterChange()" class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all">
             <option value="">All Departments</option>
             <option *ngFor="let dep of departments()" [value]="dep.name">{{ dep.name }}</option>
           </select>
@@ -30,7 +32,7 @@
 
         <div class="flex-1 min-w-[150px]">
           <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1">User Involvement</label>
-          <select [ngModel]="userFilter()" (ngModelChange)="userFilter.set($event)" class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all">
+          <select [ngModel]="userFilter()" (ngModelChange)="userFilter.set($event); onFilterChange()" class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all">
             <option value="">All Users</option>
             <option *ngFor="let u of users()" [value]="u.name">{{ u.name }}</option>
           </select>
@@ -38,7 +40,7 @@
         
         <div class="flex-1 min-w-[150px]">
           <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1">My Role</label>
-          <select [ngModel]="myRoleFilter()" (ngModelChange)="myRoleFilter.set($event)" class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all">
+          <select [ngModel]="myRoleFilter()" (ngModelChange)="myRoleFilter.set($event); onFilterChange()" class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all">
             <option value="">Any</option>
             <option value="requester">Requested By Me</option>
             <option value="assignee">Assigned To Me</option>
@@ -46,7 +48,7 @@
         </div>
 
         <div>
-          <button (click)="statusFilter.set(''); departmentFilter.set(''); userFilter.set(''); myRoleFilter.set('')" 
+          <button (click)="clearFilters()" 
                   class="px-4 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-xl text-sm font-bold transition-colors">
             Clear
           </button>
@@ -60,14 +62,14 @@
       </div>
 
       <!-- Empty State -->
-      <div *ngIf="!isLoading() && filteredRequests().length === 0" class="py-16 text-center text-[#6B7280] bg-white/20 rounded-3xl border border-[rgba(255,255,255,0.35)] backdrop-blur-md">
+      <div *ngIf="!isLoading() && requests().length === 0" class="py-16 text-center text-[#6B7280] bg-white/20 rounded-3xl border border-[rgba(255,255,255,0.35)] backdrop-blur-md">
         <svg class="mx-auto h-12 w-12 opacity-50 mb-4 text-[#9CA3AF]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
         <p>No processed requests found in history.</p>
       </div>
 
       <!-- Mobile Cards (Hidden on Desktop) -->
-      <div *ngIf="!isLoading() && filteredRequests().length > 0" class="flex flex-col gap-4 md:hidden">
-        <app-glass-card *ngFor="let req of filteredRequests()" customClass="p-4 flex flex-col gap-3 hover:bg-white/40 transition-colors cursor-pointer" (click)="openDetails(req)">
+      <div *ngIf="!isLoading() && requests().length > 0" class="flex flex-col gap-4 md:hidden">
+        <app-glass-card *ngFor="let req of requests()" customClass="p-4 flex flex-col gap-3 hover:bg-white/40 transition-colors cursor-pointer" (click)="openDetails(req)">
           <div class="flex justify-between items-start">
             <div>
               <div class="text-[#9CA3AF] text-xs font-mono mb-0.5">REQ-{{ req.id }}</div>
@@ -129,7 +131,7 @@
       </div>
 
       <!-- Desktop Table (Hidden on Mobile) -->
-      <app-glass-card *ngIf="!isLoading() && filteredRequests().length > 0" customClass="p-0 overflow-hidden hidden md:block flex-1">
+      <app-glass-card *ngIf="!isLoading() && requests().length > 0" customClass="p-0 overflow-hidden hidden md:block flex-1">
         <div class="overflow-x-auto w-full">
           <table class="w-full text-left border-collapse min-w-full">
             <thead>
@@ -142,7 +144,7 @@
               </tr>
             </thead>
             <tbody class="divide-y divide-[rgba(255,255,255,0.2)] text-sm text-[#111827]">
-              <tr *ngFor="let req of filteredRequests()" class="hover:bg-white/40 transition-colors duration-200 cursor-pointer" (click)="openDetails(req)">
+              <tr *ngFor="let req of requests()" class="hover:bg-white/40 transition-colors duration-200 cursor-pointer" (click)="openDetails(req)">
                 <td class="py-4 px-6 font-mono text-[#6B7280]">REQ-{{ req.id }}</td>
                 <td class="py-4 px-6 font-bold text-[#111827]">{{ req.title }}</td>
                 <td class="py-4 px-6 font-bold text-[#7C3AED]">{{ req.department }}</td>
@@ -164,6 +166,24 @@
           </table>
         </div>
       </app-glass-card>
+
+      <!-- Pagination Controls -->
+      <div *ngIf="!isLoading() && totalPages() > 0" class="mt-6 flex items-center justify-between bg-white/20 p-4 rounded-2xl border border-[rgba(255,255,255,0.35)] backdrop-blur-md">
+        <div class="text-sm text-[#6B7280] font-medium">
+          Showing page <span class="font-bold text-[#111827]">{{ currentPage() + 1 }}</span> of <span class="font-bold text-[#111827]">{{ totalPages() }}</span> 
+          ({{ totalElements() }} total requests)
+        </div>
+        <div class="flex gap-2">
+          <button (click)="previousPage()" [disabled]="currentPage() === 0" 
+                  class="px-4 py-2 bg-white/50 hover:bg-white/80 disabled:opacity-50 disabled:cursor-not-allowed text-[#111827] rounded-xl text-sm font-bold transition-colors">
+            Previous
+          </button>
+          <button (click)="nextPage()" [disabled]="currentPage() >= totalPages() - 1" 
+                  class="px-4 py-2 bg-white/50 hover:bg-white/80 disabled:opacity-50 disabled:cursor-not-allowed text-[#111827] rounded-xl text-sm font-bold transition-colors">
+            Next
+          </button>
+        </div>
+      </div>
 
       <!-- Details Modal -->
       <div *ngIf="showDetailsModal() && selectedRequest()" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 backdrop-blur-sm bg-black/40">

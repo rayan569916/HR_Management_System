@@ -4,11 +4,12 @@ import { GlassCardComponent } from '../../../shared/components/glass-card/glass-
 import { StatusBadgeComponent } from '../../../shared/components/status-badge/status-badge.component';
 import { ServiceRequestService, HistoryRequest } from '../../../services/service-request.service';
 import { ProgressModalComponent } from '../../../shared/components/progress-modal/progress-modal.component';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-my-tasks',
   standalone: true,
-  imports: [CommonModule, GlassCardComponent, StatusBadgeComponent, ProgressModalComponent],
+  imports: [CommonModule, FormsModule, GlassCardComponent, StatusBadgeComponent, ProgressModalComponent],
   templateUrl: './my-tasks.component.html',
 })
 export class MyTasksComponent implements OnInit {
@@ -18,14 +19,21 @@ export class MyTasksComponent implements OnInit {
   tasks = signal<HistoryRequest[]>([]);
   isLoading = signal<boolean>(true);
   actionLoading: { [id: number]: boolean } = {};
+  statusFilter = signal<string>('');
 
   // Modal State
   isModalOpen = signal(false);
   selectedTaskId: number | null = null;
   isSubmitting = signal(false);
 
+
   selectedRequest = signal<HistoryRequest | null>(null);
   showDetailsModal = signal<boolean>(false);
+
+  currentPage = signal<number>(0);
+  totalPages = signal<number>(0);
+  totalElements = signal<number>(0);
+  pageSize = signal<number>(10);
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
@@ -33,16 +41,44 @@ export class MyTasksComponent implements OnInit {
     }
   }
 
+  onFilterChange() {
+    this.currentPage.set(0);
+    this.fetchTasks();
+  }
+
+  nextPage() {
+    if (this.currentPage() < this.totalPages() - 1) {
+      this.currentPage.set(this.currentPage() + 1);
+      this.fetchTasks();
+    }
+  }
+
+  previousPage() {
+    if (this.currentPage() > 0) {
+      this.currentPage.set(this.currentPage() - 1);
+      this.fetchTasks();
+    }
+  }
+
   fetchTasks() {
     this.isLoading.set(true);
-    this.requestService.getMyTasks().subscribe({
-      next: (data) => {
-        const sortedTasks = [...data].sort((a, b) => b.id - a.id);
-        this.tasks.set(sortedTasks);
+
+    const params: any = {
+      page: this.currentPage(),
+      size: this.pageSize()
+    };
+    if (this.statusFilter()) {
+      params.statusFilter = this.statusFilter();
+    }
+    this.requestService.getMyTasks(params).subscribe({
+      next: (data: any) => {
+        this.tasks.set(data.content);
+        this.totalPages.set(data.totalPages);
+        this.totalElements.set(data.totalElements);
         this.isLoading.set(false);
       },
       error: (err) => {
-        console.error('Failed to load tasks', err);
+        console.error('Failed to load history', err);
         this.isLoading.set(false);
       }
     });

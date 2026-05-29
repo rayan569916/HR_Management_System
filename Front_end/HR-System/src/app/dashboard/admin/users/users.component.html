@@ -34,9 +34,43 @@
   }
   </div>
 
+  <!-- Filters Bar (list view only) -->
+  <div *ngIf="view() === 'list'" class="flex flex-wrap gap-4 items-end bg-white/20 p-4 rounded-2xl border border-[rgba(255,255,255,0.35)] backdrop-blur-md">
+    <div class="flex-1 min-w-[150px]">
+      <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1">Role</label>
+      <select [ngModel]="roleFilter()" (ngModelChange)="roleFilter.set($event); onFilterChange()"
+              class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all">
+        <option value="">All Roles</option>
+        <option value="SUPER_ADMIN">Super Administrator</option>
+        <option value="ADMINISTRATOR">System Administrator</option>
+        <option value="ADMINISTRATION_ASSISTANT">Administration Assistant</option>
+        <option value="DEPARTMENT_MANAGER">Department Manager</option>
+        <option value="EMPLOYEE">Employee</option>
+      </select>
+    </div>
+    <div class="flex-1 min-w-[150px]">
+      <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1">Department</label>
+      <select [ngModel]="departmentFilter()" (ngModelChange)="departmentFilter.set($event); onFilterChange()"
+              class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all">
+        <option value="">All Departments</option>
+        <option *ngFor="let dep of departments()" [value]="dep.id">{{ dep.name }}</option>
+      </select>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="text-xs text-[#6B7280] font-medium">{{ totalElements() }} users</span>
+      <button (click)="clearFilters()" class="px-4 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-xl text-sm font-bold transition-colors">Clear</button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="view() === 'list' && isLoading()" class="py-12 text-center w-full">
+    <div class="inline-block animate-spin w-8 h-8 border-4 border-[#7C3AED]/30 border-t-[#7C3AED] rounded-full"></div>
+    <p class="mt-2 text-[#9CA3AF] text-xs font-medium">Loading users...</p>
+  </div>
+
   <!-- User Grid -->
   <div
-    *ngIf="view() === 'list'"
+    *ngIf="view() === 'list' && !isLoading()"
     class="grid grid-cols-4 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"
   >
     <button
@@ -58,6 +92,21 @@
         {{ user.fullName || user.email.split('@')[0] }}
       </span>
     </button>
+  </div>
+
+  <!-- Pagination Controls (list view only) -->
+  <div *ngIf="view() === 'list' && totalPages() > 1" class="flex items-center justify-between bg-white/20 p-4 rounded-2xl border border-[rgba(255,255,255,0.35)] backdrop-blur-md">
+    <div class="text-sm text-[#6B7280] font-medium">
+      Page <span class="font-bold text-[#111827]">{{ currentPage() + 1 }}</span> of
+      <span class="font-bold text-[#111827]">{{ totalPages() }}</span>
+      &nbsp;·&nbsp; {{ totalElements() }} total users
+    </div>
+    <div class="flex gap-2">
+      <button (click)="previousPage()" [disabled]="currentPage() === 0"
+              class="px-4 py-2 bg-white/50 hover:bg-white/80 disabled:opacity-40 disabled:cursor-not-allowed text-[#111827] rounded-xl text-sm font-bold transition-colors">Previous</button>
+      <button (click)="nextPage()" [disabled]="currentPage() >= totalPages() - 1"
+              class="px-4 py-2 bg-white/50 hover:bg-white/80 disabled:opacity-40 disabled:cursor-not-allowed text-[#111827] rounded-xl text-sm font-bold transition-colors">Next</button>
+    </div>
   </div>
 
   <!-- User Profile (View Mode) -->

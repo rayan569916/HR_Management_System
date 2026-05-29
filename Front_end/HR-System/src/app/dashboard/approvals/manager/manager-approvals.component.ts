@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, signal, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { GlassCardComponent } from '../../../shared/components/glass-card/glass-card.component';
 import { ServiceRequestService, HistoryRequest } from '../../../services/service-request.service';
 import { RemarksModalComponent } from '../../../shared/components/remarks-modal/remarks-modal.component';
@@ -7,7 +8,7 @@ import { RemarksModalComponent } from '../../../shared/components/remarks-modal/
 @Component({
   selector: 'app-manager-approvals',
   standalone: true,
-  imports: [CommonModule, GlassCardComponent, RemarksModalComponent],
+  imports: [CommonModule, FormsModule, GlassCardComponent, RemarksModalComponent],
   templateUrl: './manager-approvals.component.html',
 })
 export class ManagerApprovalsComponent implements OnInit {
@@ -19,6 +20,16 @@ export class ManagerApprovalsComponent implements OnInit {
   pendingCount = signal<number>(0);
   approvedToday = signal<number>(0);
   totalReviewed = signal<number>(0);
+
+  // Filters (no dept for manager — already scoped to their dept)
+  userFilter = signal<string>('');
+  users = signal<any[]>([]);
+
+  // Pagination
+  currentPage = signal<number>(0);
+  totalPages = signal<number>(0);
+  totalElements = signal<number>(0);
+  pageSize = 10;
 
   // Modal State
   isModalOpen = false;
@@ -33,18 +44,32 @@ export class ManagerApprovalsComponent implements OnInit {
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
+      this.loadFilters();
       this.fetchRequests();
       this.fetchStats();
     }
   }
 
+  loadFilters() {
+    this.requestService.getAllUsers().subscribe({ next: (u) => this.users.set(u) });
+  }
+
+  onFilterChange() {
+    this.currentPage.set(0);
+    this.fetchRequests();
+  }
+
   fetchRequests() {
     this.isLoading.set(true);
-    this.requestService.getPendingApprovals('DEPARTMENT_MANAGER').subscribe({
-      next: (data) => {
-        const sortedTasks = [...data].sort((a, b) => b.id - a.id);
-        this.requests.set(sortedTasks);
-        this.pendingCount.set(data.length);
+    const params: any = { page: this.currentPage(), size: this.pageSize };
+    if (this.userFilter()) params.userFilter = this.userFilter();
+
+    this.requestService.getPendingApprovals('DEPARTMENT_MANAGER', params).subscribe({
+      next: (data: any) => {
+        this.requests.set(data.content);
+        this.totalPages.set(data.totalPages);
+        this.totalElements.set(data.totalElements);
+        this.pendingCount.set(data.totalElements);
         this.isLoading.set(false);
       },
       error: (err) => {
@@ -52,6 +77,25 @@ export class ManagerApprovalsComponent implements OnInit {
         this.isLoading.set(false);
       }
     });
+  }
+
+  nextPage() {
+    if (this.currentPage() < this.totalPages() - 1) {
+      this.currentPage.set(this.currentPage() + 1);
+      this.fetchRequests();
+    }
+  }
+
+  previousPage() {
+    if (this.currentPage() > 0) {
+      this.currentPage.set(this.currentPage() - 1);
+      this.fetchRequests();
+    }
+  }
+
+  clearFilters() {
+    this.userFilter.set('');
+    this.onFilterChange();
   }
 
   fetchStats() {

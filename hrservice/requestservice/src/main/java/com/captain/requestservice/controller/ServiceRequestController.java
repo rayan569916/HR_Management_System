@@ -36,13 +36,27 @@ public class ServiceRequestController {
     }
 
     @GetMapping("/my")
-    public ResponseEntity<List<MyRequestsDto>> getMyRequests() {
-        return ResponseEntity.ok(service.getMyRequests(getCurrentUserId())); 
+    public ResponseEntity<org.springframework.data.domain.Page<com.captain.requestservice.dto.MyRequestsDto>> getMyRequests(
+            @RequestParam(required = false) String statusFilter,
+            @RequestParam(required = false) String departmentFilter,
+            @RequestParam(required = false) String userFilter,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        org.springframework.data.domain.Pageable pageable = org.springframework.data.domain.PageRequest.of(
+            page, size, org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.DESC, "createdAt")
+        );
+        return ResponseEntity.ok(service.getMyRequests(getCurrentUserId(), statusFilter, departmentFilter, userFilter, pageable));
     }
 
     @GetMapping("/tasks/my")
-    public ResponseEntity<List<HistoryDto>> getMyTasks() {
-        return ResponseEntity.ok(service.getMyTasks(getCurrentUserId()));
+    public ResponseEntity<org.springframework.data.domain.Page<HistoryDto>> getMyTasks(
+            @RequestParam(required = false) String statusFilter,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        org.springframework.data.domain.Pageable pageable = org.springframework.data.domain.PageRequest.of(
+            page, size, org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.DESC, "createdAt")
+        );
+        return ResponseEntity.ok(service.getMyTasks(getCurrentUserId(), statusFilter, pageable));
     }
 
     @GetMapping("/tasks/user/{userId}")
@@ -63,11 +77,16 @@ public class ServiceRequestController {
     }
 
     @GetMapping("/approvals/{role}")
-    public ResponseEntity<List<HistoryDto>> getPendingApprovals(@PathVariable String role) {
-        System.out.println("Fetching pending approvals for role: " + role);
-        List<HistoryDto> list = service.getPendingApprovals(role, getCurrentUserId());
-        System.out.println("Found " + list.size() + " pending requests");
-        return ResponseEntity.ok(list);
+    public ResponseEntity<org.springframework.data.domain.Page<HistoryDto>> getPendingApprovals(
+            @PathVariable String role,
+            @RequestParam(required = false) String departmentFilter,
+            @RequestParam(required = false) String userFilter,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        org.springframework.data.domain.Pageable pageable = org.springframework.data.domain.PageRequest.of(
+            page, size, org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.DESC, "createdAt")
+        );
+        return ResponseEntity.ok(service.getPendingApprovals(role, getCurrentUserId(), departmentFilter, userFilter, pageable));
     }
 
     @GetMapping("/approvals/{role}/stats")
@@ -76,10 +95,22 @@ public class ServiceRequestController {
     }
 
     @GetMapping("/approvals/{role}/history")
-    public ResponseEntity<List<HistoryDto>> getApprovalHistory(@PathVariable String role) {
-        System.out.println("Fetching approval history for role: " + role);
-        List<HistoryDto> list = service.getApprovalHistory(role, getCurrentUserId());
-        return ResponseEntity.ok(list);
+    public ResponseEntity<org.springframework.data.domain.Page<HistoryDto>> getApprovalHistory(
+            @PathVariable String role,
+            @RequestParam(required = false) String statusFilter,
+            @RequestParam(required = false) String departmentFilter,
+            @RequestParam(required = false) String userFilter,
+            @RequestParam(required = false) String myRoleFilter,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        
+        org.springframework.data.domain.Pageable pageable = org.springframework.data.domain.PageRequest.of(
+            page, size, org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.DESC, "createdAt")
+        );
+        org.springframework.data.domain.Page<HistoryDto> result = service.getApprovalHistory(
+            role, getCurrentUserId(), statusFilter, departmentFilter, userFilter, myRoleFilter, pageable
+        );
+        return ResponseEntity.ok(result);
     }
 
     @PostMapping("/tasks/{id}/start")

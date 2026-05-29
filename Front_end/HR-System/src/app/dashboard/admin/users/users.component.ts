@@ -21,10 +21,22 @@ export class UserManagementComponent implements OnInit {
   rawUsers = signal<any[]>([]);
   rawDeletedUsers = signal<any[]>([]);
   departments = signal<any[]>([]);
-  
+  isLoading = signal<boolean>(false);
+
+  // Filters
+  roleFilter = signal<string>('');
+  departmentFilter = signal<string>('');   // holds department ID as string
+
+  // Pagination
+  currentPage = signal<number>(0);
+  totalPages = signal<number>(0);
+  totalElements = signal<number>(0);
+  pageSize = 20;
+
+  // Expose users() directly from rawUsers (already paginated from API)
   users = computed(() => {
-    const usersList = this.rawUsers();
-    const depts = this.departments();
+    const usersList = this.rawUsers() || [];
+    const depts = this.departments() || [];
     return usersList.map(user => ({
       ...user,
       department: depts.find((d: any) => d.id === user.departmentId)
@@ -66,22 +78,35 @@ export class UserManagementComponent implements OnInit {
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
-      this.fetchUsers();
       this.fetchDepartments();
+      this.fetchUsers();
     }
   }
 
   fetchUsers() {
-    this.http.get<any[]>(`${environment.apiUrl}/admin/users`).subscribe(data => {
-      const rolePriority: Record<string, number> = {
-        SUPER_ADMIN:1,
-        ADMINISTRATOR:2,
-        ADMINISTRATION_ASSISTANT:3,
-        DEPARTMENT_MANAGER:4,
-        EMPLOYEE:5
-      };
-      const sortedUsers = [...data].sort((a,b)=>rolePriority[a.role]-rolePriority[b.role])
-      this.rawUsers.set(sortedUsers);
+    this.isLoading.set(true);
+    const params: any = { page: this.currentPage(), size: this.pageSize };
+    if (this.roleFilter()) params.roleFilter = this.roleFilter();
+    if (this.departmentFilter()) params.departmentId = this.departmentFilter();
+
+    this.http.get<any>(`${environment.apiUrl}/admin/users`, { params }).subscribe({
+      next: (data) => {
+        // Fallback in case backend is returning flat array (not restarted yet)
+        if (Array.isArray(data)) {
+          this.rawUsers.set(data);
+          this.totalPages.set(1);
+          this.totalElements.set(data.length);
+        } else {
+          this.rawUsers.set(data.content || []);
+          this.totalPages.set(data.totalPages || 0);
+          this.totalElements.set(data.totalElements || 0);
+        }
+        this.isLoading.set(false);
+      },
+      error: (err) => {
+        console.error('Failed to load users', err);
+        this.isLoading.set(false);
+      }
     });
   }
 
@@ -103,6 +128,32 @@ export class UserManagementComponent implements OnInit {
     this.http.get<any[]>(`${environment.apiUrl}/admin/departments`).subscribe(data => {
       this.departments.set(data);
     });
+  }
+
+  onFilterChange() {
+    this.currentPage.set(0);
+    this.fetchUsers();
+  }
+
+  nextPage() {
+    if (this.currentPage() < this.totalPages() - 1) {
+      this.currentPage.update(p => p + 1);
+      this.fetchUsers();
+    }
+  }
+
+  previousPage() {
+    if (this.currentPage() > 0) {
+      this.currentPage.update(p => p - 1);
+      this.fetchUsers();
+    }
+  }
+
+  clearFilters() {
+    this.roleFilter.set('');
+    this.departmentFilter.set('');
+    this.currentPage.set(0);
+    this.fetchUsers();
   }
 
   openAddForm() {

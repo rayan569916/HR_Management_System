@@ -5,6 +5,7 @@ import { GlassCardComponent } from '../../../shared/components/glass-card/glass-
 import { StatusBadgeComponent } from '../../../shared/components/status-badge/status-badge.component';
 import { ServiceRequestService, MyRequest } from '../../../services/service-request.service';
 import { RouterModule } from '@angular/router';
+import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-list-requests',
@@ -15,10 +16,26 @@ import { RouterModule } from '@angular/router';
 export class ListRequestsComponent implements OnInit {
   requestService = inject(ServiceRequestService);
   platformId = inject(PLATFORM_ID);
+  authService = inject(AuthService);
   
   requests = signal<MyRequest[]>([]);
   isLoading = signal<boolean>(true);
-  
+
+  // Server-side filters
+  statusFilter = signal<string>('');
+  departmentFilter = signal<string>('');
+  userFilter = signal<string>('');
+
+  // Filter dropdowns data
+  departments = signal<any[]>([]);
+  users = signal<any[]>([]);
+
+  // Pagination
+  currentPage = signal<number>(0);
+  totalPages = signal<number>(0);
+  totalElements = signal<number>(0);
+  pageSize = 10;
+
   selectedRequest = signal<MyRequest | null>(null);
   showDetailsModal = signal<boolean>(false);
   requesterComment = '';
@@ -26,16 +43,37 @@ export class ListRequestsComponent implements OnInit {
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
+      this.loadFilters();
       this.fetchRequests();
     }
   }
 
+  loadFilters() {
+    this.requestService.getAllDepartments().subscribe({ next: (deps) => this.departments.set(deps) });
+    this.requestService.getAllUsers().subscribe({ next: (users) => this.users.set(users) });
+  }
+
+  onFilterChange() {
+    this.currentPage.set(0);
+    this.fetchRequests();
+  }
+
   fetchRequests() {
     this.isLoading.set(true);
-    this.requestService.getMyRequests().subscribe({
-      next: (data) => {
-        const sortedTasks = [...data].sort((a, b) => b.id - a.id);
-        this.requests.set(sortedTasks);
+    const params: any = {
+      page: this.currentPage(),
+      size: this.pageSize
+    };
+    if (this.statusFilter()) params.statusFilter = this.statusFilter();
+    if (this.departmentFilter()) params.departmentFilter = this.departmentFilter();
+    if (this.userFilter()) params.userFilter = this.userFilter();
+
+
+    this.requestService.getMyRequests(params).subscribe({
+      next: (data: any) => {
+        this.requests.set(data.content);
+        this.totalPages.set(data.totalPages);
+        this.totalElements.set(data.totalElements);
         this.isLoading.set(false);
       },
       error: (err) => {
@@ -43,6 +81,27 @@ export class ListRequestsComponent implements OnInit {
         this.isLoading.set(false);
       }
     });
+  }
+
+  nextPage() {
+    if (this.currentPage() < this.totalPages() - 1) {
+      this.currentPage.set(this.currentPage() + 1);
+      this.fetchRequests();
+    }
+  }
+
+  previousPage() {
+    if (this.currentPage() > 0) {
+      this.currentPage.set(this.currentPage() - 1);
+      this.fetchRequests();
+    }
+  }
+
+  clearFilters() {
+    this.statusFilter.set('');
+    this.departmentFilter.set('');
+    this.userFilter.set('');
+    this.onFilterChange();
   }
 
   openDetails(req: MyRequest) {

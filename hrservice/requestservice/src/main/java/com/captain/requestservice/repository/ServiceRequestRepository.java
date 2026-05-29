@@ -5,13 +5,14 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
 import com.captain.requestservice.enums.RequestStatus;
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Repository
-public interface ServiceRequestRepository extends JpaRepository<ServiceRequest, Long> {
+public interface ServiceRequestRepository extends JpaRepository<ServiceRequest, Long>, JpaSpecificationExecutor<ServiceRequest> {
     List<ServiceRequest> findByStatus(RequestStatus status);
     List<ServiceRequest> findByRequesterId(Long requesterId);
     List<ServiceRequest> findByAssigneeId(Long assigneeId);
