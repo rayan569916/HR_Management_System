@@ -17,6 +17,7 @@ export class UserManagementComponent implements OnInit {
   http = inject(HttpClient);
   platformId = inject(PLATFORM_ID);
   authService = inject(AuthService);
+  apiUrl = environment.apiUrl;
   
   rawUsers = signal<any[]>([]);
   rawDeletedUsers = signal<any[]>([]);

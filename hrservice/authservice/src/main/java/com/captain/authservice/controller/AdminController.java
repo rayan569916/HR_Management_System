@@ -135,7 +135,6 @@ public class AdminController {
         usersDto.setFullName(user.getFullName());
         usersDto.setRole(user.getRole());
         usersDto.setDepartmentId(user.getDepartmentId());
-        usersDto.setProfilePicture(user.getProfilePicture());
         usersDto.setPositionDescription(user.getPositionDescription());
         usersDto.setDeleted(user.isDeleted());
         usersDto.setPrimaryNumber(user.getPrimaryNumber());

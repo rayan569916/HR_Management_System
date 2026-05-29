@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { GlassCardComponent } from '../../../shared/components/glass-card/glass-card.component';
 import { ServiceRequestService, HistoryRequest } from '../../../services/service-request.service';
 import { RemarksModalComponent } from '../../../shared/components/remarks-modal/remarks-modal.component';
+import { environment } from '../../../environment/environment';
 
 @Component({
   selector: 'app-super-admin-approvals',
@@ -40,6 +41,7 @@ export class SuperAdminApprovalsComponent implements OnInit {
 
   selectedRequest = signal<HistoryRequest | null>(null);
   showDetailsModal = signal<boolean>(false);
+    apiUrl = environment.apiUrl;
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {

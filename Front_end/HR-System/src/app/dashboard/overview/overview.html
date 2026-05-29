@@ -248,12 +248,13 @@
             class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-[rgba(255,255,255,0.35)] cursor-pointer shadow-lg overflow-hidden relative flex items-center justify-center bg-gradient-to-tr from-[#7C3AED] to-[#EC4899] text-white font-bold text-xs sm:text-sm"
           >
             <img
-              *ngIf="userProfile?.profilePicture"
-              [src]="'data:image/webp;base64,' + userProfile.profilePicture"
+              *ngIf="userProfile?.id"
+              [src]="apiUrl + '/users/' + userProfile?.id + '/avatar'"
+              (error)="$any($event.target).style.display='none'; desktopFallback.style.display='block'"
               class="w-full h-full object-cover absolute inset-0"
               alt="Avatar"
             />
-            <span *ngIf="!userProfile?.profilePicture">{{ getInitials() }}</span>
+            <span #desktopFallback [style.display]="userProfile?.id ? 'none' : 'block'">{{ getInitials() }}</span>
           </div>
 
           <!-- Profile Dropdown -->

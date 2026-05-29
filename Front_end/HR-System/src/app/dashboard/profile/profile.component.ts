@@ -19,6 +19,7 @@ export class ProfileComponent implements OnInit {
   http = inject(HttpClient);
   platformId = inject(PLATFORM_ID);
   cdr = inject(ChangeDetectorRef);
+  apiUrl = environment.apiUrl;
 
   isEditing = signal(false);
   isSaving = signal(false);
@@ -42,6 +43,8 @@ export class ProfileComponent implements OnInit {
   };
 
   previewImage: string | null = null;
+  imageError: boolean = false;
+  avatarTimestamp: number = Date.now();
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
@@ -58,7 +61,9 @@ export class ProfileComponent implements OnInit {
   fetchProfile() {
     this.http.get<any>(`${environment.apiUrl}/users/me`).subscribe({
       next: (user) => {
-        this.currentUser = { ...this.currentUser, ...user };
+        this.currentUser = user;
+        this.imageError = false;
+        this.avatarTimestamp = Date.now();
         this.cdr.detectChanges();
       },
       error: (err) => console.error('Failed to fetch user profile', err)
@@ -78,14 +83,13 @@ export class ProfileComponent implements OnInit {
 
   openEditForm() {
     this.editUser = { 
-      email: this.currentUser.email,
-      fullName: this.currentUser.fullName,
+      email: this.currentUser.email || '',
+      fullName: this.currentUser.fullName || '',
       password: '',
       primaryNumber: this.currentUser.primaryNumber || '',
-      secondaryNumber: this.currentUser.secondaryNumber || '',
-      profilePicture: this.currentUser.profilePicture 
+      secondaryNumber: this.currentUser.secondaryNumber || ''
     };
-    this.previewImage = this.currentUser.profilePicture ? 'data:image/webp;base64,' + this.currentUser.profilePicture : null;
+    this.previewImage = this.currentUser.id ? this.apiUrl + '/users/' + this.currentUser.id + '/avatar?t=' + this.avatarTimestamp : null;
     this.isEditing.set(true);
   }
 
@@ -141,6 +145,9 @@ export class ProfileComponent implements OnInit {
         this.currentUser = { ...user };
         this.isSaving.set(false);
         this.isEditing.set(false);
+        this.previewImage = null;
+        this.avatarTimestamp = Date.now();
+        this.fetchProfile();
         
         // Refresh initials in case name changed
         if (!user.fullName && user.email) {

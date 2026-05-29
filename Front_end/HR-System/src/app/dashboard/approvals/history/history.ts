@@ -5,6 +5,7 @@ import { ActivatedRoute } from '@angular/router';
 import { GlassCardComponent } from '../../../shared/components/glass-card/glass-card.component';
 import { ServiceRequestService, HistoryRequest } from '../../../services/service-request.service';
 import { AuthService } from '../../../services/auth.service';
+import { environment } from '../../../environment/environment';
 
 @Component({
   selector: 'app-approval-history',
@@ -19,6 +20,7 @@ export class HistoryComponent implements OnInit {
   authService = inject(AuthService);
   route = inject(ActivatedRoute);
   platformId = inject(PLATFORM_ID);
+  apiUrl = environment.apiUrl;
   
   requests = signal<HistoryRequest[]>([]);
   isLoading = signal<boolean>(true);

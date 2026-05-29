@@ -49,7 +49,7 @@ export interface MyRequest {
   title: string;
   description: string;
   assignee: string | null;
-  assigneePicture: string | null;
+  assigneeId: number | null;
   department: string | null;
   priority: string;
   dueDate: string | null;
@@ -64,9 +64,9 @@ export interface HistoryRequest {
   title: string;
   description: string;
   assignee: string | null;
-  assigneePicture: string | null;
+  assigneeId: number | null;
   requesterName: string | null;
-  requesterPicture: string | null;
+  requesterId: number | null;
   department: string | null;
   priority: string;
   dueDate: string | null;

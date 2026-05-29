@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { GlassCardComponent } from '../../../shared/components/glass-card/glass-card.component';
 import { ServiceRequestService, HistoryRequest } from '../../../services/service-request.service';
 import { RemarksModalComponent } from '../../../shared/components/remarks-modal/remarks-modal.component';
+import { environment } from '../../../environment/environment';
 
 @Component({
   selector: 'app-manager-approvals',
@@ -20,6 +21,7 @@ export class ManagerApprovalsComponent implements OnInit {
   pendingCount = signal<number>(0);
   approvedToday = signal<number>(0);
   totalReviewed = signal<number>(0);
+    apiUrl = environment.apiUrl;
 
   // Filters (no dept for manager — already scoped to their dept)
   userFilter = signal<string>('');

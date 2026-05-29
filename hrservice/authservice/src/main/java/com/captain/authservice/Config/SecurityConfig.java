@@ -36,7 +36,7 @@ public class SecurityConfig {
                 .cors(cors -> cors.disable())
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/auth/**", "/oauth2/**", "/login/**", "/error").permitAll()
+                        .requestMatchers("/auth/**", "/oauth2/**", "/login/**", "/error", "/users/*/avatar").permitAll()
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex

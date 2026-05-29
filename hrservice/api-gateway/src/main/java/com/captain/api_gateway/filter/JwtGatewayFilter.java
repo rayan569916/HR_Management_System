@@ -40,6 +40,7 @@ public class JwtGatewayFilter implements GlobalFilter, Ordered {
             path.startsWith("/api/login") || path.startsWith("/login") ||
             path.endsWith("/vapid-public-key") ||
             path.endsWith("/banners/active") ||
+            path.matches(".*(?:/api)?/users/.*/avatar$") ||
             request.getMethod() == org.springframework.http.HttpMethod.OPTIONS) {
             return chain.filter(exchange);
         }

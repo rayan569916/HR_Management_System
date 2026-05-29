@@ -16,7 +16,7 @@ public class MyRequestsDto {
     private String title;
     private String description;
     private String assignee;
-    private byte[] assigneePicture;
+    private Long assigneeId;
     private String department;
     private String priority;
     private LocalDateTime dueDate;

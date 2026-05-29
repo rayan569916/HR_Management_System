@@ -27,6 +27,19 @@ public class UserController {
         return mapToDto(user);
     }
 
+    @GetMapping("/{id}/avatar")
+    @org.springframework.transaction.annotation.Transactional(readOnly = true)
+    public org.springframework.http.ResponseEntity<byte[]> getAvatar(@PathVariable Long id) {
+        User user = userRepository.findById(id).orElseThrow(() -> new RuntimeException("User not found"));
+        byte[] image = user.getProfilePicture();
+        if (image == null) {
+            return org.springframework.http.ResponseEntity.notFound().build();
+        }
+        return org.springframework.http.ResponseEntity.ok()
+            .contentType(org.springframework.http.MediaType.IMAGE_JPEG)
+            .body(image);
+    }
+
     @PutMapping("/profile")
     public UsersDto updateProfile(@RequestBody User userDetails) {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
@@ -68,7 +81,6 @@ public class UserController {
         dto.setFullName(user.getFullName());
         dto.setRole(user.getRole());
         dto.setDepartmentId(user.getDepartmentId());
-        dto.setProfilePicture(user.getProfilePicture());
         dto.setPositionDescription(user.getPositionDescription());
         dto.setDeleted(user.isDeleted());
         dto.setPrimaryNumber(user.getPrimaryNumber());

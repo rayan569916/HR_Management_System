@@ -5,6 +5,7 @@ import { StatusBadgeComponent } from '../../../shared/components/status-badge/st
 import { ServiceRequestService, HistoryRequest } from '../../../services/service-request.service';
 import { ProgressModalComponent } from '../../../shared/components/progress-modal/progress-modal.component';
 import { FormsModule } from '@angular/forms';
+import { environment } from '../../../environment/environment';
 
 @Component({
   selector: 'app-my-tasks',
@@ -15,6 +16,7 @@ import { FormsModule } from '@angular/forms';
 export class MyTasksComponent implements OnInit {
   requestService = inject(ServiceRequestService);
   platformId = inject(PLATFORM_ID);
+  apiUrl = environment.apiUrl;
 
   tasks = signal<HistoryRequest[]>([]);
   isLoading = signal<boolean>(true);

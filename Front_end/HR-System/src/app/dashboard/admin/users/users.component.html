@@ -80,11 +80,8 @@
       class="min-h-[150px] hover:bg-white/35 flex flex-col items-center justify-center text-center transition-all hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50"
     >
       <img
-        [src]="
-          user.profilePicture
-            ? 'data:image/webp;base64,' + user.profilePicture
-            : 'https://ui-avatars.com/api/?name=' + user.email + '&background=random'
-        "
+        [src]="apiUrl + '/users/' + user.id + '/avatar'"
+        (error)="$any($event.target).src = 'https://ui-avatars.com/api/?name=' + user.email + '&background=random'"
         class="w-12 h-12 sm:w-12 sm:h-12 rounded-2xl object-cover ring-4 ring-[rgba(255,255,255,0.35)] shadow-xl group-hover:ring-[#7C3AED]/35 transition-all"
         alt="Avatar"
       />
@@ -142,13 +139,8 @@
         <!-- Profile -->
         <div class="flex flex-col items-center text-center">
           <img
-            [src]="
-              selectedUser()?.profilePicture
-                ? 'data:image/webp;base64,' + selectedUser()?.profilePicture
-                : 'https://ui-avatars.com/api/?name=' +
-                  selectedUser()?.email +
-                  '&background=random&size=240'
-            "
+            [src]="apiUrl + '/users/' + selectedUser()?.id + '/avatar'"
+            (error)="$any($event.target).src = 'https://ui-avatars.com/api/?name=' + selectedUser()?.email + '&background=random&size=240'"
             class="w-24 h-24 sm:w-40 sm:h-40 rounded-3xl object-cover ring-4 ring-[rgba(255,255,255,0.45)] shadow-2xl"
             alt="Avatar"
           />
@@ -327,11 +319,8 @@
       >
         <div class="relative z-10 flex flex-col items-center text-center">
           <img
-            [src]="
-              user.profilePicture
-                ? 'data:image/webp;base64,' + user.profilePicture
-                : 'https://ui-avatars.com/api/?name=' + user.email + '&background=random'
-            "
+            [src]="apiUrl + '/users/' + user.id + '/avatar'"
+            (error)="$any($event.target).src = 'https://ui-avatars.com/api/?name=' + user.email + '&background=random'"
             class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover ring-4 ring-[#EF4444]/20 shadow-2xl mb-4 grayscale"
             alt="Avatar"
           />

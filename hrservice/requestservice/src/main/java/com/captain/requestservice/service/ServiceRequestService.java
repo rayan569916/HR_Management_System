@@ -418,7 +418,7 @@ public class ServiceRequestService {
                 req.getTitle(),
                 req.getDescription(),
                 req.getAssignee() != null ? req.getAssignee().getFullName() : null,
-                req.getAssignee() != null ? req.getAssignee().getProfilePicture() : null,
+                req.getAssignee() != null ? req.getAssignee().getId() : null,
                 req.getDepartment() != null ? req.getDepartment().getName() : null,
                 req.getPriority().name(),
                 req.getDueDate(),
@@ -463,9 +463,9 @@ public class ServiceRequestService {
         hd.setTitle(req.getTitle());
         hd.setDescription(req.getDescription());
         hd.setRequesterName(req.getRequester() != null ? req.getRequester().getFullName() : null);
-        hd.setRequesterPicture(req.getRequester() != null ? req.getRequester().getProfilePicture() : null);
+        hd.setRequesterId(req.getRequester() != null ? req.getRequester().getId() : null);
         hd.setAssignee(req.getAssignee() != null ? req.getAssignee().getFullName() : null);
-        hd.setAssigneePicture(req.getAssignee() != null ? req.getAssignee().getProfilePicture() : null);
+        hd.setAssigneeId(req.getAssignee() != null ? req.getAssignee().getId() : null);
         hd.setDepartment(req.getDepartment() != null ? req.getDepartment().getName() : null);
         hd.setPriority(req.getPriority().name());
         hd.setDueDate(req.getDueDate());

@@ -4,6 +4,7 @@ import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { GlassCardComponent } from '../../../shared/components/glass-card/glass-card.component';
 import { ServiceRequestService, User } from '../../../services/service-request.service';
 import { Router } from '@angular/router';
+import { environment } from '../../../environment/environment';
 
 @Component({
   selector: 'app-create-request',
@@ -15,6 +16,7 @@ export class CreateRequestComponent implements OnInit {
   fb = inject(FormBuilder);
   requestService = inject(ServiceRequestService);
   router = inject(Router);
+  apiUrl = environment.apiUrl;
 
   isSubmitting = false;
   isLoadingUsers = signal(false);

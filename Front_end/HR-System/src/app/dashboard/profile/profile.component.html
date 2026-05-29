@@ -52,16 +52,14 @@
             <div
               class="w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 rounded-xl border-[4px] border-white/40 shadow-[0_0_40px_rgba(255,255,255,0.15)] overflow-hidden flex items-center justify-center transition-all duration-500"
             >
-              <img
-                *ngIf="currentUser.profilePicture"
-                [src]="'data:image/webp;base64,' + currentUser.profilePicture"
-                class="w-full h-full object-contain"
-                alt="Profile"
+              <img *ngIf="currentUser.id && !imageError"
+                [src]="apiUrl + '/users/' + currentUser.id + '/avatar?t=' + avatarTimestamp"
+                (error)="imageError = true"
+                class="w-32 h-32 rounded-3xl object-cover ring-4 ring-[rgba(255,255,255,0.45)] shadow-2xl transition-transform hover:scale-105"
+                alt="Profile picture"
               />
-
-              <div
-                *ngIf="!currentUser.profilePicture"
-                class="w-full h-full bg-gradient-to-tr from-gray-800 to-gray-600 flex items-center justify-center text-5xl font-black text-white"
+              <div *ngIf="!currentUser.id || imageError"
+                class="w-32 h-32 rounded-3xl bg-gradient-to-br from-[#7C3AED] to-[#EC4899] flex items-center justify-center text-white font-bold text-4xl shadow-inner ring-4 ring-[rgba(255,255,255,0.45)]"
               >
                 {{ getInitials() }}
               </div>

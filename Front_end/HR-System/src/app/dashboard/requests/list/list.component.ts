@@ -6,6 +6,7 @@ import { StatusBadgeComponent } from '../../../shared/components/status-badge/st
 import { ServiceRequestService, MyRequest } from '../../../services/service-request.service';
 import { RouterModule } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
+import { environment } from '../../../environment/environment';
 
 @Component({
   selector: 'app-list-requests',
@@ -17,6 +18,7 @@ export class ListRequestsComponent implements OnInit {
   requestService = inject(ServiceRequestService);
   platformId = inject(PLATFORM_ID);
   authService = inject(AuthService);
+  apiUrl = environment.apiUrl;
   
   requests = signal<MyRequest[]>([]);
   isLoading = signal<boolean>(true);

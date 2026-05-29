@@ -74,10 +74,10 @@ export class AuthService {
         return this.http.get<any>(`${this.BaseUrl}/users/me`).pipe(
             tap(user => {
                 const userMap = {
+                    id: user.id,
                     email: user.email,
                     role: user.role,
-                    fullName: user.fullName,
-                    profilePicture: user.profilePicture
+                    fullName: user.fullName
                 };
                 this.saveUser(userMap);
             })
