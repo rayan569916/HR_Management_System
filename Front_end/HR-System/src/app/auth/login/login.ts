@@ -36,13 +36,13 @@ export class Login implements OnInit {
           this.auth.fetchAndSaveUser().subscribe({
             next: () => {
               setTimeout(() => {
-                this.router.navigate(['/dashboard']);
+                this.router.navigate(['/portal']);
               }, 100);
             },
             error: (err) => {
               console.error('Failed to fetch user profile after Google login', err);
               setTimeout(() => {
-                this.router.navigate(['/dashboard']);
+                this.router.navigate(['/portal']);
               }, 100);
             }
           });
@@ -63,7 +63,7 @@ export class Login implements OnInit {
         if (res.accessToken && res.refreshToken) {
           this.auth.saveToken(res.accessToken, res.refreshToken);
           if (res.user) this.auth.saveUser(res.user);
-          this.router.navigate(['/dashboard']);
+          this.router.navigate(['/portal']);
         } else if (res.tempToken) {
           this.router.navigate(['/verify-otp'], { queryParams: { token: res.tempToken } });
         }

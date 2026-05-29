@@ -29,7 +29,7 @@ export class VerifyOtp {
           alert('OTP Verified successfully');
           this.auth.saveToken(response.accessToken,response.refreshToken);
           if (response.user) this.auth.saveUser(response.user);
-          this.router.navigate(['/dashboard']);
+          this.router.navigate(['/portal']);
         },
         error: () => {
           alert('Invalid OTP');

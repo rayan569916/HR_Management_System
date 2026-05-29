@@ -30,7 +30,7 @@ export const redirectIfLoggedInGuard: CanActivateFn = () => {
   }
   
   if (auth.isLoggedIn()) {
-    router.navigate(['/dashboard']);
+    router.navigate(['/portal']);
     return false;
   }
   
