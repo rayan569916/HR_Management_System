@@ -26,6 +26,8 @@ export class MyTasksComponent implements OnInit {
   // Modal State
   isModalOpen = signal(false);
   selectedTaskId: number | null = null;
+  pendingTaskAction: 'PROGRESS' | 'COMPLETE' | null = null;
+  modalTitle = signal<string>('');
   isSubmitting = signal(false);
 
 
@@ -102,47 +104,58 @@ export class MyTasksComponent implements OnInit {
     });
   }
 
-  completeTask(id: number) {
-    this.actionLoading[id] = true;
-    this.requestService.completeTask(id).subscribe({
-      next: () => {
-        this.actionLoading[id] = false;
-        // Remove from list since it's completed
-        // this.tasks.set(this.tasks().filter(t => t.id !== id));
-        this.fetchTasks();
-      },
-      error: () => {
-        this.actionLoading[id] = false;
-        alert('Failed to complete task');
-      }
-    });
-  }
-
-  openProgressModal(taskId: number) {
+  openTaskActionModal(taskId: number, action: 'PROGRESS' | 'COMPLETE') {
     this.selectedTaskId = taskId;
+    this.pendingTaskAction = action;
+    this.modalTitle.set(action === 'PROGRESS' ? `Update Progress for REQ-${taskId}` : `Mark REQ-${taskId} as Complete`);
     this.isModalOpen.set(true);
   }
 
   closeModal() {
     this.isModalOpen.set(false);
     this.selectedTaskId = null;
+    this.pendingTaskAction = null;
   }
 
-  handleProgressConfirm(note: string) {
-    if (!this.selectedTaskId) return;
+  handleTaskActionConfirm(note: string) {
+    if (!this.selectedTaskId || !this.pendingTaskAction) return;
 
     this.isSubmitting.set(true);
-    this.requestService.updateTaskProgress(this.selectedTaskId, note).subscribe({
-      next: () => {
-        this.isSubmitting.set(false);
-        this.fetchTasks();
-        this.closeModal();
-      },
-      error: () => {
-        this.isSubmitting.set(false);
-        alert('Failed to log progress');
-      }
-    });
+
+    if (this.pendingTaskAction === 'PROGRESS') {
+      this.requestService.updateTaskProgress(this.selectedTaskId, note).subscribe({
+        next: () => {
+          this.isSubmitting.set(false);
+          this.fetchTasks();
+          this.closeModal();
+        },
+        error: () => {
+          this.isSubmitting.set(false);
+          alert('Failed to log progress');
+        }
+      });
+    } else if (this.pendingTaskAction === 'COMPLETE') {
+      // Send progress first, then complete
+      this.requestService.updateTaskProgress(this.selectedTaskId, note).subscribe({
+        next: () => {
+          this.requestService.completeTask(this.selectedTaskId!).subscribe({
+            next: () => {
+              this.isSubmitting.set(false);
+              this.fetchTasks();
+              this.closeModal();
+            },
+            error: () => {
+              this.isSubmitting.set(false);
+              alert('Failed to complete task');
+            }
+          });
+        },
+        error: () => {
+          this.isSubmitting.set(false);
+          alert('Failed to log final progress');
+        }
+      });
+    }
   }
 
   openDetails(req: HistoryRequest) {

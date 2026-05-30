@@ -42,12 +42,18 @@ export class AuthService {
 
     async logout() {
         if (!this.isBrowser) return;
-        try {
-            await this.pushService.unsubscribeFromPush();
-        } catch (err) {
-            console.warn('AuthService: Failed to unsubscribe from push on logout', err);
-        }
+        
+        // 1. Clear session immediately to guarantee logout action is responsive and secure
         this.clearSession();
+
+        // 2. Perform push notification unsubscription in the background (non-blocking)
+        this.pushService.unsubscribeFromPush().then(() => {
+            console.log('AuthService: Unsubscribed from push notifications successfully');
+        }).catch(err => {
+            console.warn('AuthService: Failed to unsubscribe from push on logout', err);
+        });
+
+        // 3. Immediately redirect to login screen
         this.router.navigate(['/login']);
     }
 
@@ -57,6 +63,7 @@ export class AuthService {
         localStorage.removeItem('refreshToken');
         localStorage.removeItem('jwt');
         localStorage.removeItem('user');
+        localStorage.clear(); // Safe absolute wipe for PWAs & mobile browsers
     }
 
     saveUser(user: any) {

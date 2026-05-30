@@ -174,7 +174,7 @@
 
         <ng-container *ngIf="task.status === 'IN_PROGRESS'">
           <button
-            (click)="openProgressModal(task.id)"
+            (click)="openTaskActionModal(task.id, 'PROGRESS')"
             class="bg-white/20 hover:bg-white/35 text-[#111827] border border-[rgba(255,255,255,0.35)] font-bold px-4 py-2 rounded-xl text-sm transition-all flex items-center gap-2"
           >
             <svg
@@ -193,8 +193,7 @@
             Log Progress
           </button>
           <button
-            (click)="completeTask(task.id)"
-            [disabled]="actionLoading[task.id]"
+            (click)="openTaskActionModal(task.id, 'COMPLETE')"
             class="bg-green-500/10 hover:bg-green-500/20 text-[#16A34A] border border-[#16A34A]/20 font-bold px-4 py-2 rounded-xl text-sm transition-all flex items-center gap-2"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -205,7 +204,7 @@
                 d="M5 13l4 4L19 7"
               ></path>
             </svg>
-            {{ actionLoading[task.id] ? 'Processing...' : 'Mark Complete' }}
+            Mark Complete
           </button>
         </ng-container>
       </div>
@@ -232,9 +231,9 @@
   <!-- Progress Modal -->
   <app-progress-modal
     [isOpen]="isModalOpen()"
-    [title]="'Update Task REQ-' + selectedTaskId"
+    [title]="modalTitle()"
     [isSubmitting]="isSubmitting()"
-    (confirmAction)="handleProgressConfirm($event)"
+    (confirmAction)="handleTaskActionConfirm($event)"
     (cancelAction)="closeModal()"
   >
   </app-progress-modal>
@@ -242,10 +241,10 @@
   <!-- Details Modal -->
   <div
     *ngIf="showDetailsModal() && selectedRequest()"
-    class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 backdrop-blur-sm bg-black/40"
+    class="fixed inset-0 z-50 flex items-start justify-center px-4 pt-16 pb-28 sm:flex sm:items-center sm:pt-6 sm:pb-6 sm:px-6 backdrop-blur-sm bg-black/40 overflow-y-auto"
   >
     <app-glass-card
-      customClass="w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl relative border-[rgba(255,255,255,0.5)]"
+      customClass="w-full max-w-2xl max-h-full flex flex-col overflow-hidden shadow-2xl relative border-[rgba(255,255,255,0.5)]"
     >
       <button
         (click)="closeDetails()"

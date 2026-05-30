@@ -39,8 +39,16 @@ public class ServiceRequestService {
     private WebPushService webPushService;
 
     public boolean isRejectableBy(ServiceRequest request, com.captain.requestservice.entity.User currentUser, String roleParam) {
-        if (request.getStatus() != RequestStatus.APPROVED) {
-            return false;
+        if (currentUser.getRole() == com.captain.requestservice.enums.Role.SUPER_ADMIN) {
+            if (request.getStatus() != RequestStatus.APPROVED &&
+                request.getStatus() != RequestStatus.IN_PROGRESS &&
+                request.getStatus() != RequestStatus.USER_COMPLETED_WAITING_REQUESTER_APPROVAL) {
+                return false;
+            }
+        } else {
+            if (request.getStatus() != RequestStatus.APPROVED) {
+                return false;
+            }
         }
 
         com.captain.requestservice.entity.User requester = request.getRequester();
@@ -475,6 +483,19 @@ public class ServiceRequestService {
             .map(c -> new com.captain.requestservice.dto.RequestCommentDto(c.getId(), c.getUser().getFullName(), c.getComment(), c.getCreatedAt())).toList());
         hd.setTaskProgress(taskProgressRepository.findByRequestId(req.getId()).stream()
             .map(p -> new com.captain.requestservice.dto.TaskProgressDto(p.getId(), p.getUpdatedBy().getFullName(), p.getProgressNote(), p.getCreatedAt())).toList());
+        
+        com.captain.requestservice.entity.User currentUser = null;
+        try {
+            currentUser = getCurrentUser();
+        } catch (Exception e) {
+            // ignore
+        }
+        if (currentUser != null) {
+            hd.setRejectable(isRejectableBy(req, currentUser));
+        } else {
+            hd.setRejectable(false);
+        }
+
         return hd;
     }
 

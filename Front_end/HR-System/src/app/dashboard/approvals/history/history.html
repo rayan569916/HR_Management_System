@@ -117,6 +117,13 @@
                </div>
             </div> -->
           </div>
+          <!-- Mobile Actions -->
+          <div *ngIf="req.rejectable" class="mt-2 pt-3 border-t border-[rgba(255,255,255,0.2)] flex gap-2" (click)="$event.stopPropagation()">
+            <button (click)="openRejectModal(req)" class="w-full py-3 bg-red-500/10 hover:bg-red-500/20 text-[#DC2626] border border-[#DC2626]/20 text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+              Reject Request
+            </button>
+          </div>
         </app-glass-card>
       </div>
 
@@ -131,6 +138,7 @@
                 <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">Department</th>
                 <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">Assignee</th>
                 <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">Status</th>
+                <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-[rgba(255,255,255,0.2)] text-sm text-[#111827]">
@@ -150,6 +158,13 @@
                         }">
                     {{ req.status.replace(/_/g, ' ') }}
                   </span>
+                </td>
+                <td class="py-4 px-6" (click)="$event.stopPropagation()">
+                  <button *ngIf="req.rejectable" (click)="openRejectModal(req)" class="px-3 py-1.5 bg-red-500/10 hover:bg-red-500/20 text-[#DC2626] border border-[#DC2626]/20 text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center gap-1.5 shadow-sm">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    Reject
+                  </button>
+                  <span *ngIf="!req.rejectable" class="text-xs text-[#9CA3AF] italic">None</span>
                 </td>
               </tr>
             </tbody>
@@ -176,13 +191,49 @@
       </div>
 
       <!-- Details Modal -->
-      <div *ngIf="showDetailsModal() && selectedRequest()" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 backdrop-blur-sm bg-black/40">
-        <app-glass-card customClass="w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl relative border-[rgba(255,255,255,0.5)]">
-          <button (click)="closeDetails()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-800 transition-colors z-10">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-          </button>
-          
-          <div class="p-6 border-b border-[rgba(255,255,255,0.3)] bg-white/30 backdrop-blur-md">
+      <div *ngIf="showDetailsModal() && selectedRequest()" class="fixed inset-0 z-50 flex items-start justify-center px-4 pt-16 pb-28 sm:flex sm:items-center sm:pt-6 sm:pb-6 sm:px-6 backdrop-blur-sm bg-black/40 overflow-y-auto">
+        <app-glass-card customClass="w-full max-w-2xl max-h-full flex flex-col overflow-hidden shadow-2xl relative border-[rgba(255,255,255,0.5)]">
+          <!-- Top-right icon action bar -->
+          <div class="absolute top-3 right-3 flex items-center gap-1.5 z-10">
+
+            <!-- Reject (icon-only) -->
+            <button
+              *ngIf="selectedRequest()?.rejectable"
+              (click)="openRejectModal(selectedRequest()!)"
+              [disabled]="requesterActionLoading()"
+              title="Reject Request"
+              class="w-9 h-9 flex items-center justify-center rounded-xl bg-red-500 hover:bg-red-600 text-white shadow-md transition-all disabled:opacity-60"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <!-- Reopen (icon-only) -->
+            <button
+              *ngIf="isSuperAdmin() && selectedRequest()?.status === 'USER_COMPLETED_WAITING_REQUESTER_APPROVAL'"
+              (click)="openReopenModal(selectedRequest()!)"
+              title="Reopen Request"
+              class="w-9 h-9 flex items-center justify-center rounded-xl bg-blue-500/20 hover:bg-blue-500/40 text-blue-700 border border-blue-400/40 transition-all"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 4v6h6M23 20v-6h-6M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"></path></svg>
+            </button>
+
+            <!-- Close (icon-only) -->
+            <button
+              *ngIf="isSuperAdmin() && selectedRequest()?.status === 'USER_COMPLETED_WAITING_REQUESTER_APPROVAL'"
+              (click)="openCloseModal(selectedRequest()!)"
+              title="Close Request"
+              class="w-9 h-9 flex items-center justify-center rounded-xl bg-green-500/20 hover:bg-green-500/40 text-green-700 border border-green-400/40 transition-all"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+            </button>
+
+            <!-- Dismiss modal -->
+            <button (click)="closeDetails()" title="Dismiss" class="w-9 h-9 flex items-center justify-center rounded-xl text-gray-400 hover:text-gray-700 hover:bg-black/5 transition-all">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+          </div>
+
+          <div class="p-6 pr-44 border-b border-[rgba(255,255,255,0.3)] bg-white/30 backdrop-blur-md">
             <div class="text-[#6B7280] font-mono text-xs mb-1">REQ-{{ selectedRequest()?.id }}</div>
             <h3 class="text-xl font-bold text-[#111827]">{{ selectedRequest()?.title }}</h3>
             <div class="mt-4 flex flex-wrap gap-4 text-sm text-[#4B5563]">
@@ -246,8 +297,20 @@
             <div *ngIf="!selectedRequest()?.taskProgress?.length && !selectedRequest()?.requestComments?.length" class="text-center py-8 text-gray-500">
               No additional comments or progress notes for this request.
             </div>
-            
           </div>
+
         </app-glass-card>
       </div>
+
+      <!-- Remarks Modal -->
+      <app-remarks-modal 
+        [isOpen]="isModalOpen()"
+        [title]="modalTitle()"
+        [description]="modalDescription()"
+        [confirmText]="modalConfirmText()"
+        [actionType]="modalAction"
+        [isSubmitting]="isSubmitting()"
+        (confirmAction)="handleModalConfirm($event)"
+        (cancelAction)="closeModal()">
+      </app-remarks-modal>
     </div>

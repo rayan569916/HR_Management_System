@@ -6,11 +6,12 @@ import { GlassCardComponent } from '../../../shared/components/glass-card/glass-
 import { ServiceRequestService, HistoryRequest } from '../../../services/service-request.service';
 import { AuthService } from '../../../services/auth.service';
 import { environment } from '../../../environment/environment';
+import { RemarksModalComponent } from '../../../shared/components/remarks-modal/remarks-modal.component';
 
 @Component({
   selector: 'app-approval-history',
   standalone: true,
-  imports: [CommonModule, FormsModule, GlassCardComponent],
+  imports: [CommonModule, FormsModule, GlassCardComponent, RemarksModalComponent],
   templateUrl: './history.html',
 })
 export class HistoryComponent implements OnInit {
@@ -37,10 +38,23 @@ export class HistoryComponent implements OnInit {
   selectedRequest = signal<HistoryRequest | null>(null);
   showDetailsModal = signal<boolean>(false);
 
+  // Modal State
+  isModalOpen = signal<boolean>(false);
+  modalAction: 'APPROVE' | 'REJECT' = 'REJECT';
+  modalTitle = signal<string>('');
+  modalDescription = signal<string>('');
+  modalConfirmText = signal<string>('Confirm');
+  selectedRequestId: number | null = null;
+  pendingAction: 'REJECT' | 'REOPEN' | 'CLOSE' | null = null;
+  isSubmitting = signal<boolean>(false);
+
   currentPage = signal<number>(0);
   totalPages = signal<number>(0);
   totalElements = signal<number>(0);
   pageSize = signal<number>(10);
+
+  requesterComment = '';
+  requesterActionLoading = signal<boolean>(false);
 
   // We no longer need filteredRequests since filtering is done on the backend.
 
@@ -129,5 +143,70 @@ export class HistoryComponent implements OnInit {
   closeDetails() {
     this.showDetailsModal.set(false);
     this.selectedRequest.set(null);
+  }
+
+  openRejectModal(req: HistoryRequest) {
+    this.selectedRequestId = req.id;
+    this.pendingAction = 'REJECT';
+    this.modalTitle.set('Reject Request');
+    this.modalDescription.set('Please provide a reason for rejecting REQ-' + req.id + '.');
+    this.modalConfirmText.set('Reject Request');
+    this.isModalOpen.set(true);
+  }
+
+  openReopenModal(req: HistoryRequest) {
+    this.selectedRequestId = req.id;
+    this.pendingAction = 'REOPEN';
+    this.modalTitle.set('Reopen Request');
+    this.modalDescription.set('Please explain what needs to be fixed before reopening REQ-' + req.id + '.');
+    this.modalConfirmText.set('Reopen Request');
+    this.isModalOpen.set(true);
+  }
+
+  openCloseModal(req: HistoryRequest) {
+    this.selectedRequestId = req.id;
+    this.pendingAction = 'CLOSE';
+    this.modalTitle.set('Close Request');
+    this.modalDescription.set('Add any closing feedback for REQ-' + req.id + ' (optional).');
+    this.modalConfirmText.set('Close Request');
+    this.isModalOpen.set(true);
+  }
+
+  closeModal() {
+    this.isModalOpen.set(false);
+    this.selectedRequestId = null;
+    this.pendingAction = null;
+  }
+
+  handleModalConfirm(remarks: string) {
+    if (!this.selectedRequestId || !this.pendingAction) return;
+
+    this.isSubmitting.set(true);
+
+    let action$;
+    if (this.pendingAction === 'REJECT') {
+      action$ = this.requestService.rejectRequest(this.selectedRequestId, remarks);
+    } else if (this.pendingAction === 'REOPEN') {
+      action$ = this.requestService.reopenRequest(this.selectedRequestId, remarks);
+    } else {
+      action$ = this.requestService.confirmCompletion(this.selectedRequestId, remarks);
+    }
+
+    action$.subscribe({
+      next: () => {
+        this.isSubmitting.set(false);
+        this.closeModal();
+        this.closeDetails();
+        this.fetchHistory();
+      },
+      error: () => {
+        this.isSubmitting.set(false);
+        alert('Failed to process action');
+      }
+    });
+  }
+
+  isSuperAdmin() {
+    return this.authService.getUserRole() === 'SUPER_ADMIN';
   }
 }

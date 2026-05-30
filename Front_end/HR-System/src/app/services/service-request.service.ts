@@ -74,6 +74,7 @@ export interface HistoryRequest {
   createdAt: string;
   requestComments?: RequestComment[];
   taskProgress?: TaskProgress[];
+  rejectable?: boolean;
 }
 
 export interface SystemBanner {
