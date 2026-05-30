@@ -1,9 +1,10 @@
 import { Component, OnInit, inject, signal, PLATFORM_ID, computed } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { GlassCardComponent } from '../../shared/components/glass-card/glass-card.component';
 import { ServiceRequestService, MyRequest, SystemBanner, DashboardStatsDto } from '../../services/service-request.service';
 import { AuthService } from '../../services/auth.service';
+import { PushNotificationService } from '../../services/push-notification.service';
 
 @Component({
   selector: 'app-home',
@@ -16,9 +17,12 @@ export class HomeComponent implements OnInit {
   requestService = inject(ServiceRequestService);
   authService = inject(AuthService);
   platformId = inject(PLATFORM_ID);
+  pushNotificationService = inject(PushNotificationService);
+  router = inject(Router);
 
   recentRequests = signal<MyRequest[]>([]);
   isLoading = signal<boolean>(true);
+  notifications = signal<any[]>([]);
   currentDate = new Date();
 
   // Metrics
@@ -32,12 +36,13 @@ export class HomeComponent implements OnInit {
       const stored = localStorage.getItem('user');
       if (stored) this.user.set(JSON.parse(stored));
       this.fetchDashboardData();
+      this.loadNotifications();
     }
   }
 
   fetchDashboardData() {
     this.isLoading.set(true);
-    
+
     // Fetch banners — pass userId so backend filters INDIVIDUAL-audience banners correctly
     const userEmail: string | "" = this.user()?.email;
     this.requestService.getActiveBanners(userEmail).subscribe({
@@ -65,7 +70,46 @@ export class HomeComponent implements OnInit {
         }
       });
     } else {
-       this.isLoading.set(false);
+      this.isLoading.set(false);
+    }
+  }
+
+  loadNotifications() {
+    this.isLoading.set(true);
+    this.pushNotificationService.getNotifications().subscribe({
+      next: (data) => {
+        this.notifications.set(data);
+        this.isLoading.set(false);
+      },
+      error: (err) => {
+        console.error('Failed to load notifications', err);
+        this.isLoading.set(false);
+      }
+    });
+  }
+
+  onNotificationClick(notification: any) {
+    // Mark as read locally and hit backend (optional endpoint stub)
+    this.pushNotificationService.markAsRead(notification.id).subscribe({
+      next: () => {
+        this.notifications.update((prev) =>
+          prev.filter((n) => n.id !== notification.id)
+        );
+      },
+      error: () => {
+        this.notifications.update((prev) =>
+          prev.filter((n) => n.id !== notification.id)
+        );
+      }
+    });
+
+    // Navigate to correct route based on notification content
+    if (notification.message.includes('Requester Approval Needed')) {
+      this.router.navigate(['/dashboard/requests/my-requests']);
+    } else if (notification.message.includes('APPROVED') || notification.message.includes('Reopened') || notification.message.includes('Closed')) {
+      this.router.navigate(['/dashboard/tasks/my-tasks']);
+    } else {
+      this.router.navigate(['/dashboard/approval-screen']);
     }
   }
 }
