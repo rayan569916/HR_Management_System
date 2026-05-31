@@ -122,6 +122,7 @@ public class NotificationController {
         return ResponseEntity.ok(notifications);
     }
 
+    @Transactional(readOnly = false)
     @PutMapping("/{id}/read")
     public ResponseEntity<Void> markAsRead(@PathVariable Long id) {
         return ResponseEntity.ok().build();
@@ -132,6 +133,7 @@ public class NotificationController {
         return ResponseEntity.ok(webPushService.getPublicKey());
     }
 
+    @Transactional(readOnly = false)
     @PostMapping("/register-subscription")
     public ResponseEntity<Void> registerSubscription(@RequestBody PushSubscriptionDto dto) {
         String email = (String) org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getPrincipal();
@@ -166,6 +168,7 @@ public class NotificationController {
         return ResponseEntity.ok().build();
     }
 
+    @Transactional(readOnly = false)
     @PostMapping("/unregister-subscription")
     public ResponseEntity<Void> unregisterSubscription(@RequestBody PushSubscriptionDto dto) {
         Optional<UserPushSubscription> existingOpt = subscriptionRepository.findByEndpoint(dto.getEndpoint());
