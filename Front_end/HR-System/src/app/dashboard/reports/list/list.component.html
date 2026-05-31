@@ -1,0 +1,136 @@
+<div class="p-6 max-w-6xl mx-auto pb-24 h-full overflow-y-auto w-full">
+  <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+    <div>
+      <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Daily Reports</h1>
+      <p class="text-gray-500 dark:text-gray-400 mt-2">View submitted daily progress reports.</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <input type="date" [(ngModel)]="selectedDateFilter" (change)="applyFilter()" class="rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-4 py-2 text-sm focus:ring-2 focus:ring-indigo-500 dark:text-white">
+      <button *ngIf="selectedDateFilter" (click)="selectedDateFilter=''; applyFilter()" class="text-sm text-red-500 hover:text-red-700">Clear</button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="flex justify-center p-12">
+    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && filteredReports.length === 0" class="bg-white dark:bg-slate-800 rounded-2xl p-12 text-center shadow-sm border border-slate-200 dark:border-slate-700">
+    <svg class="w-16 h-16 mx-auto text-slate-300 dark:text-slate-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+    <h3 class="text-lg font-medium text-slate-900 dark:text-white">No Reports Found</h3>
+    <p class="text-slate-500 dark:text-slate-400 mt-2">There are no daily reports matching your criteria.</p>
+  </div>
+
+  <!-- Reports Grid -->
+  <div *ngIf="!isLoading && filteredReports.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div *ngFor="let report of filteredReports" class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-200 dark:border-slate-700 p-6 flex flex-col h-full cursor-pointer" (click)="viewDetails(report)">
+      <div class="flex justify-between items-start mb-4">
+        <div>
+          <h3 class="font-medium text-slate-900 dark:text-white">{{ report.userName }}</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">{{ report.reportDate | date:'fullDate' }}</p>
+        </div>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800 dark:bg-indigo-900/30 dark:text-indigo-300">
+          Report
+        </span>
+      </div>
+      
+      <div class="flex-1">
+        <h4 class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Done Today</h4>
+        <p class="text-sm text-slate-700 dark:text-slate-300 line-clamp-3 mb-4">{{ report.tasksDoneToday }}</p>
+
+        <h4 class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Plan Tomorrow</h4>
+        <p class="text-sm text-slate-700 dark:text-slate-300 line-clamp-3">{{ report.planForTomorrow }}</p>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-700 flex justify-between items-center text-sm">
+        <span class="text-indigo-600 dark:text-indigo-400 font-medium group-hover:underline">View details</span>
+        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div *ngIf="totalPages > 1" class="mt-8 flex justify-center gap-2">
+    <button [disabled]="currentPage === 0" (click)="onPageChange(currentPage - 1)" class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">Previous</button>
+    <span class="px-4 py-2 text-sm text-slate-700 dark:text-slate-300">Page {{ currentPage + 1 }} of {{ totalPages }}</span>
+    <button [disabled]="currentPage === totalPages - 1" (click)="onPageChange(currentPage + 1)" class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">Next</button>
+  </div>
+</div>
+
+<!-- Modal -->
+<div *ngIf="selectedReport" class="relative z-[100]" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+  <!-- Overlay -->
+  <div class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm transition-opacity" aria-hidden="true" (click)="closeModal()"></div>
+
+  <!-- Scrollable Container -->
+  <div class="fixed inset-0 z-10 overflow-y-auto">
+    <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+      <!-- Modal Panel -->
+      <div class="relative transform overflow-hidden rounded-2xl bg-white dark:bg-slate-800 text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-2xl border border-slate-200 dark:border-slate-700">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center bg-slate-50 dark:bg-slate-800/50">
+        <div>
+          <h3 class="text-lg leading-6 font-medium text-slate-900 dark:text-white" id="modal-title">{{ selectedReport.userName }}'s Report</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">{{ selectedReport.reportDate | date:'fullDate' }}</p>
+        </div>
+        <button (click)="closeModal()" class="text-slate-400 hover:text-slate-500 dark:hover:text-slate-300 focus:outline-none bg-white dark:bg-slate-700 rounded-full p-1 border border-slate-200 dark:border-slate-600 transition-colors">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      
+      <div class="px-6 py-6 overflow-y-auto max-h-[60vh]">
+        <div class="space-y-6">
+          
+          <!-- Tasks Done -->
+          <div>
+            <h4 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider mb-2 flex items-center">
+              <span class="w-2 h-2 rounded-full bg-green-500 mr-2"></span> Tasks Done Today
+            </h4>
+            <div class="bg-slate-50 dark:bg-slate-900/50 rounded-xl p-4 text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap border border-slate-100 dark:border-slate-700">{{ selectedReport.tasksDoneToday }}</div>
+          </div>
+
+          <!-- Justification -->
+          <div *ngIf="selectedReport.justification">
+            <h4 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider mb-2 flex items-center">
+              <span class="w-2 h-2 rounded-full bg-yellow-500 mr-2"></span> Justification
+            </h4>
+            <div class="bg-slate-50 dark:bg-slate-900/50 rounded-xl p-4 text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap border border-slate-100 dark:border-slate-700">{{ selectedReport.justification }}</div>
+          </div>
+
+          <!-- Plan Tomorrow -->
+          <div>
+            <h4 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider mb-2 flex items-center">
+              <span class="w-2 h-2 rounded-full bg-blue-500 mr-2"></span> Plan for Tomorrow
+            </h4>
+            <div class="bg-slate-50 dark:bg-slate-900/50 rounded-xl p-4 text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap border border-slate-100 dark:border-slate-700">{{ selectedReport.planForTomorrow }}</div>
+          </div>
+
+          <!-- Help Needed -->
+          <div *ngIf="selectedReport.helpNeeded">
+            <h4 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider mb-2 flex items-center">
+              <span class="w-2 h-2 rounded-full bg-red-500 mr-2"></span> Help Needed
+            </h4>
+            <div class="bg-slate-50 dark:bg-slate-900/50 rounded-xl p-4 text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap border border-slate-100 dark:border-slate-700">{{ selectedReport.helpNeeded }}</div>
+          </div>
+
+          <!-- Snapshot -->
+          <div *ngIf="activeRequestsSnapshotParsed.length > 0">
+            <h4 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider mb-3 flex items-center border-t border-slate-200 dark:border-slate-700 pt-6">
+              Active Requests at Time of Report
+            </h4>
+            <ul class="space-y-2">
+              <li *ngFor="let req of activeRequestsSnapshotParsed" class="text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-3 flex justify-between items-center shadow-sm">
+                <span class="text-slate-800 dark:text-slate-200 font-medium">{{ req.title }}</span>
+                <span class="text-xs px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded">{{ req.status }}</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+      <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-700 flex justify-end">
+        <button type="button" (click)="closeModal()" class="px-4 py-2 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-600 transition-colors font-medium">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

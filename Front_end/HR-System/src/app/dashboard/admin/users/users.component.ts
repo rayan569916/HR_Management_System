@@ -6,11 +6,12 @@ import { environment } from '../../../environment/environment';
 import { GlassCardComponent } from '../../../shared/components/glass-card/glass-card.component';
 import { StatusBadgeComponent } from '../../../shared/components/status-badge/status-badge.component';
 import { AuthService } from '../../../services/auth.service';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-user-management',
   standalone: true,
-  imports: [CommonModule, FormsModule, GlassCardComponent, StatusBadgeComponent],
+  imports: [CommonModule, FormsModule, RouterModule, GlassCardComponent, StatusBadgeComponent],
   templateUrl: './users.component.html'
 })
 export class UserManagementComponent implements OnInit {
@@ -176,8 +177,8 @@ export class UserManagementComponent implements OnInit {
   }
 
   editUser(user: any) {
-    this.currentUser = { ...user, departmentId: user.department?.id };
-    this.previewImage = user.profilePicture ? 'data:image/webp;base64,' + user.profilePicture : null;
+    this.currentUser = { ...user, departmentId: user.department?.id, password: '', profilePicture: null };
+    this.previewImage = this.apiUrl + '/users/' + user.id + '/avatar?' + new Date().getTime();
     this.isEditing.set(true);
     this.view.set('form');
   }

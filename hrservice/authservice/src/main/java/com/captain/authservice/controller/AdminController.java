@@ -55,7 +55,9 @@ public class AdminController {
         }
         user.setRole(userDetails.getRole());
         user.setDepartmentId(userDetails.getDepartmentId());
-        user.setProfilePicture(userDetails.getProfilePicture());
+        if (userDetails.getProfilePicture() != null) {
+            user.setProfilePicture(userDetails.getProfilePicture());
+        }
         user.setPositionDescription(userDetails.getPositionDescription());
         user.setPrimaryNumber(userDetails.getPrimaryNumber());
         user.setSecondaryNumber(userDetails.getSecondaryNumber());

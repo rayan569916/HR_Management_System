@@ -52,6 +52,21 @@
     </div>
   }
 
+  <div *ngIf="!checkingReportStatus() && !hasSubmittedToday()" class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-orange-500/80 to-amber-500/80 border border-orange-400/60 p-4 sm:p-5 backdrop-blur-xl shadow-[0_4px_30px_rgba(249,115,22,0.18)] flex items-start gap-4">
+    <div class="shrink-0 p-2 bg-orange-500/20 rounded-xl border border-orange-500/30 text-orange-100">
+      <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+      </svg>
+    </div>
+    <div class="flex-1 min-w-0">
+      <h3 class="text-base sm:text-lg font-bold text-orange-50 tracking-wide">Daily Report Reminder</h3>
+      <p class="text-sm sm:text-base text-orange-100/85 mt-1">You have not submitted your daily report for today.</p>
+    </div>
+    <button routerLink="/dashboard/reports/create" class="shrink-0 bg-white text-orange-600 px-4 py-2 rounded-lg font-bold text-sm hover:bg-orange-50 transition-colors shadow-sm">
+      Submit Now
+    </button>
+  </div>
+
   <div class="relative z-10">
     <div
       class="rounded-3xl p-4 bg-white/15 backdrop-blur-2xl border border-white/20 shadow-[0_8px_30px_rgba(0,0,0,0.08)]"
@@ -76,7 +91,7 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-3">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
         <!-- Create Request -->
         <button
           routerLink="/dashboard/requests/create"
@@ -122,6 +137,29 @@
             </div>
 
             <span class="font-bold text-sm text-[#111827]"> My Requests </span>
+          </div>
+        </button>
+
+        <!-- My Daily Reports -->
+        <button
+          routerLink="/dashboard/reports/user/my"
+          class="group rounded-2xl p-4 bg-white/20 backdrop-blur-xl border border-white/20 hover:bg-white/30 transition-all duration-300"
+        >
+          <div class="flex flex-col items-center gap-2">
+            <div
+              class="w-12 h-12 rounded-2xl bg-[#10B981]/10 flex items-center justify-center text-[#10B981]"
+            >
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                />
+              </svg>
+            </div>
+
+            <span class="font-bold text-sm text-[#111827]"> My Daily Reports </span>
           </div>
         </button>
       </div>

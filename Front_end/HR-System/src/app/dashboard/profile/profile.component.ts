@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, signal, PLATFORM_ID, ChangeDetectorRef } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environment/environment';
 import { GlassCardComponent } from '../../shared/components/glass-card/glass-card.component';
@@ -10,7 +11,7 @@ import { QRCodeComponent } from 'angularx-qrcode';
 @Component({
   selector: 'app-profile',
   standalone: true,
-  imports: [CommonModule, FormsModule, GlassCardComponent,QRCodeComponent],
+  imports: [CommonModule, FormsModule, RouterModule, GlassCardComponent, QRCodeComponent],
   templateUrl: './profile.component.html',
   
 })

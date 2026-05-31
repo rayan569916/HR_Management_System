@@ -32,6 +32,8 @@ export const routes: Routes = [
         { path: 'notifications', loadComponent: () => import('./dashboard/notifications/notifications.component').then(c => c.NotificationsComponent) },
         { path: 'admin', loadComponent: () => import('./dashboard/admin/admin').then(c => c.Admin), canActivate: [roleGuard], data: { expectedRoles: ['SUPER_ADMIN', 'ADMINISTRATOR'] } },
         { path: 'approval-screen', loadComponent: () => import('./dashboard/approval-screen/approval-screen').then(c => c.ApprovalScreen), canActivate: [roleGuard], data: { expectedRoles: ['DEPARTMENT_MANAGER', 'SUPER_ADMIN', 'ADMINISTRATOR'] } },
+        { path: 'reports/create', loadComponent: () => import('./dashboard/reports/create/create.component').then(c => c.CreateReportComponent) },
+        { path: 'reports/user/:userId', loadComponent: () => import('./dashboard/reports/list/list.component').then(c => c.ListReportsComponent) },
         ]
      },
     { path: '', redirectTo: 'login', pathMatch: 'full' }

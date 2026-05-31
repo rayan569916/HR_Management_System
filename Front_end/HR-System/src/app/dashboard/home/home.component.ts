@@ -5,6 +5,7 @@ import { GlassCardComponent } from '../../shared/components/glass-card/glass-car
 import { ServiceRequestService, MyRequest, SystemBanner, DashboardStatsDto } from '../../services/service-request.service';
 import { AuthService } from '../../services/auth.service';
 import { PushNotificationService } from '../../services/push-notification.service';
+import { DailyReportService } from '../../services/daily-report.service';
 
 @Component({
   selector: 'app-home',
@@ -18,6 +19,7 @@ export class HomeComponent implements OnInit {
   authService = inject(AuthService);
   platformId = inject(PLATFORM_ID);
   pushNotificationService = inject(PushNotificationService);
+  dailyReportService = inject(DailyReportService);
   router = inject(Router);
 
   recentRequests = signal<MyRequest[]>([]);
@@ -30,6 +32,9 @@ export class HomeComponent implements OnInit {
   user = signal<any>(null);
   userName = computed(() => this.user()?.fullName);
   activeBanners = signal<SystemBanner[]>([]);
+  
+  hasSubmittedToday = signal<boolean>(true);
+  checkingReportStatus = signal<boolean>(true);
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
@@ -37,7 +42,18 @@ export class HomeComponent implements OnInit {
       if (stored) this.user.set(JSON.parse(stored));
       this.fetchDashboardData();
       this.loadNotifications();
+      this.checkDailyReport();
     }
+  }
+
+  checkDailyReport() {
+    this.dailyReportService.checkToday().subscribe({
+      next: (res) => {
+        this.hasSubmittedToday.set(res.submitted);
+        this.checkingReportStatus.set(false);
+      },
+      error: () => this.checkingReportStatus.set(false)
+    });
   }
 
   fetchDashboardData() {

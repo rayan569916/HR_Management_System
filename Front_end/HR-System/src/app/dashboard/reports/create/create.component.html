@@ -1,0 +1,82 @@
+<div class="p-6 max-w-4xl mx-auto pb-24 h-full overflow-y-auto w-full">
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Daily Report</h1>
+    <p class="text-gray-500 dark:text-gray-400 mt-2">Submit your daily progress and plans.</p>
+  </div>
+
+  <div *ngIf="checkingStatus" class="flex justify-center p-12">
+    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+  </div>
+
+  <div *ngIf="!checkingStatus && hasSubmittedToday" class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl p-6 text-center">
+    <svg class="w-12 h-12 text-green-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+    </svg>
+    <h3 class="text-lg font-medium text-green-800 dark:text-green-300">Report Already Submitted</h3>
+    <p class="text-green-600 dark:text-green-400 mt-2">You have already submitted your daily report for today. Great job!</p>
+    <button routerLink="/dashboard/home" class="mt-4 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">Return to Home</button>
+  </div>
+
+  <div *ngIf="!checkingStatus && !hasSubmittedToday">
+    <!-- Active Tasks Summary -->
+    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden mb-6">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+        <h3 class="text-lg font-medium text-slate-900 dark:text-white flex items-center">
+          <svg class="w-5 h-5 mr-2 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+          Your Active Tasks Today
+        </h3>
+      </div>
+      <div class="p-6">
+        <p *ngIf="activeTasks.length === 0" class="text-slate-500 dark:text-slate-400 italic">No active tasks found for today.</p>
+        <ul *ngIf="activeTasks.length > 0" class="space-y-3">
+          <li *ngFor="let task of activeTasks" class="flex items-start">
+            <span class="inline-flex items-center justify-center h-6 w-6 rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 text-xs font-medium mr-3 mt-0.5">•</span>
+            <div>
+              <p class="text-sm font-medium text-slate-900 dark:text-white">{{ task.title }}</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Status: {{ task.status }}</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Report Form -->
+    <form [formGroup]="reportForm" (ngSubmit)="onSubmit()" class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
+      <div class="p-6 space-y-6">
+        
+        <div>
+          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Tasks Done Today <span class="text-red-500">*</span></label>
+          <textarea formControlName="tasksDoneToday" rows="4" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-4 py-3 text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors" placeholder="List the tasks you completed today..."></textarea>
+          <p *ngIf="reportForm.get('tasksDoneToday')?.touched && reportForm.get('tasksDoneToday')?.invalid" class="text-red-500 text-xs mt-1">This field is required.</p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Justification (If any tasks were left unfinished)</label>
+          <textarea formControlName="justification" rows="3" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-4 py-3 text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors" placeholder="Why were some tasks not completed?"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Plan for Tomorrow <span class="text-red-500">*</span></label>
+          <textarea formControlName="planForTomorrow" rows="4" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-4 py-3 text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors" placeholder="What are your goals for tomorrow?"></textarea>
+          <p *ngIf="reportForm.get('planForTomorrow')?.touched && reportForm.get('planForTomorrow')?.invalid" class="text-red-500 text-xs mt-1">This field is required.</p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Help Needed?</label>
+          <textarea formControlName="helpNeeded" rows="2" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-4 py-3 text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors" placeholder="Any blockers or help required?"></textarea>
+        </div>
+
+      </div>
+
+      <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-700 flex justify-end">
+        <button type="submit" [disabled]="isLoading" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center">
+          <svg *ngIf="isLoading" class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          Submit Report
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
