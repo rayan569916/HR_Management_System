@@ -1,5 +1,5 @@
 export const environment = {
     production: true,
-    apiUrl: 'https://hr-hub.captainhabib.com/api',
-    googleUrl: 'https://hr-hub.captainhabib.com/api'
+    apiUrl: 'https://staffs.captainhabib.com/api',
+    googleUrl: 'https://staffs.captainhabib.com/api'
 };

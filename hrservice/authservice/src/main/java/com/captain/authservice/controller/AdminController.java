@@ -78,10 +78,23 @@ public class AdminController {
             if (departmentId != null) {
                 predicates.add(cb.equal(root.get("departmentId"), departmentId));
             }
+            // Custom order for roles
+            if (query.getResultType() != Long.class && query.getResultType() != long.class) {
+                jakarta.persistence.criteria.Expression<Integer> roleOrder = cb.<Integer>selectCase()
+                    .when(cb.equal(root.get("role"), "SUPER_ADMIN"), 1)
+                    .when(cb.equal(root.get("role"), "ADMINISTRATOR"), 2)
+                    .when(cb.equal(root.get("role"), "ADMINISTRATION_ASSISTANT"), 3)
+                    .when(cb.equal(root.get("role"), "DEPARTMENT_MANAGER"), 4)
+                    .when(cb.equal(root.get("role"), "EMPLOYEE"), 5)
+                    .otherwise(6);
+                
+                query.orderBy(cb.asc(roleOrder), cb.asc(root.get("fullName")));
+            }
+
             return cb.and(predicates.toArray(new Predicate[0]));
         };
 
-        PageRequest pageable = PageRequest.of(page, size, Sort.by("role").ascending().and(Sort.by("fullName").ascending()));
+        PageRequest pageable = PageRequest.of(page, size);
         Page<User> userPage = userRepository.findAll(spec, pageable);
         List<UsersDto> dtos = userPage.getContent().stream().map(this::mapToDto).collect(Collectors.toList());
         return ResponseEntity.ok(new PageImpl<>(dtos, pageable, userPage.getTotalElements()));

@@ -42,7 +42,7 @@ public class ServiceRequestReminderScheduler {
 
         for (ServiceRequest request : requests) {
             try {
-                String title = "Action Required: " + request.getTitle();
+                String title =  request.getRequester().getFullName() + "-" +  request.getTitle();
                 String body = "A service request is waiting for your action. Please review it.";
                 String actionUrl = "/dashboard";
 

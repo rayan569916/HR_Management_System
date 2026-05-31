@@ -14,9 +14,11 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
+import org.springframework.transaction.annotation.Transactional;
 
 @RestController
 @RequestMapping("/requests/notifications")
+@Transactional(readOnly = true)
 public class NotificationController {
 
     @Autowired
@@ -63,44 +65,44 @@ public class NotificationController {
                                            currentUser.getDepartment().getId().equals(request.getRequester().getDepartment().getId());
                         if (isManager && sameDept) {
                             matchesUser = true;
-                            message = "Action Required: " + request.getTitle() + " - A service request is waiting for your action. Please review it.";
+                            message = request.getRequester().getFullName() + "-" + request.getTitle() + " - A service request is waiting for your action. Please review it.";
                         }
                     }
                     break;
                 case PENDING_ADMIN_APPROVAL:
                     if (currentUser.getRole() == com.captain.requestservice.enums.Role.ADMINISTRATOR) {
                         matchesUser = true;
-                        message = "Action Required: " + request.getTitle() + " - A service request is waiting for your action. Please review it.";
+                        message =  request.getRequester().getFullName() + "-" + request.getTitle() + " - A service request is waiting for your action. Please review it.";
                     }
                     break;
                 case PENDING_SUPER_ADMIN_APPROVAL:
                     if (currentUser.getRole() == com.captain.requestservice.enums.Role.SUPER_ADMIN) {
                         matchesUser = true;
-                        message = "Action Required: " + request.getTitle() + " - A service request is waiting for your action. Please review it.";
+                        message =  request.getRequester().getFullName() + "-" + request.getTitle() + " - A service request is waiting for your action. Please review it.";
                     }
                     break;
                 case APPROVED:
                     if (request.getAssignee() != null && request.getAssignee().getId().equals(currentUser.getId())) {
                         matchesUser = true;
-                        message = "Action Required: " + request.getTitle() + " - Your assigned request is APPROVED. Please start the project and update the status to IN_PROGRESS.";
+                        message =  request.getRequester().getFullName() + "-" + request.getTitle() + " - Your assigned request is APPROVED. Please start the project and update the status to IN_PROGRESS.";
                     }
                     break;
                 case USER_COMPLETED_WAITING_REQUESTER_APPROVAL:
                     if (request.getRequester() != null && request.getRequester().getId().equals(currentUser.getId())) {
                         matchesUser = true;
-                        message = "Requester Approval Needed: " + request.getTitle() + " - The assignee marked this request complete. Please close or reopen it.";
+                        message =  request.getRequester().getFullName() + "-" + request.getTitle() + " - The assignee marked this request complete. Please close or reopen it.";
                     }
                     break;
                 case REOPENED:
                     if (request.getAssignee() != null && request.getAssignee().getId().equals(currentUser.getId())) {
                         matchesUser = true;
-                        message = "Request Reopened: " + request.getTitle() + " - Please continue working on this request.";
+                        message =  request.getRequester().getFullName() + "-" + request.getTitle() + " - Please continue working on this request.";
                     }
                     break;
                 case CLOSED:
                     if (request.getAssignee() != null && request.getAssignee().getId().equals(currentUser.getId())) {
                         matchesUser = true;
-                        message = "Request Closed: " + request.getTitle() + " - The requester accepted and closed this request.";
+                        message =  request.getRequester().getFullName() + "-" + request.getTitle() + " - The requester accepted and closed this request.";
                     }
                     break;
             }

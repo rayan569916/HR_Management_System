@@ -1,5 +1,7 @@
 package com.captain.requestservice.entity;
 
+import java.time.LocalDateTime;
+
 import com.captain.requestservice.enums.Role;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -49,16 +51,30 @@ public class User {
 
     @Column(name = "primary_number")
     private String primaryNumber;
-    
+
     @Column(name = "secondary_number")
     private String secondaryNumber;
 
     @Column(name = "qr_code_data", length = 1000)
     private String qrCodeData;
-    
+
     @Lob
     @Basic(fetch = FetchType.LAZY)
     @Column(name = "profile_picture", length = 100000)
     private byte[] profilePicture;
+
+    @Column(name = "deleted")
+    private Boolean deleted = false;
+
+    @Column(name = "deleted_at")
+    private LocalDateTime deletedAt;
+
+    public boolean isDeleted() {
+        return Boolean.TRUE.equals(deleted);
+    }
+
+    public void setDeleted(Boolean deleted) {
+        this.deleted = Boolean.TRUE.equals(deleted);
+    }
 
 }

@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.captain.requestservice.entity.Department;
 import com.captain.requestservice.repository.DepartmentRepository;
@@ -16,6 +17,7 @@ import com.captain.requestservice.repository.UserRepository;
 
 @RestController
 @RequestMapping("/all-users")
+@Transactional(readOnly = true)
 public class AllUserController {
 
     @Autowired
@@ -39,12 +41,13 @@ public class AllUserController {
 
     @GetMapping("/users")
     public List<Map<String, Object>> getAllUsers() {
-        List<com.captain.requestservice.entity.User> users = userRepository.findAll();
+        List<com.captain.requestservice.entity.User> users = userRepository.findActiveUsers();
         List<Map<String, Object>> userList = new ArrayList<>();
         for (com.captain.requestservice.entity.User user : users) {
             Map<String, Object> map = new HashMap<>();
             map.put("id", user.getId());
-            map.put("name", user.getFullName() != null && !user.getFullName().isBlank() ? user.getFullName() : user.getName());
+            map.put("name",
+                    user.getFullName() != null && !user.getFullName().isBlank() ? user.getFullName() : user.getName());
             map.put("role", user.getRole());
             map.put("email", user.getEmail());
             map.put("departmentId", user.getDepartment() != null ? user.getDepartment().getId() : null);
