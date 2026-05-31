@@ -42,8 +42,8 @@ public class ServiceRequestReminderScheduler {
 
         for (ServiceRequest request : requests) {
             try {
-                String title =  request.getRequester().getFullName() + "-" +  request.getTitle();
-                String body = "A service request is waiting for your action. Please review it.";
+                String title = request.getRequester().getFullName() + " - " + request.getTitle();
+                String body = request.getDescription();
                 String actionUrl = "/dashboard";
 
                 log.info("Processing request ID: {}, Status: {}", request.getId(), request.getStatus());
@@ -53,8 +53,7 @@ public class ServiceRequestReminderScheduler {
                         // 1. Send reminder to assignee
                         if (request.getAssignee() != null) {
                             log.info("Sending push to assignee ID: {}", request.getAssignee().getId());
-                            String assigneeBody = "Your assigned request is APPROVED. Please start the project and update the status to IN_PROGRESS.";
-                            webPushService.sendPush(request.getAssignee().getId(), title, assigneeBody, actionUrl + "/tasks/my-tasks");
+                            webPushService.sendPush(request.getAssignee().getId(), title, body, actionUrl + "/tasks/my-tasks");
                         } else {
                             log.info("Request {} is APPROVED but has no assignee", request.getId());
                         }
@@ -74,31 +73,25 @@ public class ServiceRequestReminderScheduler {
                         // }
                         break;
                     case USER_COMPLETED_WAITING_REQUESTER_APPROVAL:
-                        actionUrl = actionUrl + "/requests/my-requests";
                         if (request.getRequester() != null) {
                             log.info("Sending requester approval push to requester ID: {}", request.getRequester().getId());
-                            body = "Your request was marked complete. Please close or reopen it.";
-                            webPushService.sendPush(request.getRequester().getId(), "Requester Approval Needed: " + request.getTitle(), body, actionUrl);
+                            webPushService.sendPush(request.getRequester().getId(), title, body, actionUrl + "/requests/my-requests");
                         } else {
                             log.info("Request {} is waiting requester approval but has no requester", request.getId());
                         }
                         break;
                     case REOPENED:
-                        actionUrl = actionUrl + "/tasks/my-tasks";
                         if (request.getAssignee() != null) {
                             log.info("Sending reopened reminder to assignee ID: {}", request.getAssignee().getId());
-                            body = "This request was reopened by the requester. Please continue the work.";
-                            webPushService.sendPush(request.getAssignee().getId(), "Request Reopened: " + request.getTitle(), body, actionUrl);
+                            webPushService.sendPush(request.getAssignee().getId(), title, body, actionUrl + "/tasks/my-tasks");
                         } else {
                             log.info("Request {} is REOPENED but has no assignee", request.getId());
                         }
                         break;
                     case CLOSED:
-                        actionUrl = actionUrl + "/tasks/my-tasks";
                         if (request.getAssignee() != null) {
                             log.info("Sending closed notice to assignee ID: {}", request.getAssignee().getId());
-                            body = "This request was accepted and closed by the requester.";
-                            webPushService.sendPush(request.getAssignee().getId(), "Request Closed: " + request.getTitle(), body, actionUrl);
+                            webPushService.sendPush(request.getAssignee().getId(), title, body, actionUrl + "/tasks/my-tasks");
                         } else {
                             log.info("Request {} is CLOSED but has no assignee", request.getId());
                         }

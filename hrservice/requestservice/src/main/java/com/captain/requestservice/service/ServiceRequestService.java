@@ -189,8 +189,8 @@ public class ServiceRequestService {
                 if (request.getAssignee() != null) {
                     webPushService.sendPush(
                         request.getAssignee().getId(),
-                        "New Task Assigned",
-                        "You have been assigned: '" + request.getTitle() + "'",
+                        request.getRequester().getFullName() + " - " + request.getTitle(),
+                        request.getDescription(),
                         "/dashboard/tasks/my-tasks"
                     );
                 }
@@ -201,8 +201,8 @@ public class ServiceRequestService {
                     if (isRejectableBy(request, reviewer)) {
                         webPushService.sendPush(
                             reviewer.getId(),
-                            "Action Required",
-                            "A task created by " + request.getRequester().getFullName() + " is available for review.",
+                            request.getRequester().getFullName() + " - " + request.getTitle(),
+                            request.getDescription(),
                             "/dashboard/approval-screen"
                         );
                     }
