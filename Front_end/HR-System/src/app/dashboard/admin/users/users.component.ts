@@ -288,4 +288,24 @@ export class UserManagementComponent implements OnInit {
       }
     });
   }
+
+  deleteUserPermanently(user: any) {
+    if (!this.isSuperAdmin()) return;
+    const displayName = user.fullName || user.email;
+    const confirmed = confirm(
+      `⚠️ PERMANENT DELETE\n\nYou are about to permanently delete "${displayName}".\n\nThis will erase:\n• The user account\n• All service requests they created\n• All their push notification subscriptions\n• All associated comments, attachments and history\n\nThis action CANNOT be undone. Type OK to confirm.`
+    );
+    if (!confirmed) return;
+
+    this.http.delete(`${environment.apiUrl}/admin/users/${user.id}/permanent`).subscribe({
+      next: () => {
+        this.fetchDeletedUsers();
+        this.fetchUsers();
+      },
+      error: (err) => {
+        console.error('Failed to permanently delete user', err);
+        alert(err.error?.message || 'Failed to permanently delete user.');
+      }
+    });
+  }
 }

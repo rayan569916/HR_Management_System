@@ -3,11 +3,13 @@ package com.captain.authservice.service;
 import com.captain.authservice.entity.User;
 import com.captain.authservice.repository.UserRepository;
 import com.captain.authservice.security.JwtUtil;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import java.lang.reflect.Array;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -17,6 +19,9 @@ import com.captain.authservice.dto.AuthResponse;
 public class AuthService {
     @Autowired
     private UserRepository repo;
+
+    @PersistenceContext
+    private EntityManager entityManager;
 
     @Autowired
     private JwtUtil jwtUtil;
@@ -56,6 +61,48 @@ public class AuthService {
         user.setDeleted(false);
         user.setDeletedAt(null);
         return repo.save(user);
+    }
+
+    @Transactional
+    public void permanentlyDeleteUser(Long userId) {
+        // 1. Unassign from tasks (don't delete requests assigned to them)
+        entityManager.createNativeQuery("UPDATE service_requests SET assignee_id = NULL WHERE assignee_id = :uid")
+                .setParameter("uid", userId).executeUpdate();
+
+        // 2. Delete user-level dependencies
+        entityManager.createNativeQuery("DELETE FROM user_push_subscriptions WHERE user_id = :uid")
+                .setParameter("uid", userId).executeUpdate();
+        entityManager.createNativeQuery("DELETE FROM notifications WHERE user_id = :uid")
+                .setParameter("uid", userId).executeUpdate();
+        entityManager.createNativeQuery("DELETE FROM task_progress WHERE updated_by = :uid")
+                .setParameter("uid", userId).executeUpdate();
+        entityManager.createNativeQuery("DELETE FROM request_comments WHERE user_id = :uid")
+                .setParameter("uid", userId).executeUpdate();
+        entityManager.createNativeQuery("DELETE FROM request_attachments WHERE uploaded_by = :uid")
+                .setParameter("uid", userId).executeUpdate();
+        entityManager.createNativeQuery("DELETE FROM approval_history WHERE approver_id = :uid")
+                .setParameter("uid", userId).executeUpdate();
+
+        // 3. Delete all data tied to requests created by this user
+        // (notifications has no request_id column — user_id delete above already covers them)
+        entityManager.createNativeQuery(
+                "DELETE FROM task_progress WHERE request_id IN (SELECT id FROM service_requests WHERE requester_id = :uid)")
+                .setParameter("uid", userId).executeUpdate();
+        entityManager.createNativeQuery(
+                "DELETE FROM request_comments WHERE request_id IN (SELECT id FROM service_requests WHERE requester_id = :uid)")
+                .setParameter("uid", userId).executeUpdate();
+        entityManager.createNativeQuery(
+                "DELETE FROM request_attachments WHERE request_id IN (SELECT id FROM service_requests WHERE requester_id = :uid)")
+                .setParameter("uid", userId).executeUpdate();
+        entityManager.createNativeQuery(
+                "DELETE FROM approval_history WHERE request_id IN (SELECT id FROM service_requests WHERE requester_id = :uid)")
+                .setParameter("uid", userId).executeUpdate();
+
+        // 4. Delete the user's service requests and finally the user record
+        entityManager.createNativeQuery("DELETE FROM service_requests WHERE requester_id = :uid")
+                .setParameter("uid", userId).executeUpdate();
+        entityManager.createNativeQuery("DELETE FROM users WHERE id = :uid")
+                .setParameter("uid", userId).executeUpdate();
     }
 
 

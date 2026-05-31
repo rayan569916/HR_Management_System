@@ -20,6 +20,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 import com.captain.authservice.repository.UserRepository;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 
 @RestController
 @RequestMapping("/admin")
@@ -31,6 +33,9 @@ public class AdminController {
 
     @Autowired
     private UserRepository userRepository;
+
+    @PersistenceContext
+    private EntityManager entityManager;
 
     @PostMapping("/users")
     public User createUser(@RequestBody User user) {
@@ -121,6 +126,8 @@ public class AdminController {
         }
         user.setDeleted(true);
         user.setDeletedAt(LocalDateTime.now());
+        entityManager.createNativeQuery("DELETE FROM user_push_subscriptions WHERE user_id = :uid")
+                .setParameter("uid", id).executeUpdate();
         return mapToDto(userRepository.save(user));
     }
 
@@ -131,6 +138,16 @@ public class AdminController {
         user.setDeleted(false);
         user.setDeletedAt(null);
         return mapToDto(userRepository.save(user));
+    }
+
+    @DeleteMapping("/users/{id}/permanent")
+    public ResponseEntity<Void> permanentlyDeleteUser(@PathVariable Long id, Authentication authentication) {
+        requireSuperAdmin(authentication);
+        if (!userRepository.existsById(id)) {
+            throw new RuntimeException("User not found");
+        }
+        authService.permanentlyDeleteUser(id);
+        return ResponseEntity.noContent().build();
     }
 
     private List<UsersDto> mapUsers(List<User> userList) {
