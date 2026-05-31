@@ -50,6 +50,7 @@ public class AdminController {
         }
         user.setEmail(userDetails.getEmail());
         user.setFullName(userDetails.getFullName());
+        user.setName(userDetails.getName());
         if (userDetails.getPassword() != null && !userDetails.getPassword().isEmpty()) {
             user.setPassword(authService.encodePassword(userDetails.getPassword()));
         }
@@ -165,6 +166,7 @@ public class AdminController {
         usersDto.setId(user.getId().intValue());
         usersDto.setEmail(user.getEmail());
         usersDto.setFullName(user.getFullName());
+        usersDto.setName(user.getName());
         usersDto.setRole(user.getRole());
         usersDto.setDepartmentId(user.getDepartmentId());
         usersDto.setPositionDescription(user.getPositionDescription());

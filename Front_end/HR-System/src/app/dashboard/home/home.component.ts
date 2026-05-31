@@ -94,7 +94,8 @@ export class HomeComponent implements OnInit {
     this.isLoading.set(true);
     this.pushNotificationService.getNotifications().subscribe({
       next: (data) => {
-        this.notifications.set(data);
+        const sorted = [...data].sort((a, b) => b.id - a.id);
+        this.notifications.set(sorted);
         this.isLoading.set(false);
       },
       error: (err) => {

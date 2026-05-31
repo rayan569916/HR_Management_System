@@ -12,6 +12,7 @@ public class UsersDto {
     private String email;
     private String password;
     private String fullName;
+    private String name;
     private String role;
     private Long departmentId;
     private String positionDescription;

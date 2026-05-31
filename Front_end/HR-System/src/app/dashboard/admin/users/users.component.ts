@@ -68,6 +68,7 @@ export class UserManagementComponent implements OnInit {
   currentUser: any = {
     email: '',
     fullName: '',
+    name: '',
     password: '',
     role: 'EMPLOYEE',
     departmentId: null,
@@ -159,7 +160,7 @@ export class UserManagementComponent implements OnInit {
   }
 
   openAddForm() {
-    this.currentUser = { email: '', fullName: '', password: '', role: 'EMPLOYEE', departmentId: null, profilePicture: null };
+    this.currentUser = { email: '', fullName: '', name: '', password: '', role: 'EMPLOYEE', departmentId: null, profilePicture: null };
     this.previewImage = null;
     this.isEditing.set(false);
     this.isSaving.set(false);

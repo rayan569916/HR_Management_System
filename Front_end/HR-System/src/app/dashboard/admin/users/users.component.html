@@ -197,6 +197,19 @@
                 {{ selectedUser()?.positionDescription || 'No position description' }}
               </p>
             </div>
+
+            <div
+              class="bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-xl sm:rounded-2xl p-3 sm:p-4"
+            >
+              <p
+                class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[#9CA3AF] mb-1 sm:mb-2"
+              >
+                Username
+              </p>
+              <p class="text-[#111827] text-sm sm:text-base font-bold break-words">
+                {{ selectedUser()?.name || '—' }}
+              </p>
+            </div>
           </div>
 
           <!-- Actions -->
@@ -457,6 +470,16 @@
             type="text"
             class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-6 py-4 text-[#111827] focus:ring-2 focus:ring-[#7C3AED]/50 outline-none transition-all placeholder-[#9CA3AF] font-semibold"
             placeholder="John Doe"
+          />
+        </div>
+
+        <div class="space-y-2">
+          <label class="text-sm font-bold text-[#6B7280] ml-1">Username</label>
+          <input
+            [(ngModel)]="currentUser.name"
+            type="text"
+            class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-6 py-4 text-[#111827] focus:ring-2 focus:ring-[#7C3AED]/50 outline-none transition-all placeholder-[#9CA3AF] font-semibold"
+            placeholder="johndoe"
           />
         </div>
 
