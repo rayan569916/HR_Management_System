@@ -37,6 +37,7 @@ export class ListReportsComponent implements OnInit {
         const idParam = params.get('userId');
         if (idParam && idParam !== 'my') {
           this.userId = +idParam;
+          this.cdr.detectChanges();
         } else {
           this.userId = null;
         }
@@ -65,6 +66,7 @@ export class ListReportsComponent implements OnInit {
         this.cdr.detectChanges();
       }
     });
+    this.cdr.detectChanges();
   }
 
   applyFilter() {

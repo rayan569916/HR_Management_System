@@ -68,103 +68,145 @@
   </div>
 
   <div class="relative z-10">
-    <div
-      class="rounded-3xl p-4 bg-white/15 backdrop-blur-2xl border border-white/20 shadow-[0_8px_30px_rgba(0,0,0,0.08)]"
-    >
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h3 class="text-sm font-bold text-[#111827]">Quick Actions</h3>
-          <p class="text-[10px] text-[#6B7280]">Create and manage requests</p>
-        </div>
-
-        <div
-          class="w-10 h-10 rounded-2xl bg-gradient-to-r from-[#7C3AED]/20 to-[#EC4899]/20 flex items-center justify-center"
-        >
-          <svg class="w-5 h-5 text-[#7C3AED]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M13 10V3L4 14h7v7l9-11h-7z"
-            />
-          </svg>
-        </div>
+  <div
+    class="rounded-3xl p-3 sm:p-4 bg-white/15 backdrop-blur-2xl border border-white/20 shadow-[0_8px_30px_rgba(0,0,0,0.08)]"
+  >
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-3">
+      <div>
+        <h3 class="text-xs sm:text-sm font-bold text-[#111827]">
+          Quick Actions
+        </h3>
+        <p class="text-[9px] sm:text-[10px] text-[#6B7280]">
+          Create and manage requests
+        </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-        <!-- Create Request -->
-        <button
-          routerLink="/dashboard/requests/create"
-          class="group relative overflow-hidden rounded-2xl p-4 bg-gradient-to-br from-[#7C3AED] to-[#EC4899] text-white shadow-lg hover:scale-[1.02] transition-all duration-300"
+      <div
+        class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#7C3AED]/20 to-[#EC4899]/20 flex items-center justify-center"
+      >
+        <svg
+          class="w-4 h-4 sm:w-5 sm:h-5 text-[#7C3AED]"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
         >
-          <div
-            class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"
-          ></div>
-
-          <div class="relative flex flex-col items-center gap-2">
-            <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M12 4v16m8-8H4"
-                />
-              </svg>
-            </div>
-
-            <span class="font-bold text-sm"> New Request </span>
-          </div>
-        </button>
-
-        <!-- View Requests -->
-        <button
-          routerLink="/dashboard/requests/my-requests"
-          class="group rounded-2xl p-4 bg-white/20 backdrop-blur-xl border border-white/20 hover:bg-white/30 transition-all duration-300"
-        >
-          <div class="flex flex-col items-center gap-2">
-            <div
-              class="w-12 h-12 rounded-2xl bg-[#7C3AED]/10 flex items-center justify-center text-[#7C3AED]"
-            >
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586A1 1 0 0113.293 3.293L18.707 8.707A1 1 0 0119 9.414V19a2 2 0 01-2 2z"
-                />
-              </svg>
-            </div>
-
-            <span class="font-bold text-sm text-[#111827]"> My Requests </span>
-          </div>
-        </button>
-
-        <!-- My Daily Reports -->
-        <button
-          routerLink="/dashboard/reports/user/my"
-          class="group rounded-2xl p-4 bg-white/20 backdrop-blur-xl border border-white/20 hover:bg-white/30 transition-all duration-300"
-        >
-          <div class="flex flex-col items-center gap-2">
-            <div
-              class="w-12 h-12 rounded-2xl bg-[#10B981]/10 flex items-center justify-center text-[#10B981]"
-            >
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                />
-              </svg>
-            </div>
-
-            <span class="font-bold text-sm text-[#111827]"> My Daily Reports </span>
-          </div>
-        </button>
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M13 10V3L4 14h7v7l9-11h-7z"
+          />
+        </svg>
       </div>
     </div>
+
+    <!-- Actions -->
+    <div class="grid grid-cols-3 gap-2 sm:gap-3">
+
+      <!-- Create Request -->
+      <button
+        routerLink="/dashboard/requests/create"
+        class="group relative overflow-hidden rounded-2xl p-2 sm:p-4 bg-gradient-to-br from-[#7C3AED] to-[#EC4899] text-white shadow-lg hover:scale-[1.02] transition-all duration-300"
+      >
+        <div
+          class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"
+        ></div>
+
+        <div class="relative flex flex-col items-center gap-1.5 sm:gap-2">
+          <div
+            class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/20 flex items-center justify-center"
+          >
+            <svg
+              class="w-5 h-5 sm:w-6 sm:h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 4v16m8-8H4"
+              />
+            </svg>
+          </div>
+
+          <span
+            class="font-bold text-[10px] sm:text-sm leading-tight text-center"
+          >
+            New Request
+          </span>
+        </div>
+      </button>
+
+      <!-- My Requests -->
+      <button
+        routerLink="/dashboard/requests/my-requests"
+        class="group rounded-2xl p-2 sm:p-4 bg-white/20 backdrop-blur-xl border border-white/20 hover:bg-white/30 transition-all duration-300"
+      >
+        <div class="flex flex-col items-center gap-1.5 sm:gap-2">
+          <div
+            class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#7C3AED]/10 flex items-center justify-center text-[#7C3AED]"
+          >
+            <svg
+              class="w-5 h-5 sm:w-6 sm:h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586A1 1 0 0113.293 3.293L18.707 8.707A1 1 0 0119 9.414V19a2 2 0 01-2 2z"
+              />
+            </svg>
+          </div>
+
+          <span
+            class="font-bold text-[10px] sm:text-sm text-[#111827] leading-tight text-center"
+          >
+            My Requests
+          </span>
+        </div>
+      </button>
+
+      <!-- Daily Reports -->
+      <button
+        routerLink="/dashboard/reports/user/my"
+        class="group rounded-2xl p-2 sm:p-4 bg-white/20 backdrop-blur-xl border border-white/20 hover:bg-white/30 transition-all duration-300"
+      >
+        <div class="flex flex-col items-center gap-1.5 sm:gap-2">
+          <div
+            class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#10B981]/10 flex items-center justify-center text-[#10B981]"
+          >
+            <svg
+              class="w-5 h-5 sm:w-6 sm:h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+              />
+            </svg>
+          </div>
+
+          <span
+            class="font-bold text-[10px] sm:text-sm text-[#111827] leading-tight text-center"
+          >
+            Reports
+          </span>
+        </div>
+      </button>
+
+    </div>
   </div>
+</div>
 
   <!-- notifications -->
   <div
