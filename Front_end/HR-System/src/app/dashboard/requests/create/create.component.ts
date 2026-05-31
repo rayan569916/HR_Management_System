@@ -80,8 +80,7 @@ export class CreateRequestComponent implements OnInit {
           user.positionDescription,
           user.role
         ].some(value => String(value || '').toLowerCase().includes(search));
-      })
-      .slice(0, 12);
+      });
   });
 
   userInitials(user: User): string {
