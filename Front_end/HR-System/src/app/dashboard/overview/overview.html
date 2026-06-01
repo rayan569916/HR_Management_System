@@ -249,7 +249,7 @@
           >
             <img
               *ngIf="userProfile?.id"
-              [src]="apiUrl + '/users/' + userProfile?.id + '/avatar'"
+              [src]="getAvatarUrl(userProfile?.id)"
               (error)="$any($event.target).style.display='none'; desktopFallback.style.display='block'"
               class="w-full h-full object-cover absolute inset-0"
               alt="Avatar"
@@ -267,12 +267,13 @@
                 class="w-8 h-8 rounded-full border border-white/30 overflow-hidden relative flex items-center justify-center bg-gradient-to-tr from-[#7C3AED] to-[#EC4899] text-white font-bold text-xs shrink-0"
               >
                 <img
-                  *ngIf="userProfile?.profilePicture"
-                  [src]="'data:image/webp;base64,' + userProfile.profilePicture"
+                  *ngIf="userProfile?.id"
+                  [src]="getAvatarUrl(userProfile?.id)"
+                  (error)="$any($event.target).style.display='none'"
                   class="w-full h-full object-cover absolute inset-0"
                   alt="Avatar"
                 />
-                <span *ngIf="!userProfile?.profilePicture">{{ getInitials() }}</span>
+                <span>{{ getInitials() }}</span>
               </div>
               <div class="overflow-hidden">
                 <p class="text-xs font-bold text-[#111827] truncate">{{ userProfile?.fullName }}</p>

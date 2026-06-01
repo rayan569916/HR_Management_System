@@ -62,8 +62,14 @@ export class Login implements OnInit {
       next: (res: any) => {
         if (res.accessToken && res.refreshToken) {
           this.auth.saveToken(res.accessToken, res.refreshToken);
-          if (res.user) this.auth.saveUser(res.user);
-          this.router.navigate(['/portal']);
+          this.auth.fetchAndSaveUser().subscribe({
+            next: () => this.router.navigate(['/portal']),
+            error: (err) => {
+              console.error('Failed to fetch user profile after login', err);
+              if (res.user) this.auth.saveUser(res.user);
+              this.router.navigate(['/portal']);
+            }
+          });
         } else if (res.tempToken) {
           this.router.navigate(['/verify-otp'], { queryParams: { token: res.tempToken } });
         }

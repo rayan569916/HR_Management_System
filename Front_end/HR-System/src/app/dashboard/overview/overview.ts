@@ -69,6 +69,11 @@ export class Overview implements OnInit {
     return name.substring(0, 2).toUpperCase();
   }
 
+  getAvatarUrl(userId: string | number | null | undefined) {
+    if (!userId) return null;
+    return `${this.apiUrl}/users/${userId}/avatar?t=${this.avatarTimestamp}`;
+  }
+
   toggleSidebar() {
     this.isSidebarOpen.update(v => !v);
   }
