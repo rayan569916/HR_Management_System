@@ -3,15 +3,16 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { GlassCardComponent } from '../../../shared/components/glass-card/glass-card.component';
 import { StatusBadgeComponent } from '../../../shared/components/status-badge/status-badge.component';
-import { ServiceRequestService, MyRequest } from '../../../services/service-request.service';
+import { ServiceRequestService, MyRequest, HistoryRequest } from '../../../services/service-request.service';
 import { RouterModule } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
 import { environment } from '../../../environment/environment';
+import { RemarksModalComponent } from '../../../shared/components/remarks-modal/remarks-modal.component';
 
 @Component({
   selector: 'app-list-requests',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, GlassCardComponent, StatusBadgeComponent],
+  imports: [CommonModule, FormsModule, RouterModule, GlassCardComponent, StatusBadgeComponent, RemarksModalComponent],
   templateUrl: './list.component.html'
 })
 export class ListRequestsComponent implements OnInit {
@@ -42,6 +43,16 @@ export class ListRequestsComponent implements OnInit {
   showDetailsModal = signal<boolean>(false);
   requesterComment = '';
   requesterActionLoading = signal<boolean>(false);
+
+  // Remarks Modal State
+  isModalOpen = signal<boolean>(false);
+  modalAction: 'APPROVE' | 'REJECT' = 'REJECT';
+  modalTitle = signal<string>('');
+  modalDescription = signal<string>('');
+  modalConfirmText = signal<string>('Confirm');
+  selectedRequestId: number | null = null;
+  pendingAction: 'REOPEN' | 'CLOSE' | null = null;
+  isSubmitting = signal<boolean>(false);
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
@@ -126,40 +137,50 @@ export class ListRequestsComponent implements OnInit {
     return status ? status.replace(/_/g, ' ') : '';
   }
 
-  closeRequest() {
-    const req = this.selectedRequest();
-    if (!req || !this.isWaitingRequesterApproval(req)) return;
-
-    this.requesterActionLoading.set(true);
-    this.requestService.confirmCompletion(req.id, this.requesterComment).subscribe({
-      next: () => {this.afterRequesterDecision(req.id, 'CLOSED')
-        this.showDetailsModal.set(false);
-      },
-      error: () => {
-        this.requesterActionLoading.set(false);
-        alert('Failed to close request');
-      }
-    });
+  // Open modal for Reopen
+  openReopenModal(req: MyRequest) {
+    this.selectedRequestId = req.id;
+    this.pendingAction = 'REOPEN';
+    this.modalTitle.set('Reopen Request');
+    this.modalDescription.set('Please explain what needs to be fixed before reopening REQ-' + req.id + '.');
+    this.modalConfirmText.set('Reopen Request');
+    this.isModalOpen.set(true);
   }
 
-  reopenRequest() {
-    const req = this.selectedRequest();
-    if (!req || !this.isWaitingRequesterApproval(req)) return;
+  // Open modal for Close
+  openCloseModal(req: MyRequest) {
+    this.selectedRequestId = req.id;
+    this.pendingAction = 'CLOSE';
+    this.modalTitle.set('Close Request');
+    this.modalDescription.set('Add any closing feedback for REQ-' + req.id + ' (optional).');
+    this.modalConfirmText.set('Close Request');
+    this.isModalOpen.set(true);
+  }
 
-    const reason = this.requesterComment.trim();
-    if (!reason) {
-      alert('Please add a comment before reopening this request.');
-      return;
-    }
+  closeModal() {
+    this.isModalOpen.set(false);
+    this.selectedRequestId = null;
+    this.pendingAction = null;
+  }
 
-    this.requesterActionLoading.set(true);
-    this.requestService.reopenRequest(req.id, reason).subscribe({
-      next: () => { this.afterRequesterDecision(req.id, 'IN_PROGRESS') 
-        this.showDetailsModal.set(false);
+  handleModalConfirm(remarks: string) {
+    if (!this.selectedRequestId || !this.pendingAction) return;
+    this.isSubmitting.set(true);
+
+    const action$ = this.pendingAction === 'REOPEN'
+      ? this.requestService.reopenRequest(this.selectedRequestId, remarks)
+      : this.requestService.confirmCompletion(this.selectedRequestId, remarks);
+
+    action$.subscribe({
+      next: () => {
+        this.isSubmitting.set(false);
+        this.closeModal();
+        this.closeDetails();
+        this.fetchRequests();
       },
       error: () => {
-        this.requesterActionLoading.set(false);
-        alert('Failed to reopen request');
+        this.isSubmitting.set(false);
+        alert('Failed to process action');
       }
     });
   }

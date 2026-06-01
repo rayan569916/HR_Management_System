@@ -57,7 +57,7 @@ export class RemarksModalComponent {
   @Input() title = 'Confirm Action';
   @Input() description = 'Please provide any remarks.';
   @Input() confirmText = 'Confirm';
-  @Input() actionType: 'APPROVE' | 'REJECT' = 'APPROVE';
+  @Input() actionType: 'APPROVE' | 'REJECT' | 'DELETE' | 'REOPEN' | 'CLOSE' = 'APPROVE';
   @Input() isSubmitting = false;
   
   @Output() confirmAction = new EventEmitter<string>();
@@ -66,13 +66,13 @@ export class RemarksModalComponent {
   remarksForm;
 
   get confirmButtonClass() {
-    return this.actionType === 'REJECT' 
+    return (this.actionType === 'REJECT' || this.actionType === 'DELETE')
       ? 'bg-red-500 hover:bg-red-600 hover:shadow-red-500/20' 
       : 'bg-purple-600 hover:bg-purple-700 hover:shadow-purple-500/20';
   }
 
   get isRemarksRequired() {
-    return this.actionType === 'REJECT';
+    return this.actionType === 'REJECT' || this.actionType === 'DELETE' || this.actionType === 'REOPEN';
   }
 
   constructor(private fb: FormBuilder) {

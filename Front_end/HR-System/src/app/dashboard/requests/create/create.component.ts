@@ -40,22 +40,39 @@ export class CreateRequestComponent implements OnInit {
     this.loadUsers();
   }
 
-  loadUsers() {
-    this.isLoadingUsers.set(true);
-    this.userLoadError.set('');
-    this.requestService.getAllUsers().subscribe({
-      next: users => {
-        this.AllUsers.set(users || []);
-        this.isLoadingUsers.set(false);
-      },
-      error: err => {
-        console.error('Failed to load assignees', err);
-        this.AllUsers.set([]);
-        this.userLoadError.set('Could not load assignees. Please refresh or try again.');
-        this.isLoadingUsers.set(false);
-      }
-    });
-  }
+rolePriority: Record<string, number> = {
+  SUPER_ADMIN: 1,
+  ADMINISTRATOR: 2,
+  ADMINISTRATION_ASSISTANT: 3,
+  DEPARTMENT_MANAGER: 4,
+  EMPLOYEE: 5
+};
+
+loadUsers() {
+  this.isLoadingUsers.set(true);
+  this.userLoadError.set('');
+
+  this.requestService.getAllUsers().subscribe({
+    next: users => {
+
+      const sortedUsers = [...(users || [])].sort((a, b) => {
+        const priorityA = this.rolePriority[a.role] ?? 999;
+        const priorityB = this.rolePriority[b.role] ?? 999;
+
+        return priorityA - priorityB;
+      });
+
+      this.AllUsers.set(sortedUsers);
+      this.isLoadingUsers.set(false);
+    },
+    error: err => {
+      console.error('Failed to load assignees', err);
+      this.AllUsers.set([]);
+      this.userLoadError.set('Could not load assignees. Please refresh or try again.');
+      this.isLoadingUsers.set(false);
+    }
+  });
+}
 
   isAssigneeSelected(userId: number | null | undefined): boolean {
     if (userId == null) return false;

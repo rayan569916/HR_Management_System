@@ -27,8 +27,8 @@ export class AuthService {
     window.location.href = `${environment.googleUrl}/oauth2/authorization/google`;
     }
 
-    login(email: string, password: string) {
-        return this.http.post<any>(`${this.BaseUrl}/auth/login`, { email, password });
+    login(username: string, password: string) {
+        return this.http.post<any>(`${this.BaseUrl}/auth/login`, { username, password });
     }
 
     verifyOtp(token: string, code: number) {
@@ -42,19 +42,62 @@ export class AuthService {
 
     async logout() {
         if (!this.isBrowser) return;
-        
-        // 1. Clear session immediately to guarantee logout action is responsive and secure
-        this.clearSession();
 
-        // 2. Perform push notification unsubscription in the background (non-blocking)
-        this.pushService.unsubscribeFromPush().then(() => {
-            console.log('AuthService: Unsubscribed from push notifications successfully');
-        }).catch(err => {
-            console.warn('AuthService: Failed to unsubscribe from push on logout', err);
-        });
+        try {
+            // Unsubscribe push notifications
+            await this.pushService.unsubscribeFromPush();
+        } catch (err) {
+            console.warn('Failed to unsubscribe push', err);
+        }
 
-        // 3. Immediately redirect to login screen
-        this.router.navigate(['/login']);
+        // Clear Local Storage
+        localStorage.clear();
+
+        // Clear Session Storage
+        sessionStorage.clear();
+
+        // Clear IndexedDB
+        if ('indexedDB' in window) {
+            try {
+                const databases = await (indexedDB as any).databases?.();
+
+                if (databases) {
+                    for (const db of databases) {
+                        if (db.name) {
+                            indexedDB.deleteDatabase(db.name);
+                        }
+                    }
+                }
+            } catch (e) {
+                console.warn('IndexedDB cleanup failed', e);
+            }
+        }
+
+        // Clear Service Worker Cache
+        if ('caches' in window) {
+            try {
+                const cacheNames = await caches.keys();
+                await Promise.all(
+                    cacheNames.map(cacheName => caches.delete(cacheName))
+                );
+            } catch (e) {
+                console.warn('Cache cleanup failed', e);
+            }
+        }
+
+        if ('serviceWorker' in navigator) {
+            try {
+                const registrations = await navigator.serviceWorker.getRegistrations();
+                for (const registration of registrations) {
+                    await registration.unregister();
+                }
+            } catch (e) {
+                console.warn('Service worker cleanup failed', e);
+            }
+        }
+
+        // Redirect
+        window.location.href = '/login';
     }
 
     clearSession() {

@@ -40,12 +40,12 @@ export class HistoryComponent implements OnInit {
 
   // Modal State
   isModalOpen = signal<boolean>(false);
-  modalAction: 'APPROVE' | 'REJECT' = 'REJECT';
+  modalAction: 'APPROVE' | 'REJECT' | 'DELETE' | 'REOPEN' | 'CLOSE' = 'REJECT';
   modalTitle = signal<string>('');
   modalDescription = signal<string>('');
   modalConfirmText = signal<string>('Confirm');
   selectedRequestId: number | null = null;
-  pendingAction: 'REJECT' | 'REOPEN' | 'CLOSE' | null = null;
+  pendingAction: 'REJECT' | 'REOPEN' | 'CLOSE' | 'DELETE' | null = null;
   isSubmitting = signal<boolean>(false);
 
   currentPage = signal<number>(0);
@@ -148,15 +148,27 @@ export class HistoryComponent implements OnInit {
   openRejectModal(req: HistoryRequest) {
     this.selectedRequestId = req.id;
     this.pendingAction = 'REJECT';
+    this.modalAction = 'REJECT';
     this.modalTitle.set('Reject Request');
     this.modalDescription.set('Please provide a reason for rejecting REQ-' + req.id + '.');
     this.modalConfirmText.set('Reject Request');
     this.isModalOpen.set(true);
   }
 
+  openDeleteModal(req: HistoryRequest) {
+    this.selectedRequestId = req.id;
+    this.pendingAction = 'DELETE';
+    this.modalAction = 'DELETE';
+    this.modalTitle.set('Delete Request');
+    this.modalDescription.set('Please provide a reason for deleting REQ-' + req.id + '.');
+    this.modalConfirmText.set('Delete Request');
+    this.isModalOpen.set(true);
+  }
+
   openReopenModal(req: HistoryRequest) {
     this.selectedRequestId = req.id;
     this.pendingAction = 'REOPEN';
+    this.modalAction = 'REOPEN';
     this.modalTitle.set('Reopen Request');
     this.modalDescription.set('Please explain what needs to be fixed before reopening REQ-' + req.id + '.');
     this.modalConfirmText.set('Reopen Request');
@@ -166,6 +178,7 @@ export class HistoryComponent implements OnInit {
   openCloseModal(req: HistoryRequest) {
     this.selectedRequestId = req.id;
     this.pendingAction = 'CLOSE';
+    this.modalAction = 'CLOSE';
     this.modalTitle.set('Close Request');
     this.modalDescription.set('Add any closing feedback for REQ-' + req.id + ' (optional).');
     this.modalConfirmText.set('Close Request');
@@ -188,6 +201,8 @@ export class HistoryComponent implements OnInit {
       action$ = this.requestService.rejectRequest(this.selectedRequestId, remarks);
     } else if (this.pendingAction === 'REOPEN') {
       action$ = this.requestService.reopenRequest(this.selectedRequestId, remarks);
+    } else if (this.pendingAction === 'DELETE') {
+      action$ = this.requestService.deleteRequest(this.selectedRequestId, remarks);
     } else {
       action$ = this.requestService.confirmCompletion(this.selectedRequestId, remarks);
     }

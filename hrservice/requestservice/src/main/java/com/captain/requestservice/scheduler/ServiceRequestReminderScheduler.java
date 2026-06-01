@@ -80,22 +80,22 @@ public class ServiceRequestReminderScheduler {
                             log.info("Request {} is waiting requester approval but has no requester", request.getId());
                         }
                         break;
-                    case REOPENED:
-                        if (request.getAssignee() != null) {
-                            log.info("Sending reopened reminder to assignee ID: {}", request.getAssignee().getId());
-                            webPushService.sendPush(request.getAssignee().getId(), title, body, actionUrl + "/tasks/my-tasks");
-                        } else {
-                            log.info("Request {} is REOPENED but has no assignee", request.getId());
-                        }
-                        break;
-                    case CLOSED:
-                        if (request.getAssignee() != null) {
-                            log.info("Sending closed notice to assignee ID: {}", request.getAssignee().getId());
-                            webPushService.sendPush(request.getAssignee().getId(), title, body, actionUrl + "/tasks/my-tasks");
-                        } else {
-                            log.info("Request {} is CLOSED but has no assignee", request.getId());
-                        }
-                        break;
+                    // case REOPENED:
+                    //     if (request.getAssignee() != null) {
+                    //         log.info("Sending reopened reminder to assignee ID: {}", request.getAssignee().getId());
+                    //         webPushService.sendPush(request.getAssignee().getId(), title, body, actionUrl + "/tasks/my-tasks");
+                    //     } else {
+                    //         log.info("Request {} is REOPENED but has no assignee", request.getId());
+                    //     }
+                    //     break;
+                    // case CLOSED:
+                    //     if (request.getAssignee() != null) {
+                    //         log.info("Sending closed notice to assignee ID: {}", request.getAssignee().getId());
+                    //         webPushService.sendPush(request.getAssignee().getId(), title, body, actionUrl + "/tasks/my-tasks");
+                    //     } else {
+                    //         log.info("Request {} is CLOSED but has no assignee", request.getId());
+                    //     }
+                    //     break;
                     default:
                         break;
                 }

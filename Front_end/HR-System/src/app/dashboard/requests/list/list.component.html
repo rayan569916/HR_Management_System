@@ -24,12 +24,18 @@
   </div>
 
   <!-- Filters Bar -->
-  <div class="mb-6 flex flex-wrap gap-4 items-end bg-white/20 p-4 rounded-2xl border border-[rgba(255,255,255,0.35)] backdrop-blur-md">
-
+  <div
+    class="mb-6 flex flex-wrap gap-4 items-end bg-white/20 p-4 rounded-2xl border border-[rgba(255,255,255,0.35)] backdrop-blur-md"
+  >
     <div class="flex-1 min-w-[150px]">
-      <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1">Status</label>
-      <select [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event); onFilterChange()"
-              class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all">
+      <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1"
+        >Status</label
+      >
+      <select
+        [ngModel]="statusFilter()"
+        (ngModelChange)="statusFilter.set($event); onFilterChange()"
+        class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all"
+      >
         <option value="">All Statuses</option>
         <option value="IN_PROGRESS">In Progress</option>
         <option value="APPROVED">Approved</option>
@@ -42,26 +48,38 @@
     </div>
 
     <div class="flex-1 min-w-[150px]">
-      <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1">Department</label>
-      <select [ngModel]="departmentFilter()" (ngModelChange)="departmentFilter.set($event); onFilterChange()"
-              class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all">
+      <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1"
+        >Department</label
+      >
+      <select
+        [ngModel]="departmentFilter()"
+        (ngModelChange)="departmentFilter.set($event); onFilterChange()"
+        class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all"
+      >
         <option value="">All Departments</option>
         <option *ngFor="let dep of departments()" [value]="dep.name">{{ dep.name }}</option>
       </select>
     </div>
 
     <div class="flex-1 min-w-[150px]">
-      <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1">Assignee</label>
-      <select [ngModel]="userFilter()" (ngModelChange)="userFilter.set($event); onFilterChange()"
-              class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all">
+      <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1"
+        >Assignee</label
+      >
+      <select
+        [ngModel]="userFilter()"
+        (ngModelChange)="userFilter.set($event); onFilterChange()"
+        class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all"
+      >
         <option value="">All Assignees</option>
         <option *ngFor="let u of users()" [value]="u.name">{{ u.name }}</option>
       </select>
     </div>
 
     <div>
-      <button (click)="clearFilters()"
-              class="px-4 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-xl text-sm font-bold transition-colors">
+      <button
+        (click)="clearFilters()"
+        class="px-4 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-xl text-sm font-bold transition-colors"
+      >
         Clear
       </button>
     </div>
@@ -144,7 +162,7 @@
       </div>
       <!-- Requester & Assignee -->
       <div class="flex flex-col gap-2 mt-4">
-        <div class='flex justify-evenly'>
+        <div class="flex justify-evenly">
           <!-- <div class="flex flex-col items-center gap-2 text-center">
             <img *ngIf="req.requesterPicture; else noReqPicList" [src]="'data:image/jpeg;base64,' + req.requesterPicture" class="w-8 h-8 rounded-full object-cover border border-[rgba(255,255,255,0.35)]" alt="Profile">
             <ng-template #noReqPicList>
@@ -157,17 +175,32 @@
               <span class="text-[#111827] text-xs font-semibold truncate max-w-[100px]">{{ req.requesterName || 'Unassigned' }}</span>
             </div>
           </div> -->
-          
+
           <div class="flex flex-col items-center gap-2 text-center">
             <img
-              [src]="req.assigneeId ? apiUrl + '/users/' + req.assigneeId + '/avatar' : 'https://ui-avatars.com/api/?name=' + (req.assignee || 'U') + '&background=0ea5e9&color=fff&size=64'"
-              (error)="$any($event.target).src='https://ui-avatars.com/api/?name=' + (req.assignee || 'U') + '&background=0ea5e9&color=fff&size=64'"
+              [src]="
+                req.assigneeId
+                  ? apiUrl + '/users/' + req.assigneeId + '/avatar'
+                  : 'https://ui-avatars.com/api/?name=' +
+                    (req.assignee || 'U') +
+                    '&background=0ea5e9&color=fff&size=64'
+              "
+              (error)="
+                $any($event.target).src =
+                  'https://ui-avatars.com/api/?name=' +
+                  (req.assignee || 'U') +
+                  '&background=0ea5e9&color=fff&size=64'
+              "
               class="w-8 h-8 rounded-full object-cover border border-[rgba(255,255,255,0.35)]"
               alt="Profile"
             />
             <div class="flex flex-col">
-              <span class="text-[#6B7280] text-[10px] uppercase tracking-wider font-semibold">Assignee</span>
-              <span class="text-[#111827] text-xs font-semibold truncate max-w-[100px]">{{ req.assignee || 'Unassigned' }}</span>
+              <span class="text-[#6B7280] text-[10px] uppercase tracking-wider font-semibold"
+                >Assignee</span
+              >
+              <span class="text-[#111827] text-xs font-semibold truncate max-w-[100px]">{{
+                req.assignee || 'Unassigned'
+              }}</span>
             </div>
           </div>
         </div>
@@ -258,19 +291,28 @@
   </app-glass-card>
 
   <!-- Pagination Controls -->
-  <div *ngIf="!isLoading() && totalPages() > 0" class="mt-6 flex items-center justify-between bg-white/20 p-4 rounded-2xl border border-[rgba(255,255,255,0.35)] backdrop-blur-md">
+  <div
+    *ngIf="!isLoading() && totalPages() > 0"
+    class="mt-6 flex items-center justify-between bg-white/20 p-4 rounded-2xl border border-[rgba(255,255,255,0.35)] backdrop-blur-md"
+  >
     <div class="text-sm text-[#6B7280] font-medium">
       Page <span class="font-bold text-[#111827]">{{ currentPage() + 1 }}</span> of
       <span class="font-bold text-[#111827]">{{ totalPages() }}</span>
       ({{ totalElements() }} total)
     </div>
     <div class="flex gap-2">
-      <button (click)="previousPage()" [disabled]="currentPage() === 0"
-              class="px-4 py-2 bg-white/50 hover:bg-white/80 disabled:opacity-50 disabled:cursor-not-allowed text-[#111827] rounded-xl text-sm font-bold transition-colors">
+      <button
+        (click)="previousPage()"
+        [disabled]="currentPage() === 0"
+        class="px-4 py-2 bg-white/50 hover:bg-white/80 disabled:opacity-50 disabled:cursor-not-allowed text-[#111827] rounded-xl text-sm font-bold transition-colors"
+      >
         Previous
       </button>
-      <button (click)="nextPage()" [disabled]="currentPage() >= totalPages() - 1"
-              class="px-4 py-2 bg-white/50 hover:bg-white/80 disabled:opacity-50 disabled:cursor-not-allowed text-[#111827] rounded-xl text-sm font-bold transition-colors">
+      <button
+        (click)="nextPage()"
+        [disabled]="currentPage() >= totalPages() - 1"
+        class="px-4 py-2 bg-white/50 hover:bg-white/80 disabled:opacity-50 disabled:cursor-not-allowed text-[#111827] rounded-xl text-sm font-bold transition-colors"
+      >
         Next
       </button>
     </div>
@@ -284,19 +326,57 @@
     <app-glass-card
       customClass="w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl relative border-[rgba(255,255,255,0.5)]"
     >
+      <div *ngIf="isWaitingRequesterApproval(selectedRequest())" class="absolute top-3 right-3 flex items-center gap-1.5 z-10">
+        <!-- Reopen -->
+        <button
+          (click)="openReopenModal(selectedRequest()!)"
+          [disabled]="isSubmitting()"
+          class="flex items-center justify-center gap-2 bg-blue-500/10 hover:bg-blue-500/20 text-blue-700 border border-blue-500/20 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm transition-all disabled:opacity-60"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M1 4v6h6M23 20v-6h-6M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"
+            ></path>
+          </svg>
+          <span class="hidden sm:inline">Reopen</span>
+        </button>
+
+        <!-- Close -->
+        <button
+          (click)="openCloseModal(selectedRequest()!)"
+          [disabled]="isSubmitting()"
+          class="flex items-center justify-center gap-2 bg-green-500/10 hover:bg-green-500/20 text-[#166534] border border-green-500/20 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm transition-all disabled:opacity-60"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+          <span class="hidden sm:inline">Close</span>
+        </button>
+
+        <!-- Dismiss -->
+        <button
+          (click)="closeDetails()"
+          title="Dismiss"
+          class="w-9 h-9 flex items-center justify-center rounded-xl text-gray-400 hover:text-gray-700 hover:bg-black/5 transition-all"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Default dismiss button when not waiting approval -->
       <button
+        *ngIf="!isWaitingRequesterApproval(selectedRequest())"
         (click)="closeDetails()"
         class="absolute top-4 right-4 text-gray-400 hover:text-gray-800 transition-colors z-10"
       >
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M6 18L18 6M6 6l12 12"
-          ></path>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
         </svg>
       </button>
+
+
 
       <div class="p-6 border-b border-[rgba(255,255,255,0.3)] bg-white/30 backdrop-blur-md">
         <div class="text-[#6B7280] font-mono text-xs mb-1">REQ-{{ selectedRequest()?.id }}</div>
@@ -411,70 +491,28 @@
         *ngIf="isWaitingRequesterApproval(selectedRequest())"
         class="p-6 border-t border-[rgba(255,255,255,0.3)] bg-white/30"
       >
-        <label for="requesterDecisionComment" class="block font-bold text-[#111827] text-sm mb-2"
+        <!-- <label for="requesterDecisionComment" class="block font-bold text-[#111827] text-sm mb-2"
           >Requester comment</label
-        >
+         >
         <textarea
           id="requesterDecisionComment"
           [(ngModel)]="requesterComment"
           rows="3"
           placeholder="Add feedback for closing, or explain what should be fixed before reopening..."
           class="w-full resize-none bg-white/50 border border-[rgba(255,255,255,0.5)] rounded-xl px-4 py-3 text-sm text-[#111827] placeholder-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50"
-        ></textarea>
-<div class="mt-4 flex justify-end gap-2 flex-nowrap">
-
-  <!-- Reopen -->
-  <button
-    (click)="reopenRequest()"
-    [disabled]="requesterActionLoading()"
-    class="flex items-center justify-center gap-2 bg-blue-500/10 hover:bg-blue-500/20 text-blue-700 border border-blue-500/20 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm transition-all disabled:opacity-60"
-  >
-    <svg
-      class="w-4 h-4"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-    >
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M1 4v6h6M23 20v-6h-6M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"
-      ></path>
-    </svg>
-
-    <span class="hidden sm:inline">
-      {{ requesterActionLoading() ? 'Submitting...' : 'Reopen' }}
-    </span>
-  </button>
-
-  <!-- Close -->
-  <button
-    (click)="closeRequest()"
-    [disabled]="requesterActionLoading()"
-    class="flex items-center justify-center gap-2 bg-green-500/10 hover:bg-green-500/20 text-[#166534] border border-green-500/20 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm transition-all disabled:opacity-60"
-  >
-    <svg
-      class="w-4 h-4"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-    >
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M5 13l4 4L19 7"
-      ></path>
-    </svg>
-
-    <span class="hidden sm:inline">
-      {{ requesterActionLoading() ? 'Submitting...' : 'Close' }}
-    </span>
-  </button>
-
-</div>
+        ></textarea> -->
       </div>
     </app-glass-card>
   </div>
+        <!-- Remarks Modal -->
+      <app-remarks-modal 
+        [isOpen]="isModalOpen()"
+        [title]="modalTitle()"
+        [description]="modalDescription()"
+        [confirmText]="modalConfirmText()"
+        [actionType]="modalAction"
+        [isSubmitting]="isSubmitting()"
+        (confirmAction)="handleModalConfirm($event)"
+        (cancelAction)="closeModal()">
+      </app-remarks-modal>
 </div>

@@ -118,12 +118,24 @@
             </div> -->
           </div>
           <!-- Mobile Actions -->
-          <div *ngIf="req.rejectable" class="mt-2 pt-3 border-t border-[rgba(255,255,255,0.2)] flex gap-2" (click)="$event.stopPropagation()">
-            <button (click)="openRejectModal(req)" class="w-full py-3 bg-red-500/10 hover:bg-red-500/20 text-[#DC2626] border border-[#DC2626]/20 text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-sm">
+          <div  class="mt-2 pt-3 border-t border-[rgba(255,255,255,0.2)] flex gap-2" (click)="$event.stopPropagation()">
+            <button *ngIf="req.rejectable" (click)="openRejectModal(req)" class="w-full py-3 bg-yellow-500/10 hover:bg-yellow-500/20 text-yellow-900 border border-[#DC2626]/20 text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-sm">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
               Reject Request
             </button>
+            <button *ngIf="authService.getUserRole() == 'SUPER_ADMIN'" (click)="openDeleteModal(req)" class="w-full py-3 bg-red-500/10 hover:bg-red-500/20 text-[#DC2626] border border-[#DC2626]/20 text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16"
+                ></path>
+              </svg>
+              Delete Request
+            </button>
           </div>
+          
         </app-glass-card>
       </div>
 
@@ -160,11 +172,15 @@
                   </span>
                 </td>
                 <td class="py-4 px-6" (click)="$event.stopPropagation()">
-                  <button *ngIf="req.rejectable" (click)="openRejectModal(req)" class="px-3 py-1.5 bg-red-500/10 hover:bg-red-500/20 text-[#DC2626] border border-[#DC2626]/20 text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center gap-1.5 shadow-sm">
+                  <button *ngIf="req.rejectable" (click)="openRejectModal(req)" class="px-3 py-1.5 bg-yellow-500/10 hover:bg-yellow-500/20 text-yellow-900 border border-yellow-500/20 text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center gap-1.5 shadow-sm">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                     Reject
                   </button>
-                  <span *ngIf="!req.rejectable" class="text-xs text-[#9CA3AF] italic">None</span>
+                  <button *ngIf="isSuperAdmin()" (click)="openDeleteModal(req)" class="ml-2 px-3 py-1.5 bg-red-500/10 hover:bg-red-500/20 text-[#DC2626] border border-[#DC2626]/20 text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center gap-1.5 shadow-sm">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16"></path></svg>
+                    Delete
+                  </button>
+                  <span *ngIf="!req.rejectable && !isSuperAdmin()" class="text-xs text-[#9CA3AF] italic">None</span>
                 </td>
               </tr>
             </tbody>
@@ -202,9 +218,20 @@
               (click)="openRejectModal(selectedRequest()!)"
               [disabled]="requesterActionLoading()"
               title="Reject Request"
-              class="w-9 h-9 flex items-center justify-center rounded-xl bg-red-500 hover:bg-red-600 text-white shadow-md transition-all disabled:opacity-60"
+              class="w-9 h-9 flex items-center justify-center rounded-xl bg-yellow-500 hover:bg-yellow-600 text-white shadow-md transition-all disabled:opacity-60"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <!-- Delete (icon-only) -->
+            <button
+              *ngIf="isSuperAdmin()"
+              (click)="openDeleteModal(selectedRequest()!)"
+              [disabled]="requesterActionLoading()"
+              title="Delete Request"
+              class="w-9 h-9 flex items-center justify-center rounded-xl bg-red-500 hover:bg-red-600 text-white shadow-md transition-all disabled:opacity-60"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16"></path></svg>
             </button>
 
             <!-- Reopen (icon-only) -->

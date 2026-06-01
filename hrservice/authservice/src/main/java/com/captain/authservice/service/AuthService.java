@@ -107,8 +107,8 @@ public class AuthService {
 
 
     @org.springframework.transaction.annotation.Transactional(readOnly = true)
-    public AuthResponse login(String email, String password) {
-        User user = repo.findByEmail(email)
+    public AuthResponse login(String username, String password) {
+        User user = repo.findActiveByName(username)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         if (user.isDeleted()) {
@@ -128,11 +128,11 @@ public class AuthService {
         }
 
         if (user.is2faEnabled()) {
-            String tempToken = jwtUtil.generateTempToken(email);
+            String tempToken = jwtUtil.generateTempToken(user.getEmail());
             return new AuthResponse(null, null, tempToken,null);
         }
         String accessToken = jwtUtil.generateToken(user.getId(), user.getEmail(), user.getRole(), user.getFullName());
-        String refreshToken = jwtUtil.generateRefreshToken(email);
+        String refreshToken = jwtUtil.generateRefreshToken(user.getEmail());
         Map <String, Object> userMap = new HashMap<>();
         userMap.put("email", user.getEmail());
         userMap.put("role", user.getRole());

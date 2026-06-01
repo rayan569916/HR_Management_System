@@ -18,7 +18,7 @@ export class Login implements OnInit {
   auth = inject(AuthService);
   router = inject(Router);
   route = inject(ActivatedRoute);
-  email = '';
+  username = '';
   password = '';
   errorMessage = signal<string | null>(null);
 
@@ -58,7 +58,7 @@ export class Login implements OnInit {
   }
 
   loginManual() {
-    this.auth.login(this.email, this.password).subscribe({
+    this.auth.login(this.username, this.password).subscribe({
       next: (res: any) => {
         if (res.accessToken && res.refreshToken) {
           this.auth.saveToken(res.accessToken, res.refreshToken);

@@ -186,6 +186,10 @@ export class ServiceRequestService {
     return this.http.post(`${this.BaseUrl}/${id}/reopen`, { reason });
   }
 
+  deleteRequest(id: number, reason: string): Observable<any> {
+    return this.http.post(`${this.BaseUrl}/${id}/delete`, { reason });
+  }
+
   getAllUsers(): Observable<any> {
     if (!isPlatformBrowser(this.platformId)) return of([]);
     return this.http.get(`${environment.apiUrl}/all-users/users`);

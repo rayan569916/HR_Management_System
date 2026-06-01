@@ -64,6 +64,10 @@ public class ServiceRequestController {
         return ResponseEntity.ok(service.getMyTasks(userId));
     }
 
+    private String getUserRole(Long userId) {
+        return userService.findById(userId).getRole().name();
+    }
+
     private Long getCurrentUserId() {
         Object details = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getDetails();
         if (details instanceof java.util.Map) {
@@ -140,6 +144,16 @@ public class ServiceRequestController {
     @PostMapping("/{id}/reopen")
     public ResponseEntity<Void> reopenRequest(@PathVariable Long id, @RequestBody java.util.Map<String, String> body) {
         service.reopenRequest(id, body != null ? body.get("reason") : null);
+        return ResponseEntity.ok().build();
+    }
+
+    @PostMapping("/{id}/delete")
+    public ResponseEntity<Void> deleteRequest(@PathVariable Long id, @RequestBody java.util.Map<String, String> body) {
+        String userRole = getUserRole(getCurrentUserId());
+        if (!userRole.equals("SUPER_ADMIN")) {
+            return ResponseEntity.status(403).build();
+        }
+        service.deleteRequest(id, body != null ? body.get("reason") : null);
         return ResponseEntity.ok().build();
     }
 

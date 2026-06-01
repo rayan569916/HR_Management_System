@@ -28,7 +28,7 @@ public class AuthController {
 
     @PostMapping("/login")
     public AuthResponse login(@RequestBody LoginRequest request){
-        return service.login(request.getEmail(), request.getPassword());
+        return service.login(request.getUsername(), request.getPassword());
     }
 
     @PostMapping("/refresh")

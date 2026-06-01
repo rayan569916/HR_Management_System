@@ -13,6 +13,9 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.criteria.Predicate;
 
 import java.time.LocalDate;
@@ -37,6 +40,9 @@ public class ServiceRequestService {
 
     @Autowired
     private WebPushService webPushService;
+
+    @PersistenceContext
+    private EntityManager entityManager;
 
     public boolean isRejectableBy(ServiceRequest request, com.captain.requestservice.entity.User currentUser, String roleParam) {
         if (currentUser.getRole() == com.captain.requestservice.enums.Role.SUPER_ADMIN) {
@@ -625,6 +631,26 @@ public class ServiceRequestService {
         );
     }
 
+    @org.springframework.transaction.annotation.Transactional
+    public void deleteRequest(Long id, String reason) {
+        // Verify it exists first
+        repository.findById(id).orElseThrow(() -> new RuntimeException("Request not found: " + id));
+
+        // Delete all child FK rows in dependency order
+        entityManager.createNativeQuery("DELETE FROM request_comments WHERE request_id = :id")
+            .setParameter("id", id).executeUpdate();
+        entityManager.createNativeQuery("DELETE FROM task_progress WHERE request_id = :id")
+            .setParameter("id", id).executeUpdate();
+        entityManager.createNativeQuery("DELETE FROM approval_history WHERE request_id = :id")
+            .setParameter("id", id).executeUpdate();
+        entityManager.createNativeQuery("DELETE FROM request_attachments WHERE request_id = :id")
+            .setParameter("id", id).executeUpdate();
+
+        // Now safe to delete the parent
+        entityManager.createNativeQuery("DELETE FROM service_requests WHERE id = :id")
+            .setParameter("id", id).executeUpdate();
+    }
+
     private void addRequestComment(ServiceRequest request, com.captain.requestservice.entity.User user, String commentText, String fallbackText) {
         com.captain.requestservice.entity.RequestComment comment = new com.captain.requestservice.entity.RequestComment();
         comment.setRequest(request);
@@ -685,7 +711,7 @@ public class ServiceRequestService {
             } else if (role.equals("DEPARTMENT_MANAGER")) {
                 allRequests = repository.findByDepartmentId(currentUser.getDepartment().getId());
             } else {
-                allRequests = repository.findAll(); // Employee/Admin Assistant just needs their own stats, filtering in-memory
+                allRequests = repository.findByRequesterIdOrAssigneeId(currentUserId); // Employee/Admin Assistant just needs their own stats, filtering in-memory
             }
 
             long totalRequests = allRequests.size();
