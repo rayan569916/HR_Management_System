@@ -37,8 +37,8 @@ public class TwoFactorService {
 
     @org.springframework.transaction.annotation.Transactional
     public String enable2FA(String token){
-        String email= jwtUtil.extractEmail(token);
-        User user = userRepo.findByEmail(email).orElseThrow();
+        String username = jwtUtil.extractUsername(token);
+        User user = userRepo.findActiveByName(username).orElseThrow();
 
         String secret = generateSecret();
 
@@ -46,7 +46,7 @@ public class TwoFactorService {
         user.set2faEnabled(true);
         userRepo.save(user);
 
-        return generateQrUrl(email, secret);
+        return generateQrUrl(user.getEmail(), secret);
     }
 
     @org.springframework.transaction.annotation.Transactional
@@ -55,16 +55,16 @@ public class TwoFactorService {
             throw new RuntimeException("Invalid token");
         }
 
-        String email = jwtUtil.extractEmail(token);
-        User user = userRepo.findByEmail(email).orElseThrow();
+        String username = jwtUtil.extractUsername(token);
+        User user = userRepo.findActiveByName(username).orElseThrow();
 
         boolean isValid = verifyCode(user.getSecret(), code);
 
         if(!isValid) {
             throw new RuntimeException("Invalid OTP");
         }
-        String accessToken=jwtUtil.generateToken(user.getId(), email, user.getRole(), user.getFullName());
-        String refreshToken=jwtUtil.generateRefreshToken(email);
+        String accessToken = jwtUtil.generateToken(user.getId(), user.getName(), user.getRole(), user.getFullName());
+        String refreshToken = jwtUtil.generateRefreshToken(user.getName());
 
         Map <String, Object> userMap = new HashMap<>();
         userMap.put("email", user.getEmail());
