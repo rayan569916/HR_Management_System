@@ -42,7 +42,7 @@ public class JwtUtlil {
                 .compact();
     }
 
-    public String generateRefreshToken(String email) {
+    public String generateRefreshToken(String username) {
         return Jwts.builder()
                 .setSubject(username)
                 .claim("type", "REFRESH")
