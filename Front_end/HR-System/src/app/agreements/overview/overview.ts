@@ -1,4 +1,4 @@
-import { Component, HostListener, inject, PLATFORM_ID, signal } from '@angular/core';
+import { Component, HostListener, inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { isPlatformBrowser } from '@angular/common';
@@ -11,7 +11,7 @@ import { Router } from '@angular/router';
   templateUrl: './overview.html',
   styleUrl: './overview.css',
 })
-export class Overview {
+export class Overview implements OnInit {
 
   authService = inject(AuthService);
 
@@ -19,6 +19,7 @@ export class Overview {
   userRole: string | null = null;
   userEmail: string | null = null;
   userProfile: any = null;
+  avatarTimestamp: number = Date.now();
   isSidebarOpen = signal(false);
 
   platformId = inject(PLATFORM_ID);
@@ -30,8 +31,14 @@ export class Overview {
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
+      // Use the per-login timestamp as cache buster so switching users
+      // never shows the previous user's cached avatar.
+      const stored = localStorage.getItem('loginTimestamp');
+      this.avatarTimestamp = stored ? parseInt(stored) : Date.now();
+
       this.userRole = this.authService.getUserRole();
       this.userEmail = this.authService.getUserEmail();
+      // Reload fresh profile from localStorage (written at login time)
       this.userProfile = this.authService.getUser();
     }
   }

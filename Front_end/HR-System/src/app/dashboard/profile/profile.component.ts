@@ -45,16 +45,22 @@ export class ProfileComponent implements OnInit {
 
   previewImage: string | null = null;
   imageError: boolean = false;
-  avatarTimestamp: number = Date.now();
+  avatarTimestamp: number = Date.now();  // updated on init from loginTimestamp
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
-      // Initialize with basic data from token first for fast display
-      this.currentUser.email = this.authService.getUserEmail() || '';
-      this.currentUser.fullName = this.authService.getUserFullName() || '';
-      this.currentUser.role = this.authService.getUserRole() || '';
-      
-      // Fetch full profile from backend
+      // Use the per-login timestamp as a universal cache buster for the avatar.
+      // This changes every time the user logs in, preventing cross-user image caching.
+      const stored = localStorage.getItem('loginTimestamp');
+      this.avatarTimestamp = stored ? parseInt(stored) : Date.now();
+
+      // Wipe any stale in-memory state before the fresh API call to prevent
+      // the previous user's data from flashing on screen.
+      this.currentUser = { email: '', fullName: '', role: '', profilePicture: null };
+      this.previewImage = null;
+      this.imageError = false;
+
+      // Fetch fresh profile from backend
       this.fetchProfile();
     }
   }

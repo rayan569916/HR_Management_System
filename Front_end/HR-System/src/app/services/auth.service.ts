@@ -163,6 +163,7 @@ export class AuthService {
         console.log('AuthService: Saving tokens to localStorage');
         localStorage.setItem('accessToken', accessToken);
         localStorage.setItem('refreshToken', refreshToken);
+        localStorage.setItem('loginTimestamp', Date.now().toString());
         setTimeout(() => {
             this.pushService.subscribeToPush();
         }, 1500);

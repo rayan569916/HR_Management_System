@@ -32,11 +32,19 @@ export class Overview implements OnInit {
   userRole: string | null = null;
   userEmail: string | null = null;
   userProfile: any = null;
+  avatarTimestamp: number = Date.now();
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
+      // Use the per-login timestamp as cache buster for the avatar image so that
+      // switching users never shows the previous user's cached avatar.
+      const stored = localStorage.getItem('loginTimestamp');
+      this.avatarTimestamp = stored ? parseInt(stored) : Date.now();
+
       this.userRole = this.authService.getUserRole();
       this.userEmail = this.authService.getUserEmail();
+
+      // Load fresh user profile from localStorage (written by fetchAndSaveUser on login)
       this.userProfile = this.authService.getUser();
       
       this.pushNotificationService.getNotifications().subscribe({
