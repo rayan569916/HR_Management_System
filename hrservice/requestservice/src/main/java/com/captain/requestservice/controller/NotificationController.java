@@ -35,8 +35,8 @@ public class NotificationController {
 
     @GetMapping
     public ResponseEntity<List<Notification>> getUserNotifications() {
-        String email = (String) org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        User currentUser = userService.findByEmail(email);
+        String username = (String) org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        User currentUser = userService.findByName(username);
         if (currentUser == null) {
             return ResponseEntity.status(401).build();
         }
@@ -136,8 +136,8 @@ public class NotificationController {
     @Transactional(readOnly = false)
     @PostMapping("/register-subscription")
     public ResponseEntity<Void> registerSubscription(@RequestBody PushSubscriptionDto dto) {
-        String email = (String) org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        User currentUser = userService.findByEmail(email);
+        String username = (String) org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        User currentUser = userService.findByName(username);
 
         Optional<UserPushSubscription> existingOpt = subscriptionRepository.findByEndpoint(dto.getEndpoint());
         

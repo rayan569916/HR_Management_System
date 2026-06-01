@@ -39,16 +39,16 @@ public class AuthController {
             throw new RuntimeException("Invalid refresh token");
         }
 
-        String email = jwtUtil.extractEmail(refreshToken);
-        User user = service.getUserByEmail(email);
-        String newAccessToken = jwtUtil.generateToken(user.getId(), email, user.getRole(), user.getFullName());
+        String username = jwtUtil.extractUsername(refreshToken);
+        User user = userRepository.findActiveByName(username).orElseThrow(() -> new RuntimeException("User not found"));
+        String newAccessToken = jwtUtil.generateToken(user.getId(), username, user.getRole(), user.getFullName());
 
         return Map.of("accessToken", newAccessToken);
     }
 
     @GetMapping("/account-status")
-    public Map<String, Boolean> getAccountStatus(@RequestParam String email) {
-        boolean active = userRepository.countActiveByEmail(email) > 0;
+    public Map<String, Boolean> getAccountStatus(@RequestParam String username) {
+        boolean active = userRepository.countActiveByName(username) > 0;
         return Map.of("active", active);
     }
 

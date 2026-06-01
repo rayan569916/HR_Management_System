@@ -28,4 +28,7 @@ public interface UserRepository extends JpaRepository<User, Long>, JpaSpecificat
 
     @Query("select u from User u where u.name = :name and (u.deleted = false or u.deleted is null)")
     Optional<User> findActiveByName(@Param("name") String name);
+
+    @Query("select count(u) from User u where u.name = :name and (u.deleted = false or u.deleted is null)")
+    long countActiveByName(@Param("name") String name);
 }

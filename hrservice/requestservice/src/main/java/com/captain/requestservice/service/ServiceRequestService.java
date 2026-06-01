@@ -220,7 +220,7 @@ public class ServiceRequestService {
     }
 
     @Transactional
-    public List<ServiceRequest> createRequests(com.captain.requestservice.dto.CreateServiceRequestDto dto, String requesterEmail) {
+    public List<ServiceRequest> createRequests(com.captain.requestservice.dto.CreateServiceRequestDto dto, String requesterUsername) {
         List<Long> assigneeIds = dto.getAssignees();
         if ((assigneeIds == null || assigneeIds.isEmpty()) && dto.getAssignee() != null) {
             assigneeIds = List.of(dto.getAssignee());
@@ -230,8 +230,8 @@ public class ServiceRequestService {
             throw new RuntimeException("At least one assignee is required");
         }
 
-        com.captain.requestservice.entity.User requester = userRepository.findByEmail(requesterEmail)
-                .orElseThrow(() -> new RuntimeException("Requester not found"));
+        com.captain.requestservice.entity.User requester = userRepository.findByName(requesterUsername)
+                .orElseThrow(() -> new RuntimeException("Requester not found: " + requesterUsername));
 
         List<ServiceRequest> requests = new ArrayList<>();
         for (Long assigneeId : assigneeIds) {
@@ -588,7 +588,7 @@ public class ServiceRequestService {
     private com.captain.requestservice.entity.User getCurrentUser() {
         Object principal = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         if (principal instanceof String) {
-            return userRepository.findByEmail((String) principal).orElseThrow(() -> new RuntimeException("User not found"));
+            return userRepository.findByName((String) principal).orElseThrow(() -> new RuntimeException("User not found: " + principal));
         }
         throw new RuntimeException("Could not determine current user");
     }

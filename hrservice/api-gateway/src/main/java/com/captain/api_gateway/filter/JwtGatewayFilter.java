@@ -67,13 +67,13 @@ public class JwtGatewayFilter implements GlobalFilter, Ordered {
         }
 
         // Extract information and pass to downstream
-        String email = jwtUtlil.extractEmail(token);
+        String username = jwtUtlil.extractUsername(token);
         String type = jwtUtlil.getType(token);
 
         if (path.startsWith("/api/admin") || path.startsWith("/admin") ||
             path.startsWith("/api/users") || path.startsWith("/users")) {
             ServerHttpRequest mutatedRequest = request.mutate()
-                    .header("X-User-Email", email)
+                    .header("X-User-Name", username)
                     .header("X-Token-Type", type)
                     .build();
 
@@ -84,20 +84,20 @@ public class JwtGatewayFilter implements GlobalFilter, Ordered {
                 .get()
                 .uri(uriBuilder -> uriBuilder
                         .path("/auth/account-status")
-                        .queryParam("email", email)
+                        .queryParam("username", username)
                         .build())
                 .retrieve()
                 .bodyToMono(AccountStatusResponse.class)
                 .timeout(Duration.ofSeconds(2))
                 .flatMap(status -> {
                     if (status == null || !status.active()) {
-                        System.out.println("Gateway: Account is disabled for email: " + email);
+                        System.out.println("Gateway: Account is disabled for username: " + username);
                         exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED);
                         return exchange.getResponse().setComplete();
                     }
 
                     ServerHttpRequest mutatedRequest = request.mutate()
-                            .header("X-User-Email", email)
+                            .header("X-User-Name", username)
                             .header("X-Token-Type", type)
                             .build();
 

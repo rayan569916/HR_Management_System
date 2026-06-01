@@ -49,14 +49,14 @@ public class ServiceRequestReminderScheduler {
                 log.info("Processing request ID: {}, Status: {}", request.getId(), request.getStatus());
 
                 switch (request.getStatus()) {
-                    case APPROVED:
-                        // 1. Send reminder to assignee
-                        if (request.getAssignee() != null) {
-                            log.info("Sending push to assignee ID: {}", request.getAssignee().getId());
-                            webPushService.sendPush(request.getAssignee().getId(), title, body, actionUrl + "/tasks/my-tasks");
-                        } else {
-                            log.info("Request {} is APPROVED but has no assignee", request.getId());
-                        }
+                    // case APPROVED:
+                    //     // 1. Send reminder to assignee
+                    //     if (request.getAssignee() != null) {
+                    //         log.info("Sending push to assignee ID: {}", request.getAssignee().getId());
+                    //         webPushService.sendPush(request.getAssignee().getId(), title, body, actionUrl + "/tasks/my-tasks");
+                    //     } else {
+                    //         log.info("Request {} is APPROVED but has no assignee", request.getId());
+                    //     }
 
                         // 2. Send reminder to reviewers who are authorized to reject it
                         // try {

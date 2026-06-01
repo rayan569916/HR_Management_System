@@ -26,9 +26,9 @@ public class JwtUtil {
         this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
     }
 
-    public String generateToken(Long id, String email, String role, String fullName) {
+    public String generateToken(Long id, String username, String role, String fullName) {
         return Jwts.builder()
-                .setSubject(email)
+                .setSubject(username)
                 .claim("userId", id)
                 .claim("type", "FULL")
                 .claim("role", role)
@@ -39,18 +39,18 @@ public class JwtUtil {
                 .compact();
     }
 
-    public String generateTempToken(String email) {
+    public String generateTempToken(String username) {
         return Jwts.builder()
-                .setSubject(email)
+                .setSubject(username)
                 .claim("type", "TEMP")
                 .setExpiration(new Date(System.currentTimeMillis() + 5 * 60 * 1000))
                 .signWith(key)
                 .compact();
     }
 
-    public String generateRefreshToken(String email) {
+    public String generateRefreshToken(String username) {
         return Jwts.builder()
-                .setSubject(email)
+                .setSubject(username)
                 .claim("type", "REFRESH")
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + 7 * 24 * 60 * 60 * 1000))
@@ -58,7 +58,7 @@ public class JwtUtil {
                 .compact();
     }
 
-    public String extractEmail(String token) {
+    public String extractUsername(String token) {
         return getClaims(token).getSubject();
     }
 

@@ -23,7 +23,7 @@ public class JwtUtil {
         this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
     }
 
-    public String extractEmail(String token) {
+    public String extractUsername(String token) {
         return getClaims(token).getSubject();
     }
 

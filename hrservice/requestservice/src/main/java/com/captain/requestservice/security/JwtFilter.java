@@ -27,14 +27,14 @@ public class JwtFilter extends OncePerRequestFilter {
 
         String authHeader = request.getHeader("Authorization");
         String token = null;
-        String email = null;
+        String username = null;
 
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
             token = authHeader.substring(7);
             try {
                 if (jwtUtil.validateToken(token)) {
-                    email = jwtUtil.extractEmail(token);
-                    System.out.println("JwtFilter: Token validated for " + email);
+                    username = jwtUtil.extractUsername(token);
+                    System.out.println("JwtFilter: Token validated for " + username);
                 } else {
                     System.out.println("JwtFilter: Token validation failed for token starting with: " + token.substring(0, 10));
                 }
@@ -46,14 +46,14 @@ public class JwtFilter extends OncePerRequestFilter {
             System.out.println("JwtFilter: No valid Authorization header found");
         }
 
-        if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+        if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
             String role = jwtUtil.extractRole(token);
             if (role == null) role = "USER";
-            System.out.println("JwtFilter: Setting authentication for " + email + " with role " + role);
+            System.out.println("JwtFilter: Setting authentication for " + username + " with role " + role);
             
             Long userId = jwtUtil.extractUserId(token);
             UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
-                    email, null, Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + role)));
+                    username, null, Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + role)));
             
             java.util.Map<String, Object> details = new java.util.HashMap<>();
             details.put("userId", userId);

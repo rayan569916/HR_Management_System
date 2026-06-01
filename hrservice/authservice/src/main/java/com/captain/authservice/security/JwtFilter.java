@@ -31,14 +31,14 @@ public class JwtFilter extends OncePerRequestFilter {
 
         String authHeader = request.getHeader("Authorization");
         String token = null;
-        String email = null;
+        String username = null;
 
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
             token = authHeader.substring(7);
             try {
                 if (jwtUtil.validateToken(token)) {
-                    email = jwtUtil.extractEmail(token);
-                    System.out.println("authservice JwtFilter: Token validated successfully for " + email);
+                    username = jwtUtil.extractUsername(token);
+                    System.out.println("authservice JwtFilter: Token validated successfully for " + username);
                 } else {
                     System.out.println("authservice JwtFilter: validateToken returned false for token");
                 }
@@ -50,8 +50,8 @@ public class JwtFilter extends OncePerRequestFilter {
             System.out.println("authservice JwtFilter: authHeader is null or invalid: " + authHeader);
         }
 
-        if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-            if (userRepository.countActiveByEmail(email) == 0) {
+        if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+            if (userRepository.countActiveByName(username) == 0) {
                 response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Account is disabled");
                 return;
             }
@@ -59,7 +59,7 @@ public class JwtFilter extends OncePerRequestFilter {
             if (role == null) role = "USER"; // Fallback
             
             UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
-                    email, null, Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + role)));
+                    username, null, Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + role)));
             
             authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
             SecurityContextHolder.getContext().setAuthentication(authToken);

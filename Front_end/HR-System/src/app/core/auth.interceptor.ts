@@ -58,7 +58,27 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
                         console.error('AuthInterceptor: Token refresh failed', refreshError);
                         localStorage.removeItem('accessToken');
                         localStorage.removeItem('refreshToken');
+                        localStorage.removeItem('user');
                         router.navigate(['/login']);
+                        localStorage.clear();
+                        sessionStorage.clear();
+                        if ('indexedDB' in window) {
+                            try {
+                                const databases = (indexedDB as any).databases?.();
+
+                                if (databases) {
+                                    for (const db of databases) {
+                                        if (db.name) {
+                                            indexedDB.deleteDatabase(db.name);
+                                        }
+                                    }
+                                }
+                            } catch (e) {
+                                console.warn('IndexedDB cleanup failed', e);
+                            }
+                        }
+
+
                         return throwError(() => refreshError);
                     })
                 );

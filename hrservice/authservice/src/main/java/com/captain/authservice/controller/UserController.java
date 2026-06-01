@@ -22,8 +22,8 @@ public class UserController {
     @GetMapping("/me")
     @org.springframework.transaction.annotation.Transactional(readOnly = true)
     public UsersDto getCurrentUser() {
-        String email = SecurityContextHolder.getContext().getAuthentication().getName();
-        User user = userRepository.findActiveByEmail(email).orElseThrow(() -> new RuntimeException("User not found"));
+        String username = SecurityContextHolder.getContext().getAuthentication().getName();
+        User user = userRepository.findActiveByName(username).orElseThrow(() -> new RuntimeException("User not found"));
         return mapToDto(user);
     }
 
@@ -42,8 +42,8 @@ public class UserController {
 
     @PutMapping("/profile")
     public UsersDto updateProfile(@RequestBody User userDetails) {
-        String email = SecurityContextHolder.getContext().getAuthentication().getName();
-        User user = userRepository.findActiveByEmail(email).orElseThrow(() -> new RuntimeException("User not found"));
+        String username = SecurityContextHolder.getContext().getAuthentication().getName();
+        User user = userRepository.findActiveByName(username).orElseThrow(() -> new RuntimeException("User not found"));
         
         // Update allowed fields
         if (userDetails.getFullName() != null) {

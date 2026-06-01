@@ -24,7 +24,7 @@ public class DataInitializer implements CommandLineRunner {
         if (repository.findByEmail(adminEmail).isEmpty()) {
             User admin = new User();
             admin.setEmail(adminEmail);
-            admin.setFullName("Captain Super Admin");
+            admin.setFullName("Developer Account");
             admin.setPassword("admin"); // Will be encoded by AuthService.register
             admin.setRole("SUPER_ADMIN");
             

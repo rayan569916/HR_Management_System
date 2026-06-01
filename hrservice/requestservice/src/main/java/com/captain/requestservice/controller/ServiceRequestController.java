@@ -24,8 +24,8 @@ public class ServiceRequestController {
 
     @PostMapping
     public ResponseEntity<List<Long>> createRequest(@RequestBody CreateServiceRequestDto dto) {
-        String email = (String) org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        List<ServiceRequest> savedRequests = service.createRequests(dto, email);
+        String username = (String) org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        List<ServiceRequest> savedRequests = service.createRequests(dto, username);
         return ResponseEntity.ok(savedRequests.stream().map(ServiceRequest::getId).toList());
     }
 
@@ -75,9 +75,9 @@ public class ServiceRequestController {
             if (userId != null) return userId;
         }
         
-        // Fallback: look up by email if ID not in token
-        String email = (String) org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        return userService.findByEmail(email).getId();
+        // Fallback: look up by username if ID not in token
+        String username = (String) org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        return userService.findByName(username).getId();
     }
 
     @GetMapping("/approvals/{role}")

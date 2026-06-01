@@ -19,6 +19,10 @@ public class UserService {
         return userRepository.findByEmail(email).orElseThrow(() -> new RuntimeException("User not found: " + email));
     }
 
+    public User findByName(String name) {
+        return userRepository.findByName(name).orElseThrow(() -> new RuntimeException("User not found: " + name));
+    }
+
     public User findById(Long id) {
         return userRepository.findById(id).orElseThrow(() -> new RuntimeException("User not found with id: " + id));
     }

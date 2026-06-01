@@ -69,7 +69,7 @@ public class DailyReportController {
             if (userId != null) return userId;
         }
         
-        String email = (String) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        return userService.findByEmail(email).getId();
+        String username = (String) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        return userService.findByName(username).getId();
     }
 }

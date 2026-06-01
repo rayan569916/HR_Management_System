@@ -128,11 +128,11 @@ public class AuthService {
         }
 
         if (user.is2faEnabled()) {
-            String tempToken = jwtUtil.generateTempToken(user.getEmail());
+            String tempToken = jwtUtil.generateTempToken(user.getName());
             return new AuthResponse(null, null, tempToken,null);
         }
-        String accessToken = jwtUtil.generateToken(user.getId(), user.getEmail(), user.getRole(), user.getFullName());
-        String refreshToken = jwtUtil.generateRefreshToken(user.getEmail());
+        String accessToken = jwtUtil.generateToken(user.getId(), user.getName(), user.getRole(), user.getFullName());
+        String refreshToken = jwtUtil.generateRefreshToken(user.getName());
         Map <String, Object> userMap = new HashMap<>();
         userMap.put("email", user.getEmail());
         userMap.put("role", user.getRole());
