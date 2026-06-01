@@ -71,7 +71,7 @@ public class ServiceRequestReminderScheduler {
                         // } catch (Exception ex) {
                         //     log.error("Failed to send reviewer reminders for request ID: " + request.getId(), ex);
                         // }
-                        break;
+                        // break;
                     case USER_COMPLETED_WAITING_REQUESTER_APPROVAL:
                         if (request.getRequester() != null) {
                             log.info("Sending requester approval push to requester ID: {}", request.getRequester().getId());
