@@ -10,6 +10,7 @@ export const routes: Routes = [
     { path: 'login', component: Login, canActivate: [redirectIfLoggedInGuard] },
     { path: 'verify-otp', component: VerifyOtp, canActivate: [redirectIfLoggedInGuard] },
     { path: 'portal', loadComponent: () => import('./portal/portal.component').then(m => m.PortalComponent), canActivate: [authGuard] },
+    { path: 'payroll', loadComponent: () => import('./payroll/payroll.component').then(m => m.PayrollComponent), canActivate: [authGuard] },
     { path: 'agreements', loadComponent: () => import('./agreements/overview/overview').then(m => m.Overview), canActivate: [authGuard],
         children:[
             {path: '', redirectTo: 'overview', pathMatch: 'full'},

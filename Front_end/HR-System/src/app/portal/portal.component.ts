@@ -3,6 +3,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 import { GlassCardComponent } from '../shared/components/glass-card/glass-card.component';
 import { AuthService } from '../services/auth.service';
+import { PayrollService } from '../services/payroll.service';
 
 @Component({
   selector: 'app-portal',
@@ -15,6 +16,7 @@ export class PortalComponent implements OnInit, OnDestroy {
   router = inject(Router);
   platformId = inject(PLATFORM_ID);
   authService = inject(AuthService);
+  payrollService = inject(PayrollService);
   cdr = inject(ChangeDetectorRef);
 
   backgroundImages = [
@@ -34,11 +36,22 @@ export class PortalComponent implements OnInit, OnDestroy {
 
   userFullName = '';
   userRole = '';
+  canOpenPayroll = false;
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
       this.userFullName = this.authService.getUserFullName() || 'Employee';
       this.userRole = this.authService.getUserRole() || 'Staff';
+      this.payrollService.getMyPermissions().subscribe({
+        next: (response) => {
+          this.canOpenPayroll = response.permissions.includes('PAYROLL_VIEW') || response.permissions.includes('PAYROLL_MANAGER');
+          this.cdr.detectChanges();
+        },
+        error: () => {
+          this.canOpenPayroll = false;
+          this.cdr.detectChanges();
+        }
+      });
 
       this.startRotationInterval();
     }
@@ -108,8 +121,8 @@ export class PortalComponent implements OnInit, OnDestroy {
     console.log('WhatsApp clicked');
   }
 
-  openAttendance() {
-    console.log('Attendance clicked');
+  openPayroll() {
+    this.router.navigate(['/payroll']);
   }
 
   openAgreements() {
