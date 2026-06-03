@@ -1,0 +1,47 @@
+
+  <!-- Error -->
+  <app-glass-card *ngIf="errorMessage()" customClass="p-5 mb-6 border-red-300/30">
+    <p class="text-red-700 font-bold">{{ errorMessage() }}</p>
+  </app-glass-card>
+
+  <!-- Success -->
+  <app-glass-card *ngIf="successMessage()" customClass="p-5 mb-6 border-emerald-300/30">
+    <p class="text-emerald-700 font-bold">{{ successMessage() }}</p>
+  </app-glass-card>
+<app-glass-card customClass="p-6">
+  <div class="flex flex-col xl:flex-row xl:items-end xl:justify-between gap-4 mb-5">
+    <div>
+      <h2 class="text-xl font-black text-[#111827]">Payroll Reports</h2>
+      <p class="text-sm text-[#6B7280]">Monthly summary, bonuses, deductions, and payment totals.</p>
+    </div>
+    <div class="flex flex-col sm:flex-row gap-3">
+      <input type="date" [ngModel]="reportFrom()" (ngModelChange)="reportFrom.set($event)"
+        class="px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none" />
+      <input type="date" [ngModel]="reportTo()" (ngModelChange)="reportTo.set($event)"
+        class="px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none" />
+      <button type="button" (click)="loadReport()"
+        class="px-5 py-3 rounded-xl bg-[#111827] text-white font-black">Generate Report</button>
+    </div>
+  </div>
+
+  <div *ngIf="!report()" class="py-12 text-center text-[#6B7280]">
+    <p class="text-sm">Select a date range and click Generate Report.</p>
+  </div>
+
+  <ng-container *ngIf="report() as r">
+    <!-- Summary Grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 mb-6">
+      <div *ngFor="let s of [
+        { label: 'Total Salary', value: formatMoney(r.dailySalaryTotal) },
+        { label: 'Total Bonus', value: formatMoney(r.bonusTotal) },
+        { label: 'Total Commission', value: formatMoney(r.commissionTotal) },
+        { label: 'Total Deduction', value: formatMoney(r.deductionTotal) },
+        { label: 'Net Accrued', value: formatMoney(r.netAccruedTotal) },
+        { label: 'Payments', value: formatMoney(r.salaryPaymentTotal) }
+      ]" class="rounded-2xl bg-white/50 border border-[rgba(0,0,0,0.1)] p-4">
+        <p class="text-xs text-[#6B7280]">{{ s.label }}</p>
+        <p class="text-lg font-black text-[#111827] mt-1 truncate">{{ s.value }}</p>
+      </div>
+    </div>
+  </ng-container>
+</app-glass-card>

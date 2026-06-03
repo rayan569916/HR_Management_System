@@ -20,11 +20,12 @@
         CAPTAIN<span class="text-yellow-500">HR</span>
       </h1>
     </div> -->
-    <a routerLink="/dashboard/home" class="flex items-center gap-2 border-b border-[rgba(255,255,255,0.2)] ml-2 cursor-pointer hover:opacity-80 transition-opacity">
+    <a
+      routerLink="/dashboard/home"
+      class="flex items-center gap-2 border-b border-[rgba(255,255,255,0.2)] ml-2 cursor-pointer hover:opacity-80 transition-opacity"
+    >
       <img src="/icons/logo-no_bg.png" alt="Logo" class="w-10 h-10" />
-      <div
-        class="h-20 items-center justify-center flex flex-col leading-none"
-      >
+      <div class="h-20 items-center justify-center flex flex-col leading-none">
         <span
           class="text-xl text-purple-600 tracking-widest"
           style="font-family: Broadway, 'Limelight', serif; font-weight: normal"
@@ -250,11 +251,15 @@
             <img
               *ngIf="userProfile?.id"
               [src]="getAvatarUrl(userProfile?.id)"
-              (error)="$any($event.target).style.display='none'; desktopFallback.style.display='block'"
+              (error)="
+                $any($event.target).style.display = 'none'; desktopFallback.style.display = 'block'
+              "
               class="w-full h-full object-cover absolute inset-0"
               alt="Avatar"
             />
-            <span #desktopFallback [style.display]="userProfile?.id ? 'none' : 'block'">{{ getInitials() }}</span>
+            <span #desktopFallback [style.display]="userProfile?.id ? 'none' : 'block'">{{
+              getInitials()
+            }}</span>
           </div>
 
           <!-- Profile Dropdown -->
@@ -269,7 +274,7 @@
                 <img
                   *ngIf="userProfile?.id"
                   [src]="getAvatarUrl(userProfile?.id)"
-                  (error)="$any($event.target).style.display='none'"
+                  (error)="$any($event.target).style.display = 'none'"
                   class="w-full h-full object-cover absolute inset-0"
                   alt="Avatar"
                 />
@@ -280,6 +285,13 @@
                 <p class="text-[10px] text-[#6B7280] truncate">{{ userEmail }}</p>
               </div>
             </div>
+            <button
+              type="button"
+              routerLink="/portal"
+              class="w-full text-left px-4 py-2 text-[#111827] hover:bg-white/20 hover:text-[#DC2626] transition-colors flex items-center gap-2 text-sm font-semibold mt-1"
+            >
+              <span aria-hidden="true">&larr;</span> Portal
+            </button>
             <button
               (click)="logout()"
               class="w-full text-left px-4 py-2 text-[#111827] hover:bg-white/20 hover:text-[#DC2626] transition-colors flex items-center gap-2 text-sm font-semibold mt-1"
@@ -307,8 +319,7 @@
 
   <!-- Mobile Bottom Navigation (Exact Attached Design) -->
   <nav class="bottom-nav-container">
-
-        <!-- Tasks -->
+    <!-- Tasks -->
     <a routerLink="tasks/my-tasks" routerLinkActive="active" class="nav-item">
       <div class="icon-wrapper">
         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
@@ -358,8 +369,7 @@
       <span class="nav-text">Activities</span>
     </a>
 
-
-        <!-- Home -->
+    <!-- Home -->
     <a routerLink="home" routerLinkActive="active" class="nav-item">
       <div class="icon-wrapper">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -382,27 +392,27 @@
       class="nav-item"
     >
       <div class="icon-wrapper">
-<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-  <path
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    stroke-width="2"
-    d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2"
-  />
-  <circle cx="10" cy="7" r="4" stroke-width="2" />
-  <path
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    stroke-width="2"
-    d="M23 21v-2a4 4 0 00-3-3.87"
-  />
-  <path
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    stroke-width="2"
-    d="M16 3.13a4 4 0 010 7.75"
-  />
-</svg>
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2"
+          />
+          <circle cx="10" cy="7" r="4" stroke-width="2" />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M23 21v-2a4 4 0 00-3-3.87"
+          />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M16 3.13a4 4 0 010 7.75"
+          />
+        </svg>
       </div>
       <span class="nav-text">User</span>
     </a>

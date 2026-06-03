@@ -33,7 +33,7 @@ export class UserManagementComponent implements OnInit {
   currentPage = signal<number>(0);
   totalPages = signal<number>(0);
   totalElements = signal<number>(0);
-  pageSize = 20;
+  pageSize = 100;
 
   // Expose users() directly from rawUsers (already paginated from API)
   users = computed(() => {

@@ -124,10 +124,17 @@ loadUsers() {
 
     // Keep the signal in sync so computed panels update immediately
     this.assigneeIds.set(next);
+  }
 
-    if (checked) {
-      this.assigneeSearch.set('');
-    }
+  selectAllFiltered() {
+    const current = this.requestForm.controls.assignees.value || [];
+    const filteredIds = this.filteredAssignees().map(u => u.id);
+    const next = Array.from(new Set([...current, ...filteredIds]));
+    
+    this.requestForm.controls.assignees.setValue(next);
+    this.requestForm.controls.assignees.markAsTouched();
+    this.requestForm.controls.assignees.updateValueAndValidity();
+    this.assigneeIds.set(next);
   }
 
   removeAssignee(userId: number) {

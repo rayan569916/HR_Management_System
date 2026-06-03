@@ -3,14 +3,34 @@ import { SignUp } from './auth/sign-up/sign-up';
 import { Login } from './auth/login/login';
 import { VerifyOtp } from './auth/verify-otp/verify-otp';
 import { authGuard, redirectIfLoggedInGuard, roleGuard } from './auth.guard';
-import path from 'path';
+import { payrollManagerGuard, payrollReportGuard } from './payroll/payroll.guard';
 
 export const routes: Routes = [
     { path: 'signup', component: SignUp, canActivate: [redirectIfLoggedInGuard] },
     { path: 'login', component: Login, canActivate: [redirectIfLoggedInGuard] },
     { path: 'verify-otp', component: VerifyOtp, canActivate: [redirectIfLoggedInGuard] },
     { path: 'portal', loadComponent: () => import('./portal/portal.component').then(m => m.PortalComponent), canActivate: [authGuard] },
-    { path: 'payroll', loadComponent: () => import('./payroll/payroll.component').then(m => m.PayrollComponent), canActivate: [authGuard] },
+    { path: 'payroll',
+      loadComponent: () => import('./payroll/payroll.component').then(m => m.PayrollComponent),
+      canActivate: [authGuard],
+      children: [
+        { path: '', redirectTo: 'overview', pathMatch: 'full' },
+        { path: 'overview',
+          loadComponent: () => import('./payroll/overview/overview').then(c => c.Overview) },
+        { path: 'employees',
+          loadComponent: () => import('./payroll/employees/employees').then(c => c.Employees),
+          canActivate: [payrollManagerGuard] },
+        { path: 'operations',
+          loadComponent: () => import('./payroll/operations/operations').then(c => c.Operations),
+          canActivate: [payrollManagerGuard] },
+        { path: 'reports',
+          loadComponent: () => import('./payroll/reports/reports').then(c => c.Reports),
+          canActivate: [payrollReportGuard] },
+        { path: 'permissions',
+          loadComponent: () => import('./payroll/permissions/permissions').then(c => c.Permissions),
+          canActivate: [payrollManagerGuard] },
+      ]
+    },
     { path: 'agreements', loadComponent: () => import('./agreements/overview/overview').then(m => m.Overview), canActivate: [authGuard],
         children:[
             {path: '', redirectTo: 'overview', pathMatch: 'full'},

@@ -1,0 +1,95 @@
+<div *ngIf="wallet() as w; else noWallet">
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-2 xl:grid-cols-5 gap-3 mb-4 sm:mb-6">
+    <app-glass-card *ngFor="let stat of walletStats()" customClass="p-3 sm:p-5 min-h-[95px] sm:min-h-[132px]">
+      <div class="flex h-full justify-between">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white/50 flex items-center justify-center">
+          <ng-container [ngSwitch]="stat.label">
+            <svg *ngSwitchCase="'Pending Salary'" class="w-5 h-5 sm:w-6 sm:h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-3.314 0-6 2.239-6 5s2.686 5 6 5 6-2.239 6-5-2.686-5-6-5zm0 0V4m0 14v2"/>
+            </svg>
+            <svg *ngSwitchCase="'Paid Salary'" class="w-5 h-5 sm:w-6 sm:h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+            <svg *ngSwitchCase="'Bonus Total'" class="w-5 h-5 sm:w-6 sm:h-6 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.955a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.364 1.118l1.287 3.955c.3.922-.755 1.688-1.54 1.118l-3.367-2.447a1 1 0 00-1.176 0l-3.367 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.955a1 1 0 00-.363-1.118L2.98 9.382c-.783-.57-.38-1.81.588-1.81H7.73a1 1 0 00.951-.69l1.368-3.955z"/>
+            </svg>
+            <svg *ngSwitchCase="'Commission Total'" class="w-5 h-5 sm:w-6 sm:h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-2.21 0-4 1.343-4 3s1.79 3 4 3 4 1.343 4 3-1.79 3-4 3m0-14V4m0 16v-2"/>
+            </svg>
+            <svg *ngSwitchCase="'Deduction Total'" class="w-5 h-5 sm:w-6 sm:h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/>
+            </svg>
+            <svg *ngSwitchDefault class="w-5 h-5 sm:w-6 sm:h-6 text-[#111827]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v8m-4-4h8"/>
+            </svg>
+          </ng-container>
+        </div>
+        <div>
+          <p class="text-[10px] sm:text-sm text-[#6B7280] leading-tight">{{ stat.label }}</p>
+          <p class="text-lg sm:text-2xl font-black mt-1 truncate text-[#111827]">{{ stat.value }}</p>
+        </div>
+      </div>
+    </app-glass-card>
+  </div>
+
+  <!-- Wallet + History -->
+  <div class="grid grid-cols-1 xl:grid-cols-[0.9fr_1.1fr] gap-4 sm:gap-6">
+    <!-- Wallet Card -->
+    <app-glass-card customClass="p-4 sm:p-6">
+      <div class="flex items-center justify-between gap-3 mb-4 sm:mb-5">
+        <div>
+          <h2 class="text-lg sm:text-xl font-black text-[#111827]">My Wallet</h2>
+          <p class="text-xs sm:text-sm text-[#6B7280]">Live balance from payroll wallet</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-400/15 text-emerald-700 text-[10px] sm:text-xs font-bold border border-emerald-300/25">Active</span>
+      </div>
+      <div class="rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-600 to-slate-900 p-4 sm:p-6 min-h-[180px] sm:min-h-[220px] flex flex-col justify-between shadow-2xl">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p class="text-white/70 text-xs sm:text-sm">Employee Wallet</p>
+            <p class="text-lg sm:text-2xl font-black mt-1 text-white">{{ w.employeeName || userFullName() }}</p>
+          </div>
+          <span class="text-[10px] sm:text-xs font-bold bg-white/20 rounded-full px-2.5 py-1 text-white">PAYROLL</span>
+        </div>
+        <div>
+          <p class="text-white/70 text-xs sm:text-sm">Pending Balance</p>
+          <p class="text-3xl sm:text-4xl font-black mt-1 break-words text-white">{{ formatMoney(w.pendingBalance) }}</p>
+        </div>
+      </div>
+    </app-glass-card>
+
+    <!-- History -->
+    <app-glass-card customClass="p-4 sm:p-6">
+      <div class="flex items-center justify-between gap-3 mb-4 sm:mb-5">
+        <div>
+          <h2 class="text-lg sm:text-xl font-black text-[#111827]">Payroll History</h2>
+          <p class="text-xs sm:text-sm text-[#6B7280]">Daily salary, bonuses, commissions, deductions and payments</p>
+        </div>
+        <span class="text-xs sm:text-sm text-[#6B7280]">{{ transactions().length }} records</span>
+      </div>
+      <div *ngIf="transactions().length === 0"
+        class="py-10 text-center text-[#6B7280] border border-[rgba(0,0,0,0.1)] rounded-2xl bg-white/50 text-sm">
+        No payroll transactions found.
+      </div>
+      <div *ngIf="transactions().length > 0" class="space-y-3 max-h-[420px] overflow-y-auto pr-1">
+        <div *ngFor="let t of transactions()"
+          class="flex items-center justify-between gap-3 rounded-2xl bg-white/50 border border-[rgba(0,0,0,0.1)] p-3 sm:p-4">
+          <div class="min-w-0">
+            <p class="font-black text-sm sm:text-base truncate text-[#111827]">{{ transactionLabel(t.transactionType) }}</p>
+            <p class="text-[11px] sm:text-sm text-[#6B7280] truncate">
+              {{ t.transactionDate }}<span *ngIf="t.reason"> – {{ t.reason }}</span>
+            </p>
+          </div>
+          <p class="font-black whitespace-nowrap text-sm sm:text-base text-[#111827]">{{ formatMoney(t.amount) }}</p>
+        </div>
+      </div>
+    </app-glass-card>
+  </div>
+</div>
+
+<ng-template #noWallet>
+  <div class="py-16 text-center text-[#6B7280]">
+    <p class="text-lg font-semibold">No wallet data available yet.</p>
+  </div>
+</ng-template>

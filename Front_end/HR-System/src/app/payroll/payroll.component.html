@@ -1,199 +1,126 @@
 <div class="min-h-screen w-full flex relative overflow-hidden font-sans bg-black">
-  <!-- Dynamic Background Image -->
+  <!-- Background -->
   <div class="absolute inset-0 z-0">
     <img src="/background.png" alt="Background" class="w-full h-full object-cover opacity-90" />
-    <!-- <div class="absolute inset-0 bg-black/20 backdrop-blur-[4px]"></div> -->
   </div>
 
-  <!-- Desktop Sidebar (Hidden on Mobile) -->
-  <aside
-    class="hidden md:flex relative z-20 w-64 h-screen bg-white/15 backdrop-blur-2xl border-r border-[rgba(255,255,255,0.35)] flex-col transition-all duration-300"
-  >
-    <!-- Logo Area -->
-    <!-- <div class="h-20 flex items-center justify-center border-b border-[rgba(255,255,255,0.2)]">
-      <h1
-        class="text-2xl font-normal text-purple-600 tracking-widest"
-        style="font-family: Broadway, 'Limelight', serif; font-weight: normal"
-      >
-        CAPTAIN<span class="text-yellow-500">HR</span>
-      </h1>
-    </div> -->
-    <a
-      routerLink="/dashboard/home"
-      class="flex items-center gap-2 border-b border-[rgba(255,255,255,0.2)] ml-2 cursor-pointer hover:opacity-80 transition-opacity"
-    >
+  <!-- Desktop Sidebar -->
+  <aside class="hidden md:flex relative z-20 w-64 h-screen bg-white/15 backdrop-blur-2xl border-r border-[rgba(255,255,255,0.35)] flex-col">
+    <a routerLink="/dashboard/home"
+       class="flex items-center gap-2 border-b border-[rgba(255,255,255,0.2)] ml-2 cursor-pointer hover:opacity-80 transition-opacity">
       <img src="/icons/logo-no_bg.png" alt="Logo" class="w-10 h-10" />
       <div class="h-20 items-center justify-center flex flex-col leading-none">
-        <span
-          class="text-xl text-purple-600 tracking-widest"
-          style="font-family: Broadway, 'Limelight', serif; font-weight: normal"
-        >
-          CAPTAIN
-        </span>
+        <span class="text-xl text-purple-600 tracking-widest" style="font-family: Broadway,'Limelight',serif;font-weight:normal">CAPTAIN</span>
         <div class="flex items-start">
           <span class="text-xs font-medium text-gray-500 tracking-[0.3em] uppercase"> STAFFS </span>
         </div>
       </div>
     </a>
 
-    <!-- Navigation Links (Payroll Tabs) -->
     <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-2">
       <div class="text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-3 ml-2">Payroll</div>
       <button
-        *ngFor="let tab of visibleTabs()"
-        (click)="setTab(tab.id)"
+        *ngFor="let item of visibleNavItems"
+        (click)="navigate(item.route)"
         class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-left"
-        [ngClass]="
-          activeTab() === tab.id
-            ? 'bg-white/30 text-[#111827]'
-            : 'text-[#6B7280] hover:bg-white/15 hover:text-[#111827]'
-        "
+        [ngClass]="activeRoute === item.route ? 'bg-white/30 text-[#111827]' : 'text-[#6B7280] hover:bg-white/15 hover:text-[#111827]'"
       >
-        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-          ></path>
-        </svg>
-        {{ tab.label }}
+        <!-- wallet icon -->
+        <ng-container *ngIf="item.icon === 'wallet'">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </ng-container>
+        <!-- users icon -->
+        <ng-container *ngIf="item.icon === 'users'">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </ng-container>
+        <!-- cog icon -->
+        <ng-container *ngIf="item.icon === 'cog'">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </ng-container>
+        <!-- chart icon -->
+        <ng-container *ngIf="item.icon === 'chart'">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+          </svg>
+        </ng-container>
+        <!-- key icon -->
+        <ng-container *ngIf="item.icon === 'key'">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+          </svg>
+        </ng-container>
+        {{ item.label }}
       </button>
 
-      <div class="text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-2 mt-6 ml-2">
-        Navigation
-      </div>
-      <a
-        routerLink="/dashboard/home"
-        class="flex items-center gap-3 px-4 py-3 text-[#6B7280] hover:bg-white/15 hover:text-[#111827] rounded-xl transition-all"
-      >
+      <div class="text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-2 mt-6 ml-2">Navigation</div>
+      <a routerLink="/dashboard/home" class="flex items-center gap-3 px-4 py-3 text-[#6B7280] hover:bg-white/15 hover:text-[#111827] rounded-xl transition-all">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
-          ></path>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
         </svg>
         Dashboard
       </a>
     </nav>
 
-    <!-- Bottom Sign Out -->
-    <div class="p-4 border-t border-[rgba(255,255,255,0.2)] flex flex-col gap-2">
-      <button
-        (click)="logout()"
-        class="w-full flex items-center justify-center gap-3 bg-white/15 text-[#111827] py-3 rounded-xl hover:bg-white/25 hover:text-[#DC2626] transition-all font-semibold"
-      >
+    <div class="p-4 border-t border-[rgba(255,255,255,0.2)]">
+      <button (click)="logout()"
+        class="w-full flex items-center justify-center gap-3 bg-white/15 text-[#111827] py-3 rounded-xl hover:bg-white/25 hover:text-[#DC2626] transition-all font-semibold">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
-          ></path>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
         </svg>
         Sign Out
       </button>
     </div>
   </aside>
 
-  <!-- Main Content Wrapper -->
-  <!-- Note: Added pb-20 on mobile to avoid content being hidden behind the bottom nav -->
-  <main
-    class="flex-1 flex flex-col h-screen overflow-hidden relative z-10 w-full transition-all duration-300 pb-20 md:pb-0"
-  >
-    <!-- Top Navbar -->
-    <header
-      class="h-16 sm:h-20 bg-white/15 backdrop-blur-md border-b border-[rgba(255,255,255,0.35)] flex items-center justify-between px-4 sm:px-6 z-20 shadow-sm"
-    >
+  <!-- Main -->
+  <main class="flex-1 flex flex-col h-screen overflow-hidden relative z-10 w-full pb-20 md:pb-0">
+    <!-- Header -->
+    <header class="h-16 sm:h-20 bg-white/15 backdrop-blur-md border-b border-[rgba(255,255,255,0.35)] flex items-center justify-between px-4 sm:px-6 z-20 shadow-sm">
       <div class="flex items-center gap-4">
-        <!-- Hamburger visible on ALL screen sizes now -->
-        <button
-          (click)="router.navigate(['/dashboard/home'])"
-          class="text-[#111827] hover:text-[#7C3AED] transition-colors md:hidden"
-        >
+        <button (click)="router.navigate(['/dashboard/home'])" class="text-[#111827] hover:text-[#7C3AED] transition-colors md:hidden">
           <img src="/icons/logo-no_bg.png" alt="" class="w-12 h-12" />
         </button>
-        <!-- <h1
-          class="md:hidden text-xl font-normal text-purple-600 tracking-widest"
-          style="font-family: Broadway, 'Limelight', serif; font-weight: normal"
-        >
-          CAPTAIN<span class="text-yellow-500">HR</span>
-        </h1> -->
         <div class="flex flex-col leading-none md:hidden">
-          <span
-            class="text-xl text-purple-600 tracking-widest"
-            style="font-family: Broadway, 'Limelight', serif; font-weight: normal"
-          >
-            CAPTAIN
-          </span>
-          <span class="text-bold font-medium text-gray-500 tracking-[0.3em] uppercase">
-            STAFFS
-          </span>
+          <span class="text-xl text-purple-600 tracking-widest" style="font-family: Broadway,'Limelight',serif;font-weight:normal">CAPTAIN</span>
+          <span class="text-bold font-medium text-gray-500 tracking-[0.3em] uppercase">STAFFS</span>
         </div>
         <div class="text-[#6B7280] hidden sm:block">
-          <span class="text-[#111827] font-semibold">Payroll</span> /
-          <span class="text-[#9CA3AF] text-sm">{{ visibleTabs()[0]?.label }}</span>
+          <span class="text-[#111827] font-semibold">Payroll</span>
         </div>
       </div>
 
-      <!-- Right Navbar Items -->
       <div class="flex items-center gap-4 sm:gap-6 relative">
         <!-- Notifications -->
-        <button
-          routerLink="notifications"
-          class="relative text-[#6B7280] hover:text-[#111827] transition-colors"
-        >
+        <button routerLink="/dashboard/notifications" class="relative text-[#6B7280] hover:text-[#111827] transition-colors">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
-            ></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
           </svg>
-          <span
-            class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full animate-bounce"
-          ></span>
+          <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full animate-bounce"></span>
         </button>
 
+        <!-- Profile Dropdown -->
         <div class="profile-dropdown-container relative">
-          <!-- Profile Avatar -->
-          <div
-            (click)="toggleProfile()"
-            class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-[rgba(255,255,255,0.35)] cursor-pointer shadow-lg overflow-hidden relative flex items-center justify-center bg-gradient-to-tr from-[#7C3AED] to-[#EC4899] text-[#111827] font-bold text-xs sm:text-sm"
-          >
-            <img
-              *ngIf="userProfile?.id"
-              [src]="getAvatarUrl(userProfile?.id)"
-              (error)="
-                $any($event.target).style.display = 'none'; desktopFallback.style.display = 'block'
-              "
-              class="w-full h-full object-cover absolute inset-0"
-              alt="Avatar"
-            />
-            <span #desktopFallback [style.display]="userProfile?.id ? 'none' : 'block'">{{
-              getInitials()
-            }}</span>
+          <div (click)="toggleProfile()"
+            class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-[rgba(255,255,255,0.35)] cursor-pointer shadow-lg overflow-hidden relative flex items-center justify-center bg-gradient-to-tr from-[#7C3AED] to-[#EC4899] text-[#111827] font-bold text-xs sm:text-sm">
+            <img *ngIf="userProfile?.id" [src]="getAvatarUrl(userProfile?.id)"
+              (error)="$any($event.target).style.display='none'; desktopFallback.style.display='block'"
+              class="w-full h-full object-cover absolute inset-0" alt="Avatar" />
+            <span #desktopFallback [style.display]="userProfile?.id ? 'none' : 'block'">{{ getInitials() }}</span>
           </div>
 
-          <!-- Profile Dropdown -->
-          <div
-            *ngIf="isProfileOpen()"
-            class="absolute top-12 right-0 w-52 bg-white/40 backdrop-blur-3xl border border-[rgba(255,255,255,0.35)] rounded-xl shadow-2xl py-2 z-50"
-          >
+          <div *ngIf="isProfileOpen"
+            class="absolute top-12 right-0 w-52 bg-white/40 backdrop-blur-3xl border border-[rgba(255,255,255,0.35)] rounded-xl shadow-2xl py-2 z-50">
             <div class="px-4 py-2 border-b border-white/25 flex items-center gap-2.5">
-              <div
-                class="w-8 h-8 rounded-full border border-white/30 overflow-hidden relative flex items-center justify-center bg-gradient-to-tr from-[#7C3AED] to-[#EC4899] text-[#111827] font-bold text-xs shrink-0"
-              >
-                <img
-                  *ngIf="userProfile?.id"
-                  [src]="getAvatarUrl(userProfile?.id)"
-                  (error)="$any($event.target).style.display = 'none'"
-                  class="w-full h-full object-cover absolute inset-0"
-                  alt="Avatar"
-                />
+              <div class="w-8 h-8 rounded-full border border-white/30 overflow-hidden relative flex items-center justify-center bg-gradient-to-tr from-[#7C3AED] to-[#EC4899] text-[#111827] font-bold text-xs shrink-0">
+                <img *ngIf="userProfile?.id" [src]="getAvatarUrl(userProfile?.id)"
+                  (error)="$any($event.target).style.display='none'"
+                  class="w-full h-full object-cover absolute inset-0" alt="Avatar" />
                 <span>{{ getInitials() }}</span>
               </div>
               <div class="overflow-hidden">
@@ -201,25 +128,14 @@
                 <p class="text-[10px] text-[#6B7280] truncate">{{ userEmail }}</p>
               </div>
             </div>
-            <button
-              type="button"
-              routerLink="/portal"
-              class="w-full text-left px-4 py-2 text-[#111827] hover:bg-white/20 hover:text-[#DC2626] transition-colors flex items-center gap-2 text-sm font-semibold mt-1"
-            >
-              <span aria-hidden="true">&larr;</span>
-              Portal
+            <button type="button" routerLink="/portal"
+              class="w-full text-left px-4 py-2 text-[#111827] hover:bg-white/20 hover:text-[#DC2626] transition-colors flex items-center gap-2 text-sm font-semibold mt-1">
+              <span aria-hidden="true">&larr;</span> Portal
             </button>
-            <button
-              (click)="logout()"
-              class="w-full text-left px-4 py-2 text-[#111827] hover:bg-white/20 hover:text-[#DC2626] transition-colors flex items-center gap-2 text-sm font-semibold mt-1"
-            >
+            <button (click)="logout()"
+              class="w-full text-left px-4 py-2 text-[#111827] hover:bg-white/20 hover:text-[#DC2626] transition-colors flex items-center gap-2 text-sm font-semibold mt-1">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
-                ></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
               </svg>
               Sign Out
             </button>
@@ -228,1040 +144,64 @@
       </div>
     </header>
 
-    <!-- Scrollable Content Area -->
+    <!-- Content -->
     <div class="flex-1 overflow-y-auto p-4 sm:p-8 relative text-[#111827]">
-      <!-- <header class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between mb-6">
-          <div>
-            <button
-              type="button"
-              routerLink="/portal"
-              class="inline-flex items-center gap-2 text-sm text-[#6B7280] hover:text-[#111827] transition-colors mb-4"
-            >
-              <span aria-hidden="true">&larr;</span>
-              Portal
-            </button>
-            <h1 class="text-3xl md:text-5xl font-black tracking-normal">Payroll</h1>
-          </div>
-
-          <button
-            type="button"
-            (click)="loadPayroll()"
-            class="self-start md:self-auto px-5 py-3 rounded-xl bg-white text-[#111827] font-bold shadow-lg hover:bg-white/90 transition-colors"
-          >
-            Refresh
-          </button>
-        </header> -->
-
+      <!-- Loading -->
       <app-glass-card *ngIf="isLoading()" customClass="p-8 mb-6">
-        <p class="text-[#6B7280] font-semibold">Loading payroll data...</p>
-      </app-glass-card>
-
-      <app-glass-card
-        *ngIf="!isLoading() && errorMessage()"
-        customClass="p-5 mb-6 border-red-300/30"
-      >
-        <p class="text-red-100 font-bold">{{ errorMessage() }}</p>
-      </app-glass-card>
-
-      <app-glass-card
-        *ngIf="!isLoading() && successMessage()"
-        customClass="p-5 mb-6 border-emerald-300/30"
-      >
-        <p class="text-emerald-100 font-bold">{{ successMessage() }}</p>
-      </app-glass-card>
-
-      <ng-container *ngIf="!isLoading() && canViewPayroll() && wallet() as currentWallet">
-        <section *ngIf="activeTab() === 'overview'">
-          <!-- Stats Cards -->
-          <div class="grid grid-cols-2 xl:grid-cols-5 gap-3 mb-4 sm:mb-6">
-            <app-glass-card
-              *ngFor="let stat of walletStats()"
-              customClass="p-3 sm:p-5 min-h-[95px] sm:min-h-[132px]"
-            >
-              <div class="flex h-full justify-between">
-                <div
-                  class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white/50 flex items-center justify-center"
-                 >
-                  <ng-container [ngSwitch]="stat.label">
-                    <!-- Pending Salary -->
-                    <svg
-                      *ngSwitchCase="'Pending Salary'"
-                      class="w-5 h-5 sm:w-6 sm:h-6 text-emerald-400"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M12 8c-3.314 0-6 2.239-6 5s2.686 5 6 5 6-2.239 6-5-2.686-5-6-5zm0 0V4m0 14v2"
-                      />
-                    </svg>
-
-                    <!-- Paid Salary -->
-                    <svg
-                      *ngSwitchCase="'Paid Salary'"
-                      class="w-5 h-5 sm:w-6 sm:h-6 text-blue-400"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
-
-                    <!-- Bonus Total -->
-                    <svg
-                      *ngSwitchCase="'Bonus Total'"
-                      class="w-5 h-5 sm:w-6 sm:h-6 text-pink-400"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.955a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.364 1.118l1.287 3.955c.3.922-.755 1.688-1.54 1.118l-3.367-2.447a1 1 0 00-1.176 0l-3.367 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.955a1 1 0 00-.363-1.118L2.98 9.382c-.783-.57-.38-1.81.588-1.81H7.73a1 1 0 00.951-.69l1.368-3.955z"
-                      />
-                    </svg>
-
-                    <!-- Commission Total -->
-                    <svg
-                      *ngSwitchCase="'Commission Total'"
-                      class="w-5 h-5 sm:w-6 sm:h-6 text-orange-400"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M12 8c-2.21 0-4 1.343-4 3s1.79 3 4 3 4 1.343 4 3-1.79 3-4 3m0-14V4m0 16v-2"
-                      />
-                    </svg>
-
-                    <!-- Deduction Total -->
-                    <svg
-                      *ngSwitchCase="'Deduction Total'"
-                      class="w-5 h-5 sm:w-6 sm:h-6 text-red-400"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M20 12H4"
-                      />
-                    </svg>
-
-                    <!-- Default -->
-                    <svg
-                      *ngSwitchDefault
-                      class="w-5 h-5 sm:w-6 sm:h-6 text-[#111827]"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M12 8v8m-4-4h8"
-                      />
-                    </svg>
-                  </ng-container>
-                </div>
-
-                <div>
-                  <p class="text-[10px] sm:text-sm text-[#6B7280] leading-tight">
-                    {{ stat.label }}
-                  </p>
-
-                  <p class="text-lg sm:text-2xl font-black mt-1 truncate">
-                    {{ stat.value }}
-                  </p>
-                </div>
-              </div>
-            </app-glass-card>
-          </div>
-
-          <!-- Wallet + History -->
-          <div class="grid grid-cols-1 xl:grid-cols-[0.9fr_1.1fr] gap-4 sm:gap-6">
-            <!-- Wallet -->
-            <app-glass-card customClass="p-4 sm:p-6">
-              <div class="flex items-center justify-between gap-3 mb-4 sm:mb-5">
-                <div>
-                  <h2 class="text-lg sm:text-xl font-black">My Wallet</h2>
-
-                  <p class="text-xs sm:text-sm text-[#6B7280]">Live balance from payroll wallet</p>
-                </div>
-
-                <span
-                  class="px-2.5 py-1 rounded-full bg-emerald-400/15 text-emerald-200 text-[10px] sm:text-xs font-bold border border-emerald-300/25"
-                >
-                  Active
-                </span>
-              </div>
-
-              <div
-                class="rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-600 to-slate-900 p-4 sm:p-6 min-h-[180px] sm:min-h-[220px] flex flex-col justify-between shadow-2xl"
-              >
-                <div class="flex items-start justify-between gap-4">
-                  <div>
-                    <p class="text-[#6B7280] text-xs sm:text-sm">Employee Wallet</p>
-
-                    <p class="text-lg sm:text-2xl font-black mt-1">
-                      {{ currentWallet.employeeName || userFullName() }}
-                    </p>
-                  </div>
-
-                  <span
-                    class="text-[10px] sm:text-xs font-bold bg-white/20 rounded-full px-2.5 py-1"
-                  >
-                    PAYROLL
-                  </span>
-                </div>
-
-                <div>
-                  <p class="text-[#6B7280] text-xs sm:text-sm">Pending Balance</p>
-
-                  <p class="text-3xl sm:text-4xl font-black mt-1 break-words">
-                    {{ formatMoney(currentWallet.pendingBalance) }}
-                  </p>
-                </div>
-              </div>
-            </app-glass-card>
-
-            <!-- History -->
-            <app-glass-card customClass="p-4 sm:p-6">
-              <div class="flex items-center justify-between gap-3 mb-4 sm:mb-5">
-                <div>
-                  <h2 class="text-lg sm:text-xl font-black">Payroll History</h2>
-
-                  <p class="text-xs sm:text-sm text-[#6B7280]">
-                    Daily salary, bonuses, commissions, deductions and payments
-                  </p>
-                </div>
-
-                <span class="text-xs sm:text-sm text-[#6B7280]">
-                  {{ transactions().length }} records
-                </span>
-              </div>
-
-              <div
-                *ngIf="transactions().length === 0"
-                class="py-10 text-center text-[#6B7280] border border-[rgba(0,0,0,0.1)] rounded-2xl bg-white/50 text-sm"
-              >
-                No payroll transactions found.
-              </div>
-
-              <div
-                *ngIf="transactions().length > 0"
-                class="space-y-3 max-h-[420px] overflow-y-auto pr-1"
-              >
-                <div
-                  *ngFor="let transaction of transactions()"
-                  class="flex items-center justify-between gap-3 rounded-2xl bg-white/50 border border-[rgba(0,0,0,0.1)] p-3 sm:p-4"
-                >
-                  <div class="min-w-0">
-                    <p class="font-black text-sm sm:text-base truncate">
-                      {{ transactionLabel(transaction.transactionType) }}
-                    </p>
-
-                    <p class="text-[11px] sm:text-sm text-[#6B7280] truncate">
-                      {{ transaction.transactionDate }}
-
-                      <span *ngIf="transaction.reason"> - {{ transaction.reason }} </span>
-                    </p>
-                  </div>
-
-                  <p class="font-black whitespace-nowrap text-sm sm:text-base">
-                    {{ formatMoney(transaction.amount) }}
-                  </p>
-                </div>
-              </div>
-            </app-glass-card>
-          </div>
-        </section>
-
-        <section *ngIf="canManagePayroll() && activeTab() === 'employees'">
-          <app-glass-card customClass="p-6">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
-              <div>
-                <h2 class="text-xl font-black">Employee Payroll List</h2>
-                <p class="text-sm text-[#6B7280]">
-                  Search employees, review balances, and start payroll actions
-                </p>
-              </div>
-              <input
-                type="search"
-                [ngModel]="employeeSearch()"
-                (ngModelChange)="employeeSearch.set($event)"
-                placeholder="Search employee"
-                class="w-full md:w-72 px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] placeholder:text-[#6B7280] outline-none focus:border-white/35"
-              />
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mt-6">
-              <button
-                *ngFor="let item of filteredEmployeeWallets()"
-                type="button"
-                (click)="openEmployeeModal(item)"
-                class="min-h-[150px] bg-white/30 hover:bg-white/50 rounded-2xl flex flex-col items-center justify-center text-center transition-all hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-white/50 border border-white/5"
-              >
-                <img
-                  [src]="getAvatarUrl(item.userId) || 'https://ui-avatars.com/api/?name=' + item.employeeName + '&background=random'"
-                  (error)="$any($event.target).src = 'https://ui-avatars.com/api/?name=' + item.employeeName + '&background=random'"
-                  class="w-12 h-12 sm:w-12 sm:h-12 rounded-2xl object-cover ring-2 ring-[rgba(255,255,255,0.15)] shadow-xl transition-all"
-                  alt="Avatar"
-                />
-                <span class="mt-3 w-full text-sm sm:text-base font-bold text-[#111827] truncate px-2">
-                  {{ item.employeeName }}
-                </span>
-                <span class="text-xs text-[#6B7280] mt-1 truncate px-2">
-                  Bal: {{ formatMoney(item.pendingBalance) }}
-                </span>
-              </button>
-            </div>
-          </app-glass-card>
-        </section>
-
-        <section *ngIf="canManagePayroll() && activeTab() === 'operations'">
-          <!-- Inner Nav for Operations -->
-          <nav class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6">
-            <button
-              (click)="operationTab.set('configure')"
-              class="px-2 py-2 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold truncate transition-colors"
-              [ngClass]="operationTab() === 'configure' ? 'bg-white/30 text-[#111827]' : 'text-[#6B7280] bg-white/50 hover:bg-white/15 hover:text-[#111827]'"
-            >
-              Configure
-            </button>
-            <button
-              (click)="operationTab.set('daily')"
-              class="px-2 py-2 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold truncate transition-colors"
-              [ngClass]="operationTab() === 'daily' ? 'bg-white/30 text-[#111827]' : 'text-[#6B7280] bg-white/50 hover:bg-white/15 hover:text-[#111827]'"
-            >
-              Daily Entry
-            </button>
-            <button
-              (click)="operationTab.set('bulk')"
-              class="px-2 py-2 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold truncate transition-colors"
-              [ngClass]="operationTab() === 'bulk' ? 'bg-white/30 text-[#111827]' : 'text-[#6B7280] bg-white/50 hover:bg-white/15 hover:text-[#111827]'"
-            >
-              Bulk Entry
-            </button>
-            <button
-              (click)="operationTab.set('payment')"
-              class="px-2 py-2 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold truncate transition-colors"
-              [ngClass]="operationTab() === 'payment' ? 'bg-white/30 text-[#111827]' : 'text-[#6B7280] bg-white/50 hover:bg-white/15 hover:text-[#111827]'"
-            >
-              Payments
-            </button>
-          </nav>
-
-          <div
-            *ngIf="operationTab() === 'configure'"
-            class="grid grid-cols-1 xl:grid-cols-[0.85fr_1.15fr] gap-6"
-          >
-          <app-glass-card customClass="p-6">
-            <h2 class="text-xl font-black mb-1">Configure Salary</h2>
-            <p class="text-sm text-[#6B7280] mb-5">
-              Daily salary is calculated automatically from monthly salary divided by 30.
-            </p>
-            <form (ngSubmit)="saveSalary()" class="space-y-4">
-              <label class="block">
-                <span class="text-sm text-[#6B7280]">Employee</span>
-                <select
-                  [(ngModel)]="salaryForm.userId"
-                  name="salaryUserId"
-                  class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-                >
-                  <option class="text-slate-900" [ngValue]="0">Select employee</option>
-                  <option
-                    class="text-slate-900"
-                    *ngFor="let user of employeeWallets()"
-                    [ngValue]="user.userId"
-                  >
-                    {{ user.employeeName }}
-                  </option>
-                </select>
-              </label>
-              <label class="block">
-                <span class="text-sm text-[#6B7280]">Monthly Salary</span>
-                <input
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  [(ngModel)]="salaryForm.monthlySalary"
-                  name="monthlySalary"
-                  class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-                />
-              </label>
-              <label class="block">
-                <span class="text-sm text-[#6B7280]">Effective Date</span>
-                <input
-                  type="date"
-                  [(ngModel)]="salaryForm.effectiveDate"
-                  name="effectiveDate"
-                  class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-                />
-              </label>
-              <div class="rounded-2xl bg-white/50 border border-[rgba(0,0,0,0.1)] p-4">
-                <p class="text-sm text-[#6B7280]">Calculated Daily Salary</p>
-                <p class="text-3xl font-black">{{ formatMoney(calculatedDailySalary()) }}</p>
-              </div>
-              <button
-                type="submit"
-                [disabled]="isSaving()"
-                class="w-full px-5 py-3 rounded-xl bg-white text-slate-950 font-black disabled:opacity-60"
-              >
-                Save Salary
-              </button>
-            </form>
-          </app-glass-card>
-
-          <app-glass-card customClass="p-6">
-            <h2 class="text-xl font-black mb-5">Active Salary Configurations</h2>
-            <div class="space-y-3 max-h-[560px] overflow-y-auto pr-1">
-              <div
-                *ngFor="let config of salaryConfigurations()"
-                class="rounded-2xl bg-white/50 border border-[rgba(0,0,0,0.1)] p-4 flex items-center justify-between gap-4"
-              >
-                <div>
-                  <p class="font-black">{{ config.employeeName }}</p>
-                  <p class="text-sm text-[#6B7280]">
-                    Monthly {{ formatMoney(config.monthlySalary) }} - Daily
-                    {{ formatMoney(config.dailySalary) }} - Effective {{ config.effectiveDate }}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  (click)="editSalary(config)"
-                  class="px-3 py-2 rounded-lg bg-white/50 hover:bg-white/20 text-sm font-bold"
-                >
-                  Edit
-                </button>
-              </div>
-            </div>
-          </app-glass-card>
-          </div>
-
-          <div
-            *ngIf="operationTab() === 'daily'"
-            class="grid grid-cols-1 xl:grid-cols-2 gap-6"
-          >
-          <app-glass-card customClass="p-6">
-            <h2 class="text-xl font-black mb-1">Daily Salary Entry</h2>
-            <p class="text-sm text-[#6B7280] mb-5">
-              Submit daily salary plus optional bonus, commission, and deduction.
-            </p>
-            <form (ngSubmit)="submitDailyEntry()" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <label class="block md:col-span-2">
-                <span class="text-sm text-[#6B7280]">Employee</span>
-                <select
-                  [(ngModel)]="dailyForm.userId"
-                  name="dailyUserId"
-                  class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-                >
-                  <option
-                    class="text-slate-900"
-                    *ngFor="let user of employeeWallets()"
-                    [ngValue]="user.userId"
-                  >
-                    {{ user.employeeName }}
-                  </option>
-                </select>
-              </label>
-              <label class="block">
-                <span class="text-sm text-[#6B7280]">Date</span>
-                <input
-                  type="date"
-                  [(ngModel)]="dailyForm.date"
-                  name="dailyDate"
-                  class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-                />
-              </label>
-              <div class="rounded-2xl bg-white/50 border border-[rgba(0,0,0,0.1)] p-4">
-                <p class="text-sm text-[#6B7280]">Daily Salary</p>
-                <p class="text-2xl font-black">{{ formatMoney(selectedDailySalary()) }}</p>
-              </div>
-              <label class="block">
-                <span class="text-sm text-[#6B7280]">Bonus</span>
-                <input
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  [(ngModel)]="dailyForm.bonus"
-                  name="bonus"
-                  class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-                />
-              </label>
-              <label class="block">
-                <span class="text-sm text-[#6B7280]">Bonus Reason</span>
-                <input
-                  [(ngModel)]="dailyForm.bonusReason"
-                  name="bonusReason"
-                  class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-                />
-              </label>
-              <label class="block">
-                <span class="text-sm text-[#6B7280]">Commission</span>
-                <input
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  [(ngModel)]="dailyForm.commission"
-                  name="commission"
-                  class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-                />
-              </label>
-              <label class="block">
-                <span class="text-sm text-[#6B7280]">Commission Reason</span>
-                <input
-                  [(ngModel)]="dailyForm.commissionReason"
-                  name="commissionReason"
-                  class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-                />
-              </label>
-              <label class="block">
-                <span class="text-sm text-[#6B7280]">Deduction</span>
-                <input
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  [(ngModel)]="dailyForm.deduction"
-                  name="deduction"
-                  class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-                />
-              </label>
-              <label class="block">
-                <span class="text-sm text-[#6B7280]">Deduction Reason</span>
-                <input
-                  [(ngModel)]="dailyForm.deductionReason"
-                  name="deductionReason"
-                  class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-                />
-              </label>
-              <label class="block md:col-span-2">
-                <span class="text-sm text-[#6B7280]">Remarks</span>
-                <textarea
-                  [(ngModel)]="dailyForm.remarks"
-                  name="dailyRemarks"
-                  rows="3"
-                  class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-                ></textarea>
-              </label>
-              <div class="rounded-2xl bg-white/50 border border-[rgba(0,0,0,0.1)] p-4">
-                <p class="text-sm text-[#6B7280]">Net Entry</p>
-                <p class="text-2xl font-black">{{ formatMoney(dailyTotal()) }}</p>
-              </div>
-              <button
-                type="submit"
-                [disabled]="isSaving()"
-                class="px-5 py-3 rounded-xl bg-white text-slate-950 font-black disabled:opacity-60"
-              >
-                Submit Entry
-              </button>
-            </form>
-          </app-glass-card>
-
-          <app-glass-card customClass="p-6">
-            <h2 class="text-xl font-black mb-1">Add Transaction</h2>
-            <p class="text-sm text-[#6B7280] mb-5">
-              Create a standalone bonus, commission, or deduction.
-            </p>
-            <form (ngSubmit)="addTransaction()" class="space-y-4">
-              <select
-                [(ngModel)]="transactionForm.userId"
-                name="transactionUserId"
-                class="w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-              >
-                <option
-                  class="text-slate-900"
-                  *ngFor="let user of employeeWallets()"
-                  [ngValue]="user.userId"
-                >
-                  {{ user.employeeName }}
-                </option>
-              </select>
-              <select
-                [(ngModel)]="transactionForm.transactionType"
-                name="transactionType"
-                class="w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-              >
-                <option class="text-slate-900" value="BONUS">Bonus</option>
-                <option class="text-slate-900" value="COMMISSION">Commission</option>
-                <option class="text-slate-900" value="DEDUCTION">Deduction</option>
-              </select>
-              <input
-                type="number"
-                min="0"
-                step="0.01"
-                [(ngModel)]="transactionForm.amount"
-                name="transactionAmount"
-                placeholder="Amount"
-                class="w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] placeholder:text-[#6B7280] outline-none"
-              />
-              <input
-                type="date"
-                [(ngModel)]="transactionForm.transactionDate"
-                name="transactionDate"
-                class="w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-              />
-              <input
-                [(ngModel)]="transactionForm.reason"
-                name="transactionReason"
-                placeholder="Reason"
-                class="w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] placeholder:text-[#6B7280] outline-none"
-              />
-              <textarea
-                [(ngModel)]="transactionForm.remarks"
-                name="transactionRemarks"
-                rows="3"
-                placeholder="Remarks"
-                class="w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] placeholder:text-[#6B7280] outline-none"
-              ></textarea>
-              <button
-                type="submit"
-                [disabled]="isSaving()"
-                class="w-full px-5 py-3 rounded-xl bg-white text-slate-950 font-black disabled:opacity-60"
-              >
-                Add Transaction
-              </button>
-            </form>
-          </app-glass-card>
-          </div>
-
-          <div *ngIf="operationTab() === 'bulk'">
-          <app-glass-card customClass="p-6">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
-              <div>
-                <h2 class="text-xl font-black">Bulk Daily Salary Entry</h2>
-                <p class="text-sm text-[#6B7280]">
-                  Process daily payroll for all configured employees.
-                </p>
-              </div>
-              <input
-                type="date"
-                [ngModel]="bulkDate()"
-                (ngModelChange)="bulkDate.set($event)"
-                class="px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-              />
-            </div>
-            <div class="overflow-x-auto">
-              <table class="w-full min-w-[760px] text-left">
-                <thead class="text-xs uppercase text-[#6B7280]">
-                  <tr>
-                    <th class="py-3 pr-4">Employee</th>
-                    <th class="py-3 pr-4">Daily Salary</th>
-                    <th class="py-3 pr-4">Bonus</th>
-                    <th class="py-3 pr-4">Commission</th>
-                    <th class="py-3">Deduction</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-[rgba(0,0,0,0.1)]">
-                  <tr *ngFor="let row of bulkRows()">
-                    <td class="py-3 pr-4 font-black">{{ row.employeeName }}</td>
-                    <td class="py-3 pr-4">{{ formatMoney(row.dailySalary) }}</td>
-                    <td class="py-3 pr-4">
-                      <input
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        [ngModel]="row.bonus"
-                        (ngModelChange)="updateBulkRow(row.userId, 'bonus', $event)"
-                        class="w-32 px-3 py-2 rounded-lg bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-                      />
-                    </td>
-                    <td class="py-3 pr-4">
-                      <input
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        [ngModel]="row.commission"
-                        (ngModelChange)="updateBulkRow(row.userId, 'commission', $event)"
-                        class="w-32 px-3 py-2 rounded-lg bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-                      />
-                    </td>
-                    <td class="py-3">
-                      <input
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        [ngModel]="row.deduction"
-                        (ngModelChange)="updateBulkRow(row.userId, 'deduction', $event)"
-                        class="w-32 px-3 py-2 rounded-lg bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-                      />
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <button
-              type="button"
-              (click)="saveBulkEntries()"
-              [disabled]="isSaving()"
-              class="mt-5 px-5 py-3 rounded-xl bg-white text-slate-950 font-black disabled:opacity-60"
-            >
-              Save All
-            </button>
-          </app-glass-card>
-          </div>
-
-          <div
-            *ngIf="operationTab() === 'payment'"
-            class="grid grid-cols-1 xl:grid-cols-[0.8fr_1.2fr] gap-6"
-          >
-          <app-glass-card customClass="p-6">
-            <h2 class="text-xl font-black mb-1">Salary Payment</h2>
-            <p class="text-sm text-[#6B7280] mb-5">
-              Process a salary payment from the employee pending wallet.
-            </p>
-            <form (ngSubmit)="paySalary()" class="space-y-4">
-              <select
-                [(ngModel)]="paymentForm.userId"
-                name="paymentUserId"
-                class="w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-              >
-                <option
-                  class="text-slate-900"
-                  *ngFor="let user of employeeWallets()"
-                  [ngValue]="user.userId"
-                >
-                  {{ user.employeeName }}
-                </option>
-              </select>
-              <div class="rounded-2xl bg-white/50 border border-[rgba(0,0,0,0.1)] p-4">
-                <p class="text-sm text-[#6B7280]">Current Pending Wallet</p>
-                <p class="text-2xl font-black">
-                  {{ formatMoney(selectedWallet()?.pendingBalance || 0) }}
-                </p>
-              </div>
-              <input
-                type="number"
-                min="0"
-                step="0.01"
-                [(ngModel)]="paymentForm.amount"
-                name="paymentAmount"
-                placeholder="Amount to pay"
-                class="w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] placeholder:text-[#6B7280] outline-none"
-              />
-              <select
-                [(ngModel)]="paymentForm.paymentMethod"
-                name="paymentMethod"
-                class="w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-              >
-                <option class="text-slate-900" value="Cash">Cash</option>
-                <option class="text-slate-900" value="Bank Transfer">Bank Transfer</option>
-              </select>
-              <input
-                [(ngModel)]="paymentForm.referenceNumber"
-                name="referenceNumber"
-                placeholder="Reference number"
-                class="w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] placeholder:text-[#6B7280] outline-none"
-              />
-              <textarea
-                [(ngModel)]="paymentForm.remarks"
-                name="paymentRemarks"
-                rows="3"
-                placeholder="Remarks"
-                class="w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] placeholder:text-[#6B7280] outline-none"
-              ></textarea>
-              <button
-                type="submit"
-                [disabled]="isSaving()"
-                class="w-full px-5 py-3 rounded-xl bg-white text-slate-950 font-black disabled:opacity-60"
-              >
-                Process Payment
-              </button>
-            </form>
-          </app-glass-card>
-
-          <app-glass-card customClass="p-6">
-            <h2 class="text-xl font-black mb-5">Employee Wallets</h2>
-            <div class="space-y-3 max-h-[520px] overflow-y-auto pr-1">
-              <div
-                *ngFor="let item of employeeWallets()"
-                class="rounded-2xl bg-white/50 border border-[rgba(0,0,0,0.1)] p-4 flex items-center justify-between gap-4"
-              >
-                <div>
-                  <p class="font-black">{{ item.employeeName }}</p>
-                  <p class="text-sm text-[#6B7280]">Paid {{ formatMoney(item.paidBalance) }}</p>
-                </div>
-                <button
-                  type="button"
-                  (click)="openPayment(item)"
-                  class="px-3 py-2 rounded-lg bg-blue-400/20 hover:bg-blue-400/30 text-sm font-bold text-blue-100"
-                >
-                  {{ formatMoney(item.pendingBalance) }}
-                </button>
-              </div>
-            </div>
-          </app-glass-card>
-          </div>
-        </section>
-
-        <section *ngIf="canViewReports() && activeTab() === 'reports' && report() as payrollReport">
-          <app-glass-card customClass="p-6">
-            <div class="flex flex-col xl:flex-row xl:items-end xl:justify-between gap-4 mb-5">
-              <div>
-                <h2 class="text-xl font-black">Payroll Reports</h2>
-                <p class="text-sm text-[#6B7280]">
-                  Monthly summary, bonuses, deductions, and payment totals.
-                </p>
-              </div>
-              <div class="flex flex-col sm:flex-row gap-3">
-                <input
-                  type="date"
-                  [ngModel]="reportFrom()"
-                  (ngModelChange)="reportFrom.set($event)"
-                  class="px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-                />
-                <input
-                  type="date"
-                  [ngModel]="reportTo()"
-                  (ngModelChange)="reportTo.set($event)"
-                  class="px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-                />
-                <button
-                  type="button"
-                  (click)="loadReport()"
-                  class="px-5 py-3 rounded-xl bg-white text-slate-950 font-black"
-                >
-                  Run
-                </button>
-              </div>
-            </div>
-            <p class="text-sm text-[#6B7280] mb-5">
-              Report period {{ payrollReport.from }} to {{ payrollReport.to }}
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              <div class="rounded-2xl bg-white/50 border border-[rgba(0,0,0,0.1)] p-4">
-                <p class="text-sm text-[#6B7280]">Daily Salary</p>
-                <p class="text-2xl font-black">
-                  {{ formatMoney(payrollReport.dailySalaryTotal) }}
-                </p>
-              </div>
-              <div class="rounded-2xl bg-white/50 border border-[rgba(0,0,0,0.1)] p-4">
-                <p class="text-sm text-[#6B7280]">Bonus Report</p>
-                <p class="text-2xl font-black">{{ formatMoney(payrollReport.bonusTotal) }}</p>
-              </div>
-              <div class="rounded-2xl bg-white/50 border border-[rgba(0,0,0,0.1)] p-4">
-                <p class="text-sm text-[#6B7280]">Commission</p>
-                <p class="text-2xl font-black">
-                  {{ formatMoney(payrollReport.commissionTotal) }}
-                </p>
-              </div>
-              <div class="rounded-2xl bg-white/50 border border-[rgba(0,0,0,0.1)] p-4">
-                <p class="text-sm text-[#6B7280]">Deduction Report</p>
-                <p class="text-2xl font-black">{{ formatMoney(payrollReport.deductionTotal) }}</p>
-              </div>
-              <div class="rounded-2xl bg-white/50 border border-[rgba(0,0,0,0.1)] p-4">
-                <p class="text-sm text-[#6B7280]">Payment Report</p>
-                <p class="text-2xl font-black">
-                  {{ formatMoney(payrollReport.salaryPaymentTotal) }}
-                </p>
-              </div>
-              <div class="rounded-2xl bg-white/15 border border-white/15 p-4">
-                <p class="text-sm text-[#6B7280]">Net Accrued</p>
-                <p class="text-2xl font-black">
-                  {{ formatMoney(payrollReport.netAccruedTotal) }}
-                </p>
-              </div>
-            </div>
-          </app-glass-card>
-        </section>
-
-        <section
-          *ngIf="canManagePayroll() && activeTab() === 'permissions'"
-          class="grid grid-cols-1 xl:grid-cols-[0.75fr_1.25fr] gap-6"
-        >
-          <app-glass-card customClass="p-6">
-            <h2 class="text-xl font-black mb-1">Permission Management</h2>
-            <p class="text-sm text-[#6B7280] mb-5">
-              Assign payroll permissions independently of roles.
-            </p>
-            <form (ngSubmit)="assignPermission()" class="space-y-4">
-              <select
-                [(ngModel)]="permissionForm.userId"
-                name="permissionUserId"
-                class="w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-              >
-                <option
-                  class="text-slate-900"
-                  *ngFor="let user of employeeWallets()"
-                  [ngValue]="user.userId"
-                >
-                  {{ user.employeeName }}
-                </option>
-              </select>
-              <select
-                [(ngModel)]="permissionForm.code"
-                name="permissionCode"
-                class="w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-              >
-                <option
-                  class="text-slate-900"
-                  *ngFor="let permission of availablePermissions()"
-                  [ngValue]="permission.code"
-                >
-                  {{ permission.code }}
-                </option>
-              </select>
-              <button
-                type="submit"
-                [disabled]="isSaving()"
-                class="w-full px-5 py-3 rounded-xl bg-white text-slate-950 font-black disabled:opacity-60"
-              >
-                Assign Permission
-              </button>
-            </form>
-          </app-glass-card>
-
-          <app-glass-card customClass="p-6">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
-              <div>
-                <h2 class="text-xl font-black">Assigned Permissions</h2>
-                <p class="text-sm text-[#6B7280]">Search, edit, or remove payroll access.</p>
-              </div>
-              <input
-                type="search"
-                [ngModel]="permissionSearch()"
-                (ngModelChange)="permissionSearch.set($event); loadPermissionAssignments()"
-                placeholder="Search users"
-                class="w-full md:w-72 px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] placeholder:text-[#6B7280] outline-none"
-              />
-            </div>
-            <div class="space-y-3 max-h-[560px] overflow-y-auto pr-1">
-              <div
-                *ngFor="let row of permissionRows()"
-                class="rounded-2xl bg-white/50 border border-[rgba(0,0,0,0.1)] p-4"
-              >
-                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-                  <div>
-                    <p class="font-black">{{ row.employeeName }}</p>
-                    <p class="text-sm text-[#6B7280]">{{ row.email || 'No email returned' }}</p>
-                  </div>
-                  <div class="flex flex-wrap gap-2">
-                    <span
-                      *ngIf="row.permissions.length === 0"
-                      class="px-3 py-1 rounded-full bg-white/50 text-[#6B7280] text-xs font-bold"
-                      >No payroll permissions</span
-                    >
-                    <button
-                      *ngFor="let permission of row.permissions"
-                      type="button"
-                      (click)="removePermission(row.userId, permission)"
-                      class="px-3 py-1 rounded-full bg-rose-400/20 text-rose-100 text-xs font-bold border border-rose-300/25 hover:bg-rose-400/30"
-                    >
-                      {{ permission }} x
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </app-glass-card>
-      </section>
-
-      <!-- Employee Action Modal -->
-      <div
-        *ngIf="selectedEmployeeModal() as wallet"
-        class="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
-      >
-        <div
-          class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"
-          (click)="closeEmployeeModal()"
-        ></div>
-        <div class="relative w-full max-w-sm bg-white border border-[rgba(0,0,0,0.1)] rounded-3xl p-6 shadow-2xl">
-          <button
-            type="button"
-            (click)="closeEmployeeModal()"
-            class="absolute top-4 right-4 text-[#6B7280] hover:text-[#111827]"
-          >
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-
-          <div class="flex flex-col items-center text-center mb-6 mt-2">
-            <img
-              [src]="getAvatarUrl(wallet.userId) || 'https://ui-avatars.com/api/?name=' + wallet.employeeName + '&background=random'"
-              (error)="$any($event.target).src = 'https://ui-avatars.com/api/?name=' + wallet.employeeName + '&background=random'"
-              class="w-20 h-20 rounded-3xl object-cover ring-4 ring-white/10 mb-4 shadow-xl"
-              alt="Avatar"
-            />
-            <h3 class="text-xl font-black text-[#111827]">{{ wallet.employeeName }}</h3>
-            <p class="text-sm text-[#6B7280]">Pending Balance: <span class="font-bold text-[#111827]">{{ formatMoney(wallet.pendingBalance) }}</span></p>
-            <p class="text-sm text-[#6B7280]">Daily Salary: <span class="font-bold text-[#111827]">{{ formatMoney(dailySalaryFor(wallet.userId)) }}</span></p>
-          </div>
-
-          <div class="space-y-3">
-            <button
-              type="button"
-              (click)="editSalary(editableSalaryFor(wallet))"
-              class="w-full px-5 py-3 rounded-xl bg-white/50 hover:bg-white/20 text-[#111827] font-bold transition-colors"
-            >
-              Configure Salary
-            </button>
-            <button
-              type="button"
-              (click)="openDaily(wallet.userId)"
-              class="w-full px-5 py-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-700 font-bold transition-colors"
-            >
-              Add Daily Entry
-            </button>
-            <button
-              type="button"
-              (click)="openPayment(wallet)"
-              class="w-full px-5 py-3 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 text-blue-700 font-bold transition-colors"
-            >
-              Process Payment
-            </button>
-          </div>
+        <div class="flex items-center gap-3">
+          <div class="animate-spin w-6 h-6 border-4 border-white/30 border-t-[#7C3AED] rounded-full"></div>
+          <p class="text-[#6B7280] font-semibold">Loading payroll data...</p>
         </div>
-      </div>
-      </ng-container>
+      </app-glass-card>
+
+      <!-- Error -->
+      <app-glass-card *ngIf="!isLoading() && errorMessage()" customClass="p-5 mb-6 border-red-300/30">
+        <p class="text-red-700 font-bold">{{ errorMessage() }}</p>
+      </app-glass-card>
+
+      
+
+      <!-- Router Outlet (child pages render here) -->
+      <router-outlet *ngIf="!isLoading()"></router-outlet>
     </div>
   </main>
 
   <!-- Mobile Bottom Navigation -->
   <nav class="bottom-nav-container">
     <button
-      *ngFor="let tab of visibleTabs()"
-      (click)="setTab(tab.id)"
+      *ngFor="let item of visibleNavItems"
+      (click)="navigate(item.route)"
       class="nav-item"
-      [class.active]="activeTab() === tab.id"
+      [class.active]="activeRoute === item.route"
     >
       <div class="icon-wrapper">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-          ></path>
-        </svg>
+        <ng-container *ngIf="item.icon === 'wallet'">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </ng-container>
+        <ng-container *ngIf="item.icon === 'users'">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </ng-container>
+        <ng-container *ngIf="item.icon === 'cog'">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </ng-container>
+        <ng-container *ngIf="item.icon === 'chart'">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+          </svg>
+        </ng-container>
+        <ng-container *ngIf="item.icon === 'key'">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+          </svg>
+        </ng-container>
       </div>
-      <span class="nav-text">{{ tab.label }}</span>
+      <span class="nav-text">{{ item.label }}</span>
     </button>
-    <!-- <a routerLink="/dashboard/home" class="nav-item">
-      <div class="icon-wrapper">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6">
-          </path>
-        </svg>
-      </div>
-      <span class="nav-text">Dashboard</span>
-    </a> -->
   </nav>
 </div>
