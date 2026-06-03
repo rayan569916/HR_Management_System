@@ -16,4 +16,6 @@ public class RequestCommentDto {
     private String userName;
     private String comment;
     private LocalDateTime createdAt;
+    private String attachmentFileName;
+    private String attachmentUrl;
 }

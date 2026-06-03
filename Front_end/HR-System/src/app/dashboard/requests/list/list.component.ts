@@ -8,11 +8,12 @@ import { RouterModule } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
 import { environment } from '../../../environment/environment';
 import { RemarksModalComponent } from '../../../shared/components/remarks-modal/remarks-modal.component';
+import { ChatPanelComponent } from '../../../shared/components/chat-panel/chat-panel.component';
 
 @Component({
   selector: 'app-list-requests',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, GlassCardComponent, StatusBadgeComponent, RemarksModalComponent],
+  imports: [CommonModule, FormsModule, RouterModule, GlassCardComponent, StatusBadgeComponent, RemarksModalComponent, ChatPanelComponent],
   templateUrl: './list.component.html'
 })
 export class ListRequestsComponent implements OnInit {

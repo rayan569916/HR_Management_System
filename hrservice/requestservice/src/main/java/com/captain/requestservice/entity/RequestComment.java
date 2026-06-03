@@ -34,4 +34,14 @@ public class RequestComment {
     @CreationTimestamp
     @Column(updatable = false)
     private LocalDateTime createdAt;
+
+    @Column(name = "attachment_file_name")
+    private String attachmentFileName;
+
+    @Column(name = "attachment_content_type")
+    private String attachmentContentType;
+
+    @Lob
+    @Column(name = "attachment_data")
+    private byte[] attachmentData;
 }

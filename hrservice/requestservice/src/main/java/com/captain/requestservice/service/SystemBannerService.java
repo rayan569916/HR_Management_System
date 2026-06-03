@@ -14,8 +14,12 @@ public class SystemBannerService {
 
     @Autowired
     private UserRepository userRepository;
+
     @Autowired
     private SystemBannerRepository bannerRepository;
+
+    @Autowired
+    private WebPushService webPushService;
 
     /**
      * Returns banners visible to a specific user:
@@ -52,6 +56,10 @@ public class SystemBannerService {
         if (banner.getTargetAudience() == SystemBanner.TargetAudience.ALL) {
             banner.getTargetUserIds().clear();
         }
+        for (Long userId : banner.getTargetUserIds()) {
+            webPushService.sendPush(userId, banner.getTitle(), banner.getMessage(), "/dashboard/requests/home");
+        }
+
         return bannerRepository.save(banner);
     }
 
@@ -73,6 +81,9 @@ public class SystemBannerService {
         banner.getTargetUserIds().clear();
         if (audience == SystemBanner.TargetAudience.INDIVIDUAL && bannerDetails.getTargetUserIds() != null) {
             banner.getTargetUserIds().addAll(bannerDetails.getTargetUserIds());
+        }
+        for (Long userId : banner.getTargetUserIds()) {
+            webPushService.sendPush(userId, banner.getTitle(), banner.getMessage(), "/dashboard/requests/home");
         }
 
         return bannerRepository.save(banner);

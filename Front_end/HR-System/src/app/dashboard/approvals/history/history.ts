@@ -7,11 +7,12 @@ import { ServiceRequestService, HistoryRequest } from '../../../services/service
 import { AuthService } from '../../../services/auth.service';
 import { environment } from '../../../environment/environment';
 import { RemarksModalComponent } from '../../../shared/components/remarks-modal/remarks-modal.component';
+import { ChatPanelComponent } from '../../../shared/components/chat-panel/chat-panel.component';
 
 @Component({
   selector: 'app-approval-history',
   standalone: true,
-  imports: [CommonModule, FormsModule, GlassCardComponent, RemarksModalComponent],
+  imports: [CommonModule, FormsModule, GlassCardComponent, RemarksModalComponent, ChatPanelComponent],
   templateUrl: './history.html',
 })
 export class HistoryComponent implements OnInit {
@@ -223,5 +224,22 @@ export class HistoryComponent implements OnInit {
 
   isSuperAdmin() {
     return this.authService.getUserRole() === 'SUPER_ADMIN';
+  }
+
+  /**
+   * SUPER_ADMIN and ADMINISTRATOR can always comment.
+   * DEPARTMENT_MANAGER can comment on any request visible to them in this view
+   * (backend already filters to their department's requests).
+   */
+  canCommentOnRequest(req: HistoryRequest | null): boolean {
+    if (!req) return false;
+    const role = this.authService.getUserRole();
+    if (role === 'SUPER_ADMIN' || role === 'ADMINISTRATOR') return true;
+    if (role === 'DEPARTMENT_MANAGER') {
+      // History view is already filtered to the manager's department scope,
+      // so every visible request qualifies.
+      return true;
+    }
+    return false;
   }
 }

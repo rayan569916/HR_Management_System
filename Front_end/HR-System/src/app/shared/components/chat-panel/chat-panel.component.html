@@ -1,0 +1,171 @@
+<!-- Chat container -->
+<div class="flex flex-col h-full min-h-[320px] max-h-[520px] rounded-2xl overflow-hidden bg-white/10 backdrop-blur-md border border-white/20">
+
+  <!-- Header -->
+  <div class="flex items-center gap-2 px-4 py-2.5 bg-white/20 border-b border-white/15 shrink-0">
+    <div class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]"></div>
+    <span class="text-xs font-extrabold text-[#111827] uppercase tracking-widest">Chat</span>
+    <span class="ml-auto text-[10px] text-[#6B7280] font-semibold">{{ comments().length }} messages</span>
+  </div>
+
+  <!-- Messages -->
+  <div class="flex-1 overflow-y-auto px-3 py-3 space-y-3 scroll-smooth"
+       style="overscroll-behavior: contain;">
+
+    <!-- Loading skeleton -->
+    @if (isLoading()) {
+      <div class="flex flex-col gap-3 animate-pulse">
+        <div class="h-10 w-2/3 rounded-2xl bg-white/30"></div>
+        <div class="h-10 w-1/2 rounded-2xl bg-white/20 self-end"></div>
+        <div class="h-10 w-3/5 rounded-2xl bg-white/30"></div>
+      </div>
+    }
+
+    <!-- Empty state -->
+    @if (!isLoading() && comments().length === 0) {
+      <div class="flex flex-col items-center justify-center h-full py-8 text-center">
+        <div class="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center mb-3">
+          <svg class="w-7 h-7 text-[#7C3AED]/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+          </svg>
+        </div>
+        <p class="text-sm font-bold text-[#6B7280]">No messages yet</p>
+        @if (canComment) {
+          <p class="text-xs text-[#9CA3AF] mt-1">Be the first to add a comment</p>
+        }
+      </div>
+    }
+
+    <!-- Messages list -->
+    @for (msg of comments(); track msg.id) {
+      <div class="flex gap-2" [class.flex-row-reverse]="isOwn(msg)">
+
+        <!-- Avatar -->
+        <div class="shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-black shadow-md"
+             [ngClass]="avatarColor(msg.userName)">
+          {{ avatarInitial(msg.userName) }}
+        </div>
+
+        <!-- Bubble -->
+        <div class="flex flex-col max-w-[72%]" [class.items-end]="isOwn(msg)">
+          <!-- Sender name + time -->
+          <div class="flex items-center gap-2 mb-0.5 px-1"
+               [class.flex-row-reverse]="isOwn(msg)">
+            <span class="text-[10px] font-extrabold text-[#374151] truncate max-w-[130px]">
+              {{ isOwn(msg) ? 'You' : msg.userName }}
+            </span>
+            <span class="text-[9px] text-[#9CA3AF] whitespace-nowrap">{{ formatTime(msg.createdAt) }}</span>
+          </div>
+
+          <!-- Text bubble -->
+          @if (msg.comment) {
+            <div class="px-3 py-2 rounded-2xl text-sm font-medium leading-relaxed shadow-sm break-words"
+                 [ngClass]="isOwn(msg)
+                   ? 'bg-[#7C3AED] text-white rounded-tr-sm'
+                   : 'bg-white/60 backdrop-blur-sm text-[#111827] rounded-tl-sm border border-white/40'">
+              {{ msg.comment }}
+            </div>
+          }
+
+          <!-- Attachment -->
+          @if (msg.attachmentUrl) {
+            <div class="mt-1 rounded-xl overflow-hidden border border-white/30 shadow-sm"
+                 [ngClass]="isOwn(msg) ? 'border-[#7C3AED]/30' : 'border-black/10'">
+              @if (isImage(msg.attachmentUrl)) {
+                <a [href]="resolveUrl(msg.attachmentUrl)" target="_blank" rel="noopener">
+                  <img [src]="resolveUrl(msg.attachmentUrl)"
+                       [alt]="msg.attachmentFileName ?? 'attachment'"
+                       class="max-w-[220px] max-h-[180px] object-cover hover:opacity-90 transition-opacity cursor-zoom-in" />
+                </a>
+              } @else {
+                <a [href]="resolveUrl(msg.attachmentUrl)" target="_blank" rel="noopener"
+                   class="flex items-center gap-2 px-3 py-2 bg-white/50 hover:bg-white/70 transition-colors">
+                  <svg class="w-5 h-5 shrink-0 text-[#7C3AED]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/>
+                  </svg>
+                  <span class="text-xs font-bold text-[#374151] truncate max-w-[160px]">
+                    {{ msg.attachmentFileName ?? 'Download file' }}
+                  </span>
+                </a>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Scroll anchor -->
+    <div #msgEnd></div>
+  </div>
+
+  <!-- Input area -->
+  @if (canComment) {
+    <div class="shrink-0 border-t border-white/20 bg-white/10 px-3 py-2">
+
+      <!-- Attachment preview -->
+      @if (attachedFile) {
+        <div class="flex items-center gap-2 mb-2 px-3 py-1.5 rounded-xl bg-white/30 border border-white/30">
+          @if (attachPreview) {
+            <img [src]="attachPreview" class="w-10 h-10 rounded-lg object-cover" alt="preview" />
+          } @else {
+            <svg class="w-8 h-8 text-[#7C3AED]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+          }
+          <span class="text-xs font-bold text-[#374151] truncate flex-1">{{ attachedFile.name }}</span>
+          <button type="button" (click)="removeAttachment()"
+                  class="shrink-0 w-6 h-6 rounded-full bg-white/40 hover:bg-red-100 text-[#9CA3AF] hover:text-red-500 flex items-center justify-center transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      }
+
+      <!-- Input row -->
+      <div class="flex items-end gap-2">
+        <!-- Attach file -->
+        <!-- <label class="shrink-0 cursor-pointer w-9 h-9 rounded-xl bg-white/30 hover:bg-white/50 flex items-center justify-center transition-colors border border-white/30"
+               title="Attach file">
+          <input type="file" class="hidden" (change)="onFileSelected($event)" />
+          <svg class="w-4.5 h-4.5 text-[#6B7280]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/>
+          </svg>
+        </label> -->
+
+        <!-- Textarea -->
+        <textarea
+          [(ngModel)]="newMessage"
+          (keydown)="onEnter($event)"
+          rows="1"
+          placeholder="Write a message…"
+          [disabled]="isSending()"
+          class="flex-1 resize-none bg-white/40 border border-white/30 rounded-2xl px-3 py-2 text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/40 disabled:opacity-60 leading-relaxed"
+          style="max-height: 80px; overflow-y: auto;"
+        ></textarea>
+
+        <!-- Send -->
+        <button type="button"
+                (click)="sendMessage()"
+                [disabled]="isSending() || (!newMessage.trim() && !attachedFile)"
+                class="shrink-0 w-9 h-9 rounded-xl flex items-center justify-center transition-all shadow-md disabled:opacity-40"
+                [ngClass]="isSending() ? 'bg-[#7C3AED]/60' : 'bg-[#7C3AED] hover:bg-[#7C3AED]/85'">
+          @if (isSending()) {
+            <svg class="w-4 h-4 text-white animate-spin" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/>
+            </svg>
+          } @else {
+            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+            </svg>
+          }
+        </button>
+      </div>
+    </div>
+  }
+</div>

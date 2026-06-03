@@ -442,7 +442,7 @@ public class ServiceRequestService {
                 null
             );
             dto.setRequestComments(requestCommentRepository.findByRequestId(req.getId()).stream()
-                .map(c -> new com.captain.requestservice.dto.RequestCommentDto(c.getId(), c.getUser().getFullName(), c.getComment(), c.getCreatedAt())).toList());
+                .map(c -> new com.captain.requestservice.dto.RequestCommentDto(c.getId(), c.getUser().getFullName(), c.getComment(), c.getCreatedAt(), c.getAttachmentFileName(), c.getAttachmentFileName() != null ? "/api/requests/comments/" + c.getId() + "/attachment" : null)).toList());
             dto.setTaskProgress(taskProgressRepository.findByRequestId(req.getId()).stream()
                 .map(p -> new com.captain.requestservice.dto.TaskProgressDto(p.getId(), p.getUpdatedBy().getFullName(), p.getProgressNote(), p.getCreatedAt())).toList());
             return dto;
@@ -486,7 +486,7 @@ public class ServiceRequestService {
         hd.setStatus(req.getStatus().name());
         hd.setCreatedAt(req.getCreatedAt());
         hd.setRequestComments(requestCommentRepository.findByRequestId(req.getId()).stream()
-            .map(c -> new com.captain.requestservice.dto.RequestCommentDto(c.getId(), c.getUser().getFullName(), c.getComment(), c.getCreatedAt())).toList());
+            .map(c -> new com.captain.requestservice.dto.RequestCommentDto(c.getId(), c.getUser().getFullName(), c.getComment(), c.getCreatedAt(), c.getAttachmentFileName(), c.getAttachmentFileName() != null ? "/api/requests/comments/" + c.getId() + "/attachment" : null)).toList());
         hd.setTaskProgress(taskProgressRepository.findByRequestId(req.getId()).stream()
             .map(p -> new com.captain.requestservice.dto.TaskProgressDto(p.getId(), p.getUpdatedBy().getFullName(), p.getProgressNote(), p.getCreatedAt())).toList());
         
@@ -659,6 +659,55 @@ public class ServiceRequestService {
         requestCommentRepository.save(comment);
     }
 
+    @Transactional(readOnly = true)
+    public java.util.List<com.captain.requestservice.dto.RequestCommentDto> getComments(Long requestId) {
+        return requestCommentRepository.findByRequestId(requestId).stream()
+            .map(c -> new com.captain.requestservice.dto.RequestCommentDto(
+                c.getId(), c.getUser().getFullName(), c.getComment(),
+                c.getCreatedAt(), c.getAttachmentFileName(), 
+                c.getAttachmentFileName() != null ? "/requests/comments/" + c.getId() + "/attachment" : null))
+            .toList();
+    }
+
+    @Transactional
+    public void addCommentWithAttachment(Long requestId, Long userId, String commentText, org.springframework.web.multipart.MultipartFile file) {
+        ServiceRequest request = repository.findById(requestId)
+                .orElseThrow(() -> new RuntimeException("Request not found"));
+        com.captain.requestservice.entity.User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        
+        com.captain.requestservice.entity.RequestComment comment = new com.captain.requestservice.entity.RequestComment();
+        comment.setRequest(request);
+        comment.setUser(user);
+        comment.setComment(commentText != null ? commentText : "");
+        
+        if (file != null && !file.isEmpty()) {
+            try {
+                comment.setAttachmentFileName(file.getOriginalFilename());
+                comment.setAttachmentContentType(file.getContentType());
+                comment.setAttachmentData(compressBytes(file.getBytes()));
+            } catch (java.io.IOException e) {
+                throw new RuntimeException("Failed to read file", e);
+            }
+        }
+        
+        requestCommentRepository.save(comment);
+
+        // Send push notification based on who commented
+        if (!request.getRequester().getId().equals(userId)) {
+            webPushService.sendPush(request.getRequester().getId(), 
+                "New comment from " + user.getFullName(), 
+                comment.getComment(), 
+                "/dashboard/requests/my-requests");
+        }
+        if (!request.getAssignee().getId().equals(userId)) {
+            webPushService.sendPush(request.getAssignee().getId(), 
+                "New comment from " + user.getFullName(), 
+                comment.getComment(), 
+                "/dashboard/tasks/my-tasks");
+        }
+    }
+
     private void addTaskProgress(ServiceRequest request, com.captain.requestservice.entity.User user, String progressNote) {
         com.captain.requestservice.entity.TaskProgress progress = new com.captain.requestservice.entity.TaskProgress();
         progress.setRequest(request);
@@ -703,8 +752,6 @@ public class ServiceRequestService {
             com.captain.requestservice.entity.User currentUser = getCurrentUser();
             Long currentUserId = currentUser.getId();
             
-            // For admins, we fetch all. For others, maybe we should fetch what they can see.
-            // But since the query metrics are specifically about "requested by me", "assigned to me", we can just fetch all or filter.
             List<ServiceRequest> allRequests;
             if (role.equals("SUPER_ADMIN") || role.equals("ADMINISTRATOR")) {
                 allRequests = repository.findAll();
@@ -752,5 +799,47 @@ public class ServiceRequestService {
             System.err.println("Get Total Tasks Failed: " + ex.getMessage());
             return stats;
         }
+    }
+
+    @Transactional(readOnly = true)
+    public com.captain.requestservice.entity.RequestComment getCommentAttachment(Long commentId) {
+        com.captain.requestservice.entity.RequestComment comment = requestCommentRepository.findById(commentId)
+            .orElseThrow(() -> new RuntimeException("Comment not found"));
+        if (comment.getAttachmentData() != null) {
+            comment.setAttachmentData(decompressBytes(comment.getAttachmentData()));
+        }
+        return comment;
+    }
+
+    private byte[] compressBytes(byte[] data) {
+        java.util.zip.Deflater deflater = new java.util.zip.Deflater();
+        deflater.setLevel(java.util.zip.Deflater.BEST_COMPRESSION);
+        deflater.setInput(data);
+        deflater.finish();
+        java.io.ByteArrayOutputStream outputStream = new java.io.ByteArrayOutputStream(data.length);
+        byte[] tmp = new byte[4 * 1024];
+        while (!deflater.finished()) {
+            int size = deflater.deflate(tmp);
+            outputStream.write(tmp, 0, size);
+        }
+        try {
+            outputStream.close();
+        } catch (Exception e) {}
+        return outputStream.toByteArray();
+    }
+
+    private byte[] decompressBytes(byte[] data) {
+        java.util.zip.Inflater inflater = new java.util.zip.Inflater();
+        inflater.setInput(data);
+        java.io.ByteArrayOutputStream outputStream = new java.io.ByteArrayOutputStream(data.length);
+        byte[] tmp = new byte[4 * 1024];
+        try {
+            while (!inflater.finished()) {
+                int count = inflater.inflate(tmp);
+                outputStream.write(tmp, 0, count);
+            }
+            outputStream.close();
+        } catch (Exception e) {}
+        return outputStream.toByteArray();
     }
 }

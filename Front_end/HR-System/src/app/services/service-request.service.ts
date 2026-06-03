@@ -24,6 +24,8 @@ export interface RequestComment {
   userName: string;
   comment: string;
   createdAt: string;
+  attachmentFileName?: string | null;
+  attachmentUrl?: string | null;
 }
 
 export interface TaskProgress {
@@ -224,5 +226,19 @@ export class ServiceRequestService {
 
   deleteBanner(id: number): Observable<any> {
     return this.http.delete(`${this.BaseUrl}/banners/${id}`);
+  }
+
+  // --- Chat / Comments ---
+
+  getComments(requestId: number): Observable<RequestComment[]> {
+    if (!isPlatformBrowser(this.platformId)) return of([]);
+    return this.http.get<RequestComment[]>(`${this.BaseUrl}/${requestId}/comments`);
+  }
+
+  addComment(requestId: number, comment: string, file?: File | null): Observable<any> {
+    const formData = new FormData();
+    if (comment?.trim()) formData.append('comment', comment.trim());
+    if (file) formData.append('file', file, file.name);
+    return this.http.post(`${this.BaseUrl}/${requestId}/comment`, formData);
   }
 }

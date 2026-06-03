@@ -6,10 +6,18 @@ import com.captain.requestservice.service.ServiceRequestService;
 import com.captain.requestservice.dto.MyRequestsDto;
 import com.captain.requestservice.dto.HistoryDto;
 import com.captain.requestservice.dto.ApprovalStatsDto;
+import com.captain.requestservice.dto.RequestCommentDto;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.UrlResource;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.List;
 
 @RestController
@@ -166,5 +174,37 @@ public class ServiceRequestController {
     @GetMapping("/{role}/total-tasks")
     public ResponseEntity<com.captain.requestservice.dto.DashboardStatsDto> getTotalTasks(@PathVariable String role) {
         return ResponseEntity.ok(service.getTotalTasks(role));
+    }
+
+    // ─── Chat / Comments ───────────────────────────────────────────────────────
+
+    @GetMapping("/{id}/comments")
+    public ResponseEntity<List<RequestCommentDto>> getComments(@PathVariable Long id) {
+        return ResponseEntity.ok(service.getComments(id));
+    }
+
+    @PostMapping(value = "/{id}/comment", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<Void> addComment(
+            @PathVariable Long id,
+            @RequestParam(required = false) String comment,
+            @RequestParam(name = "file", required = false) MultipartFile file) {
+        service.addCommentWithAttachment(id, getCurrentUserId(), comment, file);
+        return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/comments/{commentId}/attachment")
+    public ResponseEntity<byte[]> getCommentAttachment(@PathVariable Long commentId) {
+        try {
+            com.captain.requestservice.entity.RequestComment comment = service.getCommentAttachment(commentId);
+            if (comment == null || comment.getAttachmentData() == null) {
+                return ResponseEntity.notFound().build();
+            }
+            return ResponseEntity.ok()
+                    .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + comment.getAttachmentFileName() + "\"")
+                    .contentType(MediaType.parseMediaType(comment.getAttachmentContentType() != null ? comment.getAttachmentContentType() : "application/octet-stream"))
+                    .body(comment.getAttachmentData());
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().build();
+        }
     }
 }

@@ -18,7 +18,7 @@
       </div>
 
       @for(banner of banners(); track banner.id){
-        <app-glass-card customClass="p-4 flex flex-col gap-3 transition-all" [ngClass]="{'border-[#7C3AED] shadow-[0_0_15px_rgba(124,58,237,0.2)]': editingBanner()?.id === banner.id}">
+        <app-glass-card customClass="p-4 m-1 flex flex-col gap-3 transition-all" [ngClass]="{'border-[#7C3AED] shadow-[0_0_15px_rgba(124,58,237,0.2)]': editingBanner()?.id === banner.id}">
           <div class="flex justify-between items-start gap-4">
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-2 mb-1">

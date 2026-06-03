@@ -6,11 +6,12 @@ import { ServiceRequestService, HistoryRequest } from '../../../services/service
 import { ProgressModalComponent } from '../../../shared/components/progress-modal/progress-modal.component';
 import { FormsModule } from '@angular/forms';
 import { environment } from '../../../environment/environment';
+import { ChatPanelComponent } from '../../../shared/components/chat-panel/chat-panel.component';
 
 @Component({
   selector: 'app-my-tasks',
   standalone: true,
-  imports: [CommonModule, FormsModule, GlassCardComponent, StatusBadgeComponent, ProgressModalComponent],
+  imports: [CommonModule, FormsModule, GlassCardComponent, StatusBadgeComponent, ProgressModalComponent, ChatPanelComponent],
   templateUrl: './my-tasks.component.html',
 })
 export class MyTasksComponent implements OnInit {

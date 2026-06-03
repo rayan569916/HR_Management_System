@@ -43,7 +43,7 @@ public class ServiceRequestReminderScheduler {
         for (ServiceRequest request : requests) {
             try {
                 String title = request.getRequester().getFullName() + " - " + request.getTitle();
-                String body = request.getDescription();
+                String body = request.getAssignee().getFullName() + " has Completed the Task, APPROVE or REJECT";
                 String actionUrl = "/dashboard";
 
                 log.info("Processing request ID: {}, Status: {}", request.getId(), request.getStatus());
