@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { GlassCardComponent } from '../../../shared/components/glass-card/glass-card.component';
 import { ServiceRequestService, SystemBanner, User } from '../../../services/service-request.service';
+import { environment } from '../../../environment/environment';
 
 @Component({
   selector: 'app-banners',
@@ -13,6 +14,7 @@ import { ServiceRequestService, SystemBanner, User } from '../../../services/ser
 export class BannersAdminComponent implements OnInit {
   fb = inject(FormBuilder);
   requestService = inject(ServiceRequestService);
+  apiUrl = environment.apiUrl;
 
   banners = signal<SystemBanner[]>([]);
   isLoading = signal(false);
@@ -28,6 +30,7 @@ export class BannersAdminComponent implements OnInit {
   selectedUserIds = signal<number[]>([]);
   userSearch = signal('');
   isUserLookupOpen = signal(false);
+  userLoadError = signal('');
 
   selectedUsers = computed(() => {
     const ids = new Set(this.selectedUserIds());
@@ -53,6 +56,14 @@ export class BannersAdminComponent implements OnInit {
     isActive: [true]
   });
 
+  rolePriority: Record<string, number> = {
+    SUPER_ADMIN: 1,
+    ADMINISTRATOR: 2,
+    ADMINISTRATION_ASSISTANT: 3,
+    DEPARTMENT_MANAGER: 4,
+    EMPLOYEE: 5
+  };
+
   ngOnInit() {
     this.loadBanners();
     this.loadUsers();
@@ -69,9 +80,29 @@ export class BannersAdminComponent implements OnInit {
   loadUsers() {
     this.isLoadingUsers.set(true);
     this.requestService.getAllUsers().subscribe({
-      next: (users) => { this.allUsers.set(users || []); this.isLoadingUsers.set(false); },
-      error: (err) => { console.error('Failed to load users', err); this.isLoadingUsers.set(false); }
-    });
+      // next: (users) => { this.allUsers.set(users || []); this.isLoadingUsers.set(false); },
+      // error: (err) => { console.error('Failed to load users', err); this.isLoadingUsers.set(false); }
+
+
+        next: users => {
+
+      const sortedUsers = [...(users || [])].sort((a, b) => {
+        const priorityA = this.rolePriority[a.role] ?? 999;
+        const priorityB = this.rolePriority[b.role] ?? 999;
+
+        return priorityA - priorityB;
+      });
+
+      this.allUsers.set(sortedUsers);
+      this.isLoadingUsers.set(false);
+    },
+    error: err => {
+      console.error('Failed to load assignees', err);
+      this.allUsers.set([]);
+      this.userLoadError.set('Could not load assignees. Please refresh or try again.');
+      this.isLoadingUsers.set(false);
+    }
+        });
   }
 
   // ── Audience helpers ────────────────────────────────────────────────────────

@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { GlassCardComponent } from '../../../shared/components/glass-card/glass-card.component';
 import { StatusBadgeComponent } from '../../../shared/components/status-badge/status-badge.component';
 import { ServiceRequestService, MyRequest, HistoryRequest } from '../../../services/service-request.service';
-import { RouterModule } from '@angular/router';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
 import { environment } from '../../../environment/environment';
 import { RemarksModalComponent } from '../../../shared/components/remarks-modal/remarks-modal.component';
@@ -17,11 +17,14 @@ import { ChatPanelComponent } from '../../../shared/components/chat-panel/chat-p
   templateUrl: './list.component.html'
 })
 export class ListRequestsComponent implements OnInit {
+
+
   requestService = inject(ServiceRequestService);
   platformId = inject(PLATFORM_ID);
   authService = inject(AuthService);
   apiUrl = environment.apiUrl;
-  
+  route = inject(ActivatedRoute);
+
   requests = signal<MyRequest[]>([]);
   isLoading = signal<boolean>(true);
 
@@ -39,6 +42,7 @@ export class ListRequestsComponent implements OnInit {
   totalPages = signal<number>(0);
   totalElements = signal<number>(0);
   pageSize = 10;
+  requestId = signal<number>(0);
 
   selectedRequest = signal<MyRequest | null>(null);
   showDetailsModal = signal<boolean>(false);
@@ -55,10 +59,18 @@ export class ListRequestsComponent implements OnInit {
   pendingAction: 'REOPEN' | 'CLOSE' | null = null;
   isSubmitting = signal<boolean>(false);
 
+
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
       this.loadFilters();
-      this.fetchRequests();
+      this.route.queryParams.subscribe(params => {
+        if (params['id']) {
+          this.requestId.set(Number(params['id']));
+        } else {
+          this.requestId.set(0);
+        }
+        this.fetchRequests();
+      });
     }
   }
 
@@ -81,6 +93,7 @@ export class ListRequestsComponent implements OnInit {
     if (this.statusFilter()) params.statusFilter = this.statusFilter();
     if (this.departmentFilter()) params.departmentFilter = this.departmentFilter();
     if (this.userFilter()) params.userFilter = this.userFilter();
+    if (this.requestId()) params.requestId = this.requestId();
 
 
     this.requestService.getMyRequests(params).subscribe({
@@ -115,6 +128,7 @@ export class ListRequestsComponent implements OnInit {
     this.statusFilter.set('');
     this.departmentFilter.set('');
     this.userFilter.set('');
+    this.requestId.set(0);
     this.onFilterChange();
   }
 

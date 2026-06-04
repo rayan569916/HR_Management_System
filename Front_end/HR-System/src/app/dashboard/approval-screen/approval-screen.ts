@@ -14,7 +14,11 @@ export class ApprovalScreen implements OnInit {
   authService = inject(AuthService);
   UserRole = signal<string>(this.authService.getUserRole()!);
   route = inject(ActivatedRoute);
+  requestId = signal<number>(0);
 
   ngOnInit() {
+    this.route.queryParams.subscribe(params => {
+      this.requestId.set(params['id'] ? Number(params['id']) : 0);
+    });
   }
 }

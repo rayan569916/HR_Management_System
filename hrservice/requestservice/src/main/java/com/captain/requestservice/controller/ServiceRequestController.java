@@ -49,22 +49,25 @@ public class ServiceRequestController {
             @RequestParam(required = false) String departmentFilter,
             @RequestParam(required = false) String userFilter,
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size) {
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(required = false) Long requestId
+        ) {
         org.springframework.data.domain.Pageable pageable = org.springframework.data.domain.PageRequest.of(
             page, size, org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.DESC, "createdAt")
         );
-        return ResponseEntity.ok(service.getMyRequests(getCurrentUserId(), statusFilter, departmentFilter, userFilter, pageable));
+        return ResponseEntity.ok(service.getMyRequests(getCurrentUserId(), statusFilter, departmentFilter, userFilter, pageable, requestId));
     }
 
     @GetMapping("/tasks/my")
     public ResponseEntity<org.springframework.data.domain.Page<HistoryDto>> getMyTasks(
             @RequestParam(required = false) String statusFilter,
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size) {
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(required = false) Long requestId) {
         org.springframework.data.domain.Pageable pageable = org.springframework.data.domain.PageRequest.of(
             page, size, org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.DESC, "createdAt")
         );
-        return ResponseEntity.ok(service.getMyTasks(getCurrentUserId(), statusFilter, pageable));
+        return ResponseEntity.ok(service.getMyTasks(getCurrentUserId(), statusFilter, pageable, requestId));
     }
 
     @GetMapping("/tasks/user/{userId}")
@@ -113,6 +116,7 @@ public class ServiceRequestController {
             @RequestParam(required = false) String departmentFilter,
             @RequestParam(required = false) String userFilter,
             @RequestParam(required = false) String myRoleFilter,
+            @RequestParam(required = false) Long requestId,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
         
@@ -120,7 +124,7 @@ public class ServiceRequestController {
             page, size, org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.DESC, "createdAt")
         );
         org.springframework.data.domain.Page<HistoryDto> result = service.getApprovalHistory(
-            role, getCurrentUserId(), statusFilter, departmentFilter, userFilter, myRoleFilter, pageable
+            role, getCurrentUserId(), statusFilter, departmentFilter, userFilter, myRoleFilter, pageable,requestId
         );
         return ResponseEntity.ok(result);
     }

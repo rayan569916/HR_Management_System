@@ -358,7 +358,7 @@ public class ServiceRequestService {
             String role, Long currentUserId, 
             String statusFilter, String departmentFilter, 
             String userFilter, String myRoleFilter, 
-            Pageable pageable) {
+            Pageable pageable, Long requestId) {
 
         com.captain.requestservice.entity.User currentUser = userRepository.findById(currentUserId).orElseThrow();
 
@@ -398,6 +398,10 @@ public class ServiceRequestService {
                 }
             }
 
+            if (requestId != null) {
+                predicates.add(cb.equal(root.get("id"), requestId));
+            }
+
             return cb.and(predicates.toArray(new Predicate[0]));
         };
 
@@ -406,7 +410,7 @@ public class ServiceRequestService {
 
 
     @Transactional(readOnly = true)
-    public Page<MyRequestsDto> getMyRequests(Long userId, String statusFilter, String departmentFilter, String userFilter, Pageable pageable) {
+    public Page<MyRequestsDto> getMyRequests(Long userId, String statusFilter, String departmentFilter, String userFilter, Pageable pageable, Long requestId) {
         Specification<ServiceRequest> spec = (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
             predicates.add(cb.equal(root.get("requester").get("id"), userId));
@@ -421,6 +425,10 @@ public class ServiceRequestService {
             }
             if (userFilter != null && !userFilter.trim().isEmpty()) {
                 predicates.add(cb.equal(root.get("assignee").get("fullName"), userFilter));
+            }
+
+            if (requestId != null && requestId > 0) {
+                predicates.add(cb.equal(root.get("id"), requestId));
             }
 
             return cb.and(predicates.toArray(new Predicate[0]));
@@ -450,10 +458,14 @@ public class ServiceRequestService {
     }
 
     @Transactional(readOnly = true)
-    public org.springframework.data.domain.Page<HistoryDto> getMyTasks(Long userId, String statusFilter, org.springframework.data.domain.Pageable pageable) {
+    public org.springframework.data.domain.Page<HistoryDto> getMyTasks(Long userId, String statusFilter, org.springframework.data.domain.Pageable pageable, Long requestId) {
         org.springframework.data.jpa.domain.Specification<ServiceRequest> spec = (root, query, cb) -> {
             java.util.List<jakarta.persistence.criteria.Predicate> predicates = new java.util.ArrayList<>();
             predicates.add(cb.equal(root.get("assignee").get("id"), userId));
+            
+            if (requestId != null && requestId > 0) {
+                predicates.add(cb.equal(root.get("id"), requestId));
+            }
             
             if (statusFilter != null && !statusFilter.isBlank()) {
                 predicates.add(cb.equal(root.get("status"), com.captain.requestservice.enums.RequestStatus.valueOf(statusFilter)));

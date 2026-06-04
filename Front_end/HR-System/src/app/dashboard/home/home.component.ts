@@ -121,12 +121,12 @@ export class HomeComponent implements OnInit {
     });
 
     // Navigate to correct route based on notification content
-    if (notification.message.includes('Requester Approval Needed')) {
-      this.router.navigate(['/dashboard/requests/my-requests']);
-    } else if (notification.message.includes('APPROVED') || notification.message.includes('Reopened') || notification.message.includes('Closed')) {
-      this.router.navigate(['/dashboard/tasks/my-tasks']);
+    if (notification.type === 'APPROVED') {
+      this.router.navigate(['/dashboard/tasks/my-tasks'], {queryParams: {id : notification.id}});
+    } else if (notification.type ==='USER_COMPLETED_WAITING_REQUESTER_APPROVAL') {
+      this.router.navigate(['/dashboard/requests/my-requests'], {queryParams: {id : notification.id}});
     } else {
-      this.router.navigate(['/dashboard/approval-screen']);
+      this.router.navigate(['/dashboard/approval-screen'], {queryParams: {id : notification.id}})
     }
   }
 }

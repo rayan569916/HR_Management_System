@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal, PLATFORM_ID, Input, computed } from '@angular/core';
+import { Component, OnInit, OnChanges, SimpleChanges, inject, signal, PLATFORM_ID, Input } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
@@ -8,6 +8,7 @@ import { AuthService } from '../../../services/auth.service';
 import { environment } from '../../../environment/environment';
 import { RemarksModalComponent } from '../../../shared/components/remarks-modal/remarks-modal.component';
 import { ChatPanelComponent } from '../../../shared/components/chat-panel/chat-panel.component';
+import { AfterViewInit, ElementRef, ViewChild } from '@angular/core';
 
 @Component({
   selector: 'app-approval-history',
@@ -15,8 +16,9 @@ import { ChatPanelComponent } from '../../../shared/components/chat-panel/chat-p
   imports: [CommonModule, FormsModule, GlassCardComponent, RemarksModalComponent, ChatPanelComponent],
   templateUrl: './history.html',
 })
-export class HistoryComponent implements OnInit {
+export class HistoryComponent implements OnInit, OnChanges, AfterViewInit {
   @Input() role!: string;
+  @Input() request!: number;
   
   requestService = inject(ServiceRequestService);
   authService = inject(AuthService);
@@ -32,12 +34,16 @@ export class HistoryComponent implements OnInit {
   departmentFilter = signal<string>('');
   userFilter = signal<string>(''); // For filtering by any specific user (either requester or assignee)
   myRoleFilter = signal<string>(''); // 'requester' or 'assignee' for "My" filters
+  requestId = signal<number>(0);
 
   departments = signal<any[]>([]);
   users = signal<any[]>([]);
   
   selectedRequest = signal<HistoryRequest | null>(null);
   showDetailsModal = signal<boolean>(false);
+
+  @ViewChild('scrollTrigger')
+  scrollTrigger!: ElementRef;
 
   // Modal State
   isModalOpen = signal<boolean>(false);
@@ -59,17 +65,32 @@ export class HistoryComponent implements OnInit {
 
   // We no longer need filteredRequests since filtering is done on the backend.
 
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes['request'] && changes['request'].currentValue) {
+      this.requestId.set(Number(changes['request'].currentValue));
+      this.currentPage.set(0);
+      this.requests.set([]);
+      this.fetchHistory();
+    }
+  }
+
   ngOnInit() {
     if (isPlatformBrowser(this.platformId) && this.role) {
       this.loadFilters();
-      this.fetchHistory();
-      
+      // Sync @Input request if already provided at init time
+      if (this.request) {
+        this.requestId.set(Number(this.request));
+        this.fetchHistory();
+      }
+
+
       // Read initial query params
       this.route.queryParams.subscribe(params => {
         if (params['status']) this.statusFilter.set(params['status']);
         if (params['department']) this.departmentFilter.set(params['department']);
         if (params['userFilter']) this.myRoleFilter.set(params['userFilter']);
       });
+      this.fetchHistory();
     }
   }
 
@@ -99,10 +120,15 @@ export class HistoryComponent implements OnInit {
     if (this.departmentFilter()) params.departmentFilter = this.departmentFilter();
     if (this.userFilter()) params.userFilter = this.userFilter();
     if (this.myRoleFilter()) params.myRoleFilter = this.myRoleFilter();
+    if (this.requestId()) params.requestId = this.requestId();
 
     this.requestService.getApprovalHistory(this.role, params).subscribe({
       next: (data: any) => {
-        this.requests.set(data.content);
+        if (this.currentPage() === 0) {
+          this.requests.set(data.content);
+        } else {
+          this.requests.update(existing => [...existing, ...data.content]);
+        }
         this.totalPages.set(data.totalPages);
         this.totalElements.set(data.totalElements);
         this.isLoading.set(false);
@@ -114,16 +140,9 @@ export class HistoryComponent implements OnInit {
     });
   }
 
-  nextPage() {
+  loadNextPage() {
     if (this.currentPage() < this.totalPages() - 1) {
       this.currentPage.set(this.currentPage() + 1);
-      this.fetchHistory();
-    }
-  }
-
-  previousPage() {
-    if (this.currentPage() > 0) {
-      this.currentPage.set(this.currentPage() - 1);
       this.fetchHistory();
     }
   }
@@ -133,6 +152,7 @@ export class HistoryComponent implements OnInit {
     this.departmentFilter.set('');
     this.userFilter.set('');
     this.myRoleFilter.set('');
+    this.requestId.set(0);
     this.onFilterChange();
   }
 
@@ -241,5 +261,28 @@ export class HistoryComponent implements OnInit {
       return true;
     }
     return false;
+  }
+
+  private observer!: IntersectionObserver;
+
+  ngAfterViewInit() {
+    if (isPlatformBrowser(this.platformId)) {
+      this.observer = new IntersectionObserver(
+        (entries) => {
+          if (
+            entries[0].isIntersecting &&
+            !this.isLoading() &&
+            this.currentPage() < this.totalPages() - 1
+          ) {
+            this.loadNextPage();
+          }
+        },
+        {
+          threshold: 0.2
+        }
+      );
+
+      this.observer.observe(this.scrollTrigger.nativeElement);
+    }
   }
 }

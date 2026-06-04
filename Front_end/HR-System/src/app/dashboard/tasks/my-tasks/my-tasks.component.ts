@@ -7,6 +7,7 @@ import { ProgressModalComponent } from '../../../shared/components/progress-moda
 import { FormsModule } from '@angular/forms';
 import { environment } from '../../../environment/environment';
 import { ChatPanelComponent } from '../../../shared/components/chat-panel/chat-panel.component';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-my-tasks',
@@ -18,6 +19,7 @@ export class MyTasksComponent implements OnInit {
   requestService = inject(ServiceRequestService);
   platformId = inject(PLATFORM_ID);
   apiUrl = environment.apiUrl;
+  route = inject(ActivatedRoute);
 
   tasks = signal<HistoryRequest[]>([]);
   isLoading = signal<boolean>(true);
@@ -39,9 +41,13 @@ export class MyTasksComponent implements OnInit {
   totalPages = signal<number>(0);
   totalElements = signal<number>(0);
   pageSize = signal<number>(10);
+  requestId = signal<number>(0);
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
+      this.route.queryParams.subscribe(params => {
+        this.requestId.set(params['id'] ? Number(params['id']) : 0);
+      });
       this.fetchTasks();
     }
   }
@@ -70,7 +76,8 @@ export class MyTasksComponent implements OnInit {
 
     const params: any = {
       page: this.currentPage(),
-      size: this.pageSize()
+      size: this.pageSize(),
+      requestId: this.requestId()
     };
     if (this.statusFilter()) {
       params.statusFilter = this.statusFilter();
@@ -87,6 +94,12 @@ export class MyTasksComponent implements OnInit {
         this.isLoading.set(false);
       }
     });
+  }
+
+  clearFilters() {
+    this.statusFilter.set('');
+    this.requestId.set(0);
+    this.onFilterChange();
   }
 
   startTask(id: number) {

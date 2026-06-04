@@ -235,7 +235,7 @@
               </div>
 
               <!-- Select All -->
-              <button
+              <!-- <button
                 type="button"
                 *ngIf="filteredAssignees().length > 0"
                 (click)="selectAllFiltered()"
@@ -257,17 +257,17 @@
                 </svg>
 
                 <span>Select All</span>
-              </button>
+              </button> -->
             </div>
 
             <div
-              class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 max-h-96 overflow-y-auto pr-1"
+              class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-4 gap-3 sm:gap-4 max-h-96 overflow-y-auto pr-1"
             >
               @for (user of filteredAssignees(); track user.id) {
                 <button
                   type="button"
                   (click)="toggleAssignee(user.id, true)"
-                  class="min-h-[150px] bg-white/20 hover:bg-white/40 rounded-2xl flex flex-col items-center justify-center text-center transition-all hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50 border border-white/10 p-3"
+                  class="min-h-[150px] bg-white/20 hover:bg-white/40 rounded-2xl flex flex-col items-center justify-center text-center transition-all hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50 border border-white/10 p-1"
                 >
                   <!-- Avatar -->
                   <div class="relative">

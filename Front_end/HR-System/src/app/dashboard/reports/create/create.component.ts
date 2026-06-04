@@ -61,7 +61,7 @@ export class CreateReportComponent implements OnInit {
     this.reportForm = this.fb.group({
       tasksDoneToday: ['', Validators.required],
       justification: [''], // Only required if tasks weren't finished, can leave as optional generally
-      planForTomorrow: ['', Validators.required],
+      planForTomorrow: [''],
       helpNeeded: ['']
     });
   }

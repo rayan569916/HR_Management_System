@@ -1,112 +1,207 @@
-    <div class="max-w-7xl mx-auto h-full flex flex-col relative">
-      <!-- Header -->
-      <!-- <div class="mb-6 sm:mb-8">
+<div class="max-w-7xl mx-auto h-full flex flex-col relative">
+  <!-- Header -->
+  <!-- <div class="mb-6 sm:mb-8">
         <h2 class="text-2xl sm:text-3xl font-bold text-[#111827] tracking-tight">Approval History</h2>
         <p class="text-[#6B7280] text-xs sm:text-sm mt-1">Review previously processed requests within your scope.</p>
       </div> -->
 
-      <!-- Filters -->
-      <div class="mb-6 flex flex-wrap gap-4 items-end bg-white/20 p-4 rounded-2xl border border-[rgba(255,255,255,0.35)] backdrop-blur-md">
-        
-        <div class="flex-1 min-w-[150px]">
-          <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1">Status</label>
-          <select [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event); onFilterChange()" class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all">
-            <option value="">All Statuses</option>
-            <option value="IN_PROGRESS">In Progress</option>
-            <option value="APPROVED">Approved</option>
-            <option value="REJECTED_BY_SUPER_ADMIN">Rejected by Super Admin</option>
-            <option value="REJECTED_BY_MANAGER">Rejected by Department Manager</option>
-            <option value="REJECTED_BY_ADMIN">Rejected by Adminstrator</option>
-            <option value="CLOSED">Closed</option>
-            <option value="USER_COMPLETED_WAITING_REQUESTER_APPROVAL">Waiting Review</option>
-          </select>
-        </div>
+  <!-- Filters -->
+  <div
+    class="mb-6 flex flex-wrap gap-4 items-end bg-white/20 p-4 rounded-2xl border border-[rgba(255,255,255,0.35)] backdrop-blur-md"
+  >
+    <div class="flex-1 min-w-[150px]">
+      <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1"
+        >Status</label
+      >
+      <select
+        [ngModel]="statusFilter()"
+        (ngModelChange)="statusFilter.set($event); onFilterChange()"
+        class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all"
+      >
+        <option value="">All Statuses</option>
+        <option value="IN_PROGRESS">In Progress</option>
+        <option value="APPROVED">Approved</option>
+        <option value="REJECTED_BY_SUPER_ADMIN">Rejected by Super Admin</option>
+        <option value="REJECTED_BY_MANAGER">Rejected by Department Manager</option>
+        <option value="REJECTED_BY_ADMIN">Rejected by Adminstrator</option>
+        <option value="CLOSED">Closed</option>
+        <option value="USER_COMPLETED_WAITING_REQUESTER_APPROVAL">Waiting Review</option>
+      </select>
+    </div>
 
-        <div class="flex-1 min-w-[150px]">
-          <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1">Department</label>
-          <select [ngModel]="departmentFilter()" (ngModelChange)="departmentFilter.set($event); onFilterChange()" class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all">
-            <option value="">All Departments</option>
-            <option *ngFor="let dep of departments()" [value]="dep.name">{{ dep.name }}</option>
-          </select>
-        </div>
+    <div class="flex-1 min-w-[150px]">
+      <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1"
+        >Department</label
+      >
+      <select
+        [ngModel]="departmentFilter()"
+        (ngModelChange)="departmentFilter.set($event); onFilterChange()"
+        class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all"
+      >
+        <option value="">All Departments</option>
+        <option *ngFor="let dep of departments()" [value]="dep.name">{{ dep.name }}</option>
+      </select>
+    </div>
 
-        <div class="flex-1 min-w-[150px]">
-          <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1">User Involvement</label>
-          <select [ngModel]="userFilter()" (ngModelChange)="userFilter.set($event); onFilterChange()" class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all">
-            <option value="">All Users</option>
-            <option *ngFor="let u of users()" [value]="u.name">{{ u.name }}</option>
-          </select>
-        </div>
-        
-        <div class="flex-1 min-w-[150px]">
-          <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1">My Role</label>
-          <select [ngModel]="myRoleFilter()" (ngModelChange)="myRoleFilter.set($event); onFilterChange()" class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all">
-            <option value="">Any</option>
-            <option value="requester">Requested By Me</option>
-            <option value="assignee">Assigned To Me</option>
-          </select>
-        </div>
+    <div class="flex-1 min-w-[150px]">
+      <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1"
+        >User Involvement</label
+      >
+      <select
+        [ngModel]="userFilter()"
+        (ngModelChange)="userFilter.set($event); onFilterChange()"
+        class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all"
+      >
+        <option value="">All Users</option>
+        <option *ngFor="let u of users()" [value]="u.name">{{ u.name }}</option>
+      </select>
+    </div>
 
+    <div class="flex-1 min-w-[150px]">
+      <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1"
+        >My Role</label
+      >
+      <select
+        [ngModel]="myRoleFilter()"
+        (ngModelChange)="myRoleFilter.set($event); onFilterChange()"
+        class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all"
+      >
+        <option value="">Any</option>
+        <option value="requester">Requested By Me</option>
+        <option value="assignee">Assigned To Me</option>
+      </select>
+    </div>
+
+    <div>
+      <button
+        (click)="clearFilters()"
+        class="px-4 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-xl text-sm font-bold transition-colors"
+      >
+        Clear
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading() && requests().length === 0" class="py-12 text-center w-full">
+    <div
+      class="inline-block animate-spin w-8 h-8 border-4 border-[#7C3AED]/30 border-t-[#7C3AED] rounded-full"
+    ></div>
+    <p class="mt-2 text-[#9CA3AF] text-xs font-medium">Loading history...</p>
+  </div>
+
+  <!-- Empty State -->
+  <div
+    *ngIf="!isLoading() && requests().length === 0"
+    class="py-16 text-center text-[#6B7280] bg-white/20 rounded-3xl border border-[rgba(255,255,255,0.35)] backdrop-blur-md"
+  >
+    <svg
+      class="mx-auto h-12 w-12 opacity-50 mb-4 text-[#9CA3AF]"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+      ></path>
+    </svg>
+    <p>No processed requests found in history.</p>
+  </div>
+
+  <!-- Mobile Cards (Hidden on Desktop) -->
+  <div *ngIf="requests().length > 0" class="flex flex-col gap-4 md:hidden">
+    <app-glass-card
+      *ngFor="let req of requests()"
+      customClass="p-4 flex flex-col gap-3 hover:bg-white/40 transition-colors cursor-pointer"
+      (click)="openDetails(req)"
+    >
+      <div class="flex justify-between items-start">
         <div>
-          <button (click)="clearFilters()" 
-                  class="px-4 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-xl text-sm font-bold transition-colors">
-            Clear
-          </button>
+          <div class="text-[#9CA3AF] text-xs font-mono mb-0.5">REQ-{{ req.id }}</div>
+          <h3 class="font-bold text-[#111827] leading-tight">{{ req.title }}</h3>
         </div>
+        <span
+          class="flex items-center gap-1.5 text-[10px] font-bold px-2 py-1 rounded-md"
+          [ngClass]="{
+            'bg-green-500/10 text-[#16A34A] border border-[#16A34A]/20':
+              req.status === 'APPROVED' || req.status === 'CLOSED',
+            'bg-amber-500/10 text-amber-700 border border-amber-500/20':
+              req.status === 'USER_COMPLETED_WAITING_REQUESTER_APPROVAL',
+            'bg-red-500/10 text-[#DC2626] border border-[#DC2626]/20':
+              req.status.includes('REJECTED'),
+            'bg-blue-500/10 text-blue-600 border border-blue-500/20':
+              req.status === 'IN_PROGRESS' || req.status === 'REOPENED',
+            'bg-orange-500/10 text-orange-600 border border-orange-500/20':
+              req.status.includes('PENDING'),
+          }"
+        >
+          {{ req.status.replaceAll('_', ' ') }}
+        </span>
       </div>
 
-      <!-- Loading State -->
-      <div *ngIf="isLoading()" class="py-12 text-center w-full">
-        <div class="inline-block animate-spin w-8 h-8 border-4 border-[#7C3AED]/30 border-t-[#7C3AED] rounded-full"></div>
-        <p class="mt-2 text-[#9CA3AF] text-xs font-medium">Loading history...</p>
-      </div>
-
-      <!-- Empty State -->
-      <div *ngIf="!isLoading() && requests().length === 0" class="py-16 text-center text-[#6B7280] bg-white/20 rounded-3xl border border-[rgba(255,255,255,0.35)] backdrop-blur-md">
-        <svg class="mx-auto h-12 w-12 opacity-50 mb-4 text-[#9CA3AF]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-        <p>No processed requests found in history.</p>
-      </div>
-
-      <!-- Mobile Cards (Hidden on Desktop) -->
-      <div *ngIf="!isLoading() && requests().length > 0" class="flex flex-col gap-4 md:hidden">
-        <app-glass-card *ngFor="let req of requests()" customClass="p-4 flex flex-col gap-3 hover:bg-white/40 transition-colors cursor-pointer" (click)="openDetails(req)">
-          <div class="flex justify-between items-start">
-            <div>
-              <div class="text-[#9CA3AF] text-xs font-mono mb-0.5">REQ-{{ req.id }}</div>
-              <h3 class="font-bold text-[#111827] leading-tight">{{ req.title }}</h3>
+      <div class="flex flex-col gap-2">
+        <div class="flex justify-evenly">
+          <div class="flex flex-col items-center gap-3 text-sm">
+            <img
+              [src]="
+                req.requesterId
+                  ? apiUrl + '/users/' + req.requesterId + '/avatar'
+                  : 'https://ui-avatars.com/api/?name=' +
+                    (req.requesterName || 'U') +
+                    '&background=6366f1&color=fff&size=64'
+              "
+              (error)="
+                $any($event.target).src =
+                  'https://ui-avatars.com/api/?name=' +
+                  (req.requesterName || 'U') +
+                  '&background=6366f1&color=fff&size=64'
+              "
+              class="w-8 h-8 rounded-full object-cover border border-[rgba(255,255,255,0.35)]"
+              alt="Profile"
+            />
+            <div class="flex flex-col">
+              <span class="text-[#6B7280] text-[10px] uppercase tracking-wider font-semibold"
+                >Requester</span
+              >
+              <span class="text-[#111827] font-semibold truncate">{{
+                req.requesterName || 'Unassigned'
+              }}</span>
             </div>
-            <span class="flex items-center gap-1.5 text-[10px] font-bold px-2 py-1 rounded-md"
-                  [ngClass]="{
-                    'bg-green-500/10 text-[#16A34A] border border-[#16A34A]/20': req.status === 'APPROVED' || req.status === 'CLOSED',
-                    'bg-amber-500/10 text-amber-700 border border-amber-500/20': req.status === 'USER_COMPLETED_WAITING_REQUESTER_APPROVAL',
-                    'bg-red-500/10 text-[#DC2626] border border-[#DC2626]/20': req.status.includes('REJECTED'),
-                    'bg-blue-500/10 text-blue-600 border border-blue-500/20': req.status === 'IN_PROGRESS' || req.status === 'REOPENED',
-                    'bg-orange-500/10 text-orange-600 border border-orange-500/20': req.status.includes('PENDING')
-                  }">
-              {{ req.status.replaceAll('_', ' ') }}
-            </span>
           </div>
-          
-          <div class="flex flex-col gap-2">
-            <div class='flex justify-evenly'>
-            <div class="flex flex-col items-center gap-3 text-sm">
-              <img [src]="req.requesterId ? apiUrl + '/users/' + req.requesterId + '/avatar' : 'https://ui-avatars.com/api/?name=' + (req.requesterName || 'U') + '&background=6366f1&color=fff&size=64'" (error)="$any($event.target).src='https://ui-avatars.com/api/?name=' + (req.requesterName || 'U') + '&background=6366f1&color=fff&size=64'" class="w-8 h-8 rounded-full object-cover border border-[rgba(255,255,255,0.35)]" alt="Profile">
-              <div class="flex flex-col">
-                <span class="text-[#6B7280] text-[10px] uppercase tracking-wider font-semibold">Requester</span>
-                <span class="text-[#111827] font-semibold truncate">{{ req.requesterName || 'Unassigned' }}</span>
-              </div>
-            </div>
-            
-            <div class="flex flex-col items-center gap-3 text-sm">
-              <img [src]="req.assigneeId ? apiUrl + '/users/' + req.assigneeId + '/avatar' : 'https://ui-avatars.com/api/?name=' + (req.assignee || 'U') + '&background=0ea5e9&color=fff&size=64'" (error)="$any($event.target).src='https://ui-avatars.com/api/?name=' + (req.assignee || 'U') + '&background=0ea5e9&color=fff&size=64'" class="w-8 h-8 rounded-full object-cover border border-[rgba(255,255,255,0.35)]" alt="Profile">
-              <div class="flex flex-col">
-                <span class="text-[#6B7280] text-[10px] uppercase tracking-wider font-semibold">Assignee</span>
-                <span class="text-[#111827] font-semibold truncate">{{ req.assignee || 'Unassigned' }}</span>
-              </div>
-            </div>
-            </div>
 
-<!--             
+          <div class="flex flex-col items-center gap-3 text-sm">
+            <img
+              [src]="
+                req.assigneeId
+                  ? apiUrl + '/users/' + req.assigneeId + '/avatar'
+                  : 'https://ui-avatars.com/api/?name=' +
+                    (req.assignee || 'U') +
+                    '&background=0ea5e9&color=fff&size=64'
+              "
+              (error)="
+                $any($event.target).src =
+                  'https://ui-avatars.com/api/?name=' +
+                  (req.assignee || 'U') +
+                  '&background=0ea5e9&color=fff&size=64'
+              "
+              class="w-8 h-8 rounded-full object-cover border border-[rgba(255,255,255,0.35)]"
+              alt="Profile"
+            />
+            <div class="flex flex-col">
+              <span class="text-[#6B7280] text-[10px] uppercase tracking-wider font-semibold"
+                >Assignee</span
+              >
+              <span class="text-[#111827] font-semibold truncate">{{
+                req.assignee || 'Unassigned'
+              }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!--             
             <div class="bg-white/20 rounded-xl p-3 border border-[rgba(255,255,255,0.2)] flex items-center justify-between mt-2">
                <div class="flex flex-col">
                  <span class="text-[#6B7280] text-[10px] uppercase tracking-wider font-semibold mb-0.5">Target Dept</span>
@@ -116,224 +211,412 @@
                  </span>
                </div>
             </div> -->
-          </div>
-          <!-- Mobile Actions -->
-          <div  class="mt-2 pt-3 border-t border-[rgba(255,255,255,0.2)] flex gap-2" (click)="$event.stopPropagation()">
-            <button *ngIf="req.rejectable" (click)="openRejectModal(req)" class="w-full py-3 bg-yellow-500/10 hover:bg-yellow-500/20 text-yellow-900 border border-[#DC2626]/20 text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-sm">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-              Reject Request
-            </button>
-            <button *ngIf="authService.getUserRole() == 'SUPER_ADMIN'" (click)="openDeleteModal(req)" class="w-full py-3 bg-red-500/10 hover:bg-red-500/20 text-[#DC2626] border border-[#DC2626]/20 text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-sm">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16"
-                ></path>
-              </svg>
-              Delete Request
-            </button>
-          </div>
-          
-        </app-glass-card>
       </div>
-
-      <!-- Desktop Table (Hidden on Mobile) -->
-      <app-glass-card *ngIf="!isLoading() && requests().length > 0" customClass="p-0 overflow-hidden hidden md:block flex-1">
-        <div class="overflow-x-auto w-full">
-          <table class="w-full text-left border-collapse min-w-full">
-            <thead>
-              <tr class="border-b border-[rgba(255,255,255,0.35)] bg-white/20">
-                <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">ID</th>
-                <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">Title</th>
-                <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">Department</th>
-                <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">Assignee</th>
-                <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">Status</th>
-                <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">Actions</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-[rgba(255,255,255,0.2)] text-sm text-[#111827]">
-              <tr *ngFor="let req of requests()" class="hover:bg-white/40 transition-colors duration-200 cursor-pointer" (click)="openDetails(req)">
-                <td class="py-4 px-6 font-mono text-[#6B7280]">REQ-{{ req.id }}</td>
-                <td class="py-4 px-6 font-bold text-[#111827]">{{ req.title }}</td>
-                <td class="py-4 px-6 font-bold text-[#7C3AED]">{{ req.department }}</td>
-                <td class="py-4 px-6 text-[#6B7280] font-semibold">{{ req.assignee || 'Unassigned' }}</td>
-                <td class="py-4 px-6">
-                  <span class="px-2 py-1 rounded-md text-xs font-bold" 
-                        [ngClass]="{
-                          'bg-green-500/10 text-[#16A34A] border border-[#16A34A]/20': req.status === 'APPROVED' || req.status === 'CLOSED',
-                          'bg-amber-500/10 text-amber-700 border border-amber-500/20': req.status === 'USER_COMPLETED_WAITING_REQUESTER_APPROVAL',
-                          'bg-red-500/10 text-[#DC2626] border border-[#DC2626]/20': req.status.includes('REJECTED'),
-                          'bg-blue-500/10 text-blue-600 border border-blue-500/20': req.status === 'IN_PROGRESS' || req.status === 'REOPENED',
-                          'bg-orange-500/10 text-orange-600 border border-orange-500/20': req.status.includes('PENDING')
-                        }">
-                    {{ req.status.replace(/_/g, ' ') }}
-                  </span>
-                </td>
-                <td class="py-4 px-6" (click)="$event.stopPropagation()">
-                  <button *ngIf="req.rejectable" (click)="openRejectModal(req)" class="px-3 py-1.5 bg-yellow-500/10 hover:bg-yellow-500/20 text-yellow-900 border border-yellow-500/20 text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center gap-1.5 shadow-sm">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                    Reject
-                  </button>
-                  <button *ngIf="isSuperAdmin()" (click)="openDeleteModal(req)" class="ml-2 px-3 py-1.5 bg-red-500/10 hover:bg-red-500/20 text-[#DC2626] border border-[#DC2626]/20 text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center gap-1.5 shadow-sm">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16"></path></svg>
-                    Delete
-                  </button>
-                  <span *ngIf="!req.rejectable && !isSuperAdmin()" class="text-xs text-[#9CA3AF] italic">None</span>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </app-glass-card>
-
-      <!-- Pagination Controls -->
-      <div *ngIf="!isLoading() && totalPages() > 0" class="mt-6 flex items-center justify-between bg-white/20 p-4 rounded-2xl border border-[rgba(255,255,255,0.35)] backdrop-blur-md">
-        <div class="text-sm text-[#6B7280] font-medium">
-          Showing page <span class="font-bold text-[#111827]">{{ currentPage() + 1 }}</span> of <span class="font-bold text-[#111827]">{{ totalPages() }}</span> 
-          ({{ totalElements() }} total requests)
-        </div>
-        <div class="flex gap-2">
-          <button (click)="previousPage()" [disabled]="currentPage() === 0" 
-                  class="px-4 py-2 bg-white/50 hover:bg-white/80 disabled:opacity-50 disabled:cursor-not-allowed text-[#111827] rounded-xl text-sm font-bold transition-colors">
-            Previous
-          </button>
-          <button (click)="nextPage()" [disabled]="currentPage() >= totalPages() - 1" 
-                  class="px-4 py-2 bg-white/50 hover:bg-white/80 disabled:opacity-50 disabled:cursor-not-allowed text-[#111827] rounded-xl text-sm font-bold transition-colors">
-            Next
-          </button>
-        </div>
+      <!-- Mobile Actions -->
+      <div
+        class="mt-2 pt-3 border-t border-[rgba(255,255,255,0.2)] flex gap-2"
+        (click)="$event.stopPropagation()"
+      >
+        <button
+          *ngIf="req.rejectable"
+          (click)="openRejectModal(req)"
+          class="w-full py-3 bg-yellow-500/10 hover:bg-yellow-500/20 text-yellow-900 border border-[#DC2626]/20 text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-sm"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            ></path>
+          </svg>
+          Reject Request
+        </button>
+        <button
+          *ngIf="authService.getUserRole() == 'SUPER_ADMIN'"
+          (click)="openDeleteModal(req)"
+          class="w-full py-3 bg-red-500/10 hover:bg-red-500/20 text-[#DC2626] border border-[#DC2626]/20 text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-sm"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16"
+            ></path>
+          </svg>
+          Delete Request
+        </button>
       </div>
+    </app-glass-card>
+  </div>
 
-      <!-- Details Modal -->
-      <div *ngIf="showDetailsModal() && selectedRequest()" class="fixed inset-0 z-50 flex items-start justify-center px-4 pt-16 pb-28 sm:flex sm:items-center sm:pt-6 sm:pb-6 sm:px-6 backdrop-blur-sm bg-black/40 overflow-y-auto">
-        <app-glass-card customClass="w-full max-w-2xl max-h-full flex flex-col overflow-hidden shadow-2xl relative border-[rgba(255,255,255,0.5)]">
-          <!-- Top-right icon action bar -->
-          <div class="absolute top-3 right-3 flex items-center gap-1.5 z-10">
-
-            <!-- Reject (icon-only) -->
-            <button
-              *ngIf="selectedRequest()?.rejectable"
-              (click)="openRejectModal(selectedRequest()!)"
-              [disabled]="requesterActionLoading()"
-              title="Reject Request"
-              class="w-9 h-9 flex items-center justify-center rounded-xl bg-yellow-500 hover:bg-yellow-600 text-white shadow-md transition-all disabled:opacity-60"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
-
-            <!-- Delete (icon-only) -->
-            <button
-              *ngIf="isSuperAdmin()"
-              (click)="openDeleteModal(selectedRequest()!)"
-              [disabled]="requesterActionLoading()"
-              title="Delete Request"
-              class="w-9 h-9 flex items-center justify-center rounded-xl bg-red-500 hover:bg-red-600 text-white shadow-md transition-all disabled:opacity-60"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16"></path></svg>
-            </button>
-
-            <!-- Reopen (icon-only) -->
-            <button
-              *ngIf="isSuperAdmin() && selectedRequest()?.status === 'USER_COMPLETED_WAITING_REQUESTER_APPROVAL'"
-              (click)="openReopenModal(selectedRequest()!)"
-              title="Reopen Request"
-              class="w-9 h-9 flex items-center justify-center rounded-xl bg-blue-500/20 hover:bg-blue-500/40 text-blue-700 border border-blue-400/40 transition-all"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 4v6h6M23 20v-6h-6M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"></path></svg>
-            </button>
-
-            <!-- Close (icon-only) -->
-            <button
-              *ngIf="isSuperAdmin() && selectedRequest()?.status === 'USER_COMPLETED_WAITING_REQUESTER_APPROVAL'"
-              (click)="openCloseModal(selectedRequest()!)"
-              title="Close Request"
-              class="w-9 h-9 flex items-center justify-center rounded-xl bg-green-500/20 hover:bg-green-500/40 text-green-700 border border-green-400/40 transition-all"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
-            </button>
-
-            <!-- Dismiss modal -->
-            <button (click)="closeDetails()" title="Dismiss" class="w-9 h-9 flex items-center justify-center rounded-xl text-gray-400 hover:text-gray-700 hover:bg-black/5 transition-all">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
-          </div>
-
-          <div class="p-6 pr-44 border-b border-[rgba(255,255,255,0.3)] bg-white/30 backdrop-blur-md">
-            <div class="text-[#6B7280] font-mono text-xs mb-1">REQ-{{ selectedRequest()?.id }}</div>
-            <h3 class="text-xl font-bold text-[#111827]">{{ selectedRequest()?.title }}</h3>
-            <div class="mt-4 flex flex-wrap gap-4 text-sm text-[#4B5563]">
-              <div class="flex items-center gap-2">
-                <span class="font-semibold">Requester:</span>
-                <img [src]="selectedRequest()?.requesterId ? apiUrl + '/users/' + selectedRequest()?.requesterId + '/avatar' : 'https://ui-avatars.com/api/?name=' + (selectedRequest()?.requesterName || 'U') + '&background=6366f1&color=fff&size=64'" (error)="$any($event.target).src='https://ui-avatars.com/api/?name=' + (selectedRequest()?.requesterName || 'U') + '&background=6366f1&color=fff&size=64'" class="w-6 h-6 rounded-full object-cover border border-white/50" alt="Profile">
-                {{ selectedRequest()?.requesterName || 'N/A' }}
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="font-semibold">Assignee:</span>
-                <img [src]="selectedRequest()?.assigneeId ? apiUrl + '/users/' + selectedRequest()?.assigneeId + '/avatar' : 'https://ui-avatars.com/api/?name=' + (selectedRequest()?.assignee || 'U') + '&background=0ea5e9&color=fff&size=64'" (error)="$any($event.target).src='https://ui-avatars.com/api/?name=' + (selectedRequest()?.assignee || 'U') + '&background=0ea5e9&color=fff&size=64'" class="w-6 h-6 rounded-full object-cover border border-white/50" alt="Profile">
-                {{ selectedRequest()?.assignee || 'Unassigned' }}
-              </div>
-              <div><span class="font-semibold">Department:</span> {{ selectedRequest()?.department || 'N/A' }}</div>
-              <div><span class="font-semibold">Status:</span> {{ selectedRequest()?.status?.replaceAll('_', ' ') }}</div>
-            </div>
-            <div class="mt-4 pt-4 border-t border-[rgba(255,255,255,0.3)]">
-              <h4 class="font-semibold text-[#111827] text-sm mb-2">Description</h4>
-              <p class="text-sm text-[#4B5563] whitespace-pre-wrap">{{ selectedRequest()?.description }}</p>
-            </div>
-          </div>
-          
-          <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-white/10">
-
-            <!-- Task Progress -->
-            <div *ngIf="selectedRequest()?.taskProgress?.length">
-              <h4 class="font-bold text-[#111827] mb-3 flex items-center gap-2 text-sm">
-                <svg class="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+  <!-- Desktop Table (Hidden on Mobile) -->
+  <app-glass-card
+    *ngIf="requests().length > 0"
+    customClass="p-0 overflow-hidden hidden md:block flex-1"
+  >
+    <div class="overflow-x-auto w-full">
+      <table class="w-full text-left border-collapse min-w-full">
+        <thead>
+          <tr class="border-b border-[rgba(255,255,255,0.35)] bg-white/20">
+            <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">ID</th>
+            <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">
+              Title
+            </th>
+            <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">
+              Department
+            </th>
+            <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">
+              Assignee
+            </th>
+            <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">
+              Status
+            </th>
+            <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">
+              Actions
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[rgba(255,255,255,0.2)] text-sm text-[#111827]">
+          <tr
+            *ngFor="let req of requests()"
+            class="hover:bg-white/40 transition-colors duration-200 cursor-pointer"
+            (click)="openDetails(req)"
+          >
+            <td class="py-4 px-6 font-mono text-[#6B7280]">REQ-{{ req.id }}</td>
+            <td class="py-4 px-6 font-bold text-[#111827]">{{ req.title }}</td>
+            <td class="py-4 px-6 font-bold text-[#7C3AED]">{{ req.department }}</td>
+            <td class="py-4 px-6 text-[#6B7280] font-semibold">
+              {{ req.assignee || 'Unassigned' }}
+            </td>
+            <td class="py-4 px-6">
+              <span
+                class="px-2 py-1 rounded-md text-xs font-bold"
+                [ngClass]="{
+                  'bg-green-500/10 text-[#16A34A] border border-[#16A34A]/20':
+                    req.status === 'APPROVED' || req.status === 'CLOSED',
+                  'bg-amber-500/10 text-amber-700 border border-amber-500/20':
+                    req.status === 'USER_COMPLETED_WAITING_REQUESTER_APPROVAL',
+                  'bg-red-500/10 text-[#DC2626] border border-[#DC2626]/20':
+                    req.status.includes('REJECTED'),
+                  'bg-blue-500/10 text-blue-600 border border-blue-500/20':
+                    req.status === 'IN_PROGRESS' || req.status === 'REOPENED',
+                  'bg-orange-500/10 text-orange-600 border border-orange-500/20':
+                    req.status.includes('PENDING'),
+                }"
+              >
+                {{ req.status.replace(/_/g, ' ') }}
+              </span>
+            </td>
+            <td class="py-4 px-6" (click)="$event.stopPropagation()">
+              <button
+                *ngIf="req.rejectable"
+                (click)="openRejectModal(req)"
+                class="px-3 py-1.5 bg-yellow-500/10 hover:bg-yellow-500/20 text-yellow-900 border border-yellow-500/20 text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center gap-1.5 shadow-sm"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M6 18L18 6M6 6l12 12"
+                  ></path>
                 </svg>
-                Progress Updates
-              </h4>
-              <div class="space-y-2">
-                <div *ngFor="let prog of selectedRequest()?.taskProgress"
-                     class="bg-white/40 rounded-xl p-3 border border-white/50 text-sm">
-                  <div class="flex justify-between items-start mb-1">
-                    <span class="font-semibold text-[#111827]">{{ prog.updatedBy }}</span>
-                    <span class="text-xs text-gray-500">{{ prog.createdAt | date:'short' }}</span>
-                  </div>
-                  <p class="text-[#4B5563] whitespace-pre-wrap">{{ prog.progressNote }}</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Live Chat (role-gated) -->
-            <div>
-              <h4 class="font-bold text-[#111827] mb-3 flex items-center gap-2 text-sm">
-                <svg class="w-4 h-4 text-[#7C3AED]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                Reject
+              </button>
+              <button
+                *ngIf="isSuperAdmin()"
+                (click)="openDeleteModal(req)"
+                class="ml-2 px-3 py-1.5 bg-red-500/10 hover:bg-red-500/20 text-[#DC2626] border border-[#DC2626]/20 text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center gap-1.5 shadow-sm"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16"
+                  ></path>
                 </svg>
-                Chat
-              </h4>
-              <app-chat-panel
-                [requestId]="selectedRequest()!.id"
-                [canComment]="canCommentOnRequest(selectedRequest())">
-              </app-chat-panel>
-            </div>
-          </div>
-
-        </app-glass-card>
-      </div>
-
-      <!-- Remarks Modal -->
-      <app-remarks-modal 
-        [isOpen]="isModalOpen()"
-        [title]="modalTitle()"
-        [description]="modalDescription()"
-        [confirmText]="modalConfirmText()"
-        [actionType]="modalAction"
-        [isSubmitting]="isSubmitting()"
-        (confirmAction)="handleModalConfirm($event)"
-        (cancelAction)="closeModal()">
-      </app-remarks-modal>
+                Delete
+              </button>
+              <span *ngIf="!req.rejectable && !isSuperAdmin()" class="text-xs text-[#9CA3AF] italic"
+                >None</span
+              >
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
+  </app-glass-card>
+
+  <div #scrollTrigger class="h-20 flex items-center justify-center">
+    <div *ngIf="isLoading()" class="flex items-center gap-2">
+      <svg
+        class="animate-spin h-5 w-5 text-[#7C3AED]"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+      >
+        <circle
+          class="opacity-25"
+          cx="12"
+          cy="12"
+          r="10"
+          stroke="currentColor"
+          stroke-width="4"
+        ></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+      </svg>
+
+      <span class="text-sm font-semibold text-[#6B7280]"> Loading more requests... </span>
+    </div>
+
+    <div
+      *ngIf="!isLoading() && currentPage() >= totalPages() - 1"
+      class="text-xs text-[#9CA3AF] font-medium"
+    >
+      You've reached the end
+    </div>
+  </div>
+
+  <!-- Details Modal -->
+  <div
+    *ngIf="showDetailsModal() && selectedRequest()"
+    class="fixed inset-0 z-50 flex items-start justify-center px-4 pt-16 pb-28 sm:flex sm:items-center sm:pt-6 sm:pb-6 sm:px-6 backdrop-blur-sm bg-black/40 overflow-y-auto"
+  >
+    <app-glass-card
+      customClass="w-full max-w-2xl max-h-full flex flex-col overflow-hidden shadow-2xl relative border-[rgba(255,255,255,0.5)]"
+    >
+      <!-- Top-right icon action bar -->
+      <div class="absolute top-3 right-3 flex items-center gap-1.5 z-10">
+        <!-- Reject (icon-only) -->
+        <button
+          *ngIf="selectedRequest()?.rejectable"
+          (click)="openRejectModal(selectedRequest()!)"
+          [disabled]="requesterActionLoading()"
+          title="Reject Request"
+          class="w-9 h-9 flex items-center justify-center rounded-xl bg-yellow-500 hover:bg-yellow-600 text-white shadow-md transition-all disabled:opacity-60"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.5"
+              d="M6 18L18 6M6 6l12 12"
+            ></path>
+          </svg>
+        </button>
+
+        <!-- Delete (icon-only) -->
+        <button
+          *ngIf="isSuperAdmin()"
+          (click)="openDeleteModal(selectedRequest()!)"
+          [disabled]="requesterActionLoading()"
+          title="Delete Request"
+          class="w-9 h-9 flex items-center justify-center rounded-xl bg-red-500 hover:bg-red-600 text-white shadow-md transition-all disabled:opacity-60"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.5"
+              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16"
+            ></path>
+          </svg>
+        </button>
+
+        <!-- Reopen (icon-only) -->
+        <button
+          *ngIf="
+            isSuperAdmin() &&
+            selectedRequest()?.status === 'USER_COMPLETED_WAITING_REQUESTER_APPROVAL'
+          "
+          (click)="openReopenModal(selectedRequest()!)"
+          title="Reopen Request"
+          class="w-9 h-9 flex items-center justify-center rounded-xl bg-blue-500/20 hover:bg-blue-500/40 text-blue-700 border border-blue-400/40 transition-all"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M1 4v6h6M23 20v-6h-6M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"
+            ></path>
+          </svg>
+        </button>
+
+        <!-- Close (icon-only) -->
+        <button
+          *ngIf="
+            isSuperAdmin() &&
+            selectedRequest()?.status === 'USER_COMPLETED_WAITING_REQUESTER_APPROVAL'
+          "
+          (click)="openCloseModal(selectedRequest()!)"
+          title="Close Request"
+          class="w-9 h-9 flex items-center justify-center rounded-xl bg-green-500/20 hover:bg-green-500/40 text-green-700 border border-green-400/40 transition-all"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.5"
+              d="M5 13l4 4L19 7"
+            ></path>
+          </svg>
+        </button>
+
+        <!-- Dismiss modal -->
+        <button
+          (click)="closeDetails()"
+          title="Dismiss"
+          class="w-9 h-9 flex items-center justify-center rounded-xl text-gray-400 hover:text-gray-700 hover:bg-black/5 transition-all"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            ></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 pr-44 border-b border-[rgba(255,255,255,0.3)] bg-white/30 backdrop-blur-md">
+        <div class="text-[#6B7280] font-mono text-xs mb-1">REQ-{{ selectedRequest()?.id }}</div>
+        <h3 class="text-xl font-bold text-[#111827]">{{ selectedRequest()?.title }}</h3>
+        <div class="mt-4 flex flex-wrap gap-4 text-sm text-[#4B5563]">
+          <div class="flex items-center gap-2">
+            <span class="font-semibold">Requester:</span>
+            <img
+              [src]="
+                selectedRequest()?.requesterId
+                  ? apiUrl + '/users/' + selectedRequest()?.requesterId + '/avatar'
+                  : 'https://ui-avatars.com/api/?name=' +
+                    (selectedRequest()?.requesterName || 'U') +
+                    '&background=6366f1&color=fff&size=64'
+              "
+              (error)="
+                $any($event.target).src =
+                  'https://ui-avatars.com/api/?name=' +
+                  (selectedRequest()?.requesterName || 'U') +
+                  '&background=6366f1&color=fff&size=64'
+              "
+              class="w-6 h-6 rounded-full object-cover border border-white/50"
+              alt="Profile"
+            />
+            {{ selectedRequest()?.requesterName || 'N/A' }}
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="font-semibold">Assignee:</span>
+            <img
+              [src]="
+                selectedRequest()?.assigneeId
+                  ? apiUrl + '/users/' + selectedRequest()?.assigneeId + '/avatar'
+                  : 'https://ui-avatars.com/api/?name=' +
+                    (selectedRequest()?.assignee || 'U') +
+                    '&background=0ea5e9&color=fff&size=64'
+              "
+              (error)="
+                $any($event.target).src =
+                  'https://ui-avatars.com/api/?name=' +
+                  (selectedRequest()?.assignee || 'U') +
+                  '&background=0ea5e9&color=fff&size=64'
+              "
+              class="w-6 h-6 rounded-full object-cover border border-white/50"
+              alt="Profile"
+            />
+            {{ selectedRequest()?.assignee || 'Unassigned' }}
+          </div>
+          <div>
+            <span class="font-semibold">Department:</span>
+            {{ selectedRequest()?.department || 'N/A' }}
+          </div>
+          <div>
+            <span class="font-semibold">Status:</span>
+            {{ selectedRequest()?.status?.replaceAll('_', ' ') }}
+          </div>
+        </div>
+        <div class="mt-4 pt-4 border-t border-[rgba(255,255,255,0.3)]">
+          <h4 class="font-semibold text-[#111827] text-sm mb-2">Description</h4>
+          <p class="text-sm text-[#4B5563] whitespace-pre-wrap">
+            {{ selectedRequest()?.description }}
+          </p>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-white/10">
+        <!-- Task Progress -->
+        <div *ngIf="selectedRequest()?.taskProgress?.length">
+          <h4 class="font-bold text-[#111827] mb-3 flex items-center gap-2 text-sm">
+            <svg
+              class="w-4 h-4 text-purple-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"
+              />
+            </svg>
+            Progress Updates
+          </h4>
+          <div class="space-y-2">
+            <div
+              *ngFor="let prog of selectedRequest()?.taskProgress"
+              class="bg-white/40 rounded-xl p-3 border border-white/50 text-sm"
+            >
+              <div class="flex justify-between items-start mb-1">
+                <span class="font-semibold text-[#111827]">{{ prog.updatedBy }}</span>
+                <span class="text-xs text-gray-500">{{ prog.createdAt | date: 'short' }}</span>
+              </div>
+              <p class="text-[#4B5563] whitespace-pre-wrap">{{ prog.progressNote }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Chat (role-gated) -->
+        <div>
+          <h4 class="font-bold text-[#111827] mb-3 flex items-center gap-2 text-sm">
+            <svg
+              class="w-4 h-4 text-[#7C3AED]"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+              />
+            </svg>
+            Chat
+          </h4>
+          <app-chat-panel
+            [requestId]="selectedRequest()!.id"
+            [canComment]="canCommentOnRequest(selectedRequest())"
+          >
+          </app-chat-panel>
+        </div>
+      </div>
+    </app-glass-card>
+  </div>
+
+  <!-- Remarks Modal -->
+  <app-remarks-modal
+    [isOpen]="isModalOpen()"
+    [title]="modalTitle()"
+    [description]="modalDescription()"
+    [confirmText]="modalConfirmText()"
+    [actionType]="modalAction"
+    [isSubmitting]="isSubmitting()"
+    (confirmAction)="handleModalConfirm($event)"
+    (cancelAction)="closeModal()"
+  >
+  </app-remarks-modal>
+</div>

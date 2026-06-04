@@ -231,7 +231,7 @@
         <div>
           <h3 class="font-bold text-[#111827]">Notifications</h3>
 
-          <p class="text-xs text-[#6B7280]">{{ notifications()?.length }} unread</p>
+          <p class="text-xs text-[#6B7280]">{{ notifications().length }} unread</p>
         </div>
       </div>
     </div>
@@ -265,9 +265,9 @@
               </h4>
 
               <div class="flex items-center justify-between mt-2">
-                <span class="text-[10px] uppercase font-bold tracking-wider text-[#7C3AED]">
+                <!-- <span class="text-[10px] uppercase font-bold tracking-wider text-[#7C3AED]">
                   {{ notification.type }}
-                </span>
+                </span> -->
 
                 <span class="text-xs text-[#6B7280]">
                   {{ notification.createdAt | date: 'MMM d, h:mm a' }}
@@ -288,7 +288,7 @@
     <app-glass-card
       customClass="p-3 sm:p-5 flex flex-col justify-between hover:-translate-y-1 transition-transform cursor-pointer"
       [routerLink]="['/dashboard/approval-screen']"
-      [queryParams]="{ tab: 'history' }"
+      [queryParams]="{ tab: 'history'}"
     >
       <div class="flex justify-between items-start mb-2 sm:mb-4">
         <div
@@ -319,7 +319,7 @@
     <app-glass-card
       customClass="p-3 sm:p-5 flex flex-col justify-between hover:-translate-y-1 transition-transform cursor-pointer"
       [routerLink]="['/dashboard/approval-screen']"
-      [queryParams]="{ tab: 'history' }"
+      [queryParams]="{ tab: 'history',userFilter: 'requester'}"
     >
       <div class="flex justify-between items-start mb-2 sm:mb-4">
         <div

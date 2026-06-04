@@ -47,7 +47,6 @@ public class NotificationController {
                 com.captain.requestservice.enums.RequestStatus.PENDING_SUPER_ADMIN_APPROVAL,
                 com.captain.requestservice.enums.RequestStatus.APPROVED,
                 com.captain.requestservice.enums.RequestStatus.USER_COMPLETED_WAITING_REQUESTER_APPROVAL,
-                com.captain.requestservice.enums.RequestStatus.CLOSED,
                 com.captain.requestservice.enums.RequestStatus.REOPENED);
 
         List<com.captain.requestservice.entity.ServiceRequest> requests = serviceRequestRepository.findByStatusIn(targetStatuses);
@@ -56,7 +55,7 @@ public class NotificationController {
         for (com.captain.requestservice.entity.ServiceRequest request : requests) {
             boolean matchesUser = false;
             String message = "";
-
+            String type = "";
             switch (request.getStatus()) {
                 case PENDING_DEPARTMENT_APPROVAL:
                     if (request.getRequester() != null && request.getRequester().getDepartment() != null) {
@@ -67,42 +66,42 @@ public class NotificationController {
                             matchesUser = true;
                             message = request.getRequester().getFullName() + "-" + request.getTitle() + " - A service request is waiting for your action. Please review it.";
                         }
+                        type = request.getStatus().name();
                     }
                     break;
                 case PENDING_ADMIN_APPROVAL:
                     if (currentUser.getRole() == com.captain.requestservice.enums.Role.ADMINISTRATOR) {
                         matchesUser = true;
                         message =  request.getRequester().getFullName() + "-" + request.getTitle() + " - A service request is waiting for your action. Please review it.";
+                        type = request.getStatus().name();
                     }
                     break;
                 case PENDING_SUPER_ADMIN_APPROVAL:
                     if (currentUser.getRole() == com.captain.requestservice.enums.Role.SUPER_ADMIN) {
                         matchesUser = true;
                         message =  request.getRequester().getFullName() + "-" + request.getTitle() + " - A service request is waiting for your action. Please review it.";
+                        type = request.getStatus().name();
                     }
                     break;
                 case APPROVED:
                     if (request.getAssignee() != null && request.getAssignee().getId().equals(currentUser.getId())) {
                         matchesUser = true;
                         message =  request.getRequester().getFullName() + "-" + request.getTitle() + " - Your assigned request is APPROVED. Please start the project and update the status to IN_PROGRESS.";
+                        type = request.getStatus().name();
                     }
                     break;
                 case USER_COMPLETED_WAITING_REQUESTER_APPROVAL:
                     if (request.getRequester() != null && request.getRequester().getId().equals(currentUser.getId())) {
                         matchesUser = true;
                         message =  request.getRequester().getFullName() + "-" + request.getTitle() + " - The assignee marked this request complete. Please close or reopen it.";
+                        type = request.getStatus().name();
                     }
                     break;
                 case REOPENED:
                     if (request.getAssignee() != null && request.getAssignee().getId().equals(currentUser.getId())) {
                         matchesUser = true;
                         message =  request.getRequester().getFullName() + "-" + request.getTitle() + " - Please continue working on this request.";
-                    }
-                    break;
-                case CLOSED:
-                    if (request.getAssignee() != null && request.getAssignee().getId().equals(currentUser.getId())) {
-                        matchesUser = true;
-                        message =  request.getRequester().getFullName() + "-" + request.getTitle() + " - The requester accepted and closed this request.";
+                        type = request.getStatus().name();
                     }
                     break;
             }
@@ -112,7 +111,7 @@ public class NotificationController {
                         .id(request.getId())
                         .user(currentUser)
                         .message(message)
-                        .type("ACTION_REQUIRED")
+                        .type(type)
                         .isRead(false)
                         .createdAt(request.getUpdatedAt() != null ? request.getUpdatedAt() : request.getCreatedAt())
                         .build());
