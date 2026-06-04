@@ -508,7 +508,7 @@
     <app-glass-card
       customClass="p-3 sm:p-5 flex flex-col justify-between hover:-translate-y-1 transition-transform cursor-pointer"
       [routerLink]="['/dashboard/approval-screen']"
-      [queryParams]="{ tab: 'history', status: 'APPROVED' }"
+      [queryParams]="{ tab: 'history', status: 'APPROVED', userFilter: 'requester'  }"
     >
       <div class="flex justify-between items-start mb-2 sm:mb-4">
         <div
