@@ -290,85 +290,24 @@
         </div>
       </div>
 
-      <div class="flex-1 overflow-y-auto p-6 space-y-8 bg-white/10">
-        <!-- Task Progress -->
-        <div *ngIf="selectedRequest()?.taskProgress?.length">
-          <h4 class="font-bold text-[#111827] mb-4 flex items-center gap-2">
-            <svg
-              class="w-5 h-5 text-purple-600"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"
-              ></path>
-            </svg>
-            Task Progress Updates
-          </h4>
-          <div class="space-y-4">
-            <div
-              *ngFor="let prog of selectedRequest()?.taskProgress"
-              class="bg-white/40 rounded-xl p-4 border border-white/50 shadow-sm relative pl-10"
-            >
-              <div class="absolute left-3 top-5 bottom-0 w-px bg-purple-200"></div>
-              <div class="absolute left-[9px] top-5 w-2 h-2 rounded-full bg-purple-500"></div>
-              <div class="flex justify-between items-start mb-2">
-                <span class="font-semibold text-sm text-[#111827]">{{ prog.updatedBy }}</span>
-                <span class="text-xs text-gray-500">{{ prog.createdAt | date: 'short' }}</span>
-              </div>
-              <p class="text-sm text-[#4B5563] whitespace-pre-wrap">{{ prog.progressNote }}</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Request Comments -->
-        <div *ngIf="selectedRequest()?.requestComments?.length">
-          <h4 class="font-bold text-[#111827] mb-4 flex items-center gap-2">
-            <svg
-              class="w-5 h-5 text-blue-600"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
-              ></path>
-            </svg>
-            Approval & Rejection Remarks
-          </h4>
-          <div class="space-y-3">
-            <div
-              *ngFor="let comm of selectedRequest()?.requestComments"
-              class="bg-white/30 rounded-lg p-3 border border-white/40"
-            >
-              <div class="flex justify-between items-start mb-1">
-                <span class="font-medium text-sm text-[#111827]">{{ comm.userName }}</span>
-                <span class="text-xs text-gray-500">{{ comm.createdAt | date: 'short' }}</span>
-              </div>
-              <p class="text-sm text-[#4B5563]">{{ comm.comment }}</p>
-            </div>
-          </div>
-        </div>
-
-        <div
-          *ngIf="
-            !selectedRequest()?.taskProgress?.length && !selectedRequest()?.requestComments?.length
-          "
-          class="text-center py-8 text-gray-500"
-        >
-          No additional comments or progress notes for this request.
-        </div>
+      <div class="flex-1 overflow-y-auto p-6 bg-white/10">
+        <!-- Live Chat -->
+        <h4 class="font-bold text-[#111827] mb-3 flex items-center gap-2 text-sm">
+          <svg class="w-4 h-4 text-[#7C3AED]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+          </svg>
+          Chat &amp; Activity
+        </h4>
+        <app-chat-panel
+          [requestId]="selectedRequest()!.id"
+          [canComment]="false">
+        </app-chat-panel>
       </div>
     </app-glass-card>
   </div>
 </div>
+
 
 <!-- Pagination Controls -->
 <div *ngIf="!isLoading() && totalPages() > 0" class="mt-6 flex items-center justify-between bg-white/20 p-4 rounded-2xl border border-[rgba(255,255,255,0.35)] backdrop-blur-md">

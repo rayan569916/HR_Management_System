@@ -130,8 +130,8 @@ public class ServiceRequestController {
     }
 
     @PostMapping("/tasks/{id}/start")
-    public ResponseEntity<Void> startTask(@PathVariable Long id) {
-        service.startTask(id);
+    public ResponseEntity<Void> startTask(@PathVariable Long id, @RequestBody(required = false) java.util.Map<String, String> body) {
+        service.startTask(id, body != null ? body.get("note") : null);
         return ResponseEntity.ok().build();
     }
 
@@ -142,8 +142,8 @@ public class ServiceRequestController {
     }
 
     @PostMapping("/tasks/{id}/complete")
-    public ResponseEntity<Void> completeTask(@PathVariable Long id) {
-        service.completeTask(id);
+    public ResponseEntity<Void> completeTask(@PathVariable Long id, @RequestBody(required = false) java.util.Map<String, String> body) {
+        service.completeTask(id, body != null ? body.get("note") : null);
         return ResponseEntity.ok().build();
     }
 

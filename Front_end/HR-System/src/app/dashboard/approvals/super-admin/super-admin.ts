@@ -5,11 +5,12 @@ import { GlassCardComponent } from '../../../shared/components/glass-card/glass-
 import { ServiceRequestService, HistoryRequest } from '../../../services/service-request.service';
 import { RemarksModalComponent } from '../../../shared/components/remarks-modal/remarks-modal.component';
 import { environment } from '../../../environment/environment';
+import { ChatPanelComponent } from '../../../shared/components/chat-panel/chat-panel.component';
 
 @Component({
   selector: 'app-super-admin-approvals',
   standalone: true,
-  imports: [CommonModule, FormsModule, GlassCardComponent, RemarksModalComponent],
+  imports: [CommonModule, FormsModule, GlassCardComponent, RemarksModalComponent, ChatPanelComponent],
   templateUrl: './super-admin.html',
 })
 export class SuperAdminApprovalsComponent implements OnInit {

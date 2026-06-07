@@ -547,37 +547,6 @@
       </div>
 
       <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-white/10">
-        <!-- Task Progress -->
-        <div *ngIf="selectedRequest()?.taskProgress?.length">
-          <h4 class="font-bold text-[#111827] mb-3 flex items-center gap-2 text-sm">
-            <svg
-              class="w-4 h-4 text-purple-600"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"
-              />
-            </svg>
-            Progress Updates
-          </h4>
-          <div class="space-y-2">
-            <div
-              *ngFor="let prog of selectedRequest()?.taskProgress"
-              class="bg-white/40 rounded-xl p-3 border border-white/50 text-sm"
-            >
-              <div class="flex justify-between items-start mb-1">
-                <span class="font-semibold text-[#111827]">{{ prog.updatedBy }}</span>
-                <span class="text-xs text-gray-500">{{ prog.createdAt | date: 'short' }}</span>
-              </div>
-              <p class="text-[#4B5563] whitespace-pre-wrap">{{ prog.progressNote }}</p>
-            </div>
-          </div>
-        </div>
 
         <!-- Live Chat (role-gated) -->
         <div>

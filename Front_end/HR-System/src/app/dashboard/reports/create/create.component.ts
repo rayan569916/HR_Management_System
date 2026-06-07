@@ -4,11 +4,12 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 import { DailyReportService } from '../../../services/daily-report.service';
 import { ServiceRequestService, HistoryRequest } from '../../../services/service-request.service';
+import { GlassCardComponent } from '../../../shared/components/glass-card/glass-card.component';
 
 @Component({
   selector: 'app-create-report',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule,GlassCardComponent],
   templateUrl: './create.component.html',
 })
 export class CreateReportComponent implements OnInit {

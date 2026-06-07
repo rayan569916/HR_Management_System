@@ -149,24 +149,15 @@ export class MyTasksComponent implements OnInit {
         }
       });
     } else if (this.pendingTaskAction === 'COMPLETE') {
-      // Send progress first, then complete
-      this.requestService.updateTaskProgress(this.selectedTaskId, note).subscribe({
+      this.requestService.completeTask(this.selectedTaskId, note).subscribe({
         next: () => {
-          this.requestService.completeTask(this.selectedTaskId!).subscribe({
-            next: () => {
-              this.isSubmitting.set(false);
-              this.fetchTasks();
-              this.closeModal();
-            },
-            error: () => {
-              this.isSubmitting.set(false);
-              alert('Failed to complete task');
-            }
-          });
+          this.isSubmitting.set(false);
+          this.fetchTasks();
+          this.closeModal();
         },
         error: () => {
           this.isSubmitting.set(false);
-          alert('Failed to log final progress');
+          alert('Failed to complete task');
         }
       });
     }

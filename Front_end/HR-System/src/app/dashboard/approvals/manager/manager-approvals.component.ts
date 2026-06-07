@@ -5,11 +5,12 @@ import { GlassCardComponent } from '../../../shared/components/glass-card/glass-
 import { ServiceRequestService, HistoryRequest } from '../../../services/service-request.service';
 import { RemarksModalComponent } from '../../../shared/components/remarks-modal/remarks-modal.component';
 import { environment } from '../../../environment/environment';
+import { ChatPanelComponent } from '../../../shared/components/chat-panel/chat-panel.component';
 
 @Component({
   selector: 'app-manager-approvals',
   standalone: true,
-  imports: [CommonModule, FormsModule, GlassCardComponent, RemarksModalComponent],
+  imports: [CommonModule, FormsModule, GlassCardComponent, RemarksModalComponent, ChatPanelComponent],
   templateUrl: './manager-approvals.component.html',
 })
 export class ManagerApprovalsComponent implements OnInit {

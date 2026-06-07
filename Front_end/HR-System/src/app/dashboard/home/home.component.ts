@@ -32,9 +32,14 @@ export class HomeComponent implements OnInit {
   user = signal<any>(null);
   userName = computed(() => this.user()?.fullName);
   activeBanners = signal<SystemBanner[]>([]);
-  
+
   hasSubmittedToday = signal<boolean>(true);
   checkingReportStatus = signal<boolean>(true);
+  showApprovalModal = signal<boolean>(true);
+
+  pendingApprovalCount = computed(
+    () => this.dashboardStats()?.totalUserCompletedWaitingRequesterApprovalRequestByMe ?? 0
+  );
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
@@ -43,6 +48,7 @@ export class HomeComponent implements OnInit {
       this.fetchDashboardData();
       this.loadNotifications();
       this.checkDailyReport();
+      // this.getPendingApproval();
     }
   }
 
@@ -66,14 +72,6 @@ export class HomeComponent implements OnInit {
       error: (err) => console.error('Failed to load banners', err)
     });
 
-    // this.requestService.getMyRequests().subscribe({
-    //   next: (data) => {
-    //     // Take top 3 for recent
-    //     this.recentRequests.set(data.slice(0, 3));
-    //   },
-    //   error: (err) => console.error('Failed to load recent requests', err)
-    // });
-
     if (this.user() && this.user().role) {
       this.requestService.getTotalTasks(this.user().role).subscribe({
         next: (stats) => {
@@ -89,6 +87,20 @@ export class HomeComponent implements OnInit {
       this.isLoading.set(false);
     }
   }
+
+  // getPendingApproval() {
+  //   const params = {
+  //     statusFilter: "USER_COMPLETED_WAITING_REQUESTER_APPROVAL"
+  //   }
+  //   this.requestService.getMyRequests(params).subscribe({
+  //     next: (data) => {
+  //       console.log(data);
+  //       // Take top 3 for recent
+  //       // this.recentRequests.set(data.slice(0, 3));
+  //     },
+  //     error: (err) => console.error('Failed to load recent requests', err)
+  //   });
+  // }
 
   loadNotifications() {
     this.isLoading.set(true);
@@ -122,11 +134,15 @@ export class HomeComponent implements OnInit {
 
     // Navigate to correct route based on notification content
     if (notification.type === 'APPROVED') {
-      this.router.navigate(['/dashboard/tasks/my-tasks'], {queryParams: {id : notification.id}});
-    } else if (notification.type ==='USER_COMPLETED_WAITING_REQUESTER_APPROVAL') {
-      this.router.navigate(['/dashboard/requests/my-requests'], {queryParams: {id : notification.id}});
+      this.router.navigate(['/dashboard/tasks/my-tasks'], { queryParams: { id: notification.id } });
+    } else if (notification.type === 'USER_COMPLETED_WAITING_REQUESTER_APPROVAL') {
+      this.router.navigate(['/dashboard/requests/my-requests'], { queryParams: { id: notification.id } });
     } else {
-      this.router.navigate(['/dashboard/approval-screen'], {queryParams: {id : notification.id}})
+      this.router.navigate(['/dashboard/approval-screen'], { queryParams: { id: notification.id } })
     }
+  }
+
+  dismissApprovalModal() {
+    this.showApprovalModal.set(false);
   }
 }

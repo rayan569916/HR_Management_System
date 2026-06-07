@@ -44,6 +44,26 @@ public class ServiceRequestService {
     @PersistenceContext
     private EntityManager entityManager;
 
+    @jakarta.annotation.PostConstruct
+    @Transactional
+    public void migrateTaskProgress() {
+        try {
+            Number count = (Number) entityManager.createNativeQuery("SELECT count(*) FROM task_progress").getSingleResult();
+            if (count.longValue() > 0) {
+                System.out.println("Migrating " + count + " task progress records to request comments...");
+                entityManager.createNativeQuery(
+                    "INSERT INTO request_comments (request_id, user_id, comment, created_at) " +
+                    "SELECT request_id, updated_by, progress_note, created_at FROM task_progress"
+                ).executeUpdate();
+                
+                entityManager.createNativeQuery("DELETE FROM task_progress").executeUpdate();
+                System.out.println("Migration complete.");
+            }
+        } catch (Exception e) {
+            System.err.println("Task progress migration skipped/failed: " + e.getMessage());
+        }
+    }
+
     public boolean isRejectableBy(ServiceRequest request, com.captain.requestservice.entity.User currentUser, String roleParam) {
         if (currentUser.getRole() == com.captain.requestservice.enums.Role.SUPER_ADMIN) {
             if (request.getStatus() != RequestStatus.APPROVED &&
@@ -575,9 +595,12 @@ public class ServiceRequestService {
         }
     }
 
-    public void startTask(Long id) {
+    public void startTask(Long id, String note) {
         ServiceRequest request = repository.findById(id).orElseThrow();
         request.setStatus(RequestStatus.IN_PROGRESS);
+        if (note != null && !note.trim().isEmpty()) {
+            addRequestComment(request, getCurrentUser(), note, "Task started.");
+        }
         repository.save(request);
     }
 
@@ -587,11 +610,7 @@ public class ServiceRequestService {
         System.out.println("Task " + id + " progress update: " + note);
         
         if (note != null && !note.trim().isEmpty()) {
-            com.captain.requestservice.entity.TaskProgress progress = new com.captain.requestservice.entity.TaskProgress();
-            progress.setRequest(request);
-            progress.setUpdatedBy(getCurrentUser());
-            progress.setProgressNote(note);
-            taskProgressRepository.save(progress);
+            addRequestComment(request, getCurrentUser(), note, "Progress updated.");
         }
         
         repository.save(request);
@@ -606,10 +625,11 @@ public class ServiceRequestService {
     }
 
     @Transactional
-    public void completeTask(Long id) {
+    public void completeTask(Long id, String note) {
         ServiceRequest request = repository.findById(id).orElseThrow();
         request.setStatus(RequestStatus.USER_COMPLETED_WAITING_REQUESTER_APPROVAL);
-        addTaskProgress(request, getCurrentUser(), "Marked complete. Waiting for requester approval.");
+        String finalNote = note != null && !note.trim().isEmpty() ? note : "Marked complete. Waiting for requester approval.";
+        addRequestComment(request, getCurrentUser(), finalNote, "Marked complete. Waiting for requester approval.");
         repository.save(request);
         sendRequesterCompletionNotification(request);
     }
@@ -721,11 +741,7 @@ public class ServiceRequestService {
     }
 
     private void addTaskProgress(ServiceRequest request, com.captain.requestservice.entity.User user, String progressNote) {
-        com.captain.requestservice.entity.TaskProgress progress = new com.captain.requestservice.entity.TaskProgress();
-        progress.setRequest(request);
-        progress.setUpdatedBy(user);
-        progress.setProgressNote(progressNote);
-        taskProgressRepository.save(progress);
+        addRequestComment(request, user, progressNote, progressNote);
     }
 
     private String normalizeComment(String text, String fallbackText) {

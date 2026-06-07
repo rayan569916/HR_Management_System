@@ -66,7 +66,11 @@ export class ListRequestsComponent implements OnInit {
       this.route.queryParams.subscribe(params => {
         if (params['id']) {
           this.requestId.set(Number(params['id']));
-        } else {
+        }
+        else if (params['status']) {
+          this.statusFilter.set(params['status']);
+        }
+        else {
           this.requestId.set(0);
         }
         this.fetchRequests();

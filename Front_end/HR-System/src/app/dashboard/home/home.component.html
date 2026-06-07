@@ -52,160 +52,163 @@
     </div>
   }
 
-  <div *ngIf="!checkingReportStatus() && !hasSubmittedToday()" class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-orange-500/80 to-amber-500/80 border border-orange-400/60 p-4 sm:p-5 backdrop-blur-xl shadow-[0_4px_30px_rgba(249,115,22,0.18)] flex items-start gap-4">
-    <div class="shrink-0 p-2 bg-orange-500/20 rounded-xl border border-orange-500/30 text-orange-100">
+  <div
+    *ngIf="!checkingReportStatus() && !hasSubmittedToday()"
+    class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-orange-500/80 to-amber-500/80 border border-orange-400/60 p-4 sm:p-5 backdrop-blur-xl shadow-[0_4px_30px_rgba(249,115,22,0.18)] flex items-start gap-4"
+  >
+    <div
+      class="shrink-0 p-2 bg-orange-500/20 rounded-xl border border-orange-500/30 text-orange-100"
+    >
       <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+        />
       </svg>
     </div>
     <div class="flex-1 min-w-0">
-      <h3 class="text-base sm:text-lg font-bold text-orange-50 tracking-wide">Daily Report Reminder</h3>
+      <h3 class="text-base sm:text-lg font-bold text-orange-50 tracking-wide">
+        Daily Report Reminder
+      </h3>
     </div>
-    <button routerLink="/dashboard/reports/create" class="shrink-0 bg-white text-orange-600 px-4 py-2 rounded-lg font-bold text-sm hover:bg-orange-50 transition-colors shadow-sm">
+    <button
+      routerLink="/dashboard/reports/create"
+      class="shrink-0 bg-white text-orange-600 px-4 py-2 rounded-lg font-bold text-sm hover:bg-orange-50 transition-colors shadow-sm"
+    >
       Submit Now
     </button>
   </div>
 
   <div class="relative z-10">
-  <div
-    class="rounded-3xl p-3 sm:p-4 bg-white/15 backdrop-blur-2xl border border-white/20 shadow-[0_8px_30px_rgba(0,0,0,0.08)]"
-  >
-    <!-- Header -->
-    <div class="flex items-center justify-between mb-3">
-      <div>
-        <h3 class="text-xs sm:text-sm font-bold text-[#111827]">
-          Quick Actions
-        </h3>
-        <p class="text-[9px] sm:text-[10px] text-[#6B7280]">
-          Create and manage requests
-        </p>
-      </div>
+    <div
+      class="rounded-3xl p-3 sm:p-4 bg-white/15 backdrop-blur-2xl border border-white/20 shadow-[0_8px_30px_rgba(0,0,0,0.08)]"
+    >
+      <!-- Header -->
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="text-xs sm:text-sm font-bold text-[#111827]">Quick Actions</h3>
+          <p class="text-[9px] sm:text-[10px] text-[#6B7280]">Create and manage requests</p>
+        </div>
 
-      <div
-        class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#7C3AED]/20 to-[#EC4899]/20 flex items-center justify-center"
-      >
-        <svg
-          class="w-4 h-4 sm:w-5 sm:h-5 text-[#7C3AED]"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M13 10V3L4 14h7v7l9-11h-7z"
-          />
-        </svg>
-      </div>
-    </div>
-
-    <!-- Actions -->
-    <div class="grid grid-cols-3 gap-2 sm:gap-3">
-
-      <!-- Create Request -->
-      <button
-        routerLink="/dashboard/requests/create"
-        class="group relative overflow-hidden rounded-2xl p-2 sm:p-4 bg-gradient-to-br from-[#7C3AED] to-[#EC4899] text-white shadow-lg hover:scale-[1.02] transition-all duration-300"
-      >
         <div
-          class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"
-        ></div>
-
-        <div class="relative flex flex-col items-center gap-1.5 sm:gap-2">
-          <div
-            class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/20 flex items-center justify-center"
+          class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#7C3AED]/20 to-[#EC4899]/20 flex items-center justify-center"
+        >
+          <svg
+            class="w-4 h-4 sm:w-5 sm:h-5 text-[#7C3AED]"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
           >
-            <svg
-              class="w-5 h-5 sm:w-6 sm:h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M12 4v16m8-8H4"
-              />
-            </svg>
-          </div>
-
-          <span
-            class="font-bold text-[10px] sm:text-sm leading-tight text-center"
-          >
-            New Request
-          </span>
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M13 10V3L4 14h7v7l9-11h-7z"
+            />
+          </svg>
         </div>
-      </button>
+      </div>
 
-      <!-- My Requests -->
-      <button
-        routerLink="/dashboard/requests/my-requests"
-        class="group rounded-2xl p-2 sm:p-4 bg-white/20 backdrop-blur-xl border border-white/20 hover:bg-white/30 transition-all duration-300"
-      >
-        <div class="flex flex-col items-center gap-1.5 sm:gap-2">
+      <!-- Actions -->
+      <div class="grid grid-cols-3 gap-2 sm:gap-3">
+        <!-- Create Request -->
+        <button
+          routerLink="/dashboard/requests/create"
+          class="group relative overflow-hidden rounded-2xl p-2 sm:p-4 bg-gradient-to-br from-[#7C3AED] to-[#EC4899] text-white shadow-lg hover:scale-[1.02] transition-all duration-300"
+        >
           <div
-            class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#7C3AED]/10 flex items-center justify-center text-[#7C3AED]"
-          >
-            <svg
-              class="w-5 h-5 sm:w-6 sm:h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+            class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"
+          ></div>
+
+          <div class="relative flex flex-col items-center gap-1.5 sm:gap-2">
+            <div
+              class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/20 flex items-center justify-center"
             >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586A1 1 0 0113.293 3.293L18.707 8.707A1 1 0 0119 9.414V19a2 2 0 01-2 2z"
-              />
-            </svg>
+              <svg
+                class="w-5 h-5 sm:w-6 sm:h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 4v16m8-8H4"
+                />
+              </svg>
+            </div>
+
+            <span class="font-bold text-[10px] sm:text-sm leading-tight text-center">
+              New Request
+            </span>
           </div>
+        </button>
 
-          <span
-            class="font-bold text-[10px] sm:text-sm text-[#111827] leading-tight text-center"
-          >
-            My Requests
-          </span>
-        </div>
-      </button>
-
-      <!-- Daily Reports -->
-      <button
-        routerLink="/dashboard/reports/user/my"
-        class="group rounded-2xl p-2 sm:p-4 bg-white/20 backdrop-blur-xl border border-white/20 hover:bg-white/30 transition-all duration-300"
-      >
-        <div class="flex flex-col items-center gap-1.5 sm:gap-2">
-          <div
-            class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#10B981]/10 flex items-center justify-center text-[#10B981]"
-          >
-            <svg
-              class="w-5 h-5 sm:w-6 sm:h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+        <!-- My Requests -->
+        <button
+          routerLink="/dashboard/requests/my-requests"
+          class="group rounded-2xl p-2 sm:p-4 bg-white/20 backdrop-blur-xl border border-white/20 hover:bg-white/30 transition-all duration-300"
+        >
+          <div class="flex flex-col items-center gap-1.5 sm:gap-2">
+            <div
+              class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#7C3AED]/10 flex items-center justify-center text-[#7C3AED]"
             >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-              />
-            </svg>
+              <svg
+                class="w-5 h-5 sm:w-6 sm:h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586A1 1 0 0113.293 3.293L18.707 8.707A1 1 0 0119 9.414V19a2 2 0 01-2 2z"
+                />
+              </svg>
+            </div>
+
+            <span class="font-bold text-[10px] sm:text-sm text-[#111827] leading-tight text-center">
+              My Requests
+            </span>
           </div>
+        </button>
 
-          <span
-            class="font-bold text-[10px] sm:text-sm text-[#111827] leading-tight text-center"
-          >
-            Reports
-          </span>
-        </div>
-      </button>
+        <!-- Daily Reports -->
+        <button
+          routerLink="/dashboard/reports/user/my"
+          class="group rounded-2xl p-2 sm:p-4 bg-white/20 backdrop-blur-xl border border-white/20 hover:bg-white/30 transition-all duration-300"
+        >
+          <div class="flex flex-col items-center gap-1.5 sm:gap-2">
+            <div
+              class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#10B981]/10 flex items-center justify-center text-[#10B981]"
+            >
+              <svg
+                class="w-5 h-5 sm:w-6 sm:h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                />
+              </svg>
+            </div>
 
+            <span class="font-bold text-[10px] sm:text-sm text-[#111827] leading-tight text-center">
+              Reports
+            </span>
+          </div>
+        </button>
+      </div>
     </div>
   </div>
-</div>
 
   <!-- notifications -->
   <div
@@ -223,7 +226,9 @@
             🔔
           </div>
 
-          <div class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full notification-dot"></div>
+          <div
+            class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full notification-dot"
+          ></div>
 
           <div class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full"></div>
         </div>
@@ -239,7 +244,8 @@
     <!-- Scroll Area -->
     <div class="max-h-[260px] overflow-y-auto p-4 flex flex-col gap-3">
       <div *ngFor="let notification of notifications()" class="group relative">
-        <div (click)="onNotificationClick(notification)"
+        <div
+          (click)="onNotificationClick(notification)"
           class="rounded-2xl bg-white/20 border border-white/20 p-4 hover:bg-white/30 transition-all duration-300"
         >
           <div class="flex gap-3">
@@ -288,7 +294,7 @@
     <app-glass-card
       customClass="p-3 sm:p-5 flex flex-col justify-between hover:-translate-y-1 transition-transform cursor-pointer"
       [routerLink]="['/dashboard/approval-screen']"
-      [queryParams]="{ tab: 'history'}"
+      [queryParams]="{ tab: 'history' }"
     >
       <div class="flex justify-between items-start mb-2 sm:mb-4">
         <div
@@ -319,7 +325,7 @@
     <app-glass-card
       customClass="p-3 sm:p-5 flex flex-col justify-between hover:-translate-y-1 transition-transform cursor-pointer"
       [routerLink]="['/dashboard/approval-screen']"
-      [queryParams]="{ tab: 'history',userFilter: 'requester'}"
+      [queryParams]="{ tab: 'history', userFilter: 'requester' }"
     >
       <div class="flex justify-between items-start mb-2 sm:mb-4">
         <div
@@ -508,7 +514,7 @@
     <app-glass-card
       customClass="p-3 sm:p-5 flex flex-col justify-between hover:-translate-y-1 transition-transform cursor-pointer"
       [routerLink]="['/dashboard/approval-screen']"
-      [queryParams]="{ tab: 'history', status: 'APPROVED', userFilter: 'requester'  }"
+      [queryParams]="{ tab: 'history', status: 'APPROVED', userFilter: 'requester' }"
     >
       <div class="flex justify-between items-start mb-2 sm:mb-4">
         <div
@@ -648,4 +654,138 @@
           </app-glass-card>
         </div>
       </div> -->
+
+  <!-- Details Modal -->
+<!-- High Priority Approval Modal -->
+<div
+  *ngIf="showApprovalModal() && (pendingApprovalCount() > 0)"
+  class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-4"
+>
+
+  <div
+    class="relative w-full max-w-lg animate-[modalEnter_.4s_ease-out]"
+  >
+
+    <!-- Animated Glow -->
+    <div
+      class="absolute -inset-4 bg-gradient-to-r from-red-500 via-orange-500 to-red-500 rounded-[2rem] blur-3xl opacity-40 animate-pulse"
+    ></div>
+
+    <app-glass-card
+      customClass="relative overflow-hidden p-0 border border-red-300/30 shadow-[0_0_80px_rgba(239,68,68,0.35)]"
+    >
+
+      <!-- Top Warning Bar -->
+      <div
+        class="h-2 bg-gradient-to-r from-red-500 via-orange-500 to-red-500 animate-pulse"
+      ></div>
+
+      <div class="p-8 text-center relative">
+
+        <!-- Notification Rings -->
+        <div class="relative mx-auto w-24 h-24 mb-6">
+
+          <div
+            class="absolute inset-0 rounded-full bg-red-500/20 animate-ping"
+          ></div>
+
+          <div
+            class="absolute inset-2 rounded-full bg-orange-500/20 animate-ping [animation-delay:300ms]"
+          ></div>
+
+          <div
+            class="relative w-24 h-24 rounded-full bg-gradient-to-br from-red-500 to-orange-500 flex items-center justify-center shadow-2xl"
+          >
+            <svg
+              class="w-12 h-12 text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                d="M12 9v4m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"
+              />
+            </svg>
+          </div>
+
+        </div>
+
+        <!-- Badge -->
+        <div
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-100 text-red-700 text-xs font-black uppercase tracking-wider mb-4"
+        >
+          <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+          Immediate Action Required
+        </div>
+
+        <!-- Main Count -->
+        <h1
+          class="text-6xl font-black bg-gradient-to-r from-red-600 to-orange-500 bg-clip-text text-transparent"
+        >
+          {{ pendingApprovalCount() }}
+        </h1>
+
+        <h2
+          class="text-2xl font-black text-[#111827] mt-3"
+        >
+          Request{{ pendingApprovalCount() > 1 ? 's' : '' }}
+          Waiting For Approval
+        </h2>
+
+        <p
+          class="text-[#6B7280] mt-3 max-w-md mx-auto"
+        >
+          Employee requests are awaiting your approval.
+          Review them now to avoid workflow delays.
+        </p>
+
+        <!-- Action Buttons -->
+        <div
+          class="mt-8 flex flex-col sm:flex-row gap-3 justify-center"
+        >
+
+          <button
+            [routerLink]="['/dashboard/requests/my-requests']"
+            [queryParams]="{
+              status: 'USER_COMPLETED_WAITING_REQUESTER_APPROVAL'
+            }"
+            class="group bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-600 hover:to-orange-600 text-white font-black py-4 px-8 rounded-2xl shadow-[0_0_30px_rgba(239,68,68,0.4)] transition-all hover:scale-105 flex items-center justify-center gap-3"
+          >
+            <svg
+              class="w-5 h-5 group-hover:translate-x-1 transition-transform"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                d="M13 7l5 5m0 0l-5 5m5-5H6"
+              />
+            </svg>
+
+            Review Requests
+          </button>
+
+          <button
+            type="button"
+            (click)="dismissApprovalModal()"
+            class="py-4 px-6 rounded-2xl bg-white/20 hover:bg-white/30 border border-white/30 text-[#111827] font-bold transition-all"
+          >
+            Remind Me Later
+          </button>
+
+        </div>
+
+      </div>
+
+    </app-glass-card>
+
+  </div>
+
+</div>
 </div>

@@ -38,7 +38,8 @@ export class ListReportsComponent implements OnInit {
         if (idParam && idParam !== 'my') {
           this.userId = +idParam;
           this.cdr.detectChanges();
-        } else {
+        } 
+        else {
           this.userId = null;
         }
         this.loadReports();

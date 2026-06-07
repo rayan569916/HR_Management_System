@@ -168,16 +168,16 @@ export class ServiceRequestService {
     return this.http.get<{content: HistoryRequest[], totalPages: number, totalElements: number}>(`${this.BaseUrl}/tasks/my`, { params });
   }
 
-  startTask(id: number): Observable<any> {
-    return this.http.post(`${this.BaseUrl}/tasks/${id}/start`, {});
+  startTask(id: number, note?: string): Observable<any> {
+    return this.http.post(`${this.BaseUrl}/tasks/${id}/start`, note ? { note } : {});
   }
 
   updateTaskProgress(id: number, note: string): Observable<any> {
     return this.http.post(`${this.BaseUrl}/tasks/${id}/progress`, { note });
   }
 
-  completeTask(id: number): Observable<any> {
-    return this.http.post(`${this.BaseUrl}/tasks/${id}/complete`, {});
+  completeTask(id: number, note?: string): Observable<any> {
+    return this.http.post(`${this.BaseUrl}/tasks/${id}/complete`, note ? { note } : {});
   }
 
   confirmCompletion(id: number, feedback: string): Observable<any> {
