@@ -73,7 +73,7 @@ public class ServiceRequestController {
     @GetMapping("/tasks/user/{userId}")
     public ResponseEntity<List<HistoryDto>> getUserTasks(@PathVariable Long userId) {
         return ResponseEntity.ok(service.getMyTasks(userId));
-    }
+    }   
 
     private String getUserRole(Long userId) {
         return userService.findById(userId).getRole().name();

@@ -1,0 +1,506 @@
+<div class="p-4 sm:p-6 w-full flex flex-col gap-6 font-sans">
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+    <div>
+      <h2 class="text-2xl font-bold text-gray-800">Placeholders & Fields</h2>
+      <p class="text-sm text-gray-500 mt-1">
+        Configure field types, sections, and lookup sources per template
+      </p>
+    </div>
+    <button
+      (click)="openModal()"
+      class="w-full sm:w-auto inline-flex justify-center items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-lg text-white bg-purple-600 hover:bg-purple-700 transition-colors"
+    >
+      <svg class="-ml-1 mr-2 h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+        <path
+          fill-rule="evenodd"
+          d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
+          clip-rule="evenodd"
+        />
+      </svg>
+      Add Placeholder
+    </button>
+  </div>
+
+  <!-- Filters -->
+  <div class="flex flex-col sm:flex-row gap-3">
+    <div class="relative flex-1 sm:max-w-xs">
+      <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+        <svg class="h-4 w-4 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
+          <path
+            fill-rule="evenodd"
+            d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+            clip-rule="evenodd"
+          />
+        </svg>
+      </div>
+      <input
+        [(ngModel)]="search"
+        (ngModelChange)="applyFilter()"
+        type="text"
+        placeholder="Search placeholders..."
+        class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg text-sm bg-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition"
+      />
+    </div>
+    <div class="sm:w-64">
+      <select
+        [(ngModel)]="filterTemplateId"
+        (ngModelChange)="onTemplateFilterChange()"
+        class="block w-full border border-gray-300 rounded-lg py-2 px-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+      >
+        <option [ngValue]="null">All Templates</option>
+        <option *ngFor="let t of templates" [value]="t.id">{{ t.name }}</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="hidden lg:block bg-white shadow rounded-xl overflow-hidden border border-gray-200">
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-50">
+          <tr>
+            <th
+              class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider"
+            >
+              Key
+            </th>
+            <th
+              class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider"
+            >
+              Display Name
+            </th>
+            <th
+              class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider"
+            >
+              Input Type
+            </th>
+            <th
+              class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider"
+            >
+              Lookup Source
+            </th>
+            <th
+              class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider"
+            >
+              Template
+            </th>
+            <th
+              class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider"
+            >
+              Section
+            </th>
+            <th
+              class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider"
+            >
+              Req.
+            </th>
+            <th
+              class="px-5 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider"
+            >
+              Actions
+            </th>
+          </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-100">
+          <tr *ngIf="isLoading">
+            <td colspan="8" class="px-6 py-10 text-center">
+              <svg
+                class="animate-spin h-6 w-6 text-purple-600 mx-auto"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <circle
+                  class="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  stroke-width="4"
+                ></circle>
+                <path
+                  class="opacity-75"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                ></path>
+              </svg>
+            </td>
+          </tr>
+          <tr *ngIf="!isLoading && filtered.length === 0">
+            <td colspan="8" class="px-6 py-10 text-center text-sm text-gray-400 italic">
+              No placeholders found. Upload a DOCX template or add manually.
+            </td>
+          </tr>
+          <tr *ngFor="let row of filtered" class="hover:bg-gray-50 transition-colors">
+            <td class="px-5 py-3 whitespace-nowrap text-sm font-mono text-gray-700 bg-gray-50/50">
+              <span>{{ '{{' }}</span
+              >{{ row.name }}<span>{{'}}'}}</span>
+            </td>
+            <td class="px-5 py-3 whitespace-nowrap text-sm font-medium text-gray-900">
+              {{ row.displayName }}
+            </td>
+            <td class="px-5 py-3 whitespace-nowrap">
+              <span
+                class="px-2 py-0.5 text-xs rounded border font-medium"
+                [ngClass]="inputTypeBadgeClass(row.inputType || 'TEXT')"
+              >
+                {{ row.inputType || 'TEXT' }}
+              </span>
+            </td>
+            <td class="px-5 py-3 whitespace-nowrap text-sm">
+              <span
+                *ngIf="row.lookupGroupCode"
+                class="font-mono text-xs text-pink-700 bg-pink-50 border border-pink-100 px-2 py-0.5 rounded"
+                >{{ row.lookupGroupCode }}</span
+              >
+              <span *ngIf="!row.lookupGroupCode" class="text-gray-400">—</span>
+            </td>
+            <td class="px-5 py-3 whitespace-nowrap text-xs text-gray-500">
+              {{ row.templateName || '—' }}
+            </td>
+            <td class="px-5 py-3 whitespace-nowrap text-sm text-gray-500">
+              <span *ngIf="row.sectionNames && row.sectionNames.length > 0">{{
+                row.sectionNames.join(', ')
+              }}</span>
+              <span *ngIf="!row.sectionNames || row.sectionNames.length === 0">Unassigned</span>
+            </td>
+            <td class="px-5 py-3 whitespace-nowrap">
+              <span *ngIf="row.required" class="text-red-500 text-sm font-bold">Yes</span>
+              <span *ngIf="!row.required" class="text-gray-400 text-sm">—</span>
+            </td>
+            <td class="px-5 py-3 whitespace-nowrap text-right text-sm font-medium">
+              <button (click)="openModal(row)" class="text-blue-600 hover:text-blue-900">
+                Edit
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- Mobile View -->
+  <div class="lg:hidden space-y-3">
+    <!-- Loading -->
+    <div
+      *ngIf="isLoading"
+      class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 text-center"
+    >
+      <svg
+        class="animate-spin h-6 w-6 text-purple-600 mx-auto mb-2"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+      >
+        <circle
+          class="opacity-25"
+          cx="12"
+          cy="12"
+          r="10"
+          stroke="currentColor"
+          stroke-width="4"
+        ></circle>
+        <path
+          class="opacity-75"
+          fill="currentColor"
+          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+        ></path>
+      </svg>
+      <p class="text-sm text-gray-500">Loading placeholders...</p>
+    </div>
+
+    <!-- Empty -->
+    <div
+      *ngIf="!isLoading && filtered.length === 0"
+      class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 text-center text-gray-500"
+    >
+      No placeholders found.
+    </div>
+
+    <!-- Cards -->
+    <div
+      *ngFor="let row of filtered"
+      class="bg-white rounded-2xl border border-gray-200 shadow-sm p-4"
+    >
+      <!-- Header -->
+      <div class="flex justify-between items-start">
+        <div class="min-w-0 flex-1">
+          <h3 class="font-semibold text-gray-900 truncate">
+            {{ row.displayName }}
+          </h3>
+
+          <p class="text-[11px] font-mono text-gray-500 mt-1 break-all">
+            {{ '{{' }}{{ row.name }}{{'}}'}}
+          </p>
+        </div>
+
+        <span
+          class="ml-3 px-2 py-1 rounded-full text-[10px] font-semibold border"
+          [ngClass]="inputTypeBadgeClass(row.inputType || 'TEXT')"
+        >
+          {{ row.inputType || 'TEXT' }}
+        </span>
+      </div>
+
+      <!-- Details -->
+      <div class="mt-3 space-y-2 text-xs">
+        <div class="flex justify-between">
+          <span class="text-gray-400">Template</span>
+          <span class="font-medium text-gray-700 text-right">
+            {{ row.templateName || '—' }}
+          </span>
+        </div>
+
+        <div class="flex justify-between">
+          <span class="text-gray-400">Section</span>
+          <span class="font-medium text-gray-700 text-right">
+            {{ row.sectionNames?.length ? row.sectionNames.join(', ') : 'Unassigned' }}
+          </span>
+        </div>
+
+        <div class="flex justify-between">
+          <span class="text-gray-400">Lookup</span>
+
+          <span
+            *ngIf="row.lookupGroupCode"
+            class="px-2 py-0.5 rounded bg-pink-50 text-pink-700 border border-pink-100 font-mono"
+          >
+            {{ row.lookupGroupCode }}
+          </span>
+
+          <span *ngIf="!row.lookupGroupCode" class="text-gray-500"> — </span>
+        </div>
+
+        <div class="flex justify-between">
+          <span class="text-gray-400"> Required </span>
+
+          <span [ngClass]="row.required ? 'text-red-600 font-semibold' : 'text-gray-500'">
+            {{ row.required ? 'Yes' : 'No' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="mt-4 flex justify-end">
+        <button
+          (click)="openModal(row)"
+          class="px-4 py-2 rounded-lg bg-purple-600 text-white text-sm font-medium hover:bg-purple-700 transition"
+        >
+          Edit
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit / Create Modal -->
+<div *ngIf="showModal" class="fixed inset-0 z-[1000]" role="dialog" aria-modal="true">
+  <div class="fixed inset-0 bg-gray-900/50" aria-hidden="true" (click)="closeModal()"></div>
+  <div
+    class="fixed inset-0 z-[1001] flex items-start justify-center overflow-y-auto px-4 py-6 sm:items-center sm:p-6"
+  >
+    <div class="relative w-full max-w-2xl rounded-xl bg-white shadow-xl overflow-hidden">
+      <form (ngSubmit)="save()">
+        <div class="bg-white px-6 pt-6 pb-4">
+          <h3 class="text-lg font-bold text-gray-900">
+            {{ editingPlaceholder ? 'Edit Placeholder' : 'Create Placeholder' }}
+          </h3>
+          <p class="text-xs text-gray-500 mt-0.5">
+            Configure how this field renders on the agreement fill screen
+          </p>
+
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Key name -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700"
+                >Key Name
+                <span class="text-xs text-gray-400">
+                  (matches <code>{{ '{{key}}' }}</code> in DOCX)
+                </span></label
+              >
+              <input
+                type="text"
+                [(ngModel)]="form.name"
+                name="name"
+                required
+                placeholder="e.g. CatagoryIqama"
+                class="mt-1 block w-full border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm font-mono"
+              />
+            </div>
+            <!-- Display name -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Display Name</label>
+              <input
+                type="text"
+                [(ngModel)]="form.displayName"
+                name="displayName"
+                required
+                placeholder="e.g. Iqama Category"
+                class="mt-1 block w-full border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm"
+              />
+            </div>
+
+            <!-- Description -->
+            <div class="sm:col-span-2">
+              <label class="block text-sm font-medium text-gray-700">Description</label>
+              <input
+                type="text"
+                [(ngModel)]="form.description"
+                name="description"
+                class="mt-1 block w-full border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm"
+              />
+            </div>
+
+            <!-- Data Type -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700"
+                >Data Type <span class="text-xs text-gray-400">(stored format)</span></label
+              >
+              <select
+                [(ngModel)]="form.dataType"
+                name="dataType"
+                class="mt-1 block w-full border border-gray-300 rounded-md py-2 px-3 bg-white focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm"
+              >
+                <option *ngFor="let type of dataTypes" [value]="type">{{ type }}</option>
+              </select>
+            </div>
+
+            <!-- Input Type -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700"
+                >Input Type <span class="text-xs text-gray-400">(controls UI widget)</span></label
+              >
+              <select
+                [(ngModel)]="form.inputType"
+                name="inputType"
+                class="mt-1 block w-full border border-gray-300 rounded-md py-2 px-3 bg-white focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm"
+              >
+                <option *ngFor="let type of inputTypes" [value]="type">{{ type }}</option>
+              </select>
+            </div>
+
+            <!-- Lookup Source (only when LOOKUP) -->
+            <div class="sm:col-span-2" *ngIf="isLookup">
+              <label class="block text-sm font-medium text-gray-700">
+                Lookup Group Source <span class="text-xs text-red-500">*</span>
+                <span class="text-xs text-gray-400 ml-1"
+                  >(select the group that powers the dropdown)</span
+                >
+              </label>
+              <select
+                [(ngModel)]="form.lookupGroupCode"
+                name="lookupGroupCode"
+                [required]="isLookup"
+                class="mt-1 block w-full border border-gray-300 rounded-md py-2 px-3 bg-white focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm font-mono"
+              >
+                <option value="">-- Select Lookup Group --</option>
+                <option *ngFor="let g of lookupGroups" [value]="g.code">
+                  {{ g.name }} ({{ g.code }})
+                </option>
+              </select>
+              <p class="text-xs text-gray-500 mt-1">
+                Don't see the right group?
+                <a routerLink="../lookups" class="text-purple-600 hover:underline"
+                  >Manage Lookup Groups →</a
+                >
+              </p>
+            </div>
+
+            <div
+              class="sm:col-span-2 rounded-lg border border-cyan-100 bg-cyan-50 px-3 py-2 text-xs text-cyan-800"
+              *ngIf="isMedia"
+            >
+              Use a Word content control in the DOCX template with the tag or title set to
+              <code class="font-mono">{{ form.name || 'placeholderName' }}</code
+              >. Text fields continue to use
+              <code class="font-mono">{{ '{{placeholderName}}' }}</code>.
+            </div>
+
+            <!-- Template -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Scope to Template</label>
+              <select
+                [(ngModel)]="form.templateId"
+                name="templateId"
+                class="mt-1 block w-full border border-gray-300 rounded-md py-2 px-3 bg-white focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm"
+              >
+                <option [ngValue]="null">-- No Template (Global) --</option>
+                <option *ngFor="let t of templates" [value]="t.id">{{ t.name }}</option>
+              </select>
+            </div>
+
+            <!-- Section -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700"
+                >Assign to Section(s)
+                <span class="text-xs text-gray-400">(Hold Ctrl/Cmd to select multiple)</span></label
+              >
+              <select
+                multiple
+                [(ngModel)]="form.sectionIds"
+                name="sectionIds"
+                class="mt-1 block w-full border border-gray-300 rounded-md py-2 px-3 bg-white focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm"
+              >
+                <option *ngFor="let s of sections" [value]="s.id">{{ s.name }}</option>
+              </select>
+            </div>
+
+            <!-- Permission -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700"
+                >Permission Override <span class="text-xs text-gray-400">(optional)</span></label
+              >
+              <input
+                type="text"
+                [(ngModel)]="form.permissionRequired"
+                name="permissionRequired"
+                placeholder="e.g. AGREEMENT_EDIT_USER_SECTION"
+                class="mt-1 block w-full border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm"
+              />
+            </div>
+
+            <!-- Display Order -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Display Order</label>
+              <input
+                type="number"
+                [(ngModel)]="form.displayOrder"
+                name="displayOrder"
+                class="mt-1 block w-full border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm"
+              />
+            </div>
+
+            <!-- Required checkbox -->
+            <div class="sm:col-span-2 pt-1">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  [(ngModel)]="form.required"
+                  name="required"
+                  class="rounded border-gray-300 text-purple-600 shadow-sm h-4 w-4"
+                />
+                <span class="text-sm font-medium text-gray-700">This field is required</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gray-50 px-6 py-3 flex flex-row-reverse gap-3 border-t border-gray-200">
+          <button
+            type="submit"
+            class="inline-flex justify-center rounded-lg border border-transparent shadow-sm px-5 py-2 bg-purple-600 text-sm font-medium text-white hover:bg-purple-700"
+          >
+            Save
+          </button>
+          <button
+            type="button"
+            (click)="closeModal()"
+            class="inline-flex justify-center rounded-lg border border-gray-300 shadow-sm px-5 py-2 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50"
+          >
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -21,6 +21,9 @@ public class JwtFilter extends OncePerRequestFilter {
     @Autowired
     private JwtUtil jwtUtil;
 
+    @Autowired
+    private com.captain.requestservice.repository.UserRepository userRepository;
+
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
@@ -52,6 +55,19 @@ public class JwtFilter extends OncePerRequestFilter {
             System.out.println("JwtFilter: Setting authentication for " + username + " with role " + role);
             
             Long userId = jwtUtil.extractUserId(token);
+            if (userId == null && username != null) {
+                // Fallback for older tokens that don't have the userId claim
+                try {
+                    com.captain.requestservice.entity.User u = userRepository.findByName(username).orElse(null);
+                    if (u != null) {
+                        userId = u.getId();
+                    }
+                } catch (Exception ex) {
+                    System.out.println("JwtFilter: Could not look up fallback userId for " + username);
+                }
+            }
+            
+            System.out.println("JwtFilter: Extracted userId=" + userId + " for user " + username);
             UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
                     username, null, Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + role)));
             

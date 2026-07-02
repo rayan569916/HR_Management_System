@@ -34,6 +34,7 @@ public class SecurityConfig {
                         // VAPID public key is a public endpoint - no auth required
                         .requestMatchers("/requests/notifications/vapid-public-key").permitAll()
                         .requestMatchers("/requests/api/v1/notifications/vapid-public-key").permitAll()
+                        .requestMatchers(org.springframework.http.HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/requests/**").authenticated()
                         .requestMatchers("/payroll/**").authenticated()
                         .requestMatchers("/all-users/**").permitAll()

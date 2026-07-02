@@ -31,7 +31,14 @@ public class JwtUtil {
         return getClaims(token).get("role", String.class);
     }
     public Long extractUserId(String token) {
-        return getClaims(token).get("userId", Long.class);
+        // JJWT 0.11.x stores small numeric values as Integer internally.
+        // Using get("userId", Long.class) returns null when the underlying type
+        // is Integer, so we retrieve as Object and coerce manually.
+        Object val = getClaims(token).get("userId");
+        if (val instanceof Long)    return (Long) val;
+        if (val instanceof Integer) return ((Integer) val).longValue();
+        if (val instanceof String)  return Long.parseLong((String) val);
+        return null;
     }
 
     public boolean validateToken(String token) {

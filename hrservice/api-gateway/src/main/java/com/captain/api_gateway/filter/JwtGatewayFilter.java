@@ -70,6 +70,11 @@ public class JwtGatewayFilter implements GlobalFilter, Ordered {
         String username = jwtUtlil.extractUsername(token);
         String type = jwtUtlil.getType(token);
 
+        System.out.println("Incoming path: " + path);
+        System.out.println("JWT valid: " + jwtUtlil.validateToken(token));
+        System.out.println("Username: " + username);
+        System.out.println("Calling account-status...");
+
         if (path.startsWith("/api/admin") || path.startsWith("/admin") ||
             path.startsWith("/api/users") || path.startsWith("/users")) {
             ServerHttpRequest mutatedRequest = request.mutate()
@@ -90,6 +95,7 @@ public class JwtGatewayFilter implements GlobalFilter, Ordered {
                 .bodyToMono(AccountStatusResponse.class)
                 .timeout(Duration.ofSeconds(2))
                 .flatMap(status -> {
+                    System.out.println("Account active: " + status.active());
                     if (status == null || !status.active()) {
                         System.out.println("Gateway: Account is disabled for username: " + username);
                         exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED);
@@ -106,8 +112,17 @@ public class JwtGatewayFilter implements GlobalFilter, Ordered {
                 .onErrorResume(error -> {
                     System.out.println("Gateway: Failed to validate account status: " + error.getMessage());
                     exchange.getResponse().setStatusCode(HttpStatus.SERVICE_UNAVAILABLE);
+                    System.out.println(error);
+        System.out.println("Gateway Error Type: " + error.getClass().getName());
+        System.out.println("Gateway Error Message: " + error.getMessage());
                     return exchange.getResponse().setComplete();
                 });
+//        ServerHttpRequest mutatedRequest = request.mutate()
+//                .header("X-User-Name", username)
+//                .header("X-Token-Type", type)
+//                .build();
+//
+//        return chain.filter(exchange.mutate().request(mutatedRequest).build());
     }
 
     private record AccountStatusResponse(boolean active) {

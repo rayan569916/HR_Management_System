@@ -31,10 +31,10 @@ public class PayrollDataInitializer implements CommandLineRunner {
     }
 
     private void seedPermissions() {
-        saveIfMissing(PayrollPermissionCode.PAYROLL_VIEW, "View own payroll wallet and salary history");
-        saveIfMissing(PayrollPermissionCode.PAYROLL_MANAGER, "Manage salaries, transactions, wallets, and payments");
-        saveIfMissing(PayrollPermissionCode.PAYROLL_REPORT_VIEW, "View payroll reports");
-        saveIfMissing(PayrollPermissionCode.PAYROLL_EXPORT, "Export payroll reports");
+        // Dynamically seed ALL enum values so new codes never cause orElseThrow() crashes on startup
+        for (PayrollPermissionCode code : PayrollPermissionCode.values()) {
+            saveIfMissing(code, code.name().replace("_", " ").toLowerCase());
+        }
     }
 
     private void saveIfMissing(PayrollPermissionCode code, String description) {

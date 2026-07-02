@@ -1,4 +1,4 @@
-import { Routes } from '@angular/router';
+﻿import { Routes } from '@angular/router';
 import { SignUp } from './auth/sign-up/sign-up';
 import { Login } from './auth/login/login';
 import { VerifyOtp } from './auth/verify-otp/verify-otp';
@@ -33,8 +33,23 @@ export const routes: Routes = [
     },
     { path: 'agreements', loadComponent: () => import('./agreements/overview/overview').then(m => m.Overview), canActivate: [authGuard],
         children:[
-            {path: '', redirectTo: 'overview', pathMatch: 'full'},
-            
+            {path: '', redirectTo: 'list', pathMatch: 'full'},
+            {path: "home", loadComponent: () => import('./agreements/dashboard/dashboard').then(m => m.Dashboard)},
+            {path: "list", loadComponent: () => import('./agreements/admin/list/list').then(m => m.List)},
+            {path: "create", loadComponent: () => import('./agreements/admin/create/create').then(m => m.CreateAgreement)},
+            {path: "fill/:id", loadComponent: () => import('./agreements/fill/fill').then(m => m.AgreementFillComponent)},
+            {path: "admin", loadComponent: () => import('./agreements/admin/admin').then(m => m.Admin),
+                children: [
+                    {path: '', redirectTo: 'templates', pathMatch: 'full'},
+                    {path: 'create', loadComponent: () => import('./agreements/admin/create/create').then(m => m.CreateAgreement)},
+                    {path: 'templates', loadComponent: () => import('./agreements/admin/templates/templates').then(m => m.Templates)},
+                    {path: 'placeholders', loadComponent: () => import('./agreements/admin/placeholders/placeholders').then(m => m.Placeholders)},
+                    {path: 'sections', loadComponent: () => import('./agreements/admin/sections/sections').then(m => m.Sections)},
+                    {path: 'workflows', loadComponent: () => import('./agreements/admin/workflows/workflows').then(m => m.Workflows)},
+                    {path: 'list', loadComponent: () => import('./agreements/admin/list/list').then(m => m.List)},
+                    {path: 'lookups', loadComponent: () => import('./agreements/admin/lookups/lookups').then(m => m.Lookups)}
+                ]
+            }
         ]
      },
     { path: 'dashboard', loadComponent: () => import('./dashboard/overview/overview').then(m => m.Overview), canActivate: [authGuard],
@@ -51,7 +66,7 @@ export const routes: Routes = [
         // { path: 'approvals/admin', loadComponent: () => import('./dashboard/approvals/admin/admin-approvals.component').then(c => c.AdminApprovalsComponent) },
         { path: 'tasks/my-tasks', loadComponent: () => import('./dashboard/tasks/my-tasks/my-tasks.component').then(c => c.MyTasksComponent) },
         { path: 'notifications', loadComponent: () => import('./dashboard/notifications/notifications.component').then(c => c.NotificationsComponent) },
-        { path: 'admin', loadComponent: () => import('./dashboard/admin/admin').then(c => c.Admin), canActivate: [roleGuard], data: { expectedRoles: ['SUPER_ADMIN', 'ADMINISTRATOR'] } },
+        { path: 'admin', loadComponent: () => import('./dashboard/admin/admin').then(c => c.Admin), canActivate: [roleGuard], data: { expectedRoles: ['SUPER_ADMIN', 'ADMINISTRATOR', 'DEPARTMENT_MANAGER'] } },
         { path: 'approval-screen', loadComponent: () => import('./dashboard/approval-screen/approval-screen').then(c => c.ApprovalScreen), canActivate: [roleGuard], data: { expectedRoles: ['DEPARTMENT_MANAGER', 'SUPER_ADMIN', 'ADMINISTRATOR'] } },
         { path: 'reports/create', loadComponent: () => import('./dashboard/reports/create/create.component').then(c => c.CreateReportComponent) },
         { path: 'reports/user/:userId', loadComponent: () => import('./dashboard/reports/list/list.component').then(c => c.ListReportsComponent) },
@@ -59,3 +74,4 @@ export const routes: Routes = [
      },
     { path: '', redirectTo: 'login', pathMatch: 'full' }
 ];
+

@@ -65,6 +65,8 @@ public class JwtUtlil {
             getClaims(token);
             return true;
         } catch (Exception e) {
+            System.err.println("Gateway JwtUtlil: Token validation failed: " + e.getMessage());
+            e.printStackTrace();
             return false;
         }
     }

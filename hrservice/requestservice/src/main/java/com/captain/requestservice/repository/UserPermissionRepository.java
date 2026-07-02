@@ -17,6 +17,7 @@ public interface UserPermissionRepository extends JpaRepository<UserPermission, 
     boolean existsByUserIdAndPermissionCode(Long userId, PayrollPermissionCode code);
     Optional<UserPermission> findByUserAndPermission(User user, Permission permission);
     List<UserPermission> findByUserId(Long userId);
+    List<UserPermission> findByPermissionCode(PayrollPermissionCode code);
 
     @Query("select up from UserPermission up join fetch up.user u join fetch up.permission p where lower(u.email) like lower(concat('%', :search, '%')) or lower(u.name) like lower(concat('%', :search, '%')) or lower(u.fullName) like lower(concat('%', :search, '%'))")
     List<UserPermission> searchAssignments(@Param("search") String search);

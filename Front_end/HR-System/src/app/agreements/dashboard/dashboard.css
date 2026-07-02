@@ -1,0 +1,76 @@
+.agreement-screen {
+  color: #111827;
+}
+
+.agreement-preview-shell {
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(24px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  -webkit-overflow-scrolling: touch;
+}
+
+.agreement-pages {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.agreement-page {
+  width: 612px;
+  max-width: 612px;
+  flex: 0 0 auto;
+  color: #000;
+}
+
+@media (max-width: 767px) {
+  .agreement-preview-shell {
+    margin-inline: -0.25rem;
+    border-radius: 0.875rem;
+  }
+
+  .agreement-pages {
+    align-items: flex-start;
+    padding: 0.75rem;
+  }
+}
+
+@media print {
+  :host {
+    display: block;
+  }
+
+  .agreement-screen {
+    padding: 0;
+  }
+
+  .agreement-screen > div:first-child {
+    display: none;
+  }
+
+  .agreement-preview-shell {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .agreement-pages {
+    display: block;
+    padding: 0;
+  }
+
+  .agreement-page {
+    width: 612px;
+    max-width: 612px;
+    box-shadow: none;
+    page-break-after: always;
+  }
+}

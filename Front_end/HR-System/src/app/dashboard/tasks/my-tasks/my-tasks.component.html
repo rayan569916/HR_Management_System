@@ -2,7 +2,7 @@
   <!-- Header -->
   <div class="mb-8">
     <h2 class="text-3xl font-bold text-[#111827] tracking-tight">My Tasks</h2>
-    <p class="text-[#6B7280] text-sm mt-1">Execute and log progress on tasks assigned to you.</p>
+    <!-- <p class="text-[#6B7280] text-sm mt-1">Execute and log progress on tasks assigned to you.</p> -->
   </div>
 
   <!-- Filter -->
@@ -17,7 +17,7 @@
         [ngModel]="statusFilter()"
         (ngModelChange)="statusFilter.set($event); onFilterChange()"
         class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all"
-      >
+        >
         <option value="">All Statuses</option>
         <option value="IN_PROGRESS">In Progress</option>
         <option value="APPROVED">Approved</option>

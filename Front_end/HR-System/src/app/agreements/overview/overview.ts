@@ -1,13 +1,12 @@
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Component, HostListener, inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
-import { isPlatformBrowser } from '@angular/common';
 import { environment } from '../../environment/environment';
-import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-overview',
-  imports: [RouterOutlet],
+  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive],
   templateUrl: './overview.html',
   styleUrl: './overview.css',
 })
@@ -20,7 +19,7 @@ export class Overview implements OnInit {
   userEmail: string | null = null;
   userProfile: any = null;
   avatarTimestamp: number = Date.now();
-  isSidebarOpen = signal(false);
+  isSidebarOpen = signal(true);
 
   platformId = inject(PLATFORM_ID);
   router = inject(Router);
@@ -54,6 +53,13 @@ export class Overview implements OnInit {
     return name.substring(0, 2).toUpperCase();
   }
 
+  getAvatarUrl(userId: string | number | null | undefined) {
+    if (!userId) {
+      return null;
+    }
+
+    return `${this.apiUrl}/users/${userId}/avatar?t=${this.avatarTimestamp}`;
+  }
 
   logout() {
     this.authService.logout();

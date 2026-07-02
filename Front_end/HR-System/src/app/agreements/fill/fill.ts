@@ -1,0 +1,324 @@
+import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, FormControl } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../environment/environment';
+
+interface Placeholder {
+  id: number;
+  name: string;
+  displayName: string;
+  dataType: string;
+  /** TEXT | NUMBER | DATE | EMAIL | BOOLEAN | LOOKUP | CURRENCY */
+  inputType: string;
+  lookupGroupCode?: string;
+  required: boolean;
+  permissionRequired: string;
+  value?: string;
+  canEdit: boolean;
+}
+
+interface Section {
+  id: number;
+  name: string;
+  description: string;
+  permissionRequired: string;
+  canEdit: boolean;
+  placeholders: Placeholder[];
+}
+
+interface AgreementInstance {
+  id: number;
+  templateName: string;
+  status: string;
+  currentStage?: string;
+  currentPermission?: string;
+  canSubmit: boolean;
+  canApprove: boolean;
+  canDownload: boolean;
+  primaryActionLabel?: string;
+  sections: Section[];
+}
+
+@Component({
+  selector: 'app-agreement-fill',
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule],
+  templateUrl: './fill.html'
+})
+export class AgreementFillComponent implements OnInit {
+
+  agreementId!: number;
+  instance: AgreementInstance | null = null;
+  formGroup!: FormGroup;
+  isLoading = true;
+  isSubmitting = false;
+  savingSectionIds = new Set<number>();
+  errorMessage = '';
+  successMessage = '';
+  apiUrl = environment.apiUrl;
+
+  /** Cache of lookup values keyed by lookupGroupCode */
+  lookupCache: Record<string, { value: string; label: string }[]> = {};
+  signatureDrawing = false;
+  private cdr = inject(ChangeDetectorRef);
+
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private fb: FormBuilder,
+    private http: HttpClient
+  ) {
+    this.formGroup = this.fb.group({});
+  }
+
+  ngOnInit(): void {
+    this.route.paramMap.subscribe(params => {
+      const id = params.get('id');
+      if (id) {
+        this.agreementId = +id;
+        this.loadAgreement();
+      }
+    });
+  }
+
+  loadAgreement(): void {
+    this.isLoading = true;
+    this.errorMessage = '';
+    this.successMessage = '';
+
+    this.http.get<AgreementInstance>(`${this.apiUrl}/agreements/${this.agreementId}`).subscribe({
+      next: data => {
+        this.instance = data;
+        this.loadRequiredLookups(data);
+        this.buildForm();
+        this.isLoading = false;
+        this.cdr.detectChanges();
+      },
+      error: err => {
+        this.errorMessage = err?.error?.message || err?.error?.error || 'Unable to load agreement.';
+        this.isLoading = false;
+      }
+    });
+  }
+
+  /** Preload all lookup groups referenced by LOOKUP-type placeholders */
+  loadRequiredLookups(instance: AgreementInstance): void {
+    const codes = new Set<string>();
+    instance.sections.forEach(s =>
+      s.placeholders.forEach(p => {
+        if (p.inputType === 'LOOKUP' && p.lookupGroupCode && !this.lookupCache[p.lookupGroupCode]) {
+          codes.add(p.lookupGroupCode);
+        }
+      })
+    );
+    codes.forEach(code => {
+      this.http.get<{ value: string; label: string }[]>(
+        `${this.apiUrl}/agreements/lookups/by-code/${code}`
+      ).subscribe({
+        next: vals => { this.lookupCache[code] = vals; },
+        error: () => { this.lookupCache[code] = []; }
+      });
+    });
+  }
+
+  getLookupValues(code?: string): { value: string; label: string }[] {
+    if (!code) return [];
+    return this.lookupCache[code] || [];
+  }
+
+  buildForm(): void {
+    const group: any = {};
+    if (this.instance) {
+      this.instance.sections.forEach(section => {
+        section.placeholders.forEach(ph => {
+          const control = new FormControl({ value: ph.value || '', disabled: !ph.canEdit || !section.canEdit });
+          if (ph.required) {
+            control.addValidators(Validators.required);
+          }
+          group[ph.name] = control;
+        });
+      });
+    }
+    this.formGroup = this.fb.group(group);
+  }
+
+  saveSection(section: Section): void {
+    if (!section.canEdit) return;
+
+    const payload: any = {};
+    section.placeholders.forEach(ph => {
+      payload[ph.name] = this.formGroup.get(ph.name)?.value;
+    });
+
+    this.savingSectionIds.add(section.id);
+    this.errorMessage = '';
+    this.successMessage = '';
+
+    this.http.put(`${this.apiUrl}/agreements/${this.agreementId}/sections/${section.id}`, payload).subscribe({
+      next: () => {
+        this.savingSectionIds.delete(section.id);
+        this.successMessage = `${section.name} saved.`;
+        this.loadAgreement();
+      },
+      error: err => {
+        this.savingSectionIds.delete(section.id);
+        this.errorMessage = err?.error?.message || err?.error?.error || `Unable to save ${section.name}.`;
+      }
+    });
+  }
+
+  runPrimaryAction(): void {
+    if (!this.instance) return;
+    if (this.instance.canDownload) { this.downloadAgreement(); return; }
+    if (this.instance.canApprove) { this.approveAgreement(); return; }
+    if (this.instance.canSubmit) { this.submitAgreement(); }
+  }
+
+  submitAgreement(): void {
+    if (this.formGroup.invalid) {
+      this.errorMessage = 'Please fill out all required fields.';
+      this.formGroup.markAllAsTouched();
+      return;
+    }
+    this.isSubmitting = true;
+    this.errorMessage = '';
+    this.successMessage = '';
+
+    this.http.put(`${this.apiUrl}/agreements/${this.agreementId}/submit`, {}).subscribe({
+      next: () => { this.isSubmitting = false; this.router.navigate(['/agreements/list']); },
+      error: err => { this.isSubmitting = false; this.errorMessage = err?.error?.message || err?.error?.error || 'Unable to submit agreement.'; }
+    });
+  }
+
+  approveAgreement(): void {
+    if (this.formGroup.invalid) {
+      this.errorMessage = 'Please fill out all required fields.';
+      this.formGroup.markAllAsTouched();
+      return;
+    }
+    this.isSubmitting = true;
+    this.errorMessage = '';
+    this.successMessage = '';
+
+    this.http.put(`${this.apiUrl}/agreements/${this.agreementId}/approve`, {}).subscribe({
+      next: () => { this.isSubmitting = false; this.loadAgreement(); },
+      error: err => { this.isSubmitting = false; this.errorMessage = err?.error?.message || err?.error?.error || 'Unable to approve agreement.'; }
+    });
+  }
+
+  downloadAgreement(): void {
+    this.errorMessage = '';
+    this.http.get(`${this.apiUrl}/agreements/${this.agreementId}/download`, { responseType: 'blob' }).subscribe({
+      next: blob => {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `${this.instance?.templateName || 'agreement'}-${this.agreementId}.docx`;
+        link.click();
+        URL.revokeObjectURL(url);
+      },
+      error: err => { this.errorMessage = err?.error?.message || err?.error?.error || 'Unable to download agreement.'; }
+    });
+  }
+
+  downloadAgreementPdf(): void {
+    this.errorMessage = '';
+    this.http.get(`${this.apiUrl}/agreements/${this.agreementId}/pdf`, { responseType: 'blob' }).subscribe({
+      next: blob => {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `${this.instance?.templateName || 'agreement'}-${this.agreementId}.pdf`;
+        link.click();
+        URL.revokeObjectURL(url);
+      },
+      error: err => { this.errorMessage = err?.error?.message || err?.error?.error || 'Unable to download agreement.'; }
+    });
+  }
+
+  isSavingSection(sectionId: number) { return this.savingSectionIds.has(sectionId); }
+
+  hasPrimaryAction() {
+    return !!this.instance && (this.instance.canSubmit || this.instance.canApprove || this.instance.canDownload);
+  }
+
+  isInputType(ph: Placeholder, type: string): boolean {
+    return (ph.inputType || 'TEXT') === type;
+  }
+
+  isTextLike(ph: Placeholder): boolean {
+    const it = ph.inputType || 'TEXT';
+    return it === 'TEXT' || it === 'CURRENCY';
+  }
+
+  isMediaType(ph: Placeholder): boolean {
+    const it = ph.inputType || 'TEXT';
+    const dt = ph.dataType || 'TEXT';
+    return it === 'FILE_UPLOAD' || it === 'SIGNATURE_PAD' || dt === 'IMAGE' || dt === 'SIGNATURE';
+  }
+
+  onImageSelected(event: Event, ph: Placeholder): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      this.errorMessage = 'Please upload an image file.';
+      input.value = '';
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      this.formGroup.get(ph.name)?.setValue(reader.result as string);
+      this.formGroup.get(ph.name)?.markAsDirty();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  clearMedia(ph: Placeholder, fileInput?: HTMLInputElement): void {
+    this.formGroup.get(ph.name)?.setValue('');
+    this.formGroup.get(ph.name)?.markAsDirty();
+    if (fileInput) fileInput.value = '';
+  }
+
+  startSignature(event: PointerEvent, ph: Placeholder): void {
+    if (!ph.canEdit) return;
+    this.signatureDrawing = true;
+    const canvas = event.target as HTMLCanvasElement;
+    canvas.setPointerCapture(event.pointerId);
+    this.drawSignature(event, ph);
+  }
+
+  drawSignature(event: PointerEvent, ph: Placeholder): void {
+    if (!this.signatureDrawing || !ph.canEdit) return;
+    const canvas = event.target as HTMLCanvasElement;
+    const context = canvas.getContext('2d');
+    if (!context) return;
+
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const x = (event.clientX - rect.left) * scaleX;
+    const y = (event.clientY - rect.top) * scaleY;
+
+    context.lineWidth = 3;
+    context.lineCap = 'round';
+    context.strokeStyle = '#111827';
+    context.lineTo(x, y);
+    context.stroke();
+    context.beginPath();
+    context.moveTo(x, y);
+  }
+
+  endSignature(event: PointerEvent, ph: Placeholder): void {
+    if (!this.signatureDrawing) return;
+    this.signatureDrawing = false;
+    const canvas = event.target as HTMLCanvasElement;
+    canvas.getContext('2d')?.beginPath();
+    this.formGroup.get(ph.name)?.setValue(canvas.toDataURL('image/png'));
+    this.formGroup.get(ph.name)?.markAsDirty();
+  }
+}

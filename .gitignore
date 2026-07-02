@@ -21,3 +21,7 @@ dist/
 
 # OS Files
 .DS_Store
+
+# Agreement Uploads
+hrservice/requestservice/uploads/agreements/generated/
+hrservice/requestservice/uploads/agreements/templates/

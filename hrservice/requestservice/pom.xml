@@ -80,6 +80,30 @@
 			<artifactId>bcprov-jdk15on</artifactId>
 			<version>1.70</version>
 		</dependency>
+		<!-- Apache POI for DOCX manipulation -->
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi-ooxml</artifactId>
+			<version>5.2.4</version>
+		</dependency>
+		<!-- docx4j for DOCX content controls and generated agreement documents -->
+		<dependency>
+			<groupId>org.docx4j</groupId>
+			<artifactId>docx4j-JAXB-ReferenceImpl</artifactId>
+			<version>11.4.11</version>
+		</dependency>
+		<dependency>
+			<groupId>org.docx4j</groupId>
+			<artifactId>docx4j-export-fo</artifactId>
+			<version>11.4.11</version>
+		</dependency>
+		<!-- Force commons-compress 1.27.0 — docx4j 11.4.x needs it;
+		     Apache POI 5.2.4 pulls in 1.21 which lacks ZipArchiveInputStream.getNextEntry():ZipArchiveEntry -->
+		<dependency>
+			<groupId>org.apache.commons</groupId>
+			<artifactId>commons-compress</artifactId>
+			<version>1.27.0</version>
+		</dependency>
 	</dependencies>
 
 	<build>

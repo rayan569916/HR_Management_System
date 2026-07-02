@@ -126,6 +126,6 @@ export class PortalComponent implements OnInit, OnDestroy {
   }
 
   openAgreements() {
-    console.log('Agreements clicked');
+    this.router.navigate(['/agreements']);
   }
 }
