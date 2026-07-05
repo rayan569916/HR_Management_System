@@ -44,18 +44,25 @@ export class Placeholders implements OnInit {
   loadAll() {
     this.isLoading = true;
 
-    // Load lookup groups for the dropdown selector
     this.http.get<any[]>(`${this.apiUrl}/admin/agreements/lookups`)
-      .subscribe({ next: data => this.lookupGroups = data, error: () => {} });
+      .subscribe({
+        next: data => { this.lookupGroups = data; this.cdr.detectChanges(); },
+        error: () => {}
+      });
 
     this.http.get<any[]>(`${this.apiUrl}/admin/agreements/sections`)
-      .subscribe({ next: data => this.sections = data, error: () => {} });
+      .subscribe({
+        next: data => { this.sections = data; this.cdr.detectChanges(); },
+        error: () => {}
+      });
 
     this.http.get<any[]>(`${this.apiUrl}/admin/agreements/templates`)
-      .subscribe({ next: data => this.templates = data, error: () => {} });
+      .subscribe({
+        next: data => { this.templates = data; this.cdr.detectChanges(); },
+        error: () => {}
+      });
 
     this.loadPlaceholders();
-    this.cdr.detectChanges();
   }
 
   loadPlaceholders() {
@@ -64,18 +71,25 @@ export class Placeholders implements OnInit {
       : `${this.apiUrl}/admin/agreements/placeholders`;
 
     this.http.get<any[]>(url).subscribe({
-      next: data => { this.placeholders = data; this.applyFilter(); this.isLoading = false; },
+      next: data => {
+        this.placeholders = data;
+        this.applyFilter();
+        this.isLoading = false;
+        this.cdr.detectChanges(); // ← now INSIDE the callback, after data is set
+      },
       error: () => {
         this.placeholders = [
           { id: 1, name: 'CatagoryIqama', displayName: 'Iqama Category', dataType: 'TEXT', inputType: 'LOOKUP', lookupGroupCode: 'IQAMA_CATEGORY', required: true, sectionNames: ['Employee Info'], templateName: 'Iqama Agreement' },
           { id: 2, name: 'nationality', displayName: 'Nationality', dataType: 'TEXT', inputType: 'LOOKUP', lookupGroupCode: 'NATIONALITY', required: true, sectionNames: ['Employee Info'], templateName: 'Iqama Agreement' },
         ];
-        this.applyFilter(); this.isLoading = false;
+        this.applyFilter();
+        this.isLoading = false;
+        this.cdr.detectChanges();
       }
     });
   }
 
-  onTemplateFilterChange() { this.isLoading = true; this.loadPlaceholders(); }
+  onTemplateFilterChange() { this.loadPlaceholders(); }
 
   applyFilter() {
     const q = this.search.toLowerCase();
@@ -106,7 +120,10 @@ export class Placeholders implements OnInit {
     const req = this.editingPlaceholder
       ? this.http.put(`${this.apiUrl}/admin/agreements/placeholders/${this.editingPlaceholder.id}`, this.form)
       : this.http.post(`${this.apiUrl}/admin/agreements/placeholders`, this.form);
-    req.subscribe({ next: () => { this.closeModal(); this.loadPlaceholders(); }, error: err => console.error(err) });
+    req.subscribe({
+      next: () => { this.closeModal(); this.loadPlaceholders(); },
+      error: err => console.error(err)
+    });
   }
 
   inputTypeBadgeClass(inputType: string): string {

@@ -38,10 +38,11 @@ export class List implements OnInit {
   loadAgreements() {
     this.isLoading = true;
     this.http.get<any[]>(`${this.apiUrl}/admin/agreements/list`).subscribe({
-      next: data => { 
-        this.agreements = data; this.applyFilter(); 
-        this.isLoading = false; 
-        this.cdr.detectChanges();
+      next: data => {
+        this.agreements = data;
+        this.applyFilter();
+        this.isLoading = false;
+        this.cdr.detectChanges(); // ← already existed; isLoading=true before call now matters
       },
       error: () => {
         this.agreements = [
@@ -49,7 +50,9 @@ export class List implements OnInit {
           { id: 2, templateName: 'NDA Agreement', status: 'COMPLETED', createdBy: 'jane.smith', createdDate: new Date(), currentStage: null },
           { id: 3, templateName: 'Remote Policy', status: 'DRAFT', createdBy: 'bob.jones', createdDate: new Date(), currentStage: null },
         ];
-        this.applyFilter(); this.isLoading = false;
+        this.applyFilter();
+        this.isLoading = false;
+        this.cdr.detectChanges();
       }
     });
   }
@@ -61,19 +64,15 @@ export class List implements OnInit {
     );
   }
 
-  viewAgreement(id: number) {
-    this.router.navigate(['/agreements/fill', id]);
-  }
+  viewAgreement(id: number) { this.router.navigate(['/agreements/fill', id]); }
 
   downloadAgreement(row: any) {
     this.http.get(`${this.apiUrl}/agreements/${row.id}/download`, { responseType: 'blob' }).subscribe({
       next: blob => {
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
-        link.href = url;
-        link.download = `${row.templateName || 'agreement'}-${row.id}.docx`;
-        link.click();
-        URL.revokeObjectURL(url);
+        link.href = url; link.download = `${row.templateName || 'agreement'}-${row.id}.docx`;
+        link.click(); URL.revokeObjectURL(url);
       },
     });
   }
@@ -83,10 +82,8 @@ export class List implements OnInit {
       next: blob => {
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
-        link.href = url;
-        link.download = `${row.templateName || 'agreement'}-${row.id}.pdf`;
-        link.click();
-        URL.revokeObjectURL(url);
+        link.href = url; link.download = `${row.templateName || 'agreement'}-${row.id}.pdf`;
+        link.click(); URL.revokeObjectURL(url);
       },
       error: err => console.error(err)
     });

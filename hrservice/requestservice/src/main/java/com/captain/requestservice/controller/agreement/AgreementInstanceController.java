@@ -1,6 +1,10 @@
 package com.captain.requestservice.controller.agreement;
 
 import com.captain.requestservice.service.agreement.AgreementInstanceService;
+
+import java.util.List;
+
+
 import com.captain.requestservice.dto.agreement.AgreementDtos.*;
 import com.captain.requestservice.entity.agreement.Agreement;
 import lombok.RequiredArgsConstructor;
@@ -24,8 +28,9 @@ public class AgreementInstanceController {
     private final AgreementInstanceService instanceService;
 
     @GetMapping("/templates/available")
-    public ResponseEntity<java.util.List<TemplateResponse>> getAvailableTemplates() {
-        return ResponseEntity.ok(instanceService.getAvailableTemplates(extractRequiredUserId()));
+    public ResponseEntity<java.util.List<TemplateResponse>> getAvailableTemplates(
+            @RequestParam(required = false) String category) {
+        return ResponseEntity.ok(instanceService.getAvailableTemplates(extractRequiredUserId(), category));
     }
 
     @PostMapping
@@ -106,6 +111,75 @@ public class AgreementInstanceController {
         String comments = payload != null ? payload.get("comments") : null;
         instanceService.returnAgreement(agreementId, userId, comments);
         return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/categories")
+    public ResponseEntity<List<CategoryResponse>> getCategories() {
+        return ResponseEntity.ok(instanceService.getCategories());
+    }
+
+    @PostMapping("/categories")
+    public ResponseEntity<String> createCategory(@RequestBody CategoryResponse request) {
+        return ResponseEntity.ok(instanceService.createCategory(request, extractRequiredUserId()));
+    }
+
+    @PutMapping("/categories/{categoryId}")
+    public ResponseEntity<String> updateCategory(@PathVariable Long categoryId, @RequestBody CategoryResponse request) {
+        return ResponseEntity.ok(instanceService.updateCategory(categoryId, request, extractRequiredUserId()));
+    }
+
+    @GetMapping("/categories/{categoryId}")
+    public ResponseEntity<CategoryResponse> getCategory(@PathVariable Long categoryId) {
+        return ResponseEntity.ok(instanceService.getCategory(categoryId));
+    }
+
+    @DeleteMapping("/categories/{categoryId}")
+    public ResponseEntity<Void> deleteCategory(@PathVariable Long categoryId) {
+        instanceService.deleteCategory(categoryId, extractRequiredUserId());
+        return ResponseEntity.ok().build();
+    }
+
+    @PutMapping("/categories/{categoryId}/deactivate")
+    public ResponseEntity<String> deactivateCategory(@PathVariable Long categoryId) {
+        return ResponseEntity.ok(instanceService.deactivateCategory(categoryId, extractRequiredUserId()));
+    }
+
+    @PutMapping("/categories/{categoryId}/activate")
+    public ResponseEntity<String> activateCategory(@PathVariable Long categoryId) {
+        return ResponseEntity.ok(instanceService.activateCategory(categoryId, extractRequiredUserId()));
+    }
+
+    // ---- Category Access (per-user creation rights) ----
+
+    @PostMapping("/categories/access/grant")
+    public ResponseEntity<CategoryAccessResponse> grantCategoryAccess(@RequestBody CategoryAccessRequest request) {
+        return ResponseEntity.ok(instanceService.grantCategoryAccess(request, extractRequiredUserId()));
+    }
+
+    @DeleteMapping("/categories/{categoryId}/access/{userId}")
+    public ResponseEntity<Void> revokeCategoryAccess(@PathVariable Long categoryId, @PathVariable Long userId) {
+        instanceService.revokeCategoryAccess(userId, categoryId, extractRequiredUserId());
+        return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/categories/{categoryId}/access")
+    public ResponseEntity<List<CategoryAccessResponse>> getCategoryAccess(@PathVariable Long categoryId) {
+        return ResponseEntity.ok(instanceService.getCategoryAccessForCategory(categoryId));
+    }
+
+    @GetMapping("/categories/access/user/{userId}")
+    public ResponseEntity<List<CategoryAccessResponse>> getUserCategoryAccess(@PathVariable Long userId) {
+        return ResponseEntity.ok(instanceService.getCategoryAccessForUser(userId));
+    }
+
+    @GetMapping("/categories/access/all")
+    public ResponseEntity<List<CategoryAccessResponse>> getAllCategoryAccess() {
+        return ResponseEntity.ok(instanceService.getAllCategoryAccess());
+    }
+
+    @GetMapping("/categories/access/me")
+    public ResponseEntity<List<Long>> getMyCategoryAccess() {
+        return ResponseEntity.ok(instanceService.getMyAccessibleCategoryIds(extractRequiredUserId()));
     }
 
     private Long extractUserId() {

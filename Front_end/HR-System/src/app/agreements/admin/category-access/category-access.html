@@ -1,0 +1,308 @@
+<div class="mx-auto space-y-6 p-4 sm:p-6 gap-4 justify-between">
+  <!-- ===== GRANT FORM ===== -->
+  <div class="morphism rounded-3xl overflow-hidden w-full">
+    <div class="border-b border-white/20 px-6 py-5">
+      <h2 class="text-2xl font-bold text-gray-800">Grant Category Access</h2>
+
+      <p class="text-sm text-gray-500 mt-1">
+        Assign users permission to create agreements for specific categories.
+      </p>
+    </div>
+
+    <div class="p-6">
+      <!-- Alerts -->
+      <div
+        *ngIf="errorMsg"
+        class="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      >
+        {{ errorMsg }}
+      </div>
+
+      <div
+        *ngIf="successMsg"
+        class="mb-4 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700"
+      >
+        {{ successMsg }}
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- User -->
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2"> User </label>
+
+          <select
+            [(ngModel)]="selectedUserId"
+            class="w-full rounded-xl border border-gray-200 bg-white/70 px-4 py-3 focus:border-purple-500 focus:ring-2 focus:ring-purple-300"
+          >
+            <option [ngValue]="null">Select User</option>
+
+            <option *ngFor="let u of users" [ngValue]="u.id">
+              {{ u.fullName || u.name }}
+            </option>
+          </select>
+        </div>
+
+        <!-- Category -->
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2"> Agreement Category </label>
+
+          <select
+            [(ngModel)]="selectedCategoryId"
+            class="w-full rounded-xl border border-gray-200 bg-white/70 px-4 py-3 focus:border-purple-500 focus:ring-2 focus:ring-purple-300"
+          >
+            <option [ngValue]="null">Select Category</option>
+
+            <option *ngFor="let c of categories" [ngValue]="c.id">
+              {{ c.name }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="flex justify-end mt-6">
+        <button
+          (click)="grant()"
+          [disabled]="!selectedUserId || !selectedCategoryId || isSaving"
+          class="rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 px-6 py-3 text-white font-medium shadow-lg transition hover:shadow-xl hover:scale-[1.02] disabled:opacity-50"
+        >
+          {{ isSaving ? 'Granting...' : 'Grant Access' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ACCESS LIST ===== -->
+  <div class="bg-gradient-to-r from-violet-500/10 via-fuchsia-500/5 to-violet-500/10 rounded-3xl">
+    <div class="morphism rounded-3xl overflow-hidden">
+      <div class="border-b border-white/20 px-6 py-5">
+        <div class="flex flex-col lg:flex-row justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-gray-800">Current Access</h2>
+
+            <p class="text-sm text-gray-500">{{ filteredAccessList.length }} active grants</p>
+          </div>
+
+          <div class="flex gap-3">
+            <select
+              [(ngModel)]="selectedCategoryId"
+              class="rounded-xl border border-gray-200 bg-white/70 px-4"
+            >
+              <option [ngValue]="null">All Categories</option>
+
+              <option *ngFor="let c of categories" [ngValue]="c.id">
+                {{ c.name }}
+              </option>
+            </select>
+
+            <button
+              (click)="loadAccess()"
+              class="rounded-xl border border-gray-200 bg-white px-4 hover:bg-purple-50"
+            >
+              Refresh
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div
+        *ngIf="filteredAccessList.length === 0"
+        class="rounded-3xl border border-white/10 p-12 flex flex-col items-center justify-center text-center"
+      >
+        <div
+          class="h-24 w-24 rounded-full bg-gradient-to-br from-violet-600/20 to-fuchsia-600/20 border border-violet-500/20 flex items-center justify-center text-5xl mb-6"
+        >
+          🔐
+        </div>
+
+        <h3 class="text-2xl font-bold text-white">No Access Grants</h3>
+
+        <p class="mt-3 max-w-md text-slate-400">
+          No users have been granted access to agreement categories yet. Use the form above to
+          assign permissions.
+        </p>
+
+        <button
+          class="mt-8 px-6 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-purple-700 text-white font-semibold hover:scale-[1.03] transition-all"
+        >
+          Grant Access
+        </button>
+      </div>
+
+      <!-- Access Table -->
+      <div
+        *ngIf="filteredAccessList.length > 0"
+        class="rounded-3xl border border-white/10 overflow-hidden shadow-xl"
+      >
+        <!-- Desktop -->
+        <div
+          class="hidden lg:block overflow-hidden rounded-3xl bg-gradient-to-r from-violet-500/10 via-fuchsia-500/5 to-violet-500/10 border border-white/30 shadow-[0_15px_50px_rgba(31,38,135,0.12)]"
+        >
+          <table class="w-full">
+            <thead>
+              <tr class="bg-white/10 border-b border-white/20">
+                <th
+                  class="px-6 py-5 text-left text-xs uppercase tracking-widest font-semibold text-slate-600"
+                >
+                  User
+                </th>
+
+                <th
+                  class="px-6 py-5 text-left text-xs uppercase tracking-widest font-semibold text-slate-600"
+                >
+                  Email
+                </th>
+
+                <th
+                  class="px-6 py-5 text-left text-xs uppercase tracking-widest font-semibold text-slate-600"
+                >
+                  Category
+                </th>
+
+                <th
+                  class="px-6 py-5 text-left text-xs uppercase tracking-widest font-semibold text-slate-600"
+                >
+                  Granted At
+                </th>
+
+                <th
+                  class="px-6 py-5 text-center text-xs uppercase tracking-widest font-semibold text-slate-600"
+                >
+                  Action
+                </th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr
+                *ngFor="let access of filteredAccessList"
+                class="border-b border-white/10 hover:bg-white/10 transition-all duration-300"
+              >
+                <!-- USER -->
+                <td class="px-6 py-5">
+                  <div class="flex items-center gap-4">
+                    <div
+                      class="h-12 w-12 rounded-2xl bg-gradient-to-br from-violet-600 to-fuchsia-600 text-white flex items-center justify-center font-bold shadow-lg"
+                    >
+                      {{ (access.userName || 'U')[0].toUpperCase() }}
+                    </div>
+
+                    <div>
+                      <div class="font-bold text-slate-800">
+                        {{ access.userName }}
+                      </div>
+
+                      <div class="text-xs text-slate-500">User Account</div>
+                    </div>
+                  </div>
+                </td>
+
+                <!-- EMAIL -->
+
+                <td class="px-6 py-5 text-slate-700">
+                  {{ access.userEmail }}
+                </td>
+
+                <!-- CATEGORY -->
+
+                <td class="px-6 py-5">
+                  <div
+                    class="inline-flex items-center gap-2 rounded-xl bg-violet-500/10 border border-violet-400/20 px-3 py-2"
+                  >
+                    <span
+                      *ngIf="access.categoryCode"
+                      class="px-2 py-1 rounded-lg bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-xs font-semibold"
+                    >
+                      {{ access.categoryCode }}
+                    </span>
+
+                    <span class="font-semibold text-violet-700">
+                      {{ access.categoryName }}
+                    </span>
+                  </div>
+                </td>
+
+                <!-- DATE -->
+
+                <td class="px-6 py-5 text-slate-600">
+                  {{ access.grantedAt | date: 'dd MMM yyyy, HH:mm' }}
+                </td>
+
+                <!-- ACTION -->
+
+                <td class="px-6 py-5 text-center">
+                  <button
+                    (click)="revoke(access)"
+                    class="rounded-xl border border-red-300 bg-red-50 px-5 py-2 text-red-600 font-semibold transition-all hover:bg-red-500 hover:text-white"
+                  >
+                    Revoke
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mobile -->
+        <div class="lg:hidden p-4 space-y-4">
+          <div
+            *ngFor="let access of filteredAccessList"
+            class="rounded-2xl border border-white/10 bg-gradient-to-r from-violet-500/10 via-fuchsia-500/5 to-violet-500/10 p-5"
+          >
+            <div class="flex items-center gap-3">
+              <div
+                class="h-12 w-12 rounded-2xl bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center text-white font-bold"
+              >
+                {{ (access.userName || 'U')[0].toUpperCase() }}
+              </div>
+
+              <div>
+                <h3 class="font-semibold text-white">
+                  {{ access.userName }}
+                </h3>
+
+                <p class="text-xs text-slate-700 mt-1">
+                  {{ access.userEmail }}
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-5 space-y-3">
+              <div class="flex justify-between">
+                <span class="text-slate-500"> Category </span>
+
+                <span class="text-violet-500 font-medium">
+                  {{ access.categoryName }}
+                </span>
+              </div>
+
+              <div class="flex justify-between">
+                <span class="text-slate-500"> Code </span>
+
+                <span class="text-white">
+                  {{ access.categoryCode }}
+                </span>
+              </div>
+
+              <div class="flex justify-between">
+                <span class="text-slate-500"> Granted </span>
+
+                <span class="text-slate-700">
+                  {{ access.grantedAt | date: 'dd MMM yyyy' }}
+                </span>
+              </div>
+            </div>
+
+            <button
+              (click)="revoke(access)"
+              class="mt-6 w-full h-11 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 font-medium hover:bg-red-500 hover:text-white transition-all"
+            >
+              Revoke Access
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -36,10 +36,10 @@
     </div>
   </div>
 
-  <div class="hidden lg:block bg-white shadow rounded-lg overflow-hidden border border-gray-200">
+  <div class="hidden lg:block bg-gradient-to-r from-violet-500/10 via-fuchsia-500/5 to-violet-500/10 shadow rounded-lg overflow-hidden border border-white/30">
     <div class="overflow-x-auto">
-      <table class="min-w-full divide-y divide-gray-200">
-        <thead class="bg-gray-50">
+      <table class="min-w-full divide-y divide-white/30">
+        <thead class="">
           <tr>
             <th
               scope="col"
@@ -67,7 +67,7 @@
             </th>
           </tr>
         </thead>
-        <tbody class="bg-white divide-y divide-gray-200">
+        <tbody class=" divide-y divide-white/30">
           <tr *ngIf="isLoading">
             <td colspan="4" class="px-6 py-8 text-center text-gray-500">
               <div class="flex justify-center items-center">
@@ -152,7 +152,7 @@
   </div>
   <div class="lg:hidden space-y-3 mt-4">
     <!-- Loading -->
-    <div *ngIf="isLoading" class="bg-white rounded-xl border shadow-sm p-6 text-center">
+    <div *ngIf="isLoading" class="bg-gradient-to-r from-violet-500/10 via-fuchsia-500/5 to-violet-500/10 rounded-xl border shadow-sm p-6 text-center">
       <svg
         class="animate-spin h-6 w-6 text-purple-600 mx-auto mb-2"
         xmlns="http://www.w3.org/2000/svg"
@@ -173,7 +173,7 @@
     <!-- Empty -->
     <div
       *ngIf="!isLoading && filtered.length == 0"
-      class="bg-white rounded-xl border shadow-sm p-6 text-center text-gray-500"
+      class="bg-gradient-to-r from-violet-500/10 via-fuchsia-500/5 to-violet-500/10 rounded-xl border shadow-sm p-6 text-center text-gray-500"
     >
       No workflows found.
     </div>
@@ -181,7 +181,7 @@
     <!-- Cards -->
     <div
       *ngFor="let row of filtered"
-      class="bg-white rounded-2xl border border-gray-200 shadow-sm p-4"
+      class="bg-gradient-to-r from-violet-500/10 via-fuchsia-500/5 to-violet-500/10 rounded-2xl border border-gray-200 shadow-sm p-4"
     >
       <!-- Header -->
 

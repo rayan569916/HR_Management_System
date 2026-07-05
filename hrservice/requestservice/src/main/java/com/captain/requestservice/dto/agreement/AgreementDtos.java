@@ -229,4 +229,37 @@ public class AgreementDtos {
         private Integer displayOrder;
         private boolean active;
     }
+
+    @Data
+    public static class CategoryResponse {
+        private Long id;
+        private String name;
+        private String code;
+        private Integer displayOrder;
+        private String description;
+        private Boolean active;
+    }
+
+    // ---- Category Access (per-user agreement-creation rights) ----
+
+    @Data
+    public static class CategoryAccessRequest {
+        /** The user ID to grant/revoke access for. */
+        private Long userId;
+        /** The category ID to grant/revoke access to. */
+        private Long categoryId;
+    }
+
+    @Data
+    public static class CategoryAccessResponse {
+        private Long id;
+        private Long userId;
+        private String userName;
+        private String userEmail;
+        private Long categoryId;
+        private String categoryName;
+        private String categoryCode;
+        private Long grantedBy;
+        private java.time.LocalDateTime grantedAt;
+    }
 }

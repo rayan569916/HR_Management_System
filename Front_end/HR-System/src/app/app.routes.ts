@@ -47,7 +47,9 @@ export const routes: Routes = [
                     {path: 'sections', loadComponent: () => import('./agreements/admin/sections/sections').then(m => m.Sections)},
                     {path: 'workflows', loadComponent: () => import('./agreements/admin/workflows/workflows').then(m => m.Workflows)},
                     {path: 'list', loadComponent: () => import('./agreements/admin/list/list').then(m => m.List)},
-                    {path: 'lookups', loadComponent: () => import('./agreements/admin/lookups/lookups').then(m => m.Lookups)}
+                    {path: 'lookups', loadComponent: () => import('./agreements/admin/lookups/lookups').then(m => m.Lookups)},
+                    {path:'agreement-category', loadComponent: () => import('./agreements/agreement.category/agreement.category').then(m => m.AgreementCategory)},
+                    {path:'category-access', loadComponent: () => import('./agreements/admin/category-access/category-access').then(m => m.CategoryAccess)},
                 ]
             }
         ]

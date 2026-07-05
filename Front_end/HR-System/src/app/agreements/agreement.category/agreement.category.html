@@ -1,0 +1,193 @@
+<div class="page-wrapper">
+  <div class="layout-grid">
+
+    <!-- ========== LEFT: FORM ========== -->
+    <div class="card">
+      <div class="card-header">
+        <h2>{{ selectedCategoryId ? '✏️ Edit Category' : '➕ New Category' }}</h2>
+        <p>{{ selectedCategoryId ? 'Update the selected agreement category.' : 'Create a new agreement category to organise templates.' }}</p>
+      </div>
+
+      <form [formGroup]="categoryForm" (ngSubmit)="save()">
+        <div class="form-body">
+
+          <!-- Name -->
+          <div class="field">
+            <label for="cat-name">Category Name</label>
+            <input
+              id="cat-name"
+              type="text"
+              formControlName="name"
+              placeholder="e.g. Employment Agreements"
+            />
+            <p *ngIf="categoryForm.controls['name'].touched && categoryForm.controls['name'].invalid" class="error-msg">
+              Category name is required.
+            </p>
+          </div>
+
+          <!-- Code -->
+          <div class="field">
+            <label for="cat-code">Category Code</label>
+            <input
+              id="cat-code"
+              type="text"
+              formControlName="code"
+              placeholder="e.g. EMPLOYMENT"
+              class="uppercase"
+            />
+            <p *ngIf="categoryForm.controls['code'].touched && categoryForm.controls['code'].invalid" class="error-msg">
+              Category code is required.
+            </p>
+          </div>
+
+          <!-- Description -->
+          <div class="field">
+            <label for="cat-desc">Description</label>
+            <textarea
+              id="cat-desc"
+              rows="3"
+              formControlName="description"
+              placeholder="Briefly describe this category..."
+            ></textarea>
+          </div>
+
+          <!-- Display Order & Status -->
+          <div class="row-2">
+            <div class="field">
+              <label for="cat-order">Display Order</label>
+              <input
+                id="cat-order"
+                type="number"
+                formControlName="displayOrder"
+              />
+            </div>
+
+            <div class="field">
+              <label>Status</label>
+              <div class="toggle-group">
+                <input id="cat-active" type="checkbox" formControlName="active" />
+                <label for="cat-active">Active Category</label>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Actions -->
+        <div class="form-actions">
+          <button type="button" class="btn-reset" (click)="reset()">
+            Cancel
+          </button>
+          <button type="submit" class="btn-save" [disabled]="isSaving">
+            {{ isSaving ? 'Saving…' : (selectedCategoryId ? 'Update Category' : 'Save Category') }}
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- ========== RIGHT: TABLE ========== -->
+    <div class="card">
+      <div class="table-header">
+        <div>
+          <h2>Agreement Categories</h2>
+          <p>{{ categories.length }} {{ categories.length === 1 ? 'category' : 'categories' }} found</p>
+        </div>
+        <button class="refresh-btn" (click)="loadCategories()" title="Refresh">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Loading -->
+      <div *ngIf="isLoading" class="state-loading">Loading categories…</div>
+
+      <!-- Empty -->
+      <div *ngIf="!isLoading && categories.length === 0" class="state-empty">
+        <div class="icon">📂</div>
+        <h3>No Categories Yet</h3>
+        <p>Use the form on the left to create your first category.</p>
+      </div>
+
+      <!-- Desktop Table -->
+      <div *ngIf="!isLoading && categories.length > 0" class="table-wrap hidden lg:block">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Code</th>
+              <th style="text-align:center">Order</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let category of categories">
+              <td class="td-name">
+                <div class="name">{{ category.name }}</div>
+                <div *ngIf="category.description" class="desc" [title]="category.description">
+                  {{ category.description }}
+                </div>
+              </td>
+              <td>
+                <span class="badge-code">{{ category.code }}</span>
+              </td>
+              <td style="text-align:center">
+                <span class="badge-order">{{ category.displayOrder }}</span>
+              </td>
+              <td>
+                <span class="badge-status" [class.active]="category.active" [class.inactive]="!category.active">
+                  {{ category.active ? 'Active' : 'Inactive' }}
+                </span>
+              </td>
+              <td>
+                <div class="actions">
+                  <button class="act-btn edit" (click)="editCategory(category)">Edit</button>
+                  <button
+                    class="act-btn"
+                    [class.toggle-on]="category.active"
+                    [class.toggle-off]="!category.active"
+                    (click)="toggleActive(category)"
+                  >
+                    {{ category.active ? 'Disable' : 'Enable' }}
+                  </button>
+                  <button class="act-btn delete" (click)="deleteCategory(category.id)">Delete</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Mobile Cards -->
+      <div *ngIf="!isLoading && categories.length > 0" class="mobile-cards lg:hidden">
+        <div *ngFor="let category of categories" class="mobile-card">
+          <div class="mobile-card-top">
+            <div>
+              <div class="name">{{ category.name }}</div>
+              <div class="code">{{ category.code }}</div>
+            </div>
+            <span class="badge-status" [class.active]="category.active" [class.inactive]="!category.active">
+              {{ category.active ? 'Active' : 'Inactive' }}
+            </span>
+          </div>
+          <div *ngIf="category.description" class="desc">{{ category.description }}</div>
+          <div class="meta">Display Order: <strong>{{ category.displayOrder }}</strong></div>
+          <div class="mobile-actions">
+            <button class="act-btn edit" (click)="editCategory(category)">Edit</button>
+            <button
+              class="act-btn"
+              [class.toggle-on]="category.active"
+              [class.toggle-off]="!category.active"
+              (click)="toggleActive(category)"
+            >{{ category.active ? 'Disable' : 'Enable' }}</button>
+            <button class="act-btn delete" (click)="deleteCategory(category.id)">Delete</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>

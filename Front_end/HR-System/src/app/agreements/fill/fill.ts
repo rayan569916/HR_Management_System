@@ -52,7 +52,7 @@ export class AgreementFillComponent implements OnInit {
   agreementId!: number;
   instance: AgreementInstance | null = null;
   formGroup!: FormGroup;
-  isLoading = true;
+  isLoading = false;
   isSubmitting = false;
   savingSectionIds = new Set<number>();
   errorMessage = '';

@@ -5,6 +5,7 @@ import com.captain.requestservice.entity.UserPermission;
 import com.captain.requestservice.entity.agreement.*;
 import com.captain.requestservice.enums.PayrollPermissionCode;
 import com.captain.requestservice.repository.UserPermissionRepository;
+import com.captain.requestservice.repository.UserRepository;
 import com.captain.requestservice.repository.agreement.*;
 import com.captain.requestservice.service.WebPushService;
 import lombok.RequiredArgsConstructor;
@@ -77,13 +78,37 @@ public class AgreementInstanceService {
     private final WebPushService webPushService;
     private final AgreementTemplateVersionRepository templateVersionRepository;
     private final AgreementTemplateRepository templateRepository;
+    private final AgreementCategoryRepository categoryRepository;
+    private final UserCategoryAccessRepository userCategoryAccessRepository;
+    private final UserRepository userRepository;
 
     @Transactional(readOnly = true)
-    public List<TemplateResponse> getAvailableTemplates(Long userId) {
+    public List<TemplateResponse> getAvailableTemplates(Long userId, String categoryFilter) {
         requireAnyPermission(userId, PayrollPermissionCode.AGREEMENT_CREATE, USER_SECTION_PERMISSION);
+
+        // Determine which categories this user has been granted access to.
+        // CEO/admin users with no specific category grants see all templates.
+        List<Long> allowedCategoryIds = userCategoryAccessRepository.findCategoryIdsByUserId(userId);
+
         return templateRepository.findAll().stream()
                 .filter(AgreementTemplate::isActive)
                 .filter(template -> template.getCurrentVersion() != null)
+                .filter(template -> categoryFilter == null || categoryFilter.isBlank() || categoryFilter.equals(template.getCategory()))
+                // If the user has specific category grants, only show templates from those categories.
+                // If no grants are recorded, fall back to showing nothing so the CEO must explicitly grant.
+                // Admins/CEOs who also have CEO_SECTION_PERMISSION bypass the filter entirely.
+                .filter(template -> {
+                    if (hasPermission(userId, CEO_SECTION_PERMISSION) || hasPermission(userId, ADMIN_SECTION_PERMISSION)) {
+                        return true; // admins and CEOs see everything
+                    }
+                    if (allowedCategoryIds.isEmpty()) {
+                        return false; // regular users with no grants see nothing
+                    }
+                    // Match by category name stored on the template against the allowed category ids
+                    return categoryRepository.findAll().stream()
+                            .filter(cat -> allowedCategoryIds.contains(cat.getId()))
+                            .anyMatch(cat -> cat.getName().equals(template.getCategory()));
+                })
                 .map(this::mapToTemplateResponse)
                 .collect(Collectors.toList());
     }
@@ -299,6 +324,168 @@ public class AgreementInstanceService {
             e.printStackTrace();
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to generate or read PDF: " + e.getMessage());
         }
+    }
+
+    @Transactional(readOnly = true)
+    public List<CategoryResponse> getCategories() {
+        return categoryRepository.findAll().stream()
+                .map(category -> {
+                    CategoryResponse response = new CategoryResponse();
+                    response.setId(category.getId());
+                    response.setName(category.getName());
+                    response.setDescription(category.getDescription());
+                    response.setActive(category.getActive());
+                    response.setCode(category.getCode());
+                    response.setDisplayOrder(category.getDisplayOrder());
+                    return response;
+                })
+                .collect(Collectors.toList());
+    }
+
+    public String createCategory(CategoryResponse request, Long userId) {
+        requirePermission(userId, CEO_SECTION_PERMISSION);
+        AgreementCategory category = new AgreementCategory();
+        category.setName(request.getName());
+        category.setCode(request.getCode());
+        category.setDescription(request.getDescription());
+        category.setActive(request.getActive());
+        category.setDisplayOrder(request.getDisplayOrder());
+        categoryRepository.save(category);
+
+        if (category.getId() != null) {
+            return "Category created successfully";
+        } else {
+            return "Category creation failed";
+        }
+    }
+
+    public String updateCategory(Long categoryId, CategoryResponse request, Long userId) {
+        requirePermission(userId, CEO_SECTION_PERMISSION);
+        AgreementCategory category = categoryRepository.findById(categoryId).get();
+        category.setName(request.getName());
+        category.setCode(request.getCode());
+        category.setDescription(request.getDescription());
+        category.setActive(request.getActive());
+        category.setDisplayOrder(request.getDisplayOrder());
+        categoryRepository.save(category);
+        return "Category updated successfully";
+    }
+
+    public CategoryResponse getCategory(Long categoryId) {
+        return categoryRepository.findById(categoryId)
+                .map(category -> {
+                    CategoryResponse response = new CategoryResponse();
+                    response.setId(category.getId());
+                    response.setName(category.getName());
+                    response.setDescription(category.getDescription());
+                    response.setActive(category.getActive());
+                    response.setCode(category.getCode());
+                    response.setDisplayOrder(category.getDisplayOrder());
+                    return response;
+                })
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Category not found"));
+    }
+
+    public void deleteCategory(Long categoryId, Long userId) {
+        requirePermission(userId, CEO_SECTION_PERMISSION);
+        categoryRepository.deleteById(categoryId);
+    }
+
+    public String deactivateCategory(Long categoryId, Long userId) {
+        requirePermission(userId, CEO_SECTION_PERMISSION);
+        AgreementCategory category = categoryRepository.findById(categoryId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Category not found"));
+        category.setActive(false);
+        categoryRepository.save(category);
+        return "Category deactivated successfully";
+    }
+
+    public String activateCategory(Long categoryId,Long userId) {
+        requirePermission(userId, CEO_SECTION_PERMISSION);
+        AgreementCategory category = categoryRepository.findById(categoryId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Category not found"));
+        category.setActive(true);
+        categoryRepository.save(category);
+        return "Category activated successfully";
+    }
+
+    // ---- Category Access Management ----
+
+    @Transactional
+    public CategoryAccessResponse grantCategoryAccess(CategoryAccessRequest request, Long grantedBy) {
+        requirePermission(grantedBy, CEO_SECTION_PERMISSION);
+
+        AgreementCategory category = categoryRepository.findById(request.getCategoryId())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Category not found"));
+
+        com.captain.requestservice.entity.User user = userRepository.findById(request.getUserId())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+
+        if (userCategoryAccessRepository.existsByUserIdAndCategoryId(user.getId(), category.getId())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "User already has access to this category");
+        }
+
+        UserCategoryAccess access = new UserCategoryAccess();
+        access.setUser(user);
+        access.setCategory(category);
+        access.setGrantedBy(grantedBy);
+        access = userCategoryAccessRepository.save(access);
+
+        return mapToCategoryAccessResponse(access);
+    }
+
+    @Transactional
+    public void revokeCategoryAccess(Long userId, Long categoryId, Long revokedBy) {
+        requirePermission(revokedBy, CEO_SECTION_PERMISSION);
+        if (!userCategoryAccessRepository.existsByUserIdAndCategoryId(userId, categoryId)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Access grant not found");
+        }
+        userCategoryAccessRepository.deleteByUserIdAndCategoryId(userId, categoryId);
+    }
+
+    @Transactional(readOnly = true)
+    public List<CategoryAccessResponse> getCategoryAccessForCategory(Long categoryId) {
+        return userCategoryAccessRepository.findByCategoryIdWithUser(categoryId).stream()
+                .map(this::mapToCategoryAccessResponse)
+                .collect(Collectors.toList());
+    }
+
+    @Transactional(readOnly = true)
+    public List<CategoryAccessResponse> getCategoryAccessForUser(Long userId) {
+        return userCategoryAccessRepository.findByUserId(userId).stream()
+                .map(this::mapToCategoryAccessResponse)
+                .collect(Collectors.toList());
+    }
+
+    @Transactional(readOnly = true)
+    public List<CategoryAccessResponse> getAllCategoryAccess() {
+        return userCategoryAccessRepository.findAllWithDetails().stream()
+                .map(this::mapToCategoryAccessResponse)
+                .collect(Collectors.toList());
+    }
+
+    @Transactional(readOnly = true)
+    public List<Long> getMyAccessibleCategoryIds(Long userId) {
+        if (hasPermission(userId, CEO_SECTION_PERMISSION) || hasPermission(userId, ADMIN_SECTION_PERMISSION)) {
+            return categoryRepository.findByActiveTrueOrderByDisplayOrderAscNameAsc().stream()
+                    .map(AgreementCategory::getId)
+                    .collect(Collectors.toList());
+        }
+        return userCategoryAccessRepository.findCategoryIdsByUserId(userId);
+    }
+
+    private CategoryAccessResponse mapToCategoryAccessResponse(UserCategoryAccess access) {
+        CategoryAccessResponse dto = new CategoryAccessResponse();
+        dto.setId(access.getId());
+        dto.setUserId(access.getUser().getId());
+        dto.setUserName(access.getUser().getName());
+        dto.setUserEmail(access.getUser().getEmail());
+        dto.setCategoryId(access.getCategory().getId());
+        dto.setCategoryName(access.getCategory().getName());
+        dto.setCategoryCode(access.getCategory().getCode());
+        dto.setGrantedBy(access.getGrantedBy());
+        dto.setGrantedAt(access.getGrantedAt());
+        return dto;
     }
 
     private Path resolvePdfPath(Agreement agreement, Path docxPath) {

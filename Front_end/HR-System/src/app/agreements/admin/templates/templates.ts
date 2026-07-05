@@ -1,8 +1,10 @@
-import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, computed, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environment/environment';
+import { AgreementService } from '../../../services/agreement.service';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-templates',
@@ -22,9 +24,13 @@ export class Templates implements OnInit {
   uploadingTemplateIds = new Set<number>();
   uploadMessages: Record<number, { type: 'success' | 'error'; text: string }> = {};
   apiUrl = environment.apiUrl;
-  private cdr = inject(ChangeDetectorRef);
 
-  constructor(private http: HttpClient) {}
+  private cdr = inject(ChangeDetectorRef);
+  public agreementCategoryService = inject(AgreementService);
+  public http= inject(HttpClient);
+
+  categories = toSignal<any[]>(this.agreementCategoryService.getAgreementCategory());
+
 
   ngOnInit() { this.loadTemplates(); }
 
@@ -48,6 +54,7 @@ export class Templates implements OnInit {
       }
     });
   }
+
 
   applyFilter() {
     const q = this.search.toLowerCase();

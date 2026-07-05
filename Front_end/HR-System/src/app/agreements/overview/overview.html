@@ -28,6 +28,22 @@
       <div class="text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-2 ml-2">
         Agreement Management
       </div>
+      <!-- Home Button -->
+      <a
+        routerLink="home"
+        routerLinkActive="bg-white/30 text-[#111827]"
+        class="flex items-center gap-3 px-4 py-3 text-[#6B7280] hover:bg-white/15 hover:text-[#111827] rounded-xl transition-all"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M3 12l2-2m0 0l7-7 7 7m-14 0v10a1 1 0 001 1h3m10-11v10a1 1 0 01-1 1h-3"
+          />
+        </svg>
+        <span>Home</span>
+      </a>
 
       <!-- My Agreements -->
       <a
@@ -227,6 +243,20 @@
         </svg>
       </div>
       <span class="nav-text">Agreements</span>
+    </a>
+
+    <a routerLink="home" routerLinkActive="active" class="nav-item">
+      <div class="icon-wrapper">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414A1 1 0 0119 9.414V19a2 2 0 01-2 2z"
+          />
+        </svg>
+      </div>
+      <span class="nav-text">Home</span>
     </a>
 
     <a routerLink="create" routerLinkActive="active" class="nav-item">

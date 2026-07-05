@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
@@ -16,16 +16,16 @@ export class Lookups implements OnInit {
   isLoading = true;
   apiUrl = environment.apiUrl;
 
-  // Group modal state
   showGroupModal = false;
   editingGroup: any = null;
   groupForm = { code: '', name: '', description: '', active: true };
 
-  // Value modal state
   showValueModal = false;
   editingValue: any = null;
   selectedGroup: any = null;
   valueForm = { value: '', label: '', displayOrder: 0, active: true };
+
+  private cdr = inject(ChangeDetectorRef); // ← was missing entirely
 
   constructor(private http: HttpClient) {}
 
@@ -34,7 +34,11 @@ export class Lookups implements OnInit {
   loadGroups() {
     this.isLoading = true;
     this.http.get<any[]>(`${this.apiUrl}/admin/agreements/lookups`).subscribe({
-      next: data => { this.groups = data; this.isLoading = false; },
+      next: data => {
+        this.groups = data;
+        this.isLoading = false;
+        this.cdr.detectChanges(); // ← now INSIDE the callback
+      },
       error: () => {
         this.groups = [
           { id: 1, code: 'IQAMA_CATEGORY', name: 'Iqama Category', active: true, values: [
@@ -45,11 +49,11 @@ export class Lookups implements OnInit {
           { id: 2, code: 'NATIONALITY', name: 'Nationality', active: true, values: [] },
         ];
         this.isLoading = false;
+        this.cdr.detectChanges();
       }
     });
   }
 
-  // --- Group CRUD ---
   openGroupModal(group?: any) {
     this.editingGroup = group || null;
     this.groupForm = group
@@ -67,7 +71,6 @@ export class Lookups implements OnInit {
     body.subscribe({ next: () => { this.closeGroupModal(); this.loadGroups(); }, error: err => console.error(err) });
   }
 
-  // --- Value CRUD ---
   openValueModal(group: any, value?: any) {
     this.selectedGroup = group;
     this.editingValue = value || null;

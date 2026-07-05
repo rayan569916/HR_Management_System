@@ -1,4 +1,4 @@
-<div class="h-full w-full flex flex-col bg-gray-50/50 rounded-xl">
+
   <div class="p-4 sm:p-6 lg:p-8 flex flex-col gap-6">
     <!-- Header -->
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
@@ -6,9 +6,9 @@
         <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">
           Agreement Administration
         </h1>
-        <p class="text-sm sm:text-base text-gray-500 mt-1">
+        <!-- <p class="text-sm sm:text-base text-gray-500 mt-1">
           Manage templates, placeholders, sections, and workflows
-        </p>
+        </p> -->
       </div>
     </div>
 
@@ -39,14 +39,16 @@
             </nav>
         </div> -->
     <!-- Mobile Navigation -->
-    <div class="border-b border-gray-200 bg-white rounded-lg">
-      <div class="grid sm:grid-cols-3 md:grid-cols-6 gap-2 p-3">
+  <div
+    class="rounded-2xl border border-white/30 bg-white/15 backdrop-blur-xl shadow-lg p-2">
+
+    <div class="grid grid-cols-3 md:grid-cols-7 gap-2">
         <a
           routerLink="templates"
-          routerLinkActive="bg-purple-600 text-white"
-          class="flex flex-col items-center justify-center rounded-xl border border-gray-200 py-2 px-2 text-gray-600 transition-all"
+          routerLinkActive="bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg border-transparent"
+          class="group flex flex-col items-center justify-center rounded-xl border border-white/20 bg-white/10 backdrop-blur-md py-3 transition-all duration-300 hover:bg-white/20 hover:scale-[1.03] text-gray-700"
         >
-          <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-5 h-5 mb-1 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
               stroke-linecap="round"
               stroke-linejoin="round"
@@ -59,10 +61,10 @@
 
         <a
           routerLink="placeholders"
-          routerLinkActive="bg-purple-600 text-white"
-          class="flex flex-col items-center justify-center rounded-xl border border-gray-200 py-2 px-2 text-gray-600"
+          routerLinkActive="bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg border-transparent"
+          class="group flex flex-col items-center justify-center rounded-xl border border-white/20 bg-white/10 backdrop-blur-md py-3 transition-all duration-300 hover:bg-white/20 hover:scale-[1.03] text-gray-700"
         >
-          <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-5 h-5 mb-1 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
               stroke-linecap="round"
               stroke-linejoin="round"
@@ -75,10 +77,10 @@
 
         <a
           routerLink="sections"
-          routerLinkActive="bg-purple-600 text-white"
-          class="flex flex-col items-center justify-center rounded-xl border border-gray-200 py-2 px-2 text-gray-600"
+          routerLinkActive="bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg border-transparent"
+          class="group flex flex-col items-center justify-center rounded-xl border border-white/20 bg-white/10 backdrop-blur-md py-3 transition-all duration-300 hover:bg-white/20 hover:scale-[1.03] text-gray-700"
         >
-          <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-5 h-5 mb-1 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
               stroke-linecap="round"
               stroke-linejoin="round"
@@ -91,10 +93,10 @@
 
         <a
           routerLink="workflows"
-          routerLinkActive="bg-purple-600 text-white"
-          class="flex flex-col items-center justify-center rounded-xl border border-gray-200 py-2 px-2 text-gray-600"
+          routerLinkActive="bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg border-transparent"
+          class="group flex flex-col items-center justify-center rounded-xl border border-white/20 bg-white/10 backdrop-blur-md py-3 transition-all duration-300 hover:bg-white/20 hover:scale-[1.03] text-gray-700"
         >
-          <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-5 h-5 mb-1 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
               stroke-linecap="round"
               stroke-linejoin="round"
@@ -107,10 +109,10 @@
 
         <a
           routerLink="lookups"
-          routerLinkActive="bg-purple-600 text-white"
-          class="flex flex-col items-center justify-center rounded-xl border border-gray-200 py-2 px-2 text-gray-600"
+          routerLinkActive="bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg border-transparent"
+          class="group flex flex-col items-center justify-center rounded-xl border border-white/20 bg-white/10 backdrop-blur-md py-3 transition-all duration-300 hover:bg-white/20 hover:scale-[1.03] text-gray-700"
         >
-          <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-5 h-5 mb-1 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
               stroke-linecap="round"
               stroke-linejoin="round"
@@ -121,11 +123,11 @@
           <span class="text-[11px] font-medium">Lookups</span>
         </a>
         <a
-          routerLink="list"
-          routerLinkActive="bg-purple-600 text-white"
-          class="flex flex-col items-center justify-center rounded-xl border border-gray-200 py-2 px-2 text-gray-600"
+          routerLink="agreement-category"
+          routerLinkActive="bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg border-transparent"
+          class="group flex flex-col items-center justify-center rounded-xl border border-white/20 bg-white/10 backdrop-blur-md py-3 transition-all duration-300 hover:bg-white/20 hover:scale-[1.03] text-gray-700"
         >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-5 h-5 mb-1 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
               stroke-linecap="round"
               stroke-linejoin="round"
@@ -133,7 +135,22 @@
               d="M9 17v-2m0-4V9m0-4V3m6 14v-2m0-4V9m0-4V3"
             />
           </svg>
-          Agreements
+          <span class="text-[11px] font-medium">Category</span>
+        </a>
+        <a
+          routerLink="category-access"
+          routerLinkActive="bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg border-transparent"
+          class="group flex flex-col items-center justify-center rounded-xl border border-white/20 bg-white/10 backdrop-blur-md py-3 transition-all duration-300 hover:bg-white/20 hover:scale-[1.03] text-gray-700"
+        >
+          <svg class="w-5 h-5 mb-1 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 17v-2m0-4V9m0-4V3m6 14v-2m0-4V9m0-4V3"
+            />
+          </svg>
+          <span class="text-[11px] font-medium">Access</span>
         </a>
       </div>
 
@@ -158,8 +175,8 @@
     </div>
 
     <!-- Content Area -->
-    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+    <div class="bg-white/15 rounded-xl shadow-sm border border-white/30 overflow-hidden">
       <router-outlet></router-outlet>
     </div>
   </div>
-</div>
+
