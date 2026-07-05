@@ -4,8 +4,8 @@
             <h2 class="text-2xl font-bold text-gray-800">Create Document</h2>
             <p class="text-sm text-gray-500 mt-1">Start a new agreement from an uploaded template.</p>
         </div>
-        <div class="flex items-center gap-3 w-full sm:w-auto">
-            <select *ngIf="categories.length > 0" [(ngModel)]="categoryFilter" (change)="onCategoryChange()" class="rounded-lg border-gray-300 text-sm focus:ring-purple-500 focus:border-purple-500 shadow-sm w-full sm:w-48">
+        <div class="flex items-center gap-3 w-full sm:w-auto rounded-lg bg-white/30 backdrop-blur-xl border border-white/20 p-2">
+            <select *ngIf="categories.length > 0" [(ngModel)]="categoryFilter" (change)="onCategoryChange()" class="rounded-lg p-2 border-gray-300 text-sm focus:ring-purple-500 focus:border-purple-500 shadow-sm w-full sm:w-48">
                 <option [ngValue]="null">All Categories</option>
                 <option *ngFor="let cat of categories" [value]="cat.name">{{cat.name}}</option>
             </select>
@@ -23,7 +23,7 @@
         Loading templates...
     </div>
 
-    <div *ngIf="!isLoading && usableTemplates().length === 0" class="bg-white shadow rounded-lg border border-gray-200 px-6 py-8 text-center text-gray-500">
+    <div *ngIf="!isLoading && usableTemplates().length === 0" class="bg-gradient-to-r from-violet-500/10 via-fuchsia-500/5 to-violet-500/10 shadow rounded-lg border border-white/30 px-6 py-8 text-center text-gray-500">
         No uploaded templates are ready for document creation.
     </div>
 
