@@ -21,6 +21,7 @@ public interface AgreementAdminService {
     SectionResponse createSection(SectionRequest request);
     SectionResponse updateSection(Long id, SectionRequest request);
     List<SectionResponse> getAllSections();
+    List<SectionResponse> getTemplateSections(Long templateId);
     void deleteSection(Long id);
 
     // Placeholders

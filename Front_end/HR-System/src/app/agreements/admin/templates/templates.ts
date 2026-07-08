@@ -1,4 +1,5 @@
 import { ChangeDetectorRef, Component, computed, inject, OnInit } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
@@ -29,6 +30,8 @@ export class Templates implements OnInit {
   private cdr = inject(ChangeDetectorRef);
   public agreementCategoryService = inject(AgreementService);
   public http= inject(HttpClient);
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
 
   categories = toSignal<any[]>(this.agreementCategoryService.getAgreementCategory());
 
@@ -74,6 +77,14 @@ export class Templates implements OnInit {
   }
 
   closeModal() { this.showModal = false; }
+
+  goToPlaceholders(templateId: number) {
+    this.router.navigate(['../placeholders'], { relativeTo: this.route, queryParams: { templateId } });
+  }
+
+  goToSections(templateId: number) {
+    this.router.navigate(['../sections'], { relativeTo: this.route, queryParams: { templateId } });
+  }
 
   save() {
     const req = this.editingTemplate

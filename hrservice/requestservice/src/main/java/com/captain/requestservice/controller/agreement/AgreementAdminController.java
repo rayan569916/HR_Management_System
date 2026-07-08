@@ -121,6 +121,12 @@ public class AgreementAdminController {
         return ResponseEntity.ok(adminService.createSection(request));
     }
 
+    @GetMapping("/templates/{templateId}/sections")
+    @RequiresAgreementPermission(PayrollPermissionCode.AGREEMENT_SECTION_MANAGE)
+    public ResponseEntity<List<SectionResponse>> getTemplateSections(@PathVariable Long templateId) {
+        return ResponseEntity.ok(adminService.getTemplateSections(templateId));
+    }
+
     @PutMapping("/sections/{id}")
     @RequiresAgreementPermission(PayrollPermissionCode.AGREEMENT_SECTION_MANAGE)
     public ResponseEntity<SectionResponse> updateSection(@PathVariable Long id, @RequestBody SectionRequest request) {

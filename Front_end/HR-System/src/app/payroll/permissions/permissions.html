@@ -9,132 +9,397 @@
 </app-glass-card>
 <div class="grid grid-cols-1 xl:grid-cols-[0.9fr_1.1fr] gap-4 lg:gap-6">
   <!-- Assign Permission Form -->
-  <app-glass-card customClass="p-4 sm:p-6">
-    <div class="mb-5">
-      <h2 class="text-lg sm:text-xl font-black text-[#111827]">Assign Payroll Permission</h2>
+  <app-glass-card
+    customClass="relative overflow-hidden rounded-3xl border border-white/20 bg-white/10 backdrop-blur-3xl p-6 sm:p-8"
+  >
+    <!-- Background Decoration -->
+    <div class="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-violet-500/10 blur-3xl"></div>
+    <div class="absolute -bottom-20 -left-20 w-60 h-60 rounded-full bg-pink-500/10 blur-3xl"></div>
 
-      <p class="text-xs sm:text-sm text-[#6B7280] mt-1">
-        Grant or restrict payroll access per employee.
-      </p>
-    </div>
-
-    <form (ngSubmit)="assignPermission()" class="space-y-3">
-      <!-- Employee -->
-      <div>
-        <label class="block text-xs font-semibold text-[#6B7280] mb-1"> Employee </label>
-
-        <select
-          [(ngModel)]="permissionForm.userId"
-          name="permUserId"
-          class="w-full px-4 py-3 rounded-2xl bg-white/50 border border-black/10 text-[#111827] outline-none"
+    <div class="relative z-10">
+      <!-- Header -->
+      <div class="flex items-center gap-4 mb-8">
+        <div
+          class="h-14 w-14 rounded-2xl bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center shadow-lg shadow-violet-500/30"
         >
-          <option [ngValue]="0">Select employee</option>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-7 h-7 text-white"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M17 20h5V4H2v16h5m10 0v-2a4 4 0 00-4-4H11a4 4 0 00-4 4v2m10 0H7m10-10a4 4 0 11-8 0 4 4 0 018 0z"
+            />
+          </svg>
+        </div>
 
-          <option *ngFor="let u of employeeWallets()" [ngValue]="u.userId">
-            {{ u.employeeName }}
-          </option>
-        </select>
+        <div>
+          <h2 class="text-2xl font-black text-[#111827]">Assign Payroll Permission</h2>
+
+          <p class="text-sm text-slate-500 mt-1">
+            Grant payroll permissions securely to your employees.
+          </p>
+        </div>
       </div>
 
-      <!-- Permission -->
-      <div>
-        <label class="block text-xs font-semibold text-[#6B7280] mb-1"> Permission </label>
+      <form (ngSubmit)="assignPermission()" class="space-y-6">
+        <div class="grid lg:grid-cols-2 gap-6">
+          <!-- Employee -->
+          <div>
+            <label class="block text-xs uppercase tracking-wider font-bold text-slate-500 mb-3">
+              Employee
+            </label>
 
-        <select
-          [(ngModel)]="permissionForm.code"
-          name="permCode"
-          class="w-full px-4 py-3 rounded-2xl bg-white/50 border border-black/10 text-[#111827] outline-none"
-        >
-          <option *ngFor="let p of availablePermissions()" [value]="p.code">
-            {{ p.code }} - {{ p.description }}
-          </option>
-        </select>
-      </div>
+            <div
+              class="group relative rounded-2xl border border-white/30 bg-white/40 backdrop-blur-xl transition-all hover:border-violet-400 focus-within:border-violet-500 focus-within:ring-4 focus-within:ring-violet-500/20"
+            >
+              <div class="absolute left-5 top-1/2 -translate-y-1/2 text-violet-500">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="w-5 h-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5.121 17.804A8 8 0 1118.879 6.196M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                </svg>
+              </div>
 
-      <!-- Submit -->
-      <button
-        type="submit"
-        [disabled]="isSaving()"
-        class="w-full h-12 rounded-2xl bg-[#111827] text-white font-black disabled:opacity-60"
-      >
-        Assign Permission
-      </button>
-    </form>
-  </app-glass-card>
+              <select
+                [(ngModel)]="permissionForm.userId"
+                name="permUserId"
+                class="w-full bg-transparent pl-14 pr-5 py-4 rounded-2xl outline-none text-[#111827] appearance-none"
+              >
+                <option [ngValue]="0">Select Employee</option>
 
-  <!-- Assigned Permissions -->
-  <app-glass-card customClass="p-4 sm:p-6">
-    <div class="mb-5">
-      <h2 class="text-lg sm:text-xl font-black text-[#111827]">Assigned Permissions</h2>
+                <option *ngFor="let u of employeeWallets()" [ngValue]="u.userId">
+                  {{ u.employeeName }}
+                </option>
+              </select>
 
-      <p class="text-xs sm:text-sm text-[#6B7280] mt-1">
-        Search, review and remove payroll access.
-      </p>
-    </div>
+              <div
+                class="absolute right-5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+              >
+                ▼
+              </div>
+            </div>
+          </div>
 
-    <!-- Sticky Search -->
-    <div class="sticky top-0 z-10 pb-4 mb-4">
-      <input
-        type="search"
-        [ngModel]="permissionSearch()"
-        (ngModelChange)="permissionSearch.set($event); loadPermissionAssignments()"
-        placeholder="Search employees..."
-        class="w-full px-4 py-3 rounded-2xl bg-white/60 border border-black/10 text-[#111827] placeholder:text-[#6B7280] outline-none"
-      />
-    </div>
+          <!-- Permission -->
+          <div>
+            <label class="block text-xs uppercase tracking-wider font-bold text-slate-500 mb-3">
+              Permission
+            </label>
 
-    <!-- Empty State -->
-    <div *ngIf="permissionRows().length === 0" class="py-16 text-center text-[#6B7280]">
-      No permission assignments found.
-    </div>
+            <div
+              class="group relative rounded-2xl border border-white/30 bg-white/40 backdrop-blur-xl transition-all hover:border-violet-400 focus-within:border-violet-500 focus-within:ring-4 focus-within:ring-violet-500/20"
+            >
+              <div class="absolute left-5 top-1/2 -translate-y-1/2 text-fuchsia-500">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="w-5 h-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+              </div>
 
-    <!-- Permission Cards -->
-    <div *ngIf="permissionRows().length > 0" class="space-y-3 max-h-[650px] overflow-y-auto pr-1">
-      <div
-        *ngFor="let row of permissionRows()"
-        class="rounded-3xl bg-white/40 backdrop-blur-xl border border-black/10 p-4 transition-all hover:bg-white/60"
-      >
-        <!-- Employee -->
-        <div class="flex items-center gap-3 mb-4">
-          <img
-            [src]="getAvatarUrl(row.userId)"
-            (error)="
-              $any($event.target).src =
-                'https://ui-avatars.com/api/?name=' + row.employeeName + '&background=random'
-            "
-            class="w-12 h-12 rounded-2xl object-cover ring-2 ring-white/30 shadow-md"
-            alt="Avatar"
-          />
+              <select
+                [(ngModel)]="permissionForm.code"
+                name="permCode"
+                class="w-full bg-transparent pl-14 pr-5 py-4 rounded-2xl outline-none text-[#111827] appearance-none"
+              >
+                <option *ngFor="let p of availablePermissions()" [value]="p.code">
+                  {{ p.code }} — {{ p.description }}
+                </option>
+              </select>
 
-          <div class="min-w-0 flex-1">
-            <p class="font-black text-[#111827] truncate">
-              {{ row.employeeName }}
-            </p>
-
-            <p class="text-xs text-[#6B7280] truncate">
-              {{ row.email || 'No email returned' }}
-            </p>
+              <div
+                class="absolute right-5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+              >
+                ▼
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- No Permission -->
-        <div
-          *ngIf="row.permissions.length === 0"
-          class="px-3 py-2 rounded-xl bg-[#F3F4F6] text-[#6B7280] text-xs font-semibold"
+        <!-- Info Card -->
+        <!-- <div
+          class="rounded-2xl bg-gradient-to-r from-violet-50 to-fuchsia-50 border border-violet-200 p-5"
         >
-          No payroll permissions assigned
+          <div class="flex gap-4">
+            <div
+              class="h-10 w-10 rounded-xl bg-violet-600 text-white flex items-center justify-center shrink-0"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-5 h-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 16h-1v-4h-1m1-4h.01"
+                />
+              </svg>
+            </div>
+
+            <div>
+              <p class="font-semibold text-slate-800">Permission Assignment</p>
+
+              <p class="text-sm text-slate-500 mt-1">
+                Employees can hold multiple payroll permissions simultaneously. Existing permissions
+                will remain unless explicitly revoked.
+              </p>
+            </div>
+          </div>
+        </div> -->
+
+        <!-- Button -->
+        <div class="flex justify-end">
+          <button
+            type="submit"
+            [disabled]="isSaving()"
+            class="group flex items-center justify-center gap-3 h-14 px-10 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white font-bold shadow-xl shadow-violet-500/25 hover:shadow-violet-500/40 hover:scale-[1.02] transition-all disabled:opacity-60 disabled:hover:scale-100"
+          >
+            <svg
+              *ngIf="!isSaving()"
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-5 h-5 transition-transform group-hover:rotate-12"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+
+            <svg
+              *ngIf="isSaving()"
+              class="animate-spin h-5 w-5"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <circle
+                class="opacity-20"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                stroke-width="4"
+              ></circle>
+
+              <path
+                class="opacity-80"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0A12 12 0 000 12h4z"
+              ></path>
+            </svg>
+
+            {{ isSaving() ? 'Assigning...' : 'Assign' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </app-glass-card>
+
+  <!-- Assigned Permissions -->
+  <app-glass-card
+    customClass="relative overflow-hidden rounded-3xl border border-white/20 bg-white/10 backdrop-blur-3xl p-6 sm:p-8"
+  >
+    <!-- Background Effects -->
+    <div class="absolute -top-20 -left-20 w-60 h-60 rounded-full bg-cyan-500/10 blur-3xl"></div>
+    <div
+      class="absolute -bottom-20 -right-20 w-60 h-60 rounded-full bg-violet-500/10 blur-3xl"
+    ></div>
+
+    <div class="relative z-10">
+      <!-- Header -->
+      <div class="flex items-center gap-4 mb-8">
+        <div
+          class="h-14 w-14 rounded-2xl bg-gradient-to-br from-cyan-500 to-violet-600 flex items-center justify-center shadow-lg shadow-violet-500/20"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-7 h-7 text-white"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+            />
+          </svg>
         </div>
 
-        <!-- Permission Chips -->
-        <div *ngIf="row.permissions.length > 0" class="flex flex-wrap gap-2">
-          <button
-            *ngFor="let perm of row.permissions"
-            type="button"
-            (click)="removePermission(row.userId, perm)"
-            class="px-3 py-2 rounded-full bg-red-50 text-red-700 text-xs font-bold border border-red-200 hover:bg-red-100 transition-colors"
+        <div>
+          <h2 class="text-2xl font-black text-[#111827]">Assigned Permissions</h2>
+
+          <p class="text-sm text-slate-500 mt-1">Review, search and revoke payroll permissions.</p>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="relative mb-8">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <circle cx="11" cy="11" r="8"></circle>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35" />
+        </svg>
+
+        <input
+          type="search"
+          [ngModel]="permissionSearch()"
+          (ngModelChange)="permissionSearch.set($event); loadPermissionAssignments()"
+          placeholder="Search employee by name..."
+          class="w-full pl-14 pr-5 py-4 rounded-2xl bg-white/40 backdrop-blur-xl border border-white/30 text-[#111827] placeholder:text-slate-400 outline-none focus:ring-4 focus:ring-violet-500/20 focus:border-violet-500 transition-all"
+        />
+      </div>
+
+      <!-- Empty -->
+      <div
+        *ngIf="permissionRows().length === 0"
+        class="rounded-3xl border border-dashed border-slate-300 p-14 text-center bg-white/20 backdrop-blur-xl"
+      >
+        <div
+          class="mx-auto mb-5 h-20 w-20 rounded-3xl bg-slate-100 flex items-center justify-center"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-10 h-10 text-slate-400"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
           >
-            {{ perm }} ✕
-          </button>
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586"
+            />
+          </svg>
+        </div>
+
+        <h3 class="text-lg font-bold text-slate-700">No Permissions Assigned</h3>
+
+        <p class="text-sm text-slate-500 mt-2">
+          No payroll permissions were found for your employees.
+        </p>
+      </div>
+
+      <!-- Employee Cards -->
+      <div *ngIf="permissionRows().length > 0" class="space-y-5 max-h-[650px] overflow-y-auto pr-2">
+        <div
+          *ngFor="let row of permissionRows()"
+          class="rounded-3xl border border-white/20 bg-white/30 backdrop-blur-xl shadow-lg hover:shadow-2xl transition-all duration-300 p-6"
+        >
+          <!-- Top -->
+          <div class="flex items-start justify-between gap-5">
+            <div class="flex items-center gap-4 flex-1 min-w-0">
+              <img
+                [src]="getAvatarUrl(row.userId)"
+                (error)="
+                  $any($event.target).src =
+                    'https://ui-avatars.com/api/?name=' +
+                    row.employeeName +
+                    '&background=7C3AED&color=fff'
+                "
+                class="w-16 h-16 rounded-2xl object-cover ring-4 ring-white/30 shadow-lg"
+              />
+
+              <div class="min-w-0">
+                <h3 class="font-black text-lg text-[#111827] truncate">
+                  {{ row.employeeName }}
+                </h3>
+
+                <p class="text-sm text-slate-500 truncate">
+                  {{ row.email || 'No email available' }}
+                </p>
+              </div>
+            </div>
+
+            <!-- Count Badge -->
+
+            <div
+              class="shrink-0 px-4 py-2 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-sm font-bold shadow-lg"
+            >
+              {{ row.permissions.length }}
+            </div>
+          </div>
+
+          <!-- Divider -->
+
+          <div class="my-5 border-t border-white/30"></div>
+
+          <!-- No Permission -->
+
+          <div
+            *ngIf="row.permissions.length === 0"
+            class="rounded-2xl bg-slate-100 p-4 text-sm font-semibold text-slate-500"
+          >
+            This employee has no payroll permissions.
+          </div>
+
+          <!-- Permission Chips -->
+
+          <div *ngIf="row.permissions.length > 0" class="flex flex-wrap gap-3">
+            <button
+              *ngFor="let perm of row.permissions"
+              type="button"
+              (click)="removePermission(row.userId, perm)"
+              class="group flex items-center gap-2 rounded-full border border-red-200 bg-gradient-to-r from-red-50 to-rose-50 px-4 py-2 text-xs font-bold text-red-700 hover:from-red-500 hover:to-rose-600 hover:text-white hover:shadow-lg hover:shadow-red-500/20 transition-all"
+            >
+              <span>{{ perm }}</span>
+
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-4 h-4 group-hover:rotate-90 transition-transform"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
     </div>

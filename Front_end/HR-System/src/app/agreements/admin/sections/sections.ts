@@ -1,4 +1,5 @@
 import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
@@ -18,19 +19,44 @@ export class Sections implements OnInit {
   isLoading = true;
   showModal = false;
   editingSection: any = null;
+  templates: any[] = [];
   form = { name: '', description: '', displayOrder: 0, permissionRequired: '', visible: true, editable: true };
   apiUrl = environment.apiUrl;
+  filterTemplateId: any = null;
   private cdr = inject(ChangeDetectorRef);
+  private route = inject(ActivatedRoute);
 
   constructor(private http: HttpClient) {}
 
   ngOnInit() { 
-    this.loadSections(); 
+    this.loadTemplates();
+    this.route.queryParams.subscribe(params => {
+      if (params['templateId']) {
+        this.filterTemplateId = Number(params['templateId']);
+      } else {
+        this.filterTemplateId = null;
+      }
+      this.loadSections(); 
+    });
+  }
+
+  loadTemplates() {
+    this.http.get<any[]>(`${this.apiUrl}/admin/agreements/templates`).subscribe({
+      next: data => { this.templates = data; this.cdr.detectChanges(); },
+      error: () => {}
+    });
+  }
+
+  onTemplateFilterChange() {
+    this.loadSections();
   }
 
   loadSections() {
     this.isLoading = true;
-    this.http.get<any[]>(`${this.apiUrl}/admin/agreements/sections`).subscribe({
+    const url = this.filterTemplateId
+      ? `${this.apiUrl}/admin/agreements/templates/${this.filterTemplateId}/sections`
+      : `${this.apiUrl}/admin/agreements/sections`;
+    this.http.get<any[]>(url).subscribe({
       next: data => { this.sections = data; this.applyFilter(); this.isLoading = false; 
         this.cdr.detectChanges();
       },

@@ -58,12 +58,13 @@ export class Operations implements OnInit {
   }
 
   ngOnInit() {
-    const navState = this.router.getCurrentNavigation()?.extras.state;
+    const navState = history.state;
     if (navState) {
       if (navState['tab']) this.operationTab.set(navState['tab']);
       if (navState['userId']) {
         this.salaryForm.userId = navState['userId'];
         this.dailyForm.userId = navState['userId'];
+        this.transactionForm.userId = navState['userId'];
         this.paymentForm.userId = navState['userId'];
       }
       if (navState['amount']) this.paymentForm.amount = navState['amount'];
@@ -102,6 +103,14 @@ export class Operations implements OnInit {
           this.dailyForm.userId = id;
           this.transactionForm.userId = id;
           this.paymentForm.userId = id;
+        }
+
+        // ✅ Auto-fill monthlySalary from config if not passed via nav state
+        if (this.salaryForm.userId && !this.salaryForm.monthlySalary) {
+          const config = this.salaryConfigurations().find(
+            x => x.userId === this.salaryForm.userId
+          );
+          if (config) this.salaryForm.monthlySalary = config.monthlySalary;
         }
       },
       error: (err) => this.errorMessage.set('Failed to load operations data.')

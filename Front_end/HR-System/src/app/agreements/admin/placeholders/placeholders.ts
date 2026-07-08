@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { RouterLink, ActivatedRoute } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environment/environment';
 
@@ -24,6 +24,7 @@ export class Placeholders implements OnInit {
   showModal = false;
   editingPlaceholder: any = null;
   private cdr = inject(ChangeDetectorRef);
+  private route = inject(ActivatedRoute);
 
   form: any = {
     name: '', displayName: '', description: '',
@@ -39,7 +40,16 @@ export class Placeholders implements OnInit {
 
   constructor(private http: HttpClient) {}
 
-  ngOnInit() { this.loadAll(); }
+  ngOnInit() { 
+    this.route.queryParams.subscribe(params => {
+      if (params['templateId']) {
+        this.filterTemplateId = Number(params['templateId']);
+      } else {
+        this.filterTemplateId = null;
+      }
+      this.loadAll(); 
+    });
+  }
 
   loadAll() {
     this.isLoading = true;

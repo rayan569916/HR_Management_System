@@ -264,6 +264,11 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
     }
 
     @Override
+    public List<SectionResponse> getTemplateSections(Long templateId) {
+        return sectionRepository.findByTemplateId(templateId).stream().map(this::mapToSectionResponse).collect(Collectors.toList());
+    }
+
+    @Override
     @Transactional
     public void deleteSection(Long id) {
         sectionRepository.deleteById(id);

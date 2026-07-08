@@ -32,6 +32,10 @@ public class AgreementInstanceController {
             @RequestParam(required = false) String category) {
         return ResponseEntity.ok(instanceService.getAvailableTemplates(extractRequiredUserId(), category));
     }
+     
+
+    
+
 
     @PostMapping
     public ResponseEntity<AgreementListResponse> createAgreement(@RequestBody CreateAgreementRequest request) {
