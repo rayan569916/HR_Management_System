@@ -1,0 +1,26 @@
+package com.captain.requestservice.config;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
+@Configuration
+public class WebMvcConfig implements WebMvcConfigurer {
+
+    @Override
+    public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        // Use toAbsolutePath().toUri() to produce a valid file URI on all OS (including Windows)
+        Path uploadDir = Paths.get("uploads/agreements/templates/images").toAbsolutePath();
+        String resourceLocation = uploadDir.toUri().toString();
+        if (!resourceLocation.endsWith("/")) {
+            resourceLocation += "/";
+        }
+
+        registry.addResourceHandler("/public/images/templates/**")
+                .addResourceLocations(resourceLocation)
+                .setCachePeriod(3600); // 1 hour cache
+    }
+}

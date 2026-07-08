@@ -24,6 +24,7 @@ export class Templates implements OnInit {
   uploadingTemplateIds = new Set<number>();
   uploadMessages: Record<number, { type: 'success' | 'error'; text: string }> = {};
   apiUrl = environment.apiUrl;
+  selectedImageFile: File | null = null;
 
   private cdr = inject(ChangeDetectorRef);
   public agreementCategoryService = inject(AgreementService);
@@ -68,6 +69,7 @@ export class Templates implements OnInit {
     this.form = template
       ? { name: template.name, category: template.category, description: template.description, active: template.active ?? true }
       : { name: '', category: '', description: '', active: true };
+    this.selectedImageFile = null;
     this.showModal = true;
   }
 
@@ -75,17 +77,51 @@ export class Templates implements OnInit {
 
   save() {
     const req = this.editingTemplate
-      ? this.http.put(`${this.apiUrl}/admin/agreements/templates/${this.editingTemplate.id}`, this.form)
-      : this.http.post(`${this.apiUrl}/admin/agreements/templates`, this.form);
+      ? this.http.put<any>(`${this.apiUrl}/admin/agreements/templates/${this.editingTemplate.id}`, this.form)
+      : this.http.post<any>(`${this.apiUrl}/admin/agreements/templates`, this.form);
     req.subscribe({ 
-      next: () => { 
+      next: (response) => { 
+        if (this.selectedImageFile) {
+          const id = response?.id || this.editingTemplate?.id;
+          if (id) {
+            this.uploadImage(id);
+            return;
+          }
+        }
         this.closeModal(); 
         this.cdr.detectChanges();
         this.loadTemplates(); 
       }, 
         error: err => console.error(err) 
       });
-    
+  }
+
+  onImageSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      this.selectedImageFile = input.files[0];
+    } else {
+      this.selectedImageFile = null;
+    }
+  }
+
+  uploadImage(templateId: number) {
+    if (!this.selectedImageFile) return;
+    const formData = new FormData();
+    formData.append('file', this.selectedImageFile);
+    this.http.post(`${this.apiUrl}/admin/agreements/templates/${templateId}/image`, formData).subscribe({
+      next: () => {
+        this.closeModal();
+        this.cdr.detectChanges();
+        this.loadTemplates();
+      },
+      error: err => {
+        console.error('Image upload failed', err);
+        this.closeModal();
+        this.cdr.detectChanges();
+        this.loadTemplates();
+      }
+    });
   }
 
   archive(template: any) {

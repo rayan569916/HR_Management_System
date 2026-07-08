@@ -25,6 +25,7 @@ public class AgreementDtos {
         private Long createdBy;
         private LocalDateTime createdDate;
         private Long currentVersionId;
+        private String imageUrl;
     }
 
     @Data
@@ -190,6 +191,12 @@ public class AgreementDtos {
         private Set<String> newPlaceholders;
         private Set<String> existingPlaceholders;
         private Set<String> removedPlaceholders;
+        private String message;
+    }
+
+    @Data
+    public static class ImageUploadResponse {
+        private String imageUrl;
         private String message;
     }
 

@@ -182,6 +182,11 @@ public class AgreementInstanceController {
         return ResponseEntity.ok(instanceService.getMyAccessibleCategoryIds(extractRequiredUserId()));
     }
 
+    @GetMapping("agreement/access/me")
+    public ResponseEntity<List<Long>> getMyAgreementAccess() {
+        return ResponseEntity.ok(instanceService.getMyAccessibleAgreementIds(extractRequiredUserId()));
+    }
+
     private Long extractUserId() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication != null && authentication.getDetails() instanceof Map) {

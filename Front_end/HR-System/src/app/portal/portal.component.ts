@@ -4,6 +4,9 @@ import { Router } from '@angular/router';
 import { GlassCardComponent } from '../shared/components/glass-card/glass-card.component';
 import { AuthService } from '../services/auth.service';
 import { PayrollService } from '../services/payroll.service';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../environment/environment';
+import { AgreementTemplate } from '../agreements/admin/create/create';
 
 @Component({
   selector: 'app-portal',
@@ -18,6 +21,11 @@ export class PortalComponent implements OnInit, OnDestroy {
   authService = inject(AuthService);
   payrollService = inject(PayrollService);
   cdr = inject(ChangeDetectorRef);
+  http = inject(HttpClient);
+  apiUrl = environment.apiUrl;
+  accessibleAgreementIds: Set<number> = new Set();
+  errorMessage = '';
+  creatingTemplateId: number | null = null;
 
   backgroundImages = [
     '/icons/1.png',
@@ -29,7 +37,7 @@ export class PortalComponent implements OnInit, OnDestroy {
 
   currentBgIndex = 0;
   private rotationInterval: any;
-  
+
   // Touch swipe detection properties
   private touchStartX = 0;
   private touchStartY = 0;
@@ -37,6 +45,13 @@ export class PortalComponent implements OnInit, OnDestroy {
   userFullName = '';
   userRole = '';
   canOpenPayroll = false;
+
+  // Agreements expanded state
+  isAgreementsExpanded = false;
+  isLoadingTemplates = false;
+  agreementsTemplates: any[] = [];
+
+  // userRole: string | null = null;
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
@@ -126,6 +141,92 @@ export class PortalComponent implements OnInit, OnDestroy {
   }
 
   openAgreements() {
-    this.router.navigate(['/agreements/home']);
+    this.isAgreementsExpanded = true;
+    this.isLoadingTemplates = true;
+
+    // Load templates
+    this.http.get<any[]>(`${this.apiUrl}/admin/agreements/templates`).subscribe({
+      next: (data) => {
+        // Build image URL explicitly from the template ID, same pattern as profile avatar
+        this.agreementsTemplates = data
+          .filter(t => t.active)
+          .map(t => ({
+            ...t,
+            resolvedImageUrl: t.imageUrl ? `${this.apiUrl}/admin/agreements/templates/${t.id}/image` : null
+          }));
+        this.isLoadingTemplates = false;
+        this.agreementAccess();
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Failed to load templates', err);
+        this.isLoadingTemplates = false;
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  agreementAccess() {
+    this.http.get<number[]>(`${this.apiUrl}/agreements/agreement/access/me`).subscribe({
+      next: (res) => {
+        this.accessibleAgreementIds = new Set(res);
+      },
+      error: (err) => {
+        this.accessibleAgreementIds = new Set([]);
+        console.log(err);
+      }
+    })
+  }
+
+  closeAgreements(event: Event) {
+    event.stopPropagation();
+    this.isAgreementsExpanded = false;
+  }
+
+  navigateToAgreement(template: any) {
+    this.createDocument(template);
+  }
+
+  navigateToAgreements() {
+    this.router.navigate(['/agreements'])
+  }
+
+  navigateToAdminDashboard() {
+    this.router.navigate(['/admin-portal/permissions'])
+  }
+
+  groupedTemplates(): any[][] {
+    const rows: any[][] = [];
+
+    for (let i = 0; i < this.agreementsTemplates.length; i += 6) {
+      rows.push(this.agreementsTemplates.slice(i, i + 6));
+    }
+
+    return rows;
+  }
+
+  createDocument(template: any) {
+    if (!template.currentVersionId) {
+      this.errorMessage = 'Upload a DOCX file for this template before creating a document.';
+      return;
+    }
+    this.creatingTemplateId = template.id;
+    this.errorMessage = '';
+    this.http.post<any>(`${this.apiUrl}/agreements`, { templateVersionId: template.currentVersionId }).subscribe({
+      next: agreement => {
+        this.creatingTemplateId = null;
+        this.router.navigate(['/agreements/fill', agreement.id]);
+      },
+      error: err => {
+        this.creatingTemplateId = null;
+        this.errorMessage = err?.error?.message || err?.error?.error || 'Unable to create document.';
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  onImageError(event: Event): void {
+    const img = event.target as HTMLImageElement;
+    img.src = 'icons/template-default.png';
   }
 }

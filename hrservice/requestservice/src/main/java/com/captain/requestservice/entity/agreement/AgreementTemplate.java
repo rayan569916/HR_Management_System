@@ -37,4 +37,7 @@ public class AgreementTemplate {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "workflow_id")
     private AgreementWorkflow workflow;
+
+    @Column(name = "image_path")
+    private String imagePath;
 }

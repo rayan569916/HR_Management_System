@@ -13,6 +13,8 @@ public interface AgreementAdminService {
     void archiveTemplate(Long id);
     com.captain.requestservice.dto.agreement.AgreementDtos.DocxUploadResponse uploadTemplateDocx(Long templateId, org.springframework.web.multipart.MultipartFile file, Long userId);
     org.springframework.core.io.Resource downloadTemplateDocx(Long templateId);
+    com.captain.requestservice.dto.agreement.AgreementDtos.ImageUploadResponse uploadTemplateImage(Long templateId, org.springframework.web.multipart.MultipartFile file);
+    org.springframework.core.io.Resource getTemplateImage(Long templateId);
     List<AgreementListResponse> getAllAgreements(Long userId);
     
     // Sections

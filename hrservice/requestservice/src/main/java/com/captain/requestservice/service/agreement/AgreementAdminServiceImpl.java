@@ -189,6 +189,56 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
         }
     }
 
+    @Override
+    @Transactional
+    public ImageUploadResponse uploadTemplateImage(Long templateId, MultipartFile file) {
+        AgreementTemplate template = templateRepository.findById(templateId)
+                .orElseThrow(() -> new RuntimeException("Template not found"));
+
+        String uploadDir = "uploads/agreements/templates/images/";
+        try {
+            Files.createDirectories(Paths.get(uploadDir));
+        } catch (IOException e) {
+            throw new RuntimeException("Could not create upload directory", e);
+        }
+        
+        String filename = UUID.randomUUID().toString() + "_" + file.getOriginalFilename();
+        Path targetPath = Paths.get(uploadDir).resolve(filename);
+        try {
+            Files.copy(file.getInputStream(), targetPath, StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to store file", e);
+        }
+
+        template.setImagePath(targetPath.toString());
+        templateRepository.save(template);
+
+        ImageUploadResponse response = new ImageUploadResponse();
+        response.setImageUrl("/admin/agreements/templates/" + templateId + "/image");
+        response.setMessage("Image uploaded successfully.");
+        return response;
+    }
+
+    @Override
+    public org.springframework.core.io.Resource getTemplateImage(Long templateId) {
+        AgreementTemplate template = templateRepository.findById(templateId)
+                .orElseThrow(() -> new RuntimeException("Template not found"));
+        if (template.getImagePath() == null) {
+            throw new RuntimeException("No image found for this template");
+        }
+        try {
+            Path file = Paths.get(template.getImagePath());
+            org.springframework.core.io.Resource resource = new org.springframework.core.io.UrlResource(file.toUri());
+            if (resource.exists() || resource.isReadable()) {
+                return resource;
+            } else {
+                throw new RuntimeException("Could not read the file!");
+            }
+        } catch (java.net.MalformedURLException e) {
+            throw new RuntimeException("Error: " + e.getMessage());
+        }
+    }
+
     // -- Sections --
     @Override
     @Transactional
@@ -335,6 +385,9 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
         response.setCreatedDate(entity.getCreatedDate());
         if (entity.getCurrentVersion() != null) {
             response.setCurrentVersionId(entity.getCurrentVersion().getId());
+        }
+        if (entity.getImagePath() != null) {
+            response.setImageUrl("/admin/agreements/templates/" + entity.getId() + "/image");
         }
         return response;
     }

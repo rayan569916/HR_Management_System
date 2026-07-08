@@ -87,6 +87,33 @@ public class AgreementAdminController {
                 .body(resource);
     }
 
+    @PostMapping(value = "/templates/{id}/image", consumes = "multipart/form-data")
+    @RequiresAgreementPermission(PayrollPermissionCode.AGREEMENT_TEMPLATE_EDIT)
+    public ResponseEntity<ImageUploadResponse> uploadTemplateImage(
+            @PathVariable Long id,
+            @RequestParam("file") MultipartFile file) {
+        return ResponseEntity.ok(adminService.uploadTemplateImage(id, file));
+    }
+
+    @GetMapping("/templates/{id}/image")
+    public ResponseEntity<Resource> getTemplateImage(@PathVariable Long id) {
+        Resource resource = adminService.getTemplateImage(id);
+        
+        // Determine content type based on extension, or default to generic image
+        String contentType = "image/jpeg";
+        if (resource.getFilename() != null) {
+            if (resource.getFilename().toLowerCase().endsWith(".png")) contentType = "image/png";
+            else if (resource.getFilename().toLowerCase().endsWith(".gif")) contentType = "image/gif";
+            else if (resource.getFilename().toLowerCase().endsWith(".webp")) contentType = "image/webp";
+            else if (resource.getFilename().toLowerCase().endsWith(".svg")) contentType = "image/svg+xml";
+        }
+        
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType(contentType))
+                .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + resource.getFilename() + "\"")
+                .body(resource);
+    }
+
     // --- Sections ---
     @PostMapping("/sections")
     @RequiresAgreementPermission(PayrollPermissionCode.AGREEMENT_SECTION_MANAGE)

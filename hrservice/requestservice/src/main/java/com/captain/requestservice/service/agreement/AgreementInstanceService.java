@@ -473,6 +473,28 @@ public class AgreementInstanceService {
         }
         return userCategoryAccessRepository.findCategoryIdsByUserId(userId);
     }
+    @Transactional(readOnly = true)
+    public List<Long> getMyAccessibleAgreementIds(Long userId) {
+        // CEO/admin bypass: return all template IDs directly, no category lookup needed
+        if (hasPermission(userId, CEO_SECTION_PERMISSION) || hasPermission(userId, ADMIN_SECTION_PERMISSION)) {
+            return templateRepository.findAll().stream()
+                    .map(AgreementTemplate::getId)
+                    .collect(Collectors.toList());
+        }
+
+        // For regular users: get their allowed category IDs → resolve to names → find matching templates
+        List<Long> categoryIds = getMyAccessibleCategoryIds(userId);
+        if (categoryIds.isEmpty()) {
+            return new ArrayList<>();
+        }
+
+        // findAllById is built-in to JpaRepository — no custom query needed to resolve IDs → entities
+        List<String> categoryNames = categoryRepository.findAllById(categoryIds).stream()
+                .map(AgreementCategory::getName)
+                .collect(Collectors.toList());
+
+        return templateRepository.findByAgreementCategoryIn(categoryNames);
+    }
 
     private CategoryAccessResponse mapToCategoryAccessResponse(UserCategoryAccess access) {
         CategoryAccessResponse dto = new CategoryAccessResponse();

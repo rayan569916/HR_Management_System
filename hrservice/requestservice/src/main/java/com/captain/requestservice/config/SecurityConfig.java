@@ -35,6 +35,8 @@ public class SecurityConfig {
                         .requestMatchers("/requests/notifications/vapid-public-key").permitAll()
                         .requestMatchers("/requests/api/v1/notifications/vapid-public-key").permitAll()
                         .requestMatchers(org.springframework.http.HttpMethod.OPTIONS, "/**").permitAll()
+                        .requestMatchers("/public/**").permitAll()
+                        .requestMatchers(org.springframework.http.HttpMethod.GET, "/admin/agreements/templates/*/image").permitAll()
                         .requestMatchers("/requests/**").authenticated()
                         .requestMatchers("/payroll/**").authenticated()
                         .requestMatchers("/all-users/**").permitAll()

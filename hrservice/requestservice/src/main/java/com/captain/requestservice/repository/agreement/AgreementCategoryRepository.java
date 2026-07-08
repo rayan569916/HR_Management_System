@@ -10,4 +10,6 @@ import com.captain.requestservice.entity.agreement.AgreementCategory;
 @Repository
 public interface AgreementCategoryRepository extends JpaRepository<AgreementCategory, Long> {
     List<AgreementCategory> findByActiveTrueOrderByDisplayOrderAscNameAsc();
+    // 'name' is the entity field — 'findByNameIn' is the correct Spring Data convention
+    List<AgreementCategory> findByNameIn(List<String> names);
 }

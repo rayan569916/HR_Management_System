@@ -1,0 +1,318 @@
+<div class="min-h-screen w-full flex relative overflow-hidden font-sans bg-black">
+  <!-- Dynamic Background Image -->
+  <div class="absolute inset-0 z-0">
+    <img src="/background.png" alt="Background" class="w-full h-full object-cover opacity-90" />
+    <!-- <div class="absolute inset-0 bg-black/20 backdrop-blur-[4px]"></div> -->
+  </div>
+
+
+  <!-- Main Content Wrapper -->
+  <!-- Note: Added pb-20 on mobile to avoid content being hidden behind the bottom nav -->
+  <main
+    class="flex-1 flex flex-col h-screen overflow-hidden relative z-10 w-full transition-all duration-300 pb-20 md:pb-0"
+  >
+    <!-- Top Navbar -->
+    <header
+      class="h-16 sm:h-20 bg-white/15 backdrop-blur-md border-b border-[rgba(255,255,255,0.35)] flex items-center justify-between px-4 sm:px-6 z-20 shadow-sm"
+    >
+      <div class="flex items-center gap-4 min-w-0">
+        <button
+          type="button"
+          routerLink="/portal"
+          class="text-[#111827] hover:text-[#7C3AED] transition-colors shrink-0"
+        >
+          <img src="/icons/logo-no_bg.png" alt="" class="w-12 h-12" />
+        </button>
+
+        <div class="flex flex-col leading-none min-w-0">
+          <span
+            class="text-xl text-purple-600 tracking-widest"
+            style="font-family: Broadway, 'Limelight', serif; font-weight: normal"
+          >
+            CAPTAIN
+          </span>
+          <span class="font-medium text-gray-500 tracking-[0.3em] uppercase">STAFFS</span>
+        </div>
+      </div>
+      <div class="hidden md:block w-full">
+        <div class="w-full flex justify-end pe-10">
+          <div class="grid grid-cols-3 gap-2">
+            <a
+              routerLink="permissions"
+              routerLinkActive="bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white border-transparent shadow-lg"
+              class="group flex items-center gap-2 h-11 px-5 rounded-xl border border-white/25 bg-white/10 backdrop-blur-xl text-gray-700 font-medium transition-all duration-300 hover:bg-white/20 hover:shadow-lg hover:-translate-y-0.5"
+            >
+              <svg
+                class="w-5 h-5 transition-transform duration-300 group-hover:scale-110"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M3 10.5L12 3l9 7.5M5 9.5V21h14V9.5"
+                />
+              </svg>
+
+              <span class="text-sm">Permissions</span>
+            </a>
+            <a
+              routerLink="admin"
+              routerLinkActive="bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white border-transparent shadow-lg"
+              class="group flex items-center gap-2 h-11 px-5 rounded-xl border border-white/25 bg-white/10 backdrop-blur-xl text-gray-700 font-medium transition-all duration-300 hover:bg-white/20 hover:shadow-lg hover:-translate-y-0.5"
+            >
+              <svg
+                class="w-5 h-5 transition-transform duration-300 group-hover:scale-110"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12h6m-6 4h6M9 8h6M7 3h8l4 4v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z"
+                />
+              </svg>
+
+              <span class="text-sm">Users</span>
+            </a>
+            <a
+              *ngIf="userRole === 'SUPER_ADMIN' || userRole === 'ADMINISTRATOR'"
+              routerLink="agreements"
+              routerLinkActive="bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white border-transparent shadow-lg"
+              class="group flex items-center gap-2 h-11 px-5 rounded-xl border border-white/25 bg-white/10 backdrop-blur-xl text-gray-700 font-medium transition-all duration-300 hover:bg-white/20 hover:shadow-lg hover:-translate-y-0.5"
+            >
+              <svg
+                class="w-5 h-5 transition-transform duration-300 group-hover:scale-110"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 14l9-5-9-5-9 5 9 5zm0 0v6m-5-3h10"
+                />
+              </svg>
+
+              <span class="text-sm">Agreements</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Navbar Items -->
+      <div class="flex items-center gap-4 sm:gap-6 relative">
+        <!-- Notifications -->
+        <button
+          routerLink="notifications"
+          class="relative text-[#6B7280] hover:text-[#111827] transition-colors"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+            ></path>
+          </svg>
+          <span
+            *ngIf="notificationCount() > 0"
+            class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full animate-bounce"
+          ></span>
+        </button>
+
+        <div class="profile-dropdown-container">
+          <!-- Profile Pic (Click to open dropdown) -->
+          <div
+            (click)="toggleProfile()"
+            class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-[rgba(255,255,255,0.35)] cursor-pointer shadow-lg overflow-hidden relative flex items-center justify-center bg-gradient-to-tr from-[#7C3AED] to-[#EC4899] text-white font-bold text-xs sm:text-sm"
+          >
+            <img
+              *ngIf="userProfile?.id"
+              [src]="getAvatarUrl(userProfile?.id)"
+              (error)="
+                $any($event.target).style.display = 'none'; desktopFallback.style.display = 'block'
+              "
+              class="w-full h-full object-cover absolute inset-0"
+              alt="Avatar"
+            />
+            <span #desktopFallback [style.display]="userProfile?.id ? 'none' : 'block'">{{
+              getInitials()
+            }}</span>
+          </div>
+
+          <!-- Profile Dropdown -->
+          <div
+            *ngIf="isProfileOpen()"
+            class="absolute top-12 right-0 w-52 bg-white/40 backdrop-blur-3xl border border-[rgba(255,255,255,0.35)] rounded-xl shadow-2xl py-2 z-50"
+          >
+            <div class="px-4 py-2 border-b border-white/25 flex items-center gap-2.5">
+              <div
+                class="w-8 h-8 rounded-full border border-white/30 overflow-hidden relative flex items-center justify-center bg-gradient-to-tr from-[#7C3AED] to-[#EC4899] text-white font-bold text-xs shrink-0"
+              >
+                <img
+                  *ngIf="userProfile?.id"
+                  [src]="getAvatarUrl(userProfile?.id)"
+                  (error)="$any($event.target).style.display = 'none'"
+                  class="w-full h-full object-cover absolute inset-0"
+                  alt="Avatar"
+                />
+                <span>{{ getInitials() }}</span>
+              </div>
+              <div class="overflow-hidden">
+                <p class="text-xs font-bold text-[#111827] truncate">{{ userProfile?.fullName }}</p>
+                <p class="text-[10px] text-[#6B7280] truncate">{{ userEmail }}</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              routerLink="/portal"
+              class="w-full text-left px-4 py-2 text-[#111827] hover:bg-white/20 hover:text-[#DC2626] transition-colors flex items-center gap-2 text-sm font-semibold mt-1"
+            >
+              <span aria-hidden="true">&larr;</span> Portal
+            </button>
+            <button
+              (click)="logout()"
+              class="w-full text-left px-4 py-2 text-[#111827] hover:bg-white/20 hover:text-[#DC2626] transition-colors flex items-center gap-2 text-sm font-semibold mt-1"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                ></path>
+              </svg>
+              Sign Out
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Router Outlet Area -->
+    <div class="flex-1 overflow-y-auto p-4 sm:p-8 relative">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation (Exact Attached Design) -->
+  <nav class="bottom-nav-container">
+    <!-- Tasks -->
+    <a routerLink="tasks/my-tasks" routerLinkActive="active" class="nav-item">
+      <div class="icon-wrapper">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+          <path
+            fill-rule="evenodd"
+            d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"
+            clip-rule="evenodd"
+          ></path>
+          <path
+            fill-rule="evenodd"
+            d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z"
+            clip-rule="evenodd"
+          ></path>
+        </svg>
+      </div>
+      <span class="nav-text">Tasks</span>
+    </a>
+    <!-- My Requests (Using a chart/history icon to match the reference) -->
+    <!-- <a routerLink="requests/my-requests" routerLinkActive="active" class="nav-item">
+            <div class="icon-wrapper">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"></path></svg>
+            </div>
+            <span class="nav-text">Requests</span>
+        </a> -->
+
+    <!-- Manager/Admin Approvals (Conditional) -->
+    <a
+      *ngIf="
+        userRole === 'DEPARTMENT_MANAGER' ||
+        userRole === 'SUPER_ADMIN' ||
+        userRole === 'ADMINISTRATOR'
+      "
+      routerLink="approval-screen"
+      routerLinkActive="active"
+      class="nav-item"
+    >
+      <div class="icon-wrapper">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="3"
+            d="M5 13l4 4L19 7"
+          ></path>
+        </svg>
+      </div>
+      <span class="nav-text">Activities</span>
+    </a>
+
+    <!-- Home -->
+    <a routerLink="home" routerLinkActive="active" class="nav-item">
+      <div class="icon-wrapper">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+          ></path>
+        </svg>
+      </div>
+      <span class="nav-text">Home</span>
+    </a>
+
+    <!-- System / Admin -->
+    <a
+      *ngIf="userRole === 'SUPER_ADMIN' || userRole === 'ADMINISTRATOR'"
+      routerLink="admin"
+      routerLinkActive="active"
+      class="nav-item"
+    >
+      <div class="icon-wrapper">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2"
+          />
+          <circle cx="10" cy="7" r="4" stroke-width="2" />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M23 21v-2a4 4 0 00-3-3.87"
+          />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M16 3.13a4 4 0 010 7.75"
+          />
+        </svg>
+      </div>
+      <span class="nav-text">User</span>
+    </a>
+
+    <!-- Profile -->
+    <a routerLink="profile" routerLinkActive="active" class="nav-item">
+      <div class="icon-wrapper">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+          <path
+            fill-rule="evenodd"
+            d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
+            clip-rule="evenodd"
+          ></path>
+        </svg>
+      </div>
+      <span class="nav-text">Profile</span>
+    </a>
+  </nav>
+</div>

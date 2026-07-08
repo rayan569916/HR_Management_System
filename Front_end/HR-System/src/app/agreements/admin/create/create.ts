@@ -7,7 +7,7 @@ import { FormsModule } from '@angular/forms';
 import { AgreementService } from '../../../services/agreement.service';
 import { forkJoin } from 'rxjs';
 
-interface AgreementTemplate {
+export interface AgreementTemplate {
   id: number;
   name: string;
   category?: string;

@@ -41,6 +41,7 @@ public class JwtGatewayFilter implements GlobalFilter, Ordered {
             path.endsWith("/vapid-public-key") ||
             path.endsWith("/banners/active") ||
             path.matches(".*(?:/api)?/users/.*/avatar$") ||
+            path.matches(".*(?:/api)?/admin/agreements/templates/\\d+/image$") ||
             request.getMethod() == org.springframework.http.HttpMethod.OPTIONS) {
             return chain.filter(exchange);
         }
