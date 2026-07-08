@@ -1,0 +1,136 @@
+/* Curved Bottom Navigation Styling */
+.bottom-nav-container {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  height: 70px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 35px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 1000;
+  padding: 0 10px;
+}
+
+/* Force hide on desktop/tablet to fix Tailwind override issue */
+@media (min-width: 768px) {
+  .bottom-nav-container {
+    display: none !important;
+  }
+}
+/* Safe area for mobile devices */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .bottom-nav-container {
+    bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+}
+
+.nav-item {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-item .icon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: #9CA3AF; /* Slate 400 - Inactive Color */
+  transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 10;
+}
+
+.nav-item.active .icon-wrapper {
+  transform: translateY(-24px); /* Pop up */
+  width: 56px;
+  height: 56px;
+  background: #ffffff; /* White circle */
+  border-radius: 50%;
+  box-shadow: 0 -4px 15px rgba(124, 58, 237, 0.15); /* Shadow under the popping circle */
+  color: #ffffff; /* White active icon */
+}
+
+/* Inner purple circle for active state */
+.nav-item .icon-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 8px; /* Inner circle is 40x40 (56 - 16) */
+  background: #9333EA;
+  border-radius: 50%;
+  opacity: 0;
+  transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: -1;
+  box-shadow: 0 4px 10px rgba(147, 51, 234, 0.3);
+}
+
+.nav-item.active .icon-wrapper::before {
+  opacity: 1;
+}
+
+/* Ensure SVG stays on top and centered */
+.nav-item .icon-wrapper svg {
+  position: relative;
+  z-index: 10;
+  width: 24px;
+  height: 24px;
+  transition: 0.3s;
+}
+
+/* Shrink the icon slightly when active to fit inside the inner circle */
+.nav-item.active .icon-wrapper svg {
+  width: 20px;
+  height: 20px;
+}
+
+.nav-item .nav-text {
+  position: absolute;
+  bottom: 12px;
+  width: 100%;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: #9CA3AF;
+  opacity: 1;
+  transform: translateY(0);
+  transition: 0.4s;
+  pointer-events: none;
+}
+
+.nav-item.active .nav-text {
+  color: #9333EA; /* Purple text */
+  font-weight: 700;
+  transform: translateY(4px); /* Shift down slightly since icon moved up */
+}
+
+/* Active Underline Indicator */
+.nav-item::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  width: 16px;
+  height: 3px;
+  background: #9333EA;
+  border-radius: 3px;
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.nav-item.active::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
