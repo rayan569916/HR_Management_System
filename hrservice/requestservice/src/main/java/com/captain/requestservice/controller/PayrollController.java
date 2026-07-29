@@ -30,6 +30,7 @@ public class PayrollController {
 
     @GetMapping("/permissions/me")
     public UserPermissionResponse getMyPermissions() {
+        System.out.println("permissions/me");
         return payrollService.getUserPermissions(getCurrentUserId());
     }
 

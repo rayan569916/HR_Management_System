@@ -73,12 +73,12 @@
 
   <!-- Sections -->
   <form *ngIf="!isLoading && instance" [formGroup]="formGroup" class="space-y-5">
-    <div *ngFor="let section of instance.sections" class="bg-white rounded-xl shadow-sm border overflow-hidden transition-all"
+    <div *ngFor="let section of instance.sections" class="bg-gradient-to-r from-gray-50 to-gray-200 rounded-xl shadow-sm border overflow-hidden transition-all"
          [ngClass]="section.canEdit ? 'border-blue-200' : 'border-gray-200'">
 
       <!-- Section header -->
       <div class="px-6 py-4 border-b flex justify-between items-center"
-           [ngClass]="section.canEdit ? 'bg-blue-50 border-blue-200' : 'bg-gray-50 border-gray-200'">
+           [ngClass]="section.canEdit ? 'bg-gradient-to-r from-blue-50 to-blue-200 border-blue-200' : 'bg-gradient-to-r from-gray-50 to-gray-200 border-gray-200'">
         <div>
           <h3 class="text-base font-semibold" [ngClass]="section.canEdit ? 'text-blue-900' : 'text-gray-700'">{{section.name}}</h3>
           <p *ngIf="section.description" class="text-xs text-gray-500 mt-0.5">{{section.description}}</p>
@@ -203,3 +203,5 @@
     </div>
   </form>
 </div>
+
+

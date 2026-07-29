@@ -4,11 +4,13 @@ import { Login } from './auth/login/login';
 import { VerifyOtp } from './auth/verify-otp/verify-otp';
 import { authGuard, redirectIfLoggedInGuard, roleGuard } from './auth.guard';
 import { payrollManagerGuard, payrollReportGuard } from './payroll/payroll.guard';
+import { careerManagementGuard } from './careers/careers.guard';
 
 export const routes: Routes = [
   { path: 'signup', component: SignUp, canActivate: [redirectIfLoggedInGuard] },
   { path: 'login', component: Login, canActivate: [redirectIfLoggedInGuard] },
   { path: 'verify-otp', component: VerifyOtp, canActivate: [redirectIfLoggedInGuard] },
+  { path: 'landing', loadComponent: () => import('./landing.page/landing.page').then(m => m.LandingPageComponent) },
   { path: 'portal', loadComponent: () => import('./portal/portal.component').then(m => m.PortalComponent), canActivate: [authGuard] },
   {
     path: 'admin-portal',
@@ -23,6 +25,11 @@ export const routes: Routes = [
         loadComponent: () => import('./dashboard/admin/admin').then(c => c.Admin),
         canActivate: [roleGuard],
         data: { expectedRoles: ['SUPER_ADMIN', 'ADMINISTRATOR', 'DEPARTMENT_MANAGER'] }
+      },
+      {
+        path: "careers",
+        loadComponent: () => import('./careers/management/management').then(c => c.Management),
+        canActivate: [careerManagementGuard]
       },
       // Permissions management
       { path: 'permissions', loadComponent: () => import('./payroll/permissions/permissions').then(c => c.Permissions) },
@@ -127,6 +134,18 @@ export const routes: Routes = [
     { path: 'approval-screen', loadComponent: () => import('./dashboard/approval-screen/approval-screen').then(c => c.ApprovalScreen), canActivate: [roleGuard], data: { expectedRoles: ['DEPARTMENT_MANAGER', 'SUPER_ADMIN', 'ADMINISTRATOR'] } },
     { path: 'reports/create', loadComponent: () => import('./dashboard/reports/create/create.component').then(c => c.CreateReportComponent) },
     { path: 'reports/user/:userId', loadComponent: () => import('./dashboard/reports/list/list.component').then(c => c.ListReportsComponent) },
+    ]
+  },
+  {
+    path: 'careers',
+    children: [
+      { path: '', redirectTo: 'form', pathMatch: 'full' },
+      {
+        path: 'management',
+        loadComponent: () => import('./careers/management/management').then(m => m.Management),
+        canActivate: [careerManagementGuard]
+      },
+      { path: 'form', loadComponent: () => import('./careers/form/form').then(m => m.Form) },
     ]
   },
   { path: '', redirectTo: 'login', pathMatch: 'full' }

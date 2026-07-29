@@ -8,7 +8,8 @@ export type PayrollPermissionCode =
   | 'PAYROLL_VIEW'
   | 'PAYROLL_MANAGER'
   | 'PAYROLL_REPORT_VIEW'
-  | 'PAYROLL_EXPORT';
+  | 'PAYROLL_EXPORT'
+  | 'CAREER_MANAGEMENT';
 
 export type PayrollTransactionType =
   | 'DAILY_SALARY'

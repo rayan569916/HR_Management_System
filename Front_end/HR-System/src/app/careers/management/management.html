@@ -1,0 +1,376 @@
+<div class="min-h-screen bg-slate-50 p-4 md:p-8">
+
+  <!-- Toast -->
+  <div *ngIf="toast" class="fixed top-4 right-4 z-50 rounded-xl bg-violet-600 px-5 py-3 text-sm font-semibold text-white shadow-xl">
+    {{ toast }}
+  </div>
+
+  <!-- Header -->
+  <div class="mb-8 flex items-center justify-between">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-800">Career Management</h1>
+      <p class="text-sm text-slate-400 mt-1">Review applicants and manage lookup data</p>
+    </div>
+    <div class="flex gap-2">
+      <span class="rounded-xl bg-violet-100 px-4 py-2 text-sm font-semibold text-violet-700">
+        Total: {{ dashboard.totalRequests }}
+      </span>
+      <span class="rounded-xl bg-fuchsia-100 px-4 py-2 text-sm font-semibold text-fuchsia-700">
+        Filtered: {{ dashboard.filteredRequests }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="mb-6 flex gap-2 overflow-x-auto pb-1">
+    <button *ngFor="let t of tabs" type="button" (click)="setTab(t.id)"
+      class="flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition"
+      [ngClass]="activeTab === t.id
+        ? 'bg-violet-600 text-white shadow-md'
+        : 'bg-white text-slate-600 hover:bg-violet-50 border border-slate-200'">
+      {{ t.icon }} {{ t.label }}
+    </button>
+  </div>
+
+  <!-- ══ TAB: APPLICANTS ══ -->
+  <div *ngIf="activeTab === 'applicants'">
+
+    <!-- Filters -->
+    <div class="mb-6 rounded-2xl bg-white border border-slate-100 p-5 shadow-sm">
+      <p class="mb-4 text-sm font-semibold text-slate-600">Filter Applicants</p>
+      <div class="grid grid-cols-2 gap-3 md:grid-cols-5">
+        <select [(ngModel)]="filterCountry" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-violet-400">
+          <option value="">All Countries</option>
+          <option *ngFor="let c of countries" [value]="c.name">{{ c.name }}</option>
+        </select>
+        <select [(ngModel)]="filterLanguage" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-violet-400">
+          <option value="">All Languages</option>
+          <option *ngFor="let l of languages" [value]="l.name">{{ l.name }}</option>
+        </select>
+        <select [(ngModel)]="filterPosition" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-violet-400">
+          <option value="">All Positions</option>
+          <option *ngFor="let p of positions" [value]="p.positionName">{{ p.positionName }}</option>
+        </select>
+        <input [(ngModel)]="filterState" placeholder="State / Province"
+          class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-violet-400" />
+        <select [(ngModel)]="filterZodiac" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-violet-400">
+          <option value="">All Zodiac Signs</option>
+          <option *ngFor="let z of zodiacSigns" [value]="z">{{ zodiacEmoji(z) }} {{ z }}</option>
+        </select>
+      </div>
+      <div class="mt-4 flex gap-2">
+        <button type="button" (click)="loadDashboard()"
+          class="rounded-xl bg-violet-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-violet-700 transition">
+          Apply Filters
+        </button>
+        <button type="button" (click)="clearFilters()"
+          class="rounded-xl border border-slate-200 px-6 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition">
+          Clear
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="flex justify-center py-16">
+      <span class="h-10 w-10 animate-spin rounded-full border-4 border-violet-200 border-t-violet-600"></span>
+    </div>
+
+    <!-- Empty -->
+    <div *ngIf="!loading && dashboard.applications.length === 0"
+      class="rounded-2xl bg-white border border-slate-100 p-16 text-center text-slate-400 shadow-sm">
+      <div class="text-5xl mb-3">📭</div>
+      <p class="font-semibold">No applications found</p>
+      <p class="text-sm mt-1">Try clearing your filters</p>
+    </div>
+
+    <!-- Table -->
+    <div *ngIf="!loading && dashboard.applications.length > 0"
+      class="overflow-hidden rounded-2xl bg-white border border-slate-100 shadow-sm">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b border-slate-100 bg-slate-50 text-left text-xs font-semibold uppercase text-slate-500">
+            <th class="px-5 py-4">Applicant</th>
+            <th class="px-4 py-4 hidden md:table-cell">Country / State</th>
+            <th class="px-4 py-4 hidden lg:table-cell">Positions</th>
+            <th class="px-4 py-4 hidden lg:table-cell">Languages</th>
+            <th class="px-4 py-4 hidden md:table-cell">Zodiac</th>
+            <th class="px-4 py-4 hidden md:table-cell">Salary Exp.</th>
+            <th class="px-4 py-4">Status</th>
+            <th class="px-4 py-4"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let app of dashboard.applications"
+            class="border-b border-slate-50 hover:bg-violet-50/30 transition">
+            <td class="px-5 py-4">
+              <p class="font-semibold text-slate-800">{{ app.fullName }}</p>
+              <p class="text-xs text-slate-400">{{ app.email }}</p>
+              <p class="text-xs text-slate-400">{{ app.phone1 }}</p>
+            </td>
+            <td class="px-4 py-4 hidden md:table-cell">
+              <p class="font-medium text-slate-700">{{ app.country || '—' }}</p>
+              <p class="text-xs text-slate-400">{{ app.state || '—' }}</p>
+            </td>
+            <td class="px-4 py-4 hidden lg:table-cell">
+              <div class="flex flex-wrap gap-1">
+                <span *ngFor="let pos of app.positionsInterestedIn"
+                  class="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-medium text-violet-700">
+                  {{ pos }}
+                </span>
+                <span *ngIf="!app.positionsInterestedIn?.length" class="text-slate-400">—</span>
+              </div>
+            </td>
+            <td class="px-4 py-4 hidden lg:table-cell">
+              <div class="flex flex-wrap gap-1">
+                <span *ngFor="let lang of app.languagesKnown"
+                  class="rounded-full bg-fuchsia-100 px-2 py-0.5 text-xs font-medium text-fuchsia-700">
+                  {{ lang }}
+                </span>
+                <span *ngIf="!app.languagesKnown?.length" class="text-slate-400">—</span>
+              </div>
+            </td>
+            <td class="px-4 py-4 hidden md:table-cell">
+              <span *ngIf="app.zodiacSign" class="text-lg" [title]="app.zodiacSign">
+                {{ zodiacEmoji(app.zodiacSign) }}
+              </span>
+              <span class="ml-1 text-xs text-slate-500">{{ app.zodiacSign }}</span>
+            </td>
+            <td class="px-4 py-4 hidden md:table-cell text-slate-700">
+              {{ app.salaryExpectation != null ? (app.salaryExpectation | number) + ' SAR' : '—' }}
+            </td>
+            <td class="px-4 py-4">
+              <span class="rounded-full px-3 py-1 text-xs font-semibold"
+                [ngClass]="{
+                  'bg-yellow-100 text-yellow-700': app.status === 'PENDING',
+                  'bg-emerald-100 text-emerald-700': app.status === 'REVIEWED',
+                  'bg-slate-100 text-slate-600': app.status !== 'PENDING' && app.status !== 'REVIEWED'
+                }">
+                {{ app.status }}
+              </span>
+            </td>
+            <td class="px-4 py-4">
+              <button type="button" (click)="openDetail(app)"
+                class="rounded-lg bg-violet-50 px-3 py-1.5 text-xs font-semibold text-violet-700 hover:bg-violet-100 transition">
+                View
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ TAB: COUNTRIES ══ -->
+  <div *ngIf="activeTab === 'countries'" class="grid gap-6 md:grid-cols-2">
+    <div class="rounded-2xl bg-white border border-slate-100 p-6 shadow-sm">
+      <h3 class="mb-5 text-base font-semibold text-slate-800">Add Country</h3>
+      <div class="space-y-3">
+        <input [(ngModel)]="newCountry.name" placeholder="Country Name *"
+          class="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm outline-none focus:border-violet-400" />
+        <input [(ngModel)]="newCountry.code" placeholder="Code (e.g. SA)"
+          class="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm outline-none focus:border-violet-400" />
+        <input [(ngModel)]="newCountry.flag" placeholder="Flag emoji (e.g. 🇸🇦)"
+          class="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm outline-none focus:border-violet-400" />
+        <button type="button" (click)="addCountry()" [disabled]="savingCountry || !newCountry.name.trim()"
+          class="w-full rounded-xl bg-violet-600 py-3 text-sm font-semibold text-white hover:bg-violet-700 disabled:opacity-50 transition">
+          {{ savingCountry ? 'Saving…' : '+ Add Country' }}
+        </button>
+      </div>
+    </div>
+    <div class="rounded-2xl bg-white border border-slate-100 p-6 shadow-sm">
+      <h3 class="mb-4 text-base font-semibold text-slate-800">Countries ({{ countries.length }})</h3>
+      <div class="space-y-2 max-h-80 overflow-y-auto">
+        <div *ngFor="let c of countries"
+          class="flex items-center justify-between rounded-xl bg-slate-50 px-4 py-3">
+          <div>
+            <span class="font-semibold text-slate-800">{{ c.name }}</span>
+            <span class="ml-2 text-xs text-slate-400">{{ c.code }}</span>
+          </div>
+        </div>
+        <p *ngIf="!countries.length" class="text-sm text-slate-400 py-4 text-center">No countries yet</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TAB: STATES ══ -->
+  <div *ngIf="activeTab === 'states'" class="grid gap-6 md:grid-cols-2">
+    <div class="rounded-2xl bg-white border border-slate-100 p-6 shadow-sm">
+      <h3 class="mb-5 text-base font-semibold text-slate-800">Add State</h3>
+      <div class="space-y-3">
+        <select [(ngModel)]="newState.countryId" (ngModelChange)="onManageCountryChange()"
+          class="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm outline-none focus:border-violet-400">
+          <option [value]="0">Select Country *</option>
+          <option *ngFor="let c of countries" [value]="c.countryId">{{ c.name }}</option>
+        </select>
+        <input [(ngModel)]="newState.name" placeholder="State Name *"
+          class="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm outline-none focus:border-violet-400" />
+        <button type="button" (click)="addState()" [disabled]="savingState || !newState.name.trim() || !newState.countryId"
+          class="w-full rounded-xl bg-violet-600 py-3 text-sm font-semibold text-white hover:bg-violet-700 disabled:opacity-50 transition">
+          {{ savingState ? 'Saving…' : '+ Add State' }}
+        </button>
+      </div>
+    </div>
+    <div class="rounded-2xl bg-white border border-slate-100 p-6 shadow-sm">
+      <h3 class="mb-4 text-base font-semibold text-slate-800">States ({{ allStates.length }})</h3>
+      <p *ngIf="!newState.countryId" class="text-sm text-slate-400 mb-3">Select a country to see its states</p>
+      <div class="space-y-2 max-h-80 overflow-y-auto">
+        <div *ngFor="let s of allStates"
+          class="rounded-xl bg-slate-50 px-4 py-3 font-medium text-slate-800">{{ s.name }}</div>
+        <p *ngIf="newState.countryId && !allStates.length" class="text-sm text-slate-400 py-4 text-center">No states yet for this country</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TAB: LANGUAGES ══ -->
+  <div *ngIf="activeTab === 'languages'" class="grid gap-6 md:grid-cols-2">
+    <div class="rounded-2xl bg-white border border-slate-100 p-6 shadow-sm">
+      <h3 class="mb-5 text-base font-semibold text-slate-800">Add Language</h3>
+      <div class="space-y-3">
+        <input [(ngModel)]="newLanguage.name" placeholder="Language Name *"
+          class="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm outline-none focus:border-violet-400" />
+        <button type="button" (click)="addLanguage()" [disabled]="savingLanguage || !newLanguage.name.trim()"
+          class="w-full rounded-xl bg-violet-600 py-3 text-sm font-semibold text-white hover:bg-violet-700 disabled:opacity-50 transition">
+          {{ savingLanguage ? 'Saving…' : '+ Add Language' }}
+        </button>
+      </div>
+    </div>
+    <div class="rounded-2xl bg-white border border-slate-100 p-6 shadow-sm">
+      <h3 class="mb-4 text-base font-semibold text-slate-800">Languages ({{ languages.length }})</h3>
+      <div class="flex flex-wrap gap-2 max-h-80 overflow-y-auto">
+        <span *ngFor="let l of languages"
+          class="rounded-full bg-fuchsia-100 px-4 py-2 text-sm font-medium text-fuchsia-700">
+          {{ l.name }}
+        </span>
+        <p *ngIf="!languages.length" class="text-sm text-slate-400 py-4">No languages yet</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TAB: POSITIONS ══ -->
+  <div *ngIf="activeTab === 'positions'" class="grid gap-6 md:grid-cols-2">
+    <div class="rounded-2xl bg-white border border-slate-100 p-6 shadow-sm">
+      <h3 class="mb-5 text-base font-semibold text-slate-800">Add Position</h3>
+      <div class="space-y-3">
+        <input [(ngModel)]="newPosition.positionName" placeholder="Position Name *"
+          class="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm outline-none focus:border-violet-400" />
+        <input [(ngModel)]="newPosition.positionType" placeholder="Type (e.g. Full-Time)"
+          class="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm outline-none focus:border-violet-400" />
+        <select [(ngModel)]="newPosition.status"
+          class="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm outline-none focus:border-violet-400">
+          <option value="ACTIVE">Active</option>
+          <option value="INACTIVE">Inactive</option>
+        </select>
+        <button type="button" (click)="addPosition()" [disabled]="savingPosition || !newPosition.positionName.trim()"
+          class="w-full rounded-xl bg-violet-600 py-3 text-sm font-semibold text-white hover:bg-violet-700 disabled:opacity-50 transition">
+          {{ savingPosition ? 'Saving…' : '+ Add Position' }}
+        </button>
+      </div>
+    </div>
+    <div class="rounded-2xl bg-white border border-slate-100 p-6 shadow-sm">
+      <h3 class="mb-4 text-base font-semibold text-slate-800">Positions ({{ positions.length }})</h3>
+      <div class="space-y-2 max-h-80 overflow-y-auto">
+        <div *ngFor="let p of positions"
+          class="flex items-center justify-between rounded-xl bg-slate-50 px-4 py-3">
+          <div>
+            <p class="font-semibold text-slate-800">{{ p.positionName }}</p>
+            <p class="text-xs text-slate-400">{{ p.positionType }}</p>
+          </div>
+          <span class="rounded-full px-2.5 py-1 text-xs font-semibold"
+            [ngClass]="p.status === 'ACTIVE' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'">
+            {{ p.status }}
+          </span>
+        </div>
+        <p *ngIf="!positions.length" class="text-sm text-slate-400 py-4 text-center">No positions yet</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ DETAIL DRAWER OVERLAY ══ -->
+<div *ngIf="selectedApp"
+  class="fixed inset-0 z-40 flex justify-end bg-slate-900/40 backdrop-blur-sm"
+  (click)="closeDetail()">
+
+  <div class="relative h-full w-full max-w-lg overflow-y-auto bg-white shadow-2xl"
+    (click)="$event.stopPropagation()">
+
+    <!-- Drawer header -->
+    <div class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white px-6 py-5">
+      <div>
+        <h2 class="text-lg font-bold text-slate-800">{{ selectedApp.fullName }}</h2>
+        <p class="text-sm text-slate-400">{{ selectedApp.email }}</p>
+      </div>
+      <button type="button" (click)="closeDetail()"
+        class="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 transition text-lg">
+        ✕
+      </button>
+    </div>
+
+    <div class="p-6 space-y-6">
+
+      <!-- Status + Zodiac -->
+      <div class="flex items-center gap-3">
+        <span class="rounded-full px-4 py-1.5 text-sm font-semibold"
+          [ngClass]="{
+            'bg-yellow-100 text-yellow-700': selectedApp.status === 'PENDING',
+            'bg-emerald-100 text-emerald-700': selectedApp.status === 'REVIEWED',
+            'bg-slate-100 text-slate-600': selectedApp.status !== 'PENDING' && selectedApp.status !== 'REVIEWED'
+          }">
+          {{ selectedApp.status }}
+        </span>
+        <span *ngIf="selectedApp.zodiacSign"
+          class="flex items-center gap-1.5 rounded-full bg-indigo-50 px-4 py-1.5 text-sm font-semibold text-indigo-700">
+          {{ zodiacEmoji(selectedApp.zodiacSign) }} {{ selectedApp.zodiacSign }}
+        </span>
+        <span class="ml-auto text-xs text-slate-400">
+          {{ selectedApp.submittedAt | date:'dd MMM yyyy' }}
+        </span>
+      </div>
+
+      <!-- Personal info -->
+      <div class="rounded-xl bg-slate-50 p-4 space-y-2">
+        <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-3">Personal</p>
+        <div class="grid grid-cols-2 gap-3 text-sm">
+          <div><p class="text-slate-400 text-xs">Phone</p><p class="font-medium text-slate-800">{{ selectedApp.phone1 }}</p></div>
+          <div><p class="text-slate-400 text-xs">Country</p><p class="font-medium text-slate-800">{{ selectedApp.country || '—' }}</p></div>
+          <div><p class="text-slate-400 text-xs">State</p><p class="font-medium text-slate-800">{{ selectedApp.state || '—' }}</p></div>
+          <div><p class="text-slate-400 text-xs">Real DOB</p><p class="font-medium text-slate-800">{{ selectedApp.realDob || '—' }}</p></div>
+          <div><p class="text-slate-400 text-xs">Legal DOB</p><p class="font-medium text-slate-800">{{ selectedApp.legalDob || '—' }}</p></div>
+          <div><p class="text-slate-400 text-xs">Car</p><p class="font-medium text-slate-800">{{ selectedApp.carAvailable === 'yes' ? '🚗 ' + (selectedApp.carType || 'Yes') : 'No' }}</p></div>
+        </div>
+      </div>
+
+      <!-- Career info -->
+      <div class="rounded-xl bg-slate-50 p-4 space-y-2">
+        <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-3">Career</p>
+        <div class="grid grid-cols-2 gap-3 text-sm">
+          <div><p class="text-slate-400 text-xs">Salary Exp.</p><p class="font-medium text-slate-800">{{ selectedApp.salaryExpectation != null ? (selectedApp.salaryExpectation | number) + ' SAR' : '—' }}</p></div>
+          <div><p class="text-slate-400 text-xs">Last Salary</p><p class="font-medium text-slate-800">{{ selectedApp.lastSalarySar != null ? (selectedApp.lastSalarySar | number) + ' SAR' : '—' }}</p></div>
+          <div><p class="text-slate-400 text-xs">KSA Exp. (yrs)</p><p class="font-medium text-slate-800">{{ selectedApp.yearsExperienceSaudi ?? '—' }}</p></div>
+        </div>
+      </div>
+
+      <!-- Positions -->
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-2">Positions Interested</p>
+        <div class="flex flex-wrap gap-2">
+          <span *ngFor="let pos of selectedApp.positionsInterestedIn"
+            class="rounded-full bg-violet-100 px-3 py-1 text-xs font-medium text-violet-700">{{ pos }}</span>
+          <span *ngIf="!selectedApp.positionsInterestedIn?.length" class="text-sm text-slate-400">—</span>
+        </div>
+      </div>
+
+      <!-- Languages -->
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-2">Languages</p>
+        <div class="flex flex-wrap gap-2">
+          <span *ngFor="let lang of selectedApp.languagesKnown"
+            class="rounded-full bg-fuchsia-100 px-3 py-1 text-xs font-medium text-fuchsia-700">{{ lang }}</span>
+          <span *ngIf="!selectedApp.languagesKnown?.length" class="text-sm text-slate-400">—</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

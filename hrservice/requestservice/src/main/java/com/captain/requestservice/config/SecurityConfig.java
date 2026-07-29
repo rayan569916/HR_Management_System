@@ -39,8 +39,10 @@ public class SecurityConfig {
                         .requestMatchers(org.springframework.http.HttpMethod.GET, "/admin/agreements/templates/*/image").permitAll()
                         .requestMatchers("/requests/**").authenticated()
                         .requestMatchers("/payroll/**").authenticated()
+                        .requestMatchers("/careers/management/**").authenticated()
                         .requestMatchers("/all-users/**").permitAll()
                         .requestMatchers("/users/**").permitAll()
+                        .requestMatchers("/careers/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex

@@ -5,6 +5,7 @@ public enum PayrollPermissionCode {
     PAYROLL_MANAGER,
     PAYROLL_REPORT_VIEW,
     PAYROLL_EXPORT,
+    CAREER_MANAGEMENT,
 
     // Agreement Permissions
     AGREEMENT_CREATE,

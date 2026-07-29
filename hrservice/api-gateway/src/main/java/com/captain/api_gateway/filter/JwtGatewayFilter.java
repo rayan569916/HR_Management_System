@@ -40,6 +40,7 @@ public class JwtGatewayFilter implements GlobalFilter, Ordered {
             path.startsWith("/api/login") || path.startsWith("/login") ||
             path.endsWith("/vapid-public-key") ||
             path.endsWith("/banners/active") ||
+            isPublicCareersPath(path) ||
             path.matches(".*(?:/api)?/users/.*/avatar$") ||
             path.matches(".*(?:/api)?/admin/agreements/templates/\\d+/image$") ||
             request.getMethod() == org.springframework.http.HttpMethod.OPTIONS) {
@@ -127,5 +128,10 @@ public class JwtGatewayFilter implements GlobalFilter, Ordered {
     }
 
     private record AccountStatusResponse(boolean active) {
+    }
+
+    private boolean isPublicCareersPath(String path) {
+        return path.matches("^/(api/)?careers/(positions|countries|states|languages)/?$")
+                || path.matches("^/(api/)?careers/apply/?$");
     }
 }

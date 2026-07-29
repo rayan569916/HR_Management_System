@@ -1,0 +1,147 @@
+import { Injectable, inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { environment } from '../environment/environment';
+import { Observable, of } from 'rxjs';
+
+// ─── Shared DTOs ──────────────────────────────────────────────────────────────
+
+export interface CountryDto {
+  countryId: number;
+  name: string;
+  code: string;
+}
+
+export interface StateDto {
+  stateId: number;
+  name: string;
+}
+
+export interface LanguageDto {
+  languageId: number;
+  name: string;
+}
+
+export interface CareerPositionsDto {
+  positionId: number;
+  positionName: string;
+  status: string;
+  positionType: string;
+}
+
+export interface CareerApplicationResponse {
+  id: number;
+  status: string;
+  message: string;
+}
+
+// ─── Management DTOs ──────────────────────────────────────────────────────────
+
+export interface CareerApplicationManagementDto {
+  id: number;
+  fullName: string;
+  email: string;
+  phone1: string;
+  country: string;
+  state: string;
+  realDob: string;
+  legalDob: string;
+  zodiacSign: string;
+  salaryExpectation: number | null;
+  lastSalarySar: number | null;
+  yearsExperienceSaudi: number | null;
+  carAvailable: string;
+  carType: string;
+  positionsInterestedIn: string[];
+  languagesKnown: string[];
+  status: string;
+  submittedAt: string;
+}
+
+export interface CareerManagementDashboard {
+  totalRequests: number;
+  filteredRequests: number;
+  applications: CareerApplicationManagementDto[];
+}
+
+export interface CountryCreateRequest { name: string; code: string; flag?: string; }
+export interface StateCreateRequest   { name: string; countryId: number; }
+export interface LanguageCreateRequest { name: string; }
+export interface PositionCreateRequest { positionName: string; status: string; positionType: string; }
+
+// ─── Service ──────────────────────────────────────────────────────────────────
+
+@Injectable({ providedIn: 'root' })
+export class CareersService {
+  private http = inject(HttpClient);
+  private platformId = inject(PLATFORM_ID);
+
+  /** Base URL — routes through API Gateway to the request-service */
+  private readonly base = `${environment.apiUrl}/careers`;
+
+  // ─── Public (no auth) ───────────────────────────────────────────────────────
+
+  getCountries(): Observable<CountryDto[]> {
+    if (!isPlatformBrowser(this.platformId)) return of([]);
+    return this.http.get<CountryDto[]>(`${this.base}/countries`);
+  }
+
+  getStates(countryId: number): Observable<StateDto[]> {
+    if (!isPlatformBrowser(this.platformId)) return of([]);
+    return this.http.get<StateDto[]>(`${this.base}/states`, {
+      params: { countryId: countryId.toString() }
+    });
+  }
+
+  getLanguages(): Observable<LanguageDto[]> {
+    if (!isPlatformBrowser(this.platformId)) return of([]);
+    return this.http.get<LanguageDto[]>(`${this.base}/languages`);
+  }
+
+  getPositions(): Observable<CareerPositionsDto[]> {
+    if (!isPlatformBrowser(this.platformId)) return of([]);
+    return this.http.get<CareerPositionsDto[]>(`${this.base}/positions`);
+  }
+
+  submitApplication(formData: FormData): Observable<CareerApplicationResponse> {
+    return this.http.post<CareerApplicationResponse>(`${this.base}/apply`, formData);
+  }
+
+  // ─── Management (requires CAREER_MANAGEMENT permission / auth token) ────────
+
+  getDashboard(filters: {
+    language?: string;
+    country?: string;
+    state?: string;
+    position?: string;
+    zodiacSign?: string;
+  } = {}): Observable<CareerManagementDashboard> {
+    if (!isPlatformBrowser(this.platformId)) {
+      return of({ totalRequests: 0, filteredRequests: 0, applications: [] });
+    }
+    let params = new HttpParams();
+    if (filters.language)   params = params.set('language',   filters.language);
+    if (filters.country)    params = params.set('country',    filters.country);
+    if (filters.state)      params = params.set('state',      filters.state);
+    if (filters.position)   params = params.set('position',   filters.position);
+    if (filters.zodiacSign) params = params.set('zodiacSign', filters.zodiacSign);
+    return this.http.get<CareerManagementDashboard>(
+      `${this.base}/management/dashboard`, { params });
+  }
+
+  createCountry(req: CountryCreateRequest): Observable<CountryDto> {
+    return this.http.post<CountryDto>(`${this.base}/management/countries`, req);
+  }
+
+  createState(req: StateCreateRequest): Observable<StateDto> {
+    return this.http.post<StateDto>(`${this.base}/management/states`, req);
+  }
+
+  createLanguage(req: LanguageCreateRequest): Observable<LanguageDto> {
+    return this.http.post<LanguageDto>(`${this.base}/management/languages`, req);
+  }
+
+  createPosition(req: PositionCreateRequest): Observable<CareerPositionsDto> {
+    return this.http.post<CareerPositionsDto>(`${this.base}/management/positions`, req);
+  }
+}

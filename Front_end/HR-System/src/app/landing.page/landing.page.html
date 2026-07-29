@@ -1,0 +1,393 @@
+<div class="min-h-screen w-full relative overflow-y-auto overflow-x-hidden">
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <img src="/icons/landing_page.png" alt="Background" class="w-full h-full object-cover" />
+
+    <!-- Floating 3D Icons (Fixed on screen) -->
+    <!-- Optimized for mobile (smaller/fainter) and desktop (larger/crisper) -->
+    <img
+      src="/icons/3d_3.png"
+      class="absolute bottom-[20%] -left-[5%] sm:left-[8%] w-32 sm:w-44 md:w-60 object-contain opacity-25 sm:opacity-70 float-3 drop-shadow-2xl"
+    />
+    <img
+      src="/icons/3d_4.png"
+      class="absolute bottom-[10%] -right-[5%] sm:right-[10%] w-28 sm:w-40 md:w-52 object-contain opacity-25 sm:opacity-70 float-4 drop-shadow-2xl"
+    />
+    <img
+      src="/icons/3d_5.png"
+      class="absolute top-[70%] left-[5%] sm:left-[45%] w-16 sm:w-32 md:w-60 object-contain opacity-15 sm:opacity-30 float-5 drop-shadow-xl"
+    />
+    <img
+      src="/icons/3d_6.png"
+      class="absolute top-[8%] right-[20%] sm:right-[35%] w-12 sm:w-28 md:w-36 object-contain opacity-15 sm:opacity-30 float-6 drop-shadow-xl"
+    />
+    <img
+      src="/icons/3d_7.png"
+      class="absolute bottom-[40%] left-[20%] sm:left-[25%] w-14 sm:w-32 md:w-44 object-contain opacity-15 sm:opacity-30 float-7 drop-shadow-xl"
+    />
+  </div>
+
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0 md:z-50">
+    <img
+      src="/icons/3d_1.png"
+      class="absolute top-[12%] -left-[10%] sm:left-[2%] w-28 sm:w-40 md:w-56 object-contain opacity-30 sm:opacity-80 float-1 drop-shadow-2xl"
+    />
+    <img
+      src="/icons/3d_2.png"
+      class="absolute top-[25%] -right-[10%] sm:right-[5%] w-24 sm:w-36 md:w-48 object-contain opacity-30 sm:opacity-80 float-2 drop-shadow-2xl"
+    />
+  </div>
+  <header
+    class="fixed top-0 left-0 right-0 z-50 bg-white/5 backdrop-blur-xl border-b border-white/10"
+  >
+    <div class="mx-auto px-4 sm:px-6 py-3 sm:py-4">
+      <nav class="flex items-center justify-between">
+        <!-- Logo -->
+        <div class="flex items-center gap-3 min-w-0">
+          <button
+            type="button"
+            routerLink="/portal"
+            class="text-[#111827] hover:text-[#7C3AED] transition-colors shrink-0"
+          >
+            <img src="/icons/logo-no_bg.png" alt="" class="w-9 h-9 sm:w-11 sm:h-11" />
+          </button>
+
+          <div class="flex flex-col leading-none min-w-0">
+            <span
+              class="text-base sm:text-xl text-purple-400 tracking-widest"
+              style="font-family: Broadway, 'Limelight', serif; font-weight: normal"
+            >
+              CAPTAIN
+            </span>
+            <span
+              class="text-[10px] sm:text-xs font-medium text-gray-400 tracking-[0.3em] uppercase"
+              >STAFFS</span
+            >
+          </div>
+        </div>
+
+        <!-- Desktop Buttons -->
+        <div class="hidden md:flex items-center gap-4">
+          <button
+            (click)="router.navigate(['/careers/form'])"
+            class="rounded-full border border-white/15 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xl hover:bg-white/20"
+          >
+            Careers
+          </button>
+
+          <button
+          (click)="router.navigate(['/login'])"
+            class="rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-7 py-3 text-sm font-semibold text-slate-900"
+          >
+            Employee Login
+          </button>
+        </div>
+
+        <!-- Mobile Burger -->
+        <button
+          (click)="toggleMenu()"
+          class="md:hidden rounded-xl border border-white/10 bg-white/10 p-3 backdrop-blur-xl"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6 text-white"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Mobile Menu -->
+      <div
+        class="md:hidden absolute left-4 right-4 top-full mt-2 z-50"
+        [class.hidden]="!mobileMenuOpen()"
+      >
+        <div
+          class="rounded-2xl bg-[#1E1B4B]/90 backdrop-blur-2xl border border-white/10 shadow-2xl overflow-hidden"
+        >
+          <button
+            class="flex w-full items-center justify-between px-5 py-4 text-white text-sm font-medium transition hover:bg-white/10"
+          >
+            <span>Careers</span>
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-4 h-4 text-white/60"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 5l7 7-7 7"
+              />
+            </svg>
+          </button>
+
+          <div class="mx-4 border-t border-white/10"></div>
+
+          <div class="p-4">
+            <button
+              class="w-full rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 py-3 text-sm font-semibold text-slate-900 shadow-lg shadow-cyan-500/20 transition hover:scale-[1.02]"
+            >
+              Employee Login
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="relative z-10 mx-auto max-w-8xl px-4 py-24 sm:px-6 lg:px-8 flex flex-col gap-32">
+    <!-- Header / Hero (Optional) -->
+    <section class="relative mx-auto flex min-h-[85vh] max-w-7xl items-center px-6 py-20">
+      <!-- Left -->
+      <div class="grid w-full items-center gap-16 lg:grid-cols-2 relative z-10">
+        @if (isMobile) {
+          <div class="relative overflow-visible">
+            <img
+              src="/icons/3d_1.png"
+              class="relative z-10 float-1 max-w-[400px] object-contain drop-shadow-[0_60px_100px_rgba(0,0,0,.65)]"
+            />
+          </div>
+        }
+        <div class="space-y-8">
+          <h1
+            class="text-5xl font-black leading-[0.95] tracking-tight text-white md:text-7xl xl:text-8xl"
+          >
+            IMAGINE A
+            <br />
+            COMPANY
+            <span class="text-cyan-300">...</span>
+          </h1>
+
+          <p class="max-w-xl text-lg leading-9 text-white/75 md:text-xl">
+            Where construction, logistics, IT, and manpower unite seamlessly to power your biggest
+            ambitions.
+          </p>
+
+          <div class="flex flex-wrap gap-5">
+            <button
+              (click)="scrollTo('content-section')"
+              class="rounded-full bg-cyan-500 px-8 py-4 font-semibold text-slate-900 transition hover:scale-105"
+            >
+              Explore Services
+            </button>
+
+            <button
+              (click)="scrollTo('footer-section')"
+              class="rounded-full border border-white/20 bg-white/10 px-8 py-4 font-semibold text-white backdrop-blur-xl transition hover:bg-white/20"
+            >
+              Contact Us
+            </button>
+          </div>
+        </div>
+
+        <!-- Right -->
+
+        <div class="relative flex justify-center">
+          <!-- Glow -->
+
+          <div class="absolute h-[520px] w-[520px] rounded-full bg-cyan-500/20 blur-[120px]"></div>
+
+          <div
+            class="absolute h-[500px] w-[500px] rounded-full bg-violet-500/20 blur-[120px]"
+          ></div>
+
+          <!-- Glass Card -->
+          @if (!isMobile) {
+            <div class="relative overflow-visible">
+              <img
+                src="/icons/landing_icon.png"
+                class="relative z-10 hero-rocket max-w-[400px] sm:max-w-[500px] md:max-w-[700px] md:scale-125 lg:max-w-[600px] lg:scale-140 xl:max-w-[700px] xl:scale-150 object-contain drop-shadow-[0_60px_100px_rgba(0,0,0,.65)]"
+              />
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  </div>
+  <div
+    class="relative flex h-16 sm:h-20 md:h-28 lg:h-36 items-center overflow-hidden border-y border-indigo-400/30 bg-gradient-to-r from-[#2d46ff] via-[#2b3dbd] to-[#09143d] shadow-2xl"
+  >
+    <div class="flex min-w-max whitespace-nowrap animate-marquee items-center">
+      <!-- First Copy -->
+      <div
+        class="flex items-center gap-4 sm:gap-6 md:gap-8 px-6 md:px-8 text-sm sm:text-lg md:text-3xl lg:text-5xl font-black uppercase tracking-[0.2em] text-white"
+      >
+        BUILD ✦ MOVE ✦ CONNECT ✦ SECURE ✦ MANAGE ✦ DELIVER ✦ INNOVATE ✦ GROW ✦
+      </div>
+
+      <!-- Duplicate -->
+      <div
+        aria-hidden="true"
+        class="flex items-center gap-4 sm:gap-6 md:gap-8 px-6 md:px-8 text-sm sm:text-lg md:text-3xl lg:text-5xl font-black uppercase tracking-[0.2em] text-white"
+      >
+        BUILD ✦ MOVE ✦ CONNECT ✦ SECURE ✦ MANAGE ✦ DELIVER ✦ INNOVATE ✦ GROW ✦
+      </div>
+    </div>
+  </div>
+  <!-- Content -->
+  <div
+    id="content-section"
+    class="relative z-10 mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 flex flex-col gap-32"
+  >
+    <!-- Feature Sections Loop -->
+    <!-- Feature Sections -->
+    <ng-container *ngFor="let feature of features">
+      <div
+        class="relative overflow-hidden rounded-[40px] md:rounded-[56px] backdrop-blur-2xl bg-white/10 border border-white/15 shadow-[0_30px_60px_rgba(0,0,0,.45)] hover:bg-white/15 hover:-translate-y-2 transition-all duration-500 p-8 md:p-14"
+      >
+        <!-- Background Glow -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+          <div
+            class="absolute -top-40 -left-20 h-96 w-96 rounded-full bg-cyan-400/20 blur-[120px]"
+          ></div>
+
+          <div
+            class="absolute -bottom-40 -right-20 h-96 w-96 rounded-full bg-violet-500/20 blur-[120px]"
+          ></div>
+        </div>
+
+        <!-- Grid -->
+
+        <div
+          class="relative z-10 grid grid-cols-1 items-center gap-12 lg:grid-cols-2"
+          [ngClass]="
+            feature.reverse ? 'lg:[&>*:first-child]:order-2 lg:[&>*:last-child]:order-1' : ''
+          "
+        >
+          <!-- Text -->
+
+          <div class="space-y-6">
+            <!-- Heading -->
+
+            <h2 class="text-4xl md:text-5xl xl:text-6xl font-black leading-tight text-white">
+              {{ feature.heading }}
+            </h2>
+
+            <!-- Description -->
+
+            <p class="max-w-xl text-lg leading-8 text-white/80">
+              {{ feature.description }}
+            </p>
+
+            <!-- Button -->
+
+            <button
+              class="rounded-full bg-white px-6 py-3 font-semibold text-slate-900 transition hover:scale-105"
+            >
+              Learn More
+            </button>
+          </div>
+
+          <!-- Image -->
+
+          <div class="relative">
+            <!-- Glow -->
+            <div
+              class="absolute inset-0 rounded-[40px] bg-gradient-to-r from-cyan-400/20 to-violet-500/20 blur-3xl"
+            ></div>
+
+            <!-- Glass Card -->
+            <div
+              class="relative h-[320px] md:h-[420px] lg:h-[520px] w-full w-full overflow-hidden rounded-[60px] border border-white/10 bg-white/5 backdrop-blur-2xl shadow-[0_40px_80px_rgba(0,0,0,.35)]"
+            >
+              @if (feature.image.endsWith('.mp4')) {
+                <video
+                  [src]="feature.image"
+                  [muted]="true"
+                  [autoplay]="true"
+                  [loop]="true"
+                  playsinline
+                  preload="auto"
+                  class="absolute inset-0 h-full w-full object-cover"
+                ></video>
+              } @else {
+                <img
+                  [src]="feature.image"
+                  [alt]="feature.heading"
+                  class="absolute inset-0 h-full w-full object-cover"
+                />
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+  <div
+    class="relative h-40 flex items-center overflow-hidden bg-gradient-to-r from-indigo-500 via-indigo-700 to-blue-950 border-t border-b border-indigo-400/30 shadow-2xl"
+  >
+    <div class="flex whitespace-nowrap animate-marquee items-center h-full">
+      <div
+        class="flex items-center gap-6 px-8 text-white font-black uppercase tracking-widest text-xl md:text-6xl"
+      >
+        BUILD ✦ MOVE ✦ CONNECT ✦ SECURE ✦ MANAGE ✦ DELIVER ✦ INNOVATE ✦ GROW ✦
+      </div>
+
+      <!-- Duplicate -->
+      <div
+        class="flex items-center gap-6 px-8 text-white font-black uppercase tracking-widest text-xl md:text-6xl"
+        aria-hidden="true"
+      >
+        BUILD ✦ MOVE ✦ CONNECT ✦ SECURE ✦ MANAGE ✦ DELIVER ✦ INNOVATE ✦ GROW ✦
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer id="footer-section" class="relative overflow-hidden pt-12 md:pt-20">
+    <!-- Floating Characters -->
+    <div class="relative z-20 flex justify-center">
+      <img
+        src="/icons/footer.png"
+        alt="Captain Characters"
+        class="w-[95%] max-w-md -mb-12 sm:max-w-lg sm:-mb-16 md:max-w-3xl md:-mb-24 lg:max-w-5xl lg:-mb-40 xl:max-w-6xl xl:-mb-32 pointer-events-none select-none"
+      />
+    </div>
+
+    <!-- Footer -->
+    <div
+      class="relative z-10 rounded-t-[40px] bg-[#25256C]/75 backdrop-blur-xl pt-16 pb-10 sm:rounded-t-[60px] sm:pt-20 md:rounded-t-[80px] md:pt-28 md:pb-16 lg:rounded-t-[100px] lg:pt-32 lg:pb-20"
+    >
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <!-- Huge Brand -->
+        <div class="pointer-events-none select-none flex justify-center items-center">
+          <h1
+            class="text-center font-black leading-none text-white/10 text-[60px] sm:text-[90px] md:text-[150px] lg:text-[240px] xl:text-[320px]"
+          >
+            CAPTAIN
+          </h1>
+        </div>
+
+        <!-- Bottom -->
+        <div
+          class="mt-8 flex flex-col items-center gap-6 border-t border-white/10 pt-8 md:mt-14 md:flex-row md:justify-between md:gap-0"
+        >
+          <p class="text-center text-sm text-white/50 md:text-left">
+            © 2026 Captain International. All rights reserved.
+          </p>
+
+          <div class="flex items-center gap-5">
+            <i class="fab fa-facebook text-lg text-white/60 transition hover:text-white"></i>
+
+            <i class="fab fa-instagram text-lg text-white/60 transition hover:text-white"></i>
+
+            <i class="fab fa-linkedin text-lg text-white/60 transition hover:text-white"></i>
+
+            <i class="fab fa-youtube text-lg text-white/60 transition hover:text-white"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
