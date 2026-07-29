@@ -59,7 +59,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
                         localStorage.removeItem('accessToken');
                         localStorage.removeItem('refreshToken');
                         localStorage.removeItem('user');
-                        router.navigate(['/login']);
+                        router.navigate(['/landing']);
                         localStorage.clear();
                         sessionStorage.clear();
                         if ('indexedDB' in window) {

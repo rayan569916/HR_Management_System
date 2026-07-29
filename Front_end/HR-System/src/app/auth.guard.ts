@@ -14,7 +14,7 @@ export const authGuard: CanActivateFn = () => {
   }
   
   if (!auth.isLoggedIn()) {
-    router.navigate(['/login']);
+    router.navigate(['/landing']);
     return false;
   }
 
@@ -46,7 +46,7 @@ export const roleGuard: CanActivateFn = (route) => {
   }
   
   if (!auth.isLoggedIn()) {
-    router.navigate(['/login']);
+    router.navigate(['/landing']);
     return false;
   }
   
@@ -66,7 +66,7 @@ export const roleGuard: CanActivateFn = (route) => {
       return false;
     }),
     catchError(() => {
-      router.navigate(['/login']);
+      router.navigate(['/landing']);
       return of(false);
     })
   );

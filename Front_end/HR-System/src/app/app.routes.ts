@@ -148,6 +148,6 @@ export const routes: Routes = [
       { path: 'form', loadComponent: () => import('./careers/form/form').then(m => m.Form) },
     ]
   },
-  { path: '', redirectTo: 'login', pathMatch: 'full' }
+  { path: '', redirectTo: 'landing', pathMatch: 'full' }
 ];
 

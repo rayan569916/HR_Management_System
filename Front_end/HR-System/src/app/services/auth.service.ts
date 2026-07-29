@@ -97,7 +97,7 @@ export class AuthService {
         }
 
         // Redirect
-        window.location.href = '/login';
+        window.location.href = '/landing';
     }
 
     clearSession() {
@@ -144,7 +144,7 @@ export class AuthService {
             catchError((err) => {
                 console.warn('AuthService: Active session check failed', err);
                 this.clearSession();
-                this.router.navigate(['/login']);
+                this.router.navigate(['/landing']);
                 return of(false);
             })
         );
