@@ -533,11 +533,19 @@ export class Form implements OnInit, OnDestroy {
 
   submitForm(): void {
     if (this.isSubmitting) return;
+
+    if (!this.photoFile) {
+      this.submitError = 'Please upload a profile photo before submitting.';
+      this.showToast('Please upload a profile photo before submitting.');
+      return;
+    }
+
     if (!this.humanVerImg) {
       this.submitError = 'Please complete human verification before submitting.';
       this.showToast('Please complete human verification before submitting.');
       return;
     }
+
     this.isSubmitting = true;
     this.submitError = '';
 

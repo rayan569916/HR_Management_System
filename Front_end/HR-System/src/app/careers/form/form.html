@@ -609,6 +609,9 @@
               </div>
               <!-- DOBs -->
               <div *ngSwitchCase="5">
+                <label class="mb-2 block text-sm font-medium text-slate-700">
+                  Real Date of Birth
+                </label>
                 <div class="relative">
                   <div class="pointer-events-none absolute inset-y-0 left-4 flex items-center">
                     <svg
@@ -642,7 +645,10 @@
                   />
                 </div>
 
-                <div class="relative mt-5">
+                <label class="mb-2 mt-5 block text-sm font-medium text-slate-700">
+                  Legal Date of Birth (As per Iqama/ID)
+                </label>
+                <div class="relative">
                   <div class="pointer-events-none absolute inset-y-0 left-4 flex items-center">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -1443,11 +1449,22 @@
 
           <!-- ─────────────── Summary ─────────────── -->
           <div *ngIf="showingSummary" class="mx-auto w-full max-w-md space-y-5 md:mx-0">
-            <div>
-              <h2 class="text-2xl font-bold text-slate-800 md:text-3xl">Review your application</h2>
-              <p class="mt-1 text-sm text-slate-500">
-                Make sure everything looks right before you submit.
-              </p>
+            <div class="flex items-start justify-between">
+              <div>
+                <h2 class="text-2xl font-bold text-slate-800 md:text-3xl">Review your application</h2>
+                <p class="mt-1 text-sm text-slate-500">
+                  Make sure everything looks right before you submit.
+                </p>
+              </div>
+              <button
+                (click)="scrollTo('human-verification')"
+                class="flex flex-col items-center justify-center text-violet-500 md:hidden animate-bounce"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+                <span class="mt-1 text-[10px] font-bold uppercase tracking-wider">Scroll</span>
+              </button>
             </div>
 
             <!-- Applicant header -->
@@ -1705,7 +1722,7 @@
                 *ngIf="humanVerificationOpen"
                 class="overflow-hidden rounded-3xl border border-slate-200 bg-white"
               >
-                <div id="human-verification" class="border-b border-slate-100 px-5 py-5">
+                <div  class="border-b border-slate-100 px-5 py-5">
                   <div
                     class="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50"
                   >
@@ -1729,7 +1746,7 @@
                   </p>
                 </div>
 
-                <div class="px-5 py-6">
+                <div class="px-5 py-6" id="human-verification">
                   <div class="flex justify-center">
                     <div
                       class="relative flex h-64 w-64 items-center justify-center overflow-hidden rounded-full border-8 border-slate-100 bg-slate-50"
