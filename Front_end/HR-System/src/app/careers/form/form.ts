@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormControl, FormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -9,6 +9,7 @@ import {
   LanguageDto,
   CareerPositionsDto
 } from '../../services/careers.service';
+import { Router } from '@angular/router';
 
 /** Validates that a form control's value is a non-empty array. */
 function arrayNotEmpty(control: import('@angular/forms').AbstractControl) {
@@ -30,121 +31,138 @@ interface Question {
   section: string;
 }
 
+export type ModalType =
+  | 'success'
+  | 'error'
+  | 'loading'
+  | 'warning';
+
 @Component({
   selector: 'app-form',
   imports: [CommonModule, ReactiveFormsModule, FormsModule],
   templateUrl: './form.html',
   styleUrl: './form.css',
 })
-export class Form implements OnInit {
+export class Form implements OnInit, OnDestroy {
 
+
+  @ViewChild('video')
+  video!: ElementRef<HTMLVideoElement>;
+  private cdr = inject(ChangeDetectorRef);
   fb = inject(FormBuilder);
   careersService = inject(CareersService);
+  router = inject(Router);
+
+  showModal = false;
+  modalType: ModalType = 'success';
+  modalTitle = '';
+  modalMessage = '';
 
   // ─── Wizard state ────────────────────────────────────────────────────────────
   currentIndex = 0;
   showingSummary = false;
   isSubmitting = false;
   submitSuccess = false;
-  submitError   = '';
-  toastMessage  = '';
+  submitError = '';
+  toastMessage = '';
   private toastTimer: ReturnType<typeof setTimeout> | null = null;
 
   // input types that map 1:1 to the native HTML <input type="..."> attribute
   basicTypes: QuestionType[] = ['text', 'email', 'tel', 'date', 'number'];
 
-  // One question per screen — indices MUST match *ngSwitchCase numbers in the HTML.
+  // Wizard screens. Indices MUST match *ngSwitchCase numbers in the HTML.
   questions: Question[] = [
     // 0
-    { key: 'fullName',              type: 'text',       label: 'What\u2019s your full name?',           section: 'Personal information' },
+    { key: 'fullName', type: 'text', label: 'What\u2019s your full name and email address?', sub: 'Email is optional, but must be valid if provided.', section: 'Personal information' },
     // 1
-    { key: 'email',                 type: 'email',      label: 'What\u2019s your email address?',       sub: 'Optional \u2014 we\u2019ll send updates here.', section: 'Personal information' },
+    { key: 'phone1', type: 'tel', label: 'What are your phone numbers?', sub: 'Select which one should be used for WhatsApp.', section: 'Personal information' },
     // 2
-    { key: 'phone1',                type: 'tel',        label: 'What\u2019s your phone number?',         section: 'Personal information' },
+    { key: 'currentLocation', type: 'text', label: 'Where are you currently located?', placeholder: 'Jeddah, Saudi Arabia', section: 'Personal information' },
     // 3
-    { key: 'phone2',                type: 'tel',        label: 'A secondary phone number?',               section: 'Personal information' },
+    { key: 'country', type: 'country', label: 'What\u2019s your nationality?', section: 'Personal information' },
     // 4
-    { key: 'whatsapp',              type: 'tel',        label: 'What\u2019s your WhatsApp number?',       section: 'Personal information' },
+    { key: 'state', type: 'state', label: 'Which state or province?', section: 'Personal information' },
     // 5
-    { key: 'currentLocation',       type: 'text',       label: 'Where are you currently located?',  placeholder: 'Jeddah, Saudi Arabia', section: 'Personal information' },
+    { key: 'realDob', type: 'date', label: 'What are your real and legal dates of birth?', section: 'Personal information' },
     // 6
-    { key: 'country',               type: 'country',    label: 'What\u2019s your nationality?',          section: 'Personal information' },
+    { key: 'salaryExpectation', type: 'number', label: 'Salary expectation and last salary', section: 'Career details' },
     // 7
-    { key: 'state',                 type: 'state',      label: 'Which state or province?',               section: 'Personal information' },
+    { key: 'yearsExperienceSaudi', type: 'number', label: 'Years of experience in Saudi Arabia?', section: 'Career details' },
     // 8
-    { key: 'realDob',               type: 'date',       label: 'What\u2019s your real date of birth?',   section: 'Personal information' },
+    { key: 'positionsInterestedIn', type: 'positions', label: 'Which positions are you interested in?', section: 'Career details' },
     // 9
-    { key: 'legalDob',              type: 'date',       label: 'Date of birth on legal documents?',       section: 'Personal information' },
+    { key: 'languagesKnown', type: 'languages', label: 'Which languages do you know?', section: 'Career details' },
     // 10
-    { key: 'salaryExpectation',     type: 'number',     label: 'What\u2019s your salary expectation?',   section: 'Career details' },
+    { key: 'carAvailable', type: 'car', label: 'Do you have your own vehicle?', sub: 'Helps us understand transportation availability.', section: 'Career details' },
     // 11
-    { key: 'lastSalarySar',         type: 'number',     label: 'What was your last salary (SAR)?',        section: 'Career details' },
+    { key: 'cv', type: 'file-cv', label: 'Upload your CV', sub: 'Optional, but recommended.', section: 'Career details' },
     // 12
-    { key: 'yearsExperienceSaudi',  type: 'number',     label: 'Years of experience in Saudi Arabia?',    section: 'Career details' },
+    { key: 'iqamaPhoto', type: 'file-iqama', label: 'Upload your Iqama photo', section: 'Career details' },
     // 13
-    { key: 'positionsInterestedIn', type: 'positions',  label: 'Which positions are you interested in?',  section: 'Career details' },
-    // 14
-    { key: 'languagesKnown',        type: 'languages',  label: 'Which languages do you know?',            section: 'Career details' },
-    // 15
-    { key: 'carAvailable',          type: 'car',        label: 'Do you have your own vehicle?', sub: 'Helps us understand transportation availability.', section: 'Career details' },
-    // 16
-    { key: 'cv',                    type: 'file-cv',    label: 'Upload your CV', sub: 'Optional, but recommended.', section: 'Career details' },
-    // 17
-    { key: 'iqamaPhoto',            type: 'file-iqama', label: 'Upload your Iqama photo',                 section: 'Career details' },
-    // 18
-    { key: 'photo',                 type: 'photo',      label: 'Add a profile photo', sub: 'Optional \u2014 helps us put a face to your name.', section: 'Personal information' },
+    { key: 'photo', type: 'photo', label: 'Add a profile photo', sub: 'Optional \u2014 helps us put a face to your name.', section: 'Personal information' },
   ];
 
   // ─── Reactive form ───────────────────────────────────────────────────────────
   form = this.fb.group({
-    fullName:             ['', Validators.required],
-    email:                [''],
-    phone1:               ['', Validators.required],
-    phone2:               ['', Validators.required],
-    whatsapp:             ['', Validators.required],
-    currentLocation:      ['', Validators.required],
-    country:              ['', Validators.required],
-    state:                [''],
-    realDob:              ['', Validators.required],
-    legalDob:             ['', Validators.required],
-    carAvailable:         ['no', Validators.required],
-    carType:              [''],
-    salaryExpectation:    ['', Validators.required],
+    fullName: ['', Validators.required],
+    email: ['', Validators.email],
+    phone1: ['', [Validators.required, Validators.pattern(/^\+?[0-9]{7,15}$/)]],
+    phone2: ['', [Validators.required, Validators.pattern(/^\+?[0-9]{7,15}$/)]],
+    whatsapp: ['', Validators.required],
+    currentLocation: ['', Validators.required],
+    country: ['', Validators.required],
+    state: [''],
+    realDob: ['', Validators.required],
+    legalDob: ['', Validators.required],
+    carAvailable: ['no', Validators.required],
+    carType: [''],
+    salaryExpectation: ['', Validators.required],
     positionsInterestedIn: new FormControl<string[]>([], { validators: arrayNotEmpty, nonNullable: true }),
     yearsExperienceSaudi: ['', Validators.required],
-    lastSalarySar:        ['', Validators.required],
-    languagesKnown:       new FormControl<string[]>([], { validators: arrayNotEmpty, nonNullable: true }),
-    iqamaPhoto:           [null as File | null, Validators.required],
-    cv:                   [null as File | null],
+    lastSalarySar: ['', Validators.required],
+    languagesKnown: new FormControl<string[]>([], { validators: arrayNotEmpty, nonNullable: true }),
+    iqamaPhoto: [null as File | null],
+    cv: [null as File | null],
   });
 
   // ─── Photo / file state ──────────────────────────────────────────────────────
-  photoFile:          File | null = null;
-  photoPreview:       string | null = null;
-  iqamaPhotoFile:     File | null = null;
-  iqamaPhotoName      = '';
-  iqamaPhotoPreview:  string | ArrayBuffer | null = null;
-  cvName              = '';
-  cvFile:             File | null = null;
+  photoFile: File | null = null;
+  photoPreview: string | null = null;
+  iqamaPhotoFile: File | null = null;
+  iqamaPhotoName = '';
+  iqamaPhotoPreview: string | ArrayBuffer | null = null;
+  cvName = '';
+  cvFile: File | null = null;
+  humanVerImg: File | null = null;
+  humanVerImgPreview: string | ArrayBuffer | null = null;
+  humanVerificationOpen = false;
+  humanVerificationError = '';
 
   // ─── Dropdown / search state ─────────────────────────────────────────────────
-  countries:         CountryDto[] = [];
-  states:            StateDto[]   = [];
-  languages:         LanguageDto[] = [];
-  positions:         string[]      = [];
+  countries: CountryDto[] = [];
+  states: StateDto[] = [];
+  languages: LanguageDto[] = [];
+  positions: string[] = [];
 
   selectedPositions: string[] = [];
   selectedLanguages: string[] = [];
-  positionSearch    = '';
-  languageSearch    = '';
-  countrySearch     = '';
-  stateSearch       = '';
+  positionSearch = '';
+  languageSearch = '';
+  countrySearch = '';
+  stateSearch: string | undefined;
+  whatsappSource: 'phone1' | 'phone2' | '' = '';
 
   // Loading flags
-  loadingCountries  = false;
-  loadingStates     = false;
-  loadingLanguages  = false;
-  loadingPositions  = false;
+  loadingCountries = false;
+  loadingStates = false;
+  loadingLanguages = false;
+  loadingPositions = false;
+
+
+  cameraOpened = false;
+  stream: MediaStream | null = null;
+
+
 
   // ─── Lifecycle ───────────────────────────────────────────────────────────────
 
@@ -175,6 +193,13 @@ export class Form implements OnInit {
 
     this.form.get('carType')!.clearValidators();
     this.form.get('carType')!.updateValueAndValidity();
+
+    this.form.get('phone1')!.valueChanges.subscribe(() => this.syncWhatsappNumber());
+    this.form.get('phone2')!.valueChanges.subscribe(() => this.syncWhatsappNumber());
+  }
+
+  ngOnDestroy(): void {
+    this.stopCamera();
   }
 
   // ─── API loaders ─────────────────────────────────────────────────────────────
@@ -187,10 +212,21 @@ export class Form implements OnInit {
     });
   }
 
+  scrollTo(elementId: string): void {
+    const element = document.getElementById(elementId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
   loadStates(countryId: number): void {
     this.loadingStates = true;
     this.careersService.getStates(countryId).subscribe({
-      next: data => { this.states = data; this.loadingStates = false; },
+      next: data => {
+        this.states = data;
+        this.loadingStates = false;
+        this.cdr.detectChanges();
+      },
       error: () => { this.loadingStates = false; }
     });
   }
@@ -214,6 +250,117 @@ export class Form implements OnInit {
     });
   }
 
+  async openHumanVerification(): Promise<void> {
+    this.humanVerificationOpen = true;
+    this.humanVerificationError = '';
+    this.scrollTo('human-verification');
+    // Force Angular to render the *ngIf block so the #video element exists
+    this.cdr.detectChanges();
+    // Wait one tick for the DOM to fully settle, then start the camera
+    setTimeout(() => void this.openCamera(), 100);
+  }
+
+  async openCamera(): Promise<void> {
+    try {
+      this.stopCamera();
+      this.stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: 'user'
+        }
+      });
+
+      this.video.nativeElement.srcObject = this.stream;
+
+      this.cameraOpened = true;
+    } catch (e) {
+      console.error(e);
+      this.cameraOpened = false;
+      this.humanVerificationError = 'Camera access failed. Please allow camera permission and try again.';
+    }
+  }
+
+  capturePhoto(): void {
+    const videoEl = this.video?.nativeElement;
+    if (!videoEl || !this.cameraOpened) {
+      this.humanVerificationError = 'Open the camera before capturing your selfie.';
+      return;
+    }
+
+    const width = videoEl.videoWidth || 720;
+    const height = videoEl.videoHeight || 720;
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      this.humanVerificationError = 'Unable to capture selfie. Please try again.';
+      return;
+    }
+
+    ctx.drawImage(videoEl, 0, 0, width, height);
+    canvas.toBlob(blob => {
+      if (!blob) {
+        this.humanVerificationError = 'Unable to capture selfie. Please try again.';
+        return;
+      }
+
+      this.humanVerImg = new File([blob], `human-verification-${Date.now()}.jpg`, {
+        type: 'image/jpeg',
+      });
+      this.humanVerImgPreview = URL.createObjectURL(blob);
+      this.humanVerificationError = '';
+      this.stopCamera();
+      this.humanVerificationOpen = false;
+      this.showToast('Human verification completed.');
+    }, 'image/jpeg', 0.92);
+  }
+
+  retakeHumanVerification(): void {
+    if (typeof this.humanVerImgPreview === 'string') {
+      URL.revokeObjectURL(this.humanVerImgPreview);
+    }
+    this.humanVerImg = null;
+    this.humanVerImgPreview = null;
+    void this.openHumanVerification();
+  }
+
+  closeHumanVerification(): void {
+    this.humanVerificationOpen = false;
+    this.stopCamera();
+  }
+
+  private stopCamera(): void {
+    this.stream?.getTracks().forEach(track => track.stop());
+    this.stream = null;
+    this.cameraOpened = false;
+    if (this.video?.nativeElement) {
+      this.video.nativeElement.srcObject = null;
+    }
+  }
+
+  onPhoneInput(event: Event, controlName: string): void {
+    const input = event.target as HTMLInputElement;
+
+    let value = input.value;
+
+    // Keep only digits and +
+    value = value.replace(/[^\d+]/g, '');
+
+    // Only allow + at the beginning
+    value = value.replace(/(?!^)\+/g, '');
+
+    // Limit to one +
+    if (value.startsWith('+')) {
+      value = '+' + value.substring(1).replace(/\+/g, '');
+    } else {
+      value = value.replace(/\+/g, '');
+    }
+
+    input.value = value;
+    this.form.get(controlName)?.setValue(value, { emitEvent: false });
+  }
+
   // ─── File handlers ───────────────────────────────────────────────────────────
 
   onPhotoSelected(event: any): void {
@@ -228,8 +375,8 @@ export class Form implements OnInit {
   onCvSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0] ?? null;
-    this.cvFile   = file;
-    this.cvName   = file?.name ?? '';
+    this.cvFile = file;
+    this.cvName = file?.name ?? '';
     this.form.patchValue({ cv: file });
   }
 
@@ -237,8 +384,8 @@ export class Form implements OnInit {
     const input = event.target as HTMLInputElement;
     if (!input.files?.length) return;
     const file = input.files[0];
-    this.iqamaPhotoFile    = file;
-    this.iqamaPhotoName    = file.name;
+    this.iqamaPhotoFile = file;
+    this.iqamaPhotoName = file.name;
     this.form.patchValue({ iqamaPhoto: file });
     this.form.get('iqamaPhoto')?.markAsDirty();
     this.form.get('iqamaPhoto')?.updateValueAndValidity();
@@ -248,8 +395,8 @@ export class Form implements OnInit {
   }
 
   removeIqamaPhoto(): void {
-    this.iqamaPhotoFile    = null;
-    this.iqamaPhotoName    = '';
+    this.iqamaPhotoFile = null;
+    this.iqamaPhotoName = '';
     this.iqamaPhotoPreview = null;
     this.form.patchValue({ iqamaPhoto: null });
     this.form.get('iqamaPhoto')?.markAsTouched();
@@ -279,6 +426,10 @@ export class Form implements OnInit {
   /** Which form controls must be valid before advancing past the given question. */
   private controlsFor(q: Question): string[] {
     if (q.key === 'photo') return []; // decorative, no form control backs it
+    if (q.key === 'fullName') return ['fullName', 'email'];
+    if (q.key === 'phone1') return ['phone1', 'phone2', 'whatsapp'];
+    if (q.key === 'realDob') return ['realDob', 'legalDob'];
+    if (q.key === 'salaryExpectation') return ['salaryExpectation', 'lastSalarySar'];
     if (q.type === 'car') {
       return this.form.get('carAvailable')?.value === 'yes'
         ? ['carAvailable', 'carType']
@@ -347,6 +498,19 @@ export class Form implements OnInit {
     return !!control && control.invalid && (control.touched || control.dirty);
   }
 
+  selectWhatsappNumber(source: 'phone1' | 'phone2'): void {
+    this.whatsappSource = source;
+    this.syncWhatsappNumber();
+    this.form.get('whatsapp')?.markAsDirty();
+  }
+
+  private syncWhatsappNumber(): void {
+    if (!this.whatsappSource) return;
+    const value = this.form.get(this.whatsappSource)?.value ?? '';
+    this.form.get('whatsapp')?.setValue(value, { emitEvent: false });
+    this.form.get('whatsapp')?.updateValueAndValidity({ emitEvent: false });
+  }
+
   private showToast(message: string): void {
     this.toastMessage = message;
     if (this.toastTimer) clearTimeout(this.toastTimer);
@@ -360,46 +524,58 @@ export class Form implements OnInit {
 
   submitForm(): void {
     if (this.isSubmitting) return;
+    if (!this.humanVerImg) {
+      this.submitError = 'Please complete human verification before submitting.';
+      this.showToast('Please complete human verification before submitting.');
+      return;
+    }
     this.isSubmitting = true;
-    this.submitError  = '';
+    this.submitError = '';
 
     const v = this.form.value;
 
     const data = {
-      fullName:             v.fullName,
-      email:                v.email,
-      phone1:               v.phone1,
-      phone2:               v.phone2,
-      whatsapp:             v.whatsapp,
-      currentLocation:      v.currentLocation,
-      country:              v.country,
-      state:                v.state,
-      realDob:              v.realDob,
-      legalDob:             v.legalDob,
-      salaryExpectation:    v.salaryExpectation ? Number(v.salaryExpectation) : null,
-      lastSalarySar:        v.lastSalarySar     ? Number(v.lastSalarySar)     : null,
+      fullName: v.fullName,
+      email: v.email,
+      phone1: v.phone1,
+      phone2: v.phone2,
+      whatsapp: v.whatsapp,
+      currentLocation: v.currentLocation,
+      country: v.country,
+      state: v.state,
+      realDob: v.realDob,
+      legalDob: v.legalDob,
+      salaryExpectation: v.salaryExpectation ? Number(v.salaryExpectation) : null,
+      lastSalarySar: v.lastSalarySar ? Number(v.lastSalarySar) : null,
       yearsExperienceSaudi: v.yearsExperienceSaudi ? Number(v.yearsExperienceSaudi) : null,
-      carAvailable:         v.carAvailable,
-      carType:              v.carType,
+      carAvailable: v.carAvailable,
+      carType: v.carType,
       positionsInterestedIn: this.selectedPositions,
-      languagesKnown:        this.selectedLanguages,
+      languagesKnown: this.selectedLanguages,
     };
 
     const formData = new FormData();
     formData.append('data', new Blob([JSON.stringify(data)], { type: 'application/json' }));
 
-    if (this.photoFile)      formData.append('photo',      this.photoFile,      this.photoFile.name);
+    if (this.photoFile) formData.append('photo', this.photoFile, this.photoFile.name);
     if (this.iqamaPhotoFile) formData.append('iqamaPhoto', this.iqamaPhotoFile, this.iqamaPhotoFile.name);
-    if (this.cvFile)         formData.append('cv',         this.cvFile,         this.cvFile.name);
+    if (this.cvFile) formData.append('cv', this.cvFile, this.cvFile.name);
+    if (this.humanVerImg) formData.append('humanVerImg', this.humanVerImg, this.humanVerImg.name);
 
     this.careersService.submitApplication(formData).subscribe({
       next: _res => {
-        this.isSubmitting  = false;
+        this.isSubmitting = false;
         this.submitSuccess = true;
+        this.openModal(
+          'success',
+          'Application Submitted',
+          'Your application has been submitted successfully.'
+        );
       },
       error: err => {
         this.isSubmitting = false;
-        this.submitError  = err?.error?.message ?? 'Submission failed. Please try again.';
+        this.submitError = err?.error?.message ?? 'Submission failed. Please try again.';
+        this.openModal('error', 'Submission Failed', this.submitError);
       }
     });
   }
@@ -434,8 +610,10 @@ export class Form implements OnInit {
   }
 
   filteredStates(): StateDto[] {
-    return this.states.filter(s =>
-      s.name.toLowerCase().includes(this.stateSearch.toLowerCase())
+    const search = (this.stateSearch || '').toLowerCase();
+
+    return this.states.filter(state =>
+      state.name.toLowerCase().includes(search)
     );
   }
 
@@ -470,5 +648,38 @@ export class Form implements OnInit {
 
   get stateDisplay(): string {
     return (this.form.value.state as string) || '—';
+  }
+
+  openModal(
+    type: ModalType,
+    title: string,
+    message: string
+  ) {
+    this.modalType = type;
+    this.modalTitle = title;
+    this.modalMessage = message;
+    this.showModal = true;
+  }
+
+  closeModal() {
+    this.showModal = false;
+  }
+
+  submitApplication() {
+
+    this.openModal(
+      'loading',
+      'Submitting Application',
+      'Please wait while we submit your application...'
+    );
+  }
+
+  goHome() {
+    this.router.navigate(['/landing']);
+  }
+
+  retrySubmission() {
+    this.isSubmitting = false;
+    this.showModal = false;
   }
 }

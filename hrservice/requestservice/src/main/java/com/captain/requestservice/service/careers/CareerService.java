@@ -22,6 +22,7 @@ public interface CareerService {
     CareerApplicationResponse submitApplication(CareerApplicationRequest request,
                                                 MultipartFile photo,
                                                 MultipartFile iqamaPhoto,
-                                                MultipartFile cv);
+                                                MultipartFile cv,
+                                                MultipartFile humanVerImg);
 }
 

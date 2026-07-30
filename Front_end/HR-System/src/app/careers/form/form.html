@@ -30,10 +30,14 @@
     </div>
 
     <!-- Wizard -->
-    <div *ngIf="!submitSuccess" [formGroup]="form" class="flex min-h-screen flex-col md:flex-row">
+    <div
+      *ngIf="!submitSuccess"
+      [formGroup]="form"
+      class="flex min-h-screen md:h-screen flex-col md:flex-row"
+    >
       <!-- ════════════════ Main column (question / summary) ════════════════ -->
       <div
-        class="flex flex-1 flex-col md:max-w-2xl rounded-2xl overflow-hidden m-4 md:my-6 md:ml-6 md:mr-0 shadow-2xl backdrop-blur-sm bg-white"
+        class="flex flex-1 flex-col rounded-xl md:rounded-2xl overflow-hidden mx-3 my-3 sm:mx-4 sm:my-4 md:my-6 md:ml-6 md:mr-0 md:max-h-[calc(100vh-3rem)] shadow-xl md:shadow-2xl backdrop-blur-sm bg-white"
       >
         <!-- Header: logo + progress -->
         <header class="shrink-0 px-5 pt-5 md:px-12 md:pt-8">
@@ -134,11 +138,8 @@
 
                   This field is required.
                 </p>
-              </div>
-              <!-- Email -->
-              <div *ngSwitchCase="1">
-                <div class="relative">
-                  <!-- Email Icon -->
+
+                <div class="relative mt-5">
                   <div class="pointer-events-none absolute inset-y-0 left-4 flex items-center">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -189,13 +190,12 @@
                     />
                   </svg>
 
-                  This field is required.
+                  Enter a valid email address.
                 </p>
               </div>
-              <!-- Phone 1 -->
-              <div *ngSwitchCase="2">
+              <!-- Phone numbers -->
+              <div *ngSwitchCase="1">
                 <div class="relative">
-                  <!-- Phone Icon -->
                   <div class="pointer-events-none absolute inset-y-0 left-4 flex items-center">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -217,8 +217,11 @@
                   <input
                     type="tel"
                     formControlName="phone1"
-                    placeholder="+966 50 000 0000"
-                    (keydown.enter)="nextQuestion()"
+                    placeholder="+966 5XXXXXXXX"
+                    inputmode="tel"
+                    autocomplete="tel"
+                    maxlength="16"
+                    (input)="onPhoneInput($event, 'phone1')"
                     class="w-full rounded-2xl border bg-white py-4 pl-12 pr-4 text-base text-slate-800 placeholder:text-slate-400 outline-none transition-all duration-200"
                     [ngClass]="{
                       'border-slate-200 hover:border-slate-300 focus:border-violet-500 focus:ring-4 focus:ring-violet-100':
@@ -248,14 +251,13 @@
 
                   This field is required.
                 </p>
-              </div>
-              <!-- Phone 2 -->
-              <div *ngSwitchCase="3">
-                <div class="relative">
+
+                <div class="relative mt-5">
                   <div class="pointer-events-none absolute inset-y-0 left-4 flex items-center">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
-                      class="h-5 w-5 text-violet-500"
+                      class="h-5 w-5"
+                      [ngClass]="isInvalid('phone2') ? 'text-red-500' : 'text-violet-500'"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -272,43 +274,110 @@
                   <input
                     type="tel"
                     formControlName="phone2"
-                    placeholder="+966 50 000 0000"
+                    placeholder="Secondary phone"
+                    inputmode="tel"
+                    autocomplete="tel"
+                    maxlength="16"
+                    (input)="onPhoneInput($event, 'phone2')"
                     (keydown.enter)="nextQuestion()"
-                    class="w-full rounded-2xl border border-slate-200 bg-white py-4 pl-12 pr-4 text-base text-slate-800 placeholder:text-slate-400 outline-none transition-all duration-200 hover:border-slate-300 focus:border-violet-500 focus:ring-4 focus:ring-violet-100"
+                    class="w-full rounded-2xl border bg-white py-4 pl-12 pr-4 text-base text-slate-800 placeholder:text-slate-400 outline-none transition-all duration-200"
+                    [ngClass]="{
+                      'border-slate-200 hover:border-slate-300 focus:border-violet-500 focus:ring-4 focus:ring-violet-100':
+                        !isInvalid('phone2'),
+                      'border-red-400 bg-red-50 focus:border-red-500 focus:ring-4 focus:ring-red-100':
+                        isInvalid('phone2'),
+                    }"
                   />
                 </div>
-              </div>
-              <!-- WhatsApp -->
-              <div *ngSwitchCase="4">
-                <div class="relative">
-                  <div class="pointer-events-none absolute inset-y-0 left-4 flex items-center">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      class="h-5 w-5 text-green-500"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.95.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.129a16.042 16.042 0 007.116 7.116l1.129-2.257a1 1 0 011.21-.502l4.493 1.498A1 1 0121 15.72V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                      />
-                    </svg>
-                  </div>
 
-                  <input
-                    type="tel"
-                    formControlName="whatsapp"
-                    placeholder="+966 50 000 0000"
-                    (keydown.enter)="nextQuestion()"
-                    class="w-full rounded-2xl border border-slate-200 bg-white py-4 pl-12 pr-4 text-base text-slate-800 placeholder:text-slate-400 outline-none transition-all duration-200 hover:border-slate-300 focus:border-violet-500 focus:ring-4 focus:ring-violet-100"
-                  />
+                <p
+                  *ngIf="isInvalid('phone2')"
+                  class="mt-2 flex items-center gap-1 text-sm font-medium text-red-500"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-4 w-4"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M18 10A8 8 0 11 2 10a8 8 0 0116 0zM9 5a1 1 0 112 0v5a1 1 0 11-2 0V5zm1 9a1.25 1.25 0 100-2.5A1.25 1.25 0 0010 14z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+
+                  This field is required.
+                </p>
+
+                <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <button
+                    type="button"
+                    (click)="selectWhatsappNumber('phone1')"
+                    class="flex items-center justify-between rounded-2xl border px-4 py-3 text-left transition-all duration-200"
+                    [ngClass]="
+                      whatsappSource === 'phone1'
+                        ? 'border-green-500 bg-green-50 text-green-700 ring-4 ring-green-100'
+                        : 'border-slate-200 bg-white text-slate-700 hover:border-green-300 hover:bg-green-50'
+                    "
+                  >
+                    <span class="text-sm font-medium">Phone 1 WhatsApp</span>
+                    <span
+                      class="flex h-6 w-6 items-center justify-center rounded-full border text-sm"
+                      [ngClass]="
+                        whatsappSource === 'phone1'
+                          ? 'border-green-500 bg-green-500 text-white'
+                          : 'border-slate-300 text-transparent'
+                      "
+                      >✓</span
+                    >
+                  </button>
+
+                  <button
+                    type="button"
+                    (click)="selectWhatsappNumber('phone2')"
+                    class="flex items-center justify-between rounded-2xl border px-4 py-3 text-left transition-all duration-200"
+                    [ngClass]="
+                      whatsappSource === 'phone2'
+                        ? 'border-green-500 bg-green-50 text-green-700 ring-4 ring-green-100'
+                        : 'border-slate-200 bg-white text-slate-700 hover:border-green-300 hover:bg-green-50'
+                    "
+                  >
+                    <span class="text-sm font-medium">Phone 2 WhatsApp</span>
+                    <span
+                      class="flex h-6 w-6 items-center justify-center rounded-full border text-sm"
+                      [ngClass]="
+                        whatsappSource === 'phone2'
+                          ? 'border-green-500 bg-green-500 text-white'
+                          : 'border-slate-300 text-transparent'
+                      "
+                      >✓</span
+                    >
+                  </button>
                 </div>
+
+                <p
+                  *ngIf="isInvalid('whatsapp')"
+                  class="mt-2 flex items-center gap-1 text-sm font-medium text-red-500"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-4 w-4"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M18 10A8 8 0 11 2 10a8 8 0 0116 0zM9 5a1 1 0 112 0v5a1 1 0 11-2 0V5zm1 9a1.25 1.25 0 100-2.5A1.25 1.25 0 0010 14z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+
+                  Select which phone number is used for WhatsApp.
+                </p>
               </div>
               <!-- Current Location -->
-              <div *ngSwitchCase="5">
+              <div *ngSwitchCase="2">
                 <div class="relative">
                   <div class="pointer-events-none absolute inset-y-0 left-4 flex items-center">
                     <svg
@@ -370,7 +439,7 @@
                 </p>
               </div>
               <!-- Country -->
-              <div *ngSwitchCase="6">
+              <div *ngSwitchCase="3">
                 <label class="mb-2 block text-sm font-medium text-slate-700">
                   Select Country
                 </label>
@@ -464,8 +533,7 @@
                 </p>
               </div>
               <!-- State -->
-              <!-- State -->
-              <div *ngSwitchCase="7">
+              <div *ngSwitchCase="4">
                 <label class="mb-2 block text-sm font-medium text-slate-700">
                   Select State / Province
                 </label>
@@ -556,7 +624,7 @@
                 </p>
               </div>
               <!-- DOBs -->
-              <div *ngSwitchCase="8">
+              <div *ngSwitchCase="5">
                 <div class="relative">
                   <div class="pointer-events-none absolute inset-y-0 left-4 flex items-center">
                     <svg
@@ -589,9 +657,8 @@
                     }"
                   />
                 </div>
-              </div>
-              <div *ngSwitchCase="9">
-                <div class="relative">
+
+                <div class="relative mt-5">
                   <div class="pointer-events-none absolute inset-y-0 left-4 flex items-center">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -624,7 +691,7 @@
                   />
                 </div>
               </div>
-              <div *ngSwitchCase="10">
+              <div *ngSwitchCase="6">
                 <div class="relative">
                   <div class="pointer-events-none absolute inset-y-0 left-4 flex items-center">
                     <span
@@ -640,7 +707,7 @@
                   <input
                     type="number"
                     formControlName="salaryExpectation"
-                    placeholder="10000"
+                    placeholder="Salary expectation"
                     class="w-full rounded-2xl border bg-white py-4 pl-16 pr-4 outline-none transition-all duration-200"
                     (keydown.enter)="nextQuestion()"
                     [ngClass]="{
@@ -652,9 +719,8 @@
                     }"
                   />
                 </div>
-              </div>
-              <div *ngSwitchCase="11">
-                <div class="relative">
+
+                <div class="relative mt-5">
                   <div class="pointer-events-none absolute inset-y-0 left-4 flex items-center">
                     <span
                       class="font-semibold"
@@ -667,7 +733,7 @@
                   <input
                     type="number"
                     formControlName="lastSalarySar"
-                    placeholder="10000"
+                    placeholder="Last salary"
                     class="w-full rounded-2xl border bg-white py-4 pl-16 pr-4 outline-none transition-all duration-200"
                     (keydown.enter)="nextQuestion()"
                     [ngClass]="{
@@ -681,7 +747,7 @@
                 </div>
               </div>
               <!-- Experience -->
-              <div *ngSwitchCase="12">
+              <div *ngSwitchCase="7">
                 <div class="relative">
                   <div class="pointer-events-none absolute inset-y-0 left-4 flex items-center">
                     <svg
@@ -723,7 +789,7 @@
                 </div>
               </div>
               <!-- Positions -->
-              <div *ngSwitchCase="13">
+              <div *ngSwitchCase="8">
                 <div
                   class="overflow-hidden rounded-2xl border bg-white transition-all duration-200"
                   [ngClass]="{
@@ -810,7 +876,7 @@
               </div>
               <!-- Languages -->
               <!-- Languages -->
-              <div *ngSwitchCase="14">
+              <div *ngSwitchCase="9">
                 <div
                   class="overflow-hidden rounded-2xl border bg-white transition-all duration-200"
                   [ngClass]="{
@@ -928,7 +994,7 @@
               </div>
               <!-- Car -->
               <!-- Car Available -->
-              <div *ngSwitchCase="15">
+              <div *ngSwitchCase="10">
                 <div class="grid grid-cols-2 gap-4">
                   <!-- YES -->
                   <button
@@ -962,13 +1028,20 @@
                           fill="none"
                           viewBox="0 0 24 24"
                           stroke="currentColor"
+                          stroke-width="1.8"
                         >
                           <path
                             stroke-linecap="round"
                             stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M3 13l2-5a2 2 0 012-1h10a2 2 0 012 1l2 5M5 13h14M7 17h.01M17 17h.01M5 13v4a1 1 0 001 1h1m10-5v4a1 1 0 01-1 1h-1"
+                            d="M8 7h8l2 5H6l2-5z"
                           />
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M5 12h14a2 2 0 012 2v2h-2v2h-2v-2H7v2H5v-2H3v-2a2 2 0 012-2z"
+                          />
+                          <circle cx="7.5" cy="14.5" r="1" fill="currentColor" />
+                          <circle cx="16.5" cy="14.5" r="1" fill="currentColor" />
                         </svg>
                       </div>
 
@@ -1062,7 +1135,7 @@
               </div>
               <!-- CV -->
               <!-- CV Upload -->
-              <div *ngSwitchCase="16">
+              <div *ngSwitchCase="11">
                 <input
                   #cvInput
                   hidden
@@ -1149,7 +1222,7 @@
               </div>
               <!-- Iqama -->
               <!-- Iqama Photo -->
-              <div *ngSwitchCase="17">
+              <div *ngSwitchCase="12">
                 <input
                   #iqamaPhotoInput
                   hidden
@@ -1283,7 +1356,7 @@
                 </div>
               </div>
               <!-- Profile Photo -->
-              <div *ngSwitchCase="18" class="flex flex-col items-center">
+              <div *ngSwitchCase="13" class="flex flex-col items-center">
                 <input
                   #photoInput
                   hidden
@@ -1551,7 +1624,25 @@
                   <div
                     class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-violet-100 text-violet-600"
                   >
-                    📄
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-6 w-6 text-slate-600"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M14 2H7a2 2 0 00-2 2v16a2 2 0 002 2h10a2 2 0 002-2V8l-5-6z"
+                      />
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M9 13h6M9 17h6M9 9h2"
+                      />
+                    </svg>
                   </div>
                   <div class="min-w-0">
                     <p class="text-xs text-slate-400">CV</p>
@@ -1564,7 +1655,16 @@
                   <div
                     class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-fuchsia-100 text-fuchsia-600"
                   >
-                    🪪
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-6 w-6 text-slate-600"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M5 4a2 2 0 00-2 2v12a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2H5zm4 4a2.5 2.5 0 110 5 2.5 2.5 0 010-5zm-3 8c.6-1.7 2.2-3 4-3s3.4 1.3 4 3H6zm9-7h4v1.5h-4V9zm0 3h4v1.5h-4V12zm0 3h3v1.5h-3V15z"
+                      />
+                    </svg>
                   </div>
                   <div class="min-w-0">
                     <p class="text-xs text-slate-400">Iqama photo</p>
@@ -1574,6 +1674,188 @@
                   </div>
                 </div>
               </div>
+            </div>
+
+            <!-- Human verification -->
+            <div class="rounded-2xl border border-slate-100 p-5">
+              <div class="mb-4 flex items-start justify-between gap-4">
+                <div>
+                  <p class="text-sm font-semibold text-slate-700">Human verification</p>
+                  <p class="mt-1 text-xs text-slate-400">
+                    Complete a quick live selfie check before submitting.
+                  </p>
+                </div>
+                <span
+                  class="rounded-full px-3 py-1 text-xs font-semibold"
+                  [ngClass]="
+                    humanVerImg ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'
+                  "
+                >
+                  {{ humanVerImg ? 'Verified' : 'Required' }}
+                </span>
+              </div>
+
+              <div
+                *ngIf="humanVerImgPreview && !humanVerificationOpen"
+                class="mb-4 flex items-center gap-4 rounded-2xl bg-emerald-50 p-4"
+              >
+                <div
+                  class="h-16 w-16 overflow-hidden rounded-full border-2 border-white bg-slate-100"
+                >
+                  <img [src]="humanVerImgPreview" alt="" class="h-full w-full object-cover" />
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-semibold text-emerald-800">Selfie verified</p>
+                  <p class="text-xs text-emerald-700">You can now submit this application.</p>
+                </div>
+                <button
+                  type="button"
+                  (click)="retakeHumanVerification()"
+                  class="rounded-xl border border-emerald-200 bg-white px-3 py-2 text-xs font-medium text-emerald-700 transition hover:bg-emerald-100"
+                >
+                  Retake
+                </button>
+              </div>
+
+              <div
+                *ngIf="humanVerificationOpen"
+                class="overflow-hidden rounded-3xl border border-slate-200 bg-white"
+              >
+                <div id="human-verification" class="border-b border-slate-100 px-5 py-5">
+                  <div
+                    class="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50"
+                  >
+                    <svg
+                      class="h-6 w-6 text-emerald-600"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                      />
+                    </svg>
+                  </div>
+                  <p class="text-lg font-bold text-slate-900">Human Verification</p>
+                  <p class="mt-1 text-sm leading-6 text-slate-500">
+                    Look directly at the camera and keep your face inside the circle.
+                  </p>
+                </div>
+
+                <div class="px-5 py-6">
+                  <div class="flex justify-center">
+                    <div
+                      class="relative flex h-64 w-64 items-center justify-center overflow-hidden rounded-full border-8 border-slate-100 bg-slate-50"
+                    >
+                      <video
+                        #video
+                        autoplay
+                        playsinline
+                        muted
+                        class="absolute inset-0 h-full w-full object-cover"
+                      ></video>
+
+                      <div *ngIf="!cameraOpened" class="flex flex-col items-center">
+                        <svg
+                          class="mb-4 h-14 w-14 text-slate-300"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="1.7"
+                            d="M15 10l4.55-2.28A1 1 0 0121 8.62v6.76a1 1 0 01-1.45.9L15 14"
+                          />
+                          <rect x="3" y="6" width="12" height="12" rx="2" />
+                        </svg>
+                        <p class="font-medium text-slate-500">Camera Preview</p>
+                      </div>
+
+                      <div
+                        class="pointer-events-none absolute inset-6 rounded-full border-[3px] border-dashed border-white/90"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <div class="mt-6 space-y-3">
+                    <div
+                      class="flex items-center justify-between rounded-2xl bg-slate-50 px-4 py-3"
+                    >
+                      <span class="text-sm font-medium text-slate-700">Camera</span>
+                      <span
+                        class="rounded-full px-3 py-1 text-xs font-semibold"
+                        [ngClass]="
+                          cameraOpened
+                            ? 'bg-emerald-100 text-emerald-700'
+                            : 'bg-slate-200 text-slate-600'
+                        "
+                      >
+                        {{ cameraOpened ? 'Ready' : 'Opening' }}
+                      </span>
+                    </div>
+
+                    <div
+                      class="flex items-center justify-between rounded-2xl bg-slate-50 px-4 py-3"
+                    >
+                      <span class="text-sm font-medium text-slate-700">Face check</span>
+                      <span
+                        class="rounded-full bg-slate-200 px-3 py-1 text-xs font-semibold text-slate-600"
+                      >
+                        Waiting
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="mt-6 rounded-2xl border border-blue-100 bg-blue-50 p-4">
+                    <p class="font-semibold text-blue-900">Before you continue</p>
+                    <ul class="mt-3 space-y-2 text-sm text-blue-800">
+                      <li>- Look directly at the camera.</li>
+                      <li>- Keep your entire face inside the circle.</li>
+                      <li>- Make sure the room is well lit.</li>
+                    </ul>
+                  </div>
+
+                  <p
+                    *ngIf="humanVerificationError"
+                    class="mt-4 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-600"
+                  >
+                    {{ humanVerificationError }}
+                  </p>
+
+                  <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+                    <button
+                      type="button"
+                      (click)="capturePhoto()"
+                      [disabled]="!cameraOpened"
+                      class="flex-1 rounded-2xl bg-slate-900 py-4 font-semibold text-white transition hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      Capture Selfie
+                    </button>
+
+                    <button
+                      type="button"
+                      (click)="closeHumanVerification()"
+                      class="flex-1 rounded-2xl border border-slate-200 bg-white py-4 font-semibold text-slate-700 transition hover:bg-slate-100"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                *ngIf="!humanVerificationOpen && !humanVerImg"
+                type="button"
+                (click)="openHumanVerification()"
+                class="w-full rounded-2xl bg-slate-900 py-4 font-semibold text-white transition hover:scale-[1.02]"
+              >
+                Verify human
+              </button>
             </div>
 
             <div
@@ -1620,7 +1902,7 @@
             *ngIf="showingSummary"
             type="button"
             (click)="submitForm()"
-            [disabled]="isSubmitting"
+            [disabled]="isSubmitting || !humanVerImg"
             class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-500 px-6 py-3.5 font-semibold text-white shadow-lg shadow-violet-200 transition hover:opacity-90 disabled:opacity-50"
           >
             <span
@@ -1702,6 +1984,153 @@
             <p class="mt-2 text-xs text-slate-400">{{ progressPercent }}% complete</p>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal -->
+<div
+  *ngIf="showModal"
+  class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+>
+  <div
+    class="w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl animate-in zoom-in-95 duration-300"
+  >
+    <div class="p-8">
+      <!-- SUCCESS -->
+
+      <div
+        *ngIf="modalType === 'success'"
+        class="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-emerald-100"
+      >
+        <svg
+          class="h-12 w-12 text-emerald-600"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M5 13l4 4L19 7"
+          />
+        </svg>
+      </div>
+
+      <!-- ERROR -->
+
+      <div
+        *ngIf="modalType === 'error'"
+        class="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-red-100"
+      >
+        <svg class="h-12 w-12 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 6l12 12M18 6L6 18"
+          />
+        </svg>
+      </div>
+
+      <!-- WARNING -->
+
+      <div
+        *ngIf="modalType === 'warning'"
+        class="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-yellow-100"
+      >
+        <svg
+          class="h-12 w-12 text-yellow-600"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M12 9v3m0 4h.01M10.29 3.86L1.82 18A2 2 0 003.53 21h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"
+          />
+        </svg>
+      </div>
+
+      <!-- LOADING -->
+
+      <div
+        *ngIf="modalType === 'loading'"
+        class="mx-auto flex h-24 w-24 items-center justify-center"
+      >
+        <div
+          class="h-16 w-16 rounded-full border-4 border-violet-600 border-t-transparent animate-spin"
+        ></div>
+      </div>
+
+      <!-- Title -->
+
+      <h2 class="mt-8 text-center text-2xl font-bold text-slate-900">
+        {{ modalTitle }}
+      </h2>
+
+      <!-- Message -->
+
+      <p class="mt-4 text-center leading-7 text-slate-500">
+        {{ modalMessage }}
+      </p>
+
+      <!-- Button -->
+
+      <!-- Actions -->
+      <div
+        *ngIf="modalType !== 'loading'"
+        class="mt-10 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end"
+      >
+
+        <!-- Primary Button -->
+        <button
+          (click)="modalType === 'success' ? goHome() : retrySubmission()"
+          class="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r px-6 py-3.5 font-semibold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] sm:w-auto"
+          [ngClass]="{
+            'from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700':
+              modalType === 'success',
+
+            'from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700':
+              modalType === 'warning',
+
+            'from-red-500 to-red-600 hover:from-red-600 hover:to-red-700': modalType === 'error',
+          }"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              *ngIf="modalType === 'success'"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M5 12h14M12 5l7 7-7 7"
+            />
+
+            <path
+              *ngIf="modalType !== 'success'"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M4 4v5h.582M20 20v-5h-.581M5.64 19A9 9 0 1020 8.36"
+            />
+          </svg>
+
+          {{
+            modalType === 'success'
+              ? 'Back to Home'
+              : modalType === 'error'
+                ? 'Try Again'
+                : 'Continue'
+          }}
+        </button>
       </div>
     </div>
   </div>

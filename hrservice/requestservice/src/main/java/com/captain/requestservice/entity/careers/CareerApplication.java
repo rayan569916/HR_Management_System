@@ -56,6 +56,7 @@ public class CareerApplication {
     private String photoPath;
     private String iqamaPhotoPath;
     private String cvPath;
+    private String humanVerImgPath;
 
     @Column(nullable = false)
     private String status; // PENDING, REVIEWED, etc.

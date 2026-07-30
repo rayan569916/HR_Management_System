@@ -47,9 +47,10 @@ public class CareersController {
             @RequestPart("data") CareerApplicationRequest request,
             @RequestPart(value = "photo",      required = false) MultipartFile photo,
             @RequestPart(value = "iqamaPhoto", required = false) MultipartFile iqamaPhoto,
-            @RequestPart(value = "cv",         required = false) MultipartFile cv) {
+            @RequestPart(value = "cv",         required = false) MultipartFile cv,
+            @RequestPart(value = "humanVerImg", required = false) MultipartFile humanVerImg) {
 
-        return ResponseEntity.ok(careerService.submitApplication(request, photo, iqamaPhoto, cv));
+        return ResponseEntity.ok(careerService.submitApplication(request, photo, iqamaPhoto, cv, humanVerImg));
     }
 
     // ─── Management endpoints (require CAREER_MANAGEMENT permission — enforced via JWT) ──

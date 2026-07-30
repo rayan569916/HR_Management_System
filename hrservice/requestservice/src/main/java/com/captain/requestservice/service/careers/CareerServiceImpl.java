@@ -126,10 +126,12 @@ public class CareerServiceImpl implements CareerService {
     public CareerApplicationResponse submitApplication(CareerApplicationRequest request,
                                                        MultipartFile photo,
                                                        MultipartFile iqamaPhoto,
-                                                       MultipartFile cv) {
+                                                       MultipartFile cv,
+                                                       MultipartFile humanVerImg) {
         String photoPath = saveFile(photo,      "photo_");
         String iqamaPath = saveFile(iqamaPhoto, "iqama_");
         String cvPath    = saveFile(cv,          "cv_");
+        String humanVerImgPath = saveFile(humanVerImg, "humanVerImg_");
 
         CareerApplication application = CareerApplication.builder()
                 .fullName(request.getFullName())
@@ -154,6 +156,7 @@ public class CareerServiceImpl implements CareerService {
                 .photoPath(photoPath)
                 .iqamaPhotoPath(iqamaPath)
                 .cvPath(cvPath)
+                .humanVerImgPath(humanVerImgPath)
                 .status("PENDING")
                 .build();
 
