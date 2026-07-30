@@ -571,10 +571,15 @@ export class Form implements OnInit, OnDestroy {
     if (this.cvFile) formData.append('cv', this.cvFile, this.cvFile.name);
     if (this.humanVerImg) formData.append('humanVerImg', this.humanVerImg, this.humanVerImg.name);
 
+    this.openModal(
+      'loading',
+      'Submitting Application',
+      'Please wait while we submit your application...'
+    );
+
     this.careersService.submitApplication(formData).subscribe({
       next: _res => {
         this.isSubmitting = false;
-        this.submitSuccess = true;
         this.openModal(
           'success',
           'Application Submitted',
@@ -668,20 +673,14 @@ export class Form implements OnInit, OnDestroy {
     this.modalTitle = title;
     this.modalMessage = message;
     this.showModal = true;
+    this.cdr.detectChanges();
   }
 
   closeModal() {
     this.showModal = false;
+    this.cdr.detectChanges();
   }
 
-  submitApplication() {
-
-    this.openModal(
-      'loading',
-      'Submitting Application',
-      'Please wait while we submit your application...'
-    );
-  }
 
   goHome() {
     this.router.navigate(['/landing']);

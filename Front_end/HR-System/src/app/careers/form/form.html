@@ -14,24 +14,8 @@
       {{ toastMessage }}
     </div>
 
-    <!-- Success screen -->
-    <div *ngIf="submitSuccess" class="flex min-h-screen items-center justify-center px-6 py-16">
-      <div class="max-w-sm text-center">
-        <div
-          class="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 text-4xl text-white shadow-lg shadow-violet-300"
-        >
-          🎉
-        </div>
-        <h3 class="mb-2 text-2xl font-bold text-slate-800">Application submitted!</h3>
-        <p class="text-slate-500">
-          Thank you for applying. We'll review your application and get back to you soon.
-        </p>
-      </div>
-    </div>
-
     <!-- Wizard -->
     <div
-      *ngIf="!submitSuccess"
       [formGroup]="form"
       class="flex min-h-screen md:h-screen flex-col md:flex-row"
     >
