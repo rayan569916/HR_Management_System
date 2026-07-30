@@ -264,25 +264,34 @@ export class Form implements OnInit, OnDestroy {
     try {
       this.stopCamera();
       this.stream = await navigator.mediaDevices.getUserMedia({
-        video: {
-          facingMode: 'user'
-        }
+        video: { facingMode: 'user' }
       });
 
-      this.video.nativeElement.srcObject = this.stream;
-
-      this.cameraOpened = true;
-    } catch (e) {
-      console.error(e);
+      // Fallback if ViewChild isn't ready
+      const videoEl = this.video?.nativeElement || document.querySelector('video');
+      if (videoEl) {
+        videoEl.srcObject = this.stream;
+        // Wait for video to be ready before enabling capture
+        videoEl.onloadedmetadata = () => {
+          this.cameraOpened = true;
+          this.cdr.detectChanges();
+        };
+      } else {
+        throw new Error('Video element not found');
+      }
+    } catch (e: any) {
+      console.error('Camera error:', e);
       this.cameraOpened = false;
-      this.humanVerificationError = 'Camera access failed. Please allow camera permission and try again.';
+      this.humanVerificationError = e.message || 'Camera access failed. Please allow camera permission and try again.';
+      this.cdr.detectChanges();
     }
   }
 
   capturePhoto(): void {
-    const videoEl = this.video?.nativeElement;
+    const videoEl = this.video?.nativeElement || document.querySelector('video');
     if (!videoEl || !this.cameraOpened) {
       this.humanVerificationError = 'Open the camera before capturing your selfie.';
+      this.cdr.detectChanges();
       return;
     }
 
