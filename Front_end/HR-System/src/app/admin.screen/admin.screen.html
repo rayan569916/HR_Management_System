@@ -5,12 +5,9 @@
     <!-- <div class="absolute inset-0 bg-black/20 backdrop-blur-[4px]"></div> -->
   </div>
 
-
   <!-- Main Content Wrapper -->
   <!-- Note: Added pb-20 on mobile to avoid content being hidden behind the bottom nav -->
-  <main
-  class="relative z-10 flex flex-col min-h-screen w-full overflow-x-hidden pb-24 md:pb-0"
->
+  <main class="relative z-10 flex flex-col min-h-screen w-full overflow-x-hidden pb-24 md:pb-0">
     <!-- Top Navbar -->
     <header
       class="h-16 sm:h-20 bg-white/15 backdrop-blur-md border-b border-[rgba(255,255,255,0.35)] flex items-center justify-between px-4 sm:px-6 z-20 shadow-sm"
@@ -59,28 +56,28 @@
               <span class="text-sm">Permissions</span>
             </a>
             <!-- Careers Management -->
-             <a
-             routerLink="careers"
-             routerLinkActive="bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white border-transparent shadow-lg"
-             class="group flex items-center gap-2 h-11 px-5 rounded-xl border border-white/25 bg-white/10 backdrop-blur-xl text-gray-700 font-medium transition-all duration-300 hover:bg-white/20 hover:shadow-lg hover:-translate-y-0.5"
+            <a
+              routerLink="careers"
+              routerLinkActive="bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white border-transparent shadow-lg"
+              class="group flex items-center gap-2 h-11 px-5 rounded-xl border border-white/25 bg-white/10 backdrop-blur-xl text-gray-700 font-medium transition-all duration-300 hover:bg-white/20 hover:shadow-lg hover:-translate-y-0.5"
             >
-            <svg
-  class="h-5 w-5 transition-transform duration-300 group-hover:scale-110"
-  fill="none"
-  stroke="currentColor"
-  viewBox="0 0 24 24"
->
-  <path
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    stroke-width="2"
-    d="M9 7V5a3 3 0 013-3h0a3 3 0 013 3v2m5 0H4a2 2 0 00-2 2v9a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"
-  />
-</svg>
+              <svg
+                class="h-5 w-5 transition-transform duration-300 group-hover:scale-110"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 7V5a3 3 0 013-3h0a3 3 0 013 3v2m5 0H4a2 2 0 00-2 2v9a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"
+                />
+              </svg>
 
               <span class="text-sm">Careers</span>
             </a>
-            
+
             <a
               routerLink="admin"
               routerLinkActive="bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white border-transparent shadow-lg"
@@ -244,6 +241,29 @@
       </div>
       <span class="nav-text">Permissions</span>
     </a>
+    <!-- Careers Management -->
+    <a
+      routerLink="careers"
+      routerLinkActive="active"
+      class="nav-item"
+    >
+      <div class="icon-wrapper">
+        <svg
+          class="h-6 w-6 transition-transform duration-300 group-hover:scale-110"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 7V5a3 3 0 013-3h0a3 3 0 013 3v2m5 0H4a2 2 0 00-2 2v9a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"
+          />
+        </svg>
+      </div>
+      <span class="nav-text">Careers</span>
+    </a>
     <a
       *ngIf="
         userRole === 'DEPARTMENT_MANAGER' ||
@@ -281,5 +301,5 @@
       </div>
       <span class="nav-text">Agreements</span>
     </a>
-    </nav>
+  </nav>
 </div>

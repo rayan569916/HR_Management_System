@@ -9,6 +9,10 @@ import {
   LanguageDto,
   CareerPositionsDto
 } from '../../services/careers.service';
+import {
+  FilesetResolver,
+  FaceLandmarker
+} from '@mediapipe/tasks-vision';
 import { Router } from '@angular/router';
 
 /** Validates that a form control's value is a non-empty array. */
@@ -20,7 +24,7 @@ function arrayNotEmpty(control: import('@angular/forms').AbstractControl) {
 type QuestionType =
   | 'text' | 'email' | 'tel' | 'date' | 'number'
   | 'country' | 'state' | 'positions' | 'languages'
-  | 'car' | 'file-iqama' | 'file-cv' | 'photo';
+  | 'car' | 'file-iqama' | 'file-cv' | 'photo' | 'gender';
 
 interface Question {
   key: string;
@@ -49,6 +53,7 @@ export class Form implements OnInit, OnDestroy {
   @ViewChild('video')
   video!: ElementRef<HTMLVideoElement>;
   private cdr = inject(ChangeDetectorRef);
+  private faceLandmarker!: FaceLandmarker;
   fb = inject(FormBuilder);
   careersService = inject(CareersService);
   router = inject(Router);
@@ -57,6 +62,19 @@ export class Form implements OnInit, OnDestroy {
   modalType: ModalType = 'success';
   modalTitle = '';
   modalMessage = '';
+
+  // Liveness challenge state
+  faceLandmarkerReady = false;
+  livenessStatus = 'Initializing...';
+  livenessStep = 1; // 1: Turn left, 2: Blink twice, 3: Smile
+  blinkCount = 0;
+  faceCentered = false;
+  goodLighting = false;
+  lookingForward = false;
+  oneFace = false;
+  autoCaptureCountdown = -1;
+  private animationFrameId: number | null = null;
+  private lastBlinkState = false;
 
   // ─── Wizard state ────────────────────────────────────────────────────────────
   currentIndex = 0;
@@ -97,9 +115,11 @@ export class Form implements OnInit, OnDestroy {
     // 11
     { key: 'cv', type: 'file-cv', label: 'Upload your CV', sub: 'Optional, but recommended.', section: 'Career details' },
     // 12
-    { key: 'iqamaPhoto', type: 'file-iqama', label: 'Upload your Iqama photo', section: 'Career details' },
+    { key: 'iqamaPhoto', type: 'file-iqama', label: 'Upload your Resident ID (Front Side) Photo', section: 'Career details' },
     // 13
     { key: 'photo', type: 'photo', label: 'Add a profile photo', sub: 'Optional \u2014 helps us put a face to your name.', section: 'Personal information' },
+     // 14
+    {key: 'gender', type: 'gender', label: 'Gender', sub: 'Select your gender.', section: 'Personal information'}
   ];
 
   // ─── Reactive form ───────────────────────────────────────────────────────────
@@ -107,7 +127,7 @@ export class Form implements OnInit, OnDestroy {
     fullName: ['', Validators.required],
     email: ['', Validators.email],
     phone1: ['', [Validators.required, Validators.pattern(/^\+?[0-9]{7,15}$/)]],
-    phone2: ['', [Validators.required, Validators.pattern(/^\+?[0-9]{7,15}$/)]],
+    phone2: [''],
     whatsapp: ['', Validators.required],
     currentLocation: ['', Validators.required],
     country: ['', Validators.required],
@@ -123,6 +143,7 @@ export class Form implements OnInit, OnDestroy {
     languagesKnown: new FormControl<string[]>([], { validators: arrayNotEmpty, nonNullable: true }),
     iqamaPhoto: [null as File | null],
     cv: [null as File | null],
+    gender: ['', Validators.required],
   });
 
   // ─── Photo / file state ──────────────────────────────────────────────────────
@@ -133,6 +154,7 @@ export class Form implements OnInit, OnDestroy {
   iqamaPhotoPreview: string | ArrayBuffer | null = null;
   cvName = '';
   cvFile: File | null = null;
+  cvwarning=true;
   humanVerImg: File | null = null;
   humanVerImgPreview: string | ArrayBuffer | null = null;
   humanVerificationOpen = false;
@@ -250,10 +272,35 @@ export class Form implements OnInit, OnDestroy {
     });
   }
 
+  async initMediaPipe(): Promise<void> {
+    if (this.faceLandmarkerReady) return;
+    try {
+      this.livenessStatus = 'Loading AI models...';
+      const vision = await FilesetResolver.forVisionTasks(
+        "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/wasm"
+      );
+
+      this.faceLandmarker = await FaceLandmarker.createFromOptions(vision, {
+        baseOptions: {
+          modelAssetPath: `https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task`,
+          delegate: "GPU"
+        },
+        outputFaceBlendshapes: true,
+        outputFacialTransformationMatrixes: true,
+        numFaces: 1,
+        runningMode: "VIDEO"
+      });
+      this.faceLandmarkerReady = true;
+      this.livenessStatus = 'Center your face';
+    } catch (e: any) {
+      console.error('Failed to init MediaPipe:', e);
+      this.humanVerificationError = 'Failed to load face verification AI. Please refresh.';
+    }
+  }
   async openHumanVerification(): Promise<void> {
     this.humanVerificationOpen = true;
     this.humanVerificationError = '';
-    this.scrollTo('human-verification');
+    this.scrollTo('submitButton');
     // Force Angular to render the *ngIf block so the #video element exists
     this.cdr.detectChanges();
     // Wait one tick for the DOM to fully settle, then start the camera
@@ -263,6 +310,10 @@ export class Form implements OnInit, OnDestroy {
   async openCamera(): Promise<void> {
     try {
       this.stopCamera();
+
+      // Init MediaPipe
+      await this.initMediaPipe();
+
       this.stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: 'user' }
       });
@@ -274,6 +325,9 @@ export class Form implements OnInit, OnDestroy {
         // Wait for video to be ready before enabling capture
         videoEl.onloadedmetadata = () => {
           this.cameraOpened = true;
+          this.livenessStep = 1;
+          this.autoCaptureCountdown = -1;
+          this.detectFace();
           this.cdr.detectChanges();
         };
       } else {
@@ -285,6 +339,108 @@ export class Form implements OnInit, OnDestroy {
       this.humanVerificationError = e.message || 'Camera access failed. Please allow camera permission and try again.';
       this.cdr.detectChanges();
     }
+  }
+
+  detectFace(): void {
+    if (!this.cameraOpened || !this.faceLandmarkerReady || !this.video?.nativeElement) return;
+    const video = this.video.nativeElement;
+
+    if (video.currentTime > 0) {
+      const result = this.faceLandmarker.detectForVideo(video, performance.now());
+
+      this.oneFace = result.faceLandmarks.length === 1;
+
+      if (result.faceLandmarks.length === 0) {
+        this.livenessStatus = 'No face detected';
+        this.faceCentered = false;
+      } else if (result.faceLandmarks.length > 1) {
+        this.livenessStatus = 'Only one person allowed';
+        this.faceCentered = false;
+      } else {
+        const landmarks = result.faceLandmarks[0];
+        const xs = landmarks.map(p => p.x);
+        const ys = landmarks.map(p => p.y);
+        const width = Math.max(...xs) - Math.min(...xs);
+
+        const nose = landmarks[1];
+        this.faceCentered = Math.abs(nose.x - 0.5) <= 0.12 && Math.abs(nose.y - 0.5) <= 0.12;
+        const faceLargeEnough = width >= 0.25;
+
+        if (!faceLargeEnough) {
+          this.livenessStatus = 'Move closer';
+        } else if (!this.faceCentered) {
+          this.livenessStatus = 'Center your face';
+        } else {
+          // Liveness challenges
+          const blendshapes = result.faceBlendshapes[0]?.categories || [];
+          const getBlend = (name: string) => blendshapes.find(b => b.categoryName === name)?.score || 0;
+
+          const lookLeft = getBlend('eyeLookOutLeft') > 0.4 || getBlend('eyeLookInRight') > 0.4;
+          const lookForward = !lookLeft && getBlend('eyeLookUpLeft') < 0.2 && getBlend('eyeLookDownLeft') < 0.2;
+          this.lookingForward = lookForward;
+
+          const blinkLeft = getBlend('eyeBlinkLeft');
+          const blinkRight = getBlend('eyeBlinkRight');
+          const isBlinking = blinkLeft > 0.5 && blinkRight > 0.5;
+
+          if (isBlinking && !this.lastBlinkState) {
+            this.blinkCount++;
+          }
+          this.lastBlinkState = isBlinking;
+
+          const smile = Math.max(getBlend('mouthSmileLeft'), getBlend('mouthSmileRight'));
+          const isSmiling = smile > 0.5;
+
+          // Challenge State Machine
+          if (this.livenessStep === 1) {
+            this.livenessStatus = 'Turn your head left';
+            if (lookLeft) {
+              this.livenessStep = 2;
+              this.blinkCount = 0;
+            }
+          } else if (this.livenessStep === 2) {
+            this.livenessStatus = 'Blink twice';
+            if (this.blinkCount >= 2) {
+              this.livenessStep = 3;
+            }
+          } else if (this.livenessStep === 3) {
+            this.livenessStatus = 'Smile';
+            if (isSmiling) {
+              this.livenessStep = 4;
+              this.livenessStatus = 'Verified! Hold still...';
+              this.startAutoCapture();
+            }
+          } else {
+            if (this.autoCaptureCountdown > 0) {
+              this.livenessStatus = `Capturing in ${this.autoCaptureCountdown}`;
+            } else {
+              this.livenessStatus = 'Capturing...';
+            }
+          }
+        }
+      }
+      this.cdr.detectChanges();
+    }
+
+    if (this.cameraOpened) {
+      this.animationFrameId = requestAnimationFrame(() => this.detectFace());
+    }
+  }
+
+  startAutoCapture(): void {
+    if (this.autoCaptureCountdown > 0) return;
+    this.autoCaptureCountdown = 3;
+
+    const tick = setInterval(() => {
+      this.autoCaptureCountdown--;
+      this.cdr.detectChanges();
+      if (this.autoCaptureCountdown <= 0) {
+        clearInterval(tick);
+        if (this.cameraOpened) {
+          this.capturePhoto();
+        }
+      }
+    }, 1000);
   }
 
   capturePhoto(): void {
@@ -340,6 +496,10 @@ export class Form implements OnInit, OnDestroy {
   }
 
   private stopCamera(): void {
+    if (this.animationFrameId) {
+      cancelAnimationFrame(this.animationFrameId);
+      this.animationFrameId = null;
+    }
     this.stream?.getTracks().forEach(track => track.stop());
     this.stream = null;
     this.cameraOpened = false;
@@ -441,24 +601,37 @@ export class Form implements OnInit, OnDestroy {
     if (q.key === 'salaryExpectation') return ['salaryExpectation', 'lastSalarySar'];
     if (q.type === 'car') {
       return this.form.get('carAvailable')?.value === 'yes'
-        ? ['carAvailable', 'carType']
+        ? ['carAvailable']
         : ['carAvailable'];
     }
+
     return [q.key];
   }
+  // { key: 'photo', type: 'photo', label: 'Add a profile photo', sub: 'Optional \u2014 helps us put a face to your name.', section: 'Personal information' },
 
   nextQuestion(): void {
     const controls = this.controlsFor(this.currentQuestion);
     let allValid = true;
 
-    controls.forEach(name => {
-      const control = this.form.get(name);
-      control?.updateValueAndValidity();
-      if (control && control.invalid) {
-        control.markAsTouched();
-        allValid = false;
-      }
-    });
+    if (this.currentQuestion.key === 'photo' && !this.photoFile) {
+      allValid = false;
+    }
+    else if (this.currentQuestion.key === 'cv' && !this.cvFile && this.cvwarning) {
+      allValid = false;
+      this.cvwarning = false;
+      this.showToast(`CV not uploaded. It's optional, but helps us get to know you better.`);
+      return;
+    }
+    else {
+      controls.forEach(name => {
+        const control = this.form.get(name);
+        control?.updateValueAndValidity();
+        if (control && control.invalid) {
+          control.markAsTouched();
+          allValid = false;
+        }
+      });
+    }
 
     if (!allValid) {
       this.showToast('Please answer this question to continue.');
