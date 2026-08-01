@@ -50,6 +50,7 @@ public class CareersDto {
         private String carType;
         private List<String> positionsInterestedIn;
         private List<String> languagesKnown;
+        private String gender;
     }
 
     @Data

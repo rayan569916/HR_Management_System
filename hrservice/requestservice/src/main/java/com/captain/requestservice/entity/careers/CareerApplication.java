@@ -44,6 +44,7 @@ public class CareerApplication {
     private Double yearsExperienceSaudi;
     private String carAvailable;
     private String carType;
+    private String gender;
 
     // Comma-separated lists stored as text
     @Column(length = 1000)

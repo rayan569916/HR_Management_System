@@ -14,6 +14,7 @@ import {
   FaceLandmarker
 } from '@mediapipe/tasks-vision';
 import { Router } from '@angular/router';
+import { DatePicker } from '../../shared/components/date.picker/date.picker';
 
 /** Validates that a form control's value is a non-empty array. */
 function arrayNotEmpty(control: import('@angular/forms').AbstractControl) {
@@ -43,7 +44,7 @@ export type ModalType =
 
 @Component({
   selector: 'app-form',
-  imports: [CommonModule, ReactiveFormsModule, FormsModule],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule, DatePicker],
   templateUrl: './form.html',
   styleUrl: './form.css',
 })
@@ -478,6 +479,7 @@ export class Form implements OnInit, OnDestroy {
       this.stopCamera();
       this.humanVerificationOpen = false;
       this.showToast('Human verification completed.');
+      this.cdr.detectChanges();
     }, 'image/jpeg', 0.92);
   }
 

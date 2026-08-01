@@ -1,0 +1,140 @@
+<!-- Trigger (replaces the native <input type="date">) -->
+<button
+  type="button"
+  (click)="open()"
+  class="relative w-full rounded-2xl border bg-white py-4 pl-12 pr-4 text-left outline-none transition-all duration-200"
+  [ngClass]="{
+    'border-slate-200 hover:border-slate-300': !invalid(),
+    'border-red-400 bg-red-50': invalid()
+  }"
+>
+  <span class="pointer-events-none absolute inset-y-0 left-4 flex items-center">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" [ngClass]="invalid() ? 'text-red-500' : 'text-violet-500'" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3M5 11h14M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z" />
+    </svg>
+  </span>
+  <span [ngClass]="displayValue() ? 'text-slate-800' : 'text-slate-400'">
+    {{ displayValue() || 'Select date' }}
+  </span>
+</button>
+
+<!-- Modal -->
+<div *ngIf="isOpen()" class="fixed inset-0 z-[60] flex items-end justify-center bg-black/40 backdrop-blur-sm md:items-center" (click)="cancel()">
+  <div
+    class="w-full max-w-sm rounded-t-3xl bg-white p-6 shadow-2xl md:rounded-3xl"
+    (click)="$event.stopPropagation()"
+  >
+    <h3 class="mb-4 text-center text-lg font-bold text-slate-800">{{ label() || 'Select date' }}</h3>
+
+    <!-- Tumblers -->
+    <div class="mb-2 grid grid-cols-3 gap-2 text-center text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+      <span>Year</span>
+      <span>Month</span>
+      <span>Day</span>
+    </div>
+
+    <div class="relative mb-5 grid grid-cols-3 gap-2">
+      <!-- center highlight band -->
+      <div class="pointer-events-none absolute left-0 right-0 top-1/2 h-11 -translate-y-1/2 rounded-xl bg-violet-50"></div>
+
+      <!-- Year tumbler -->
+      <div
+        #yearList
+        class="relative h-[132px] snap-y snap-mandatory overflow-y-auto scroll-smooth"
+        (scroll)="onScroll('year', yearList)"
+      >
+        <div [style.height.px]="itemHeight"></div>
+        <button
+          *ngFor="let y of years()"
+          type="button"
+          (click)="selectYear(y)"
+          class="flex h-11 w-full snap-center items-center justify-center text-base transition"
+          [ngClass]="y === draftYear() ? 'font-bold text-violet-700' : 'text-slate-400'"
+        >
+          {{ y }}
+        </button>
+        <div [style.height.px]="itemHeight"></div>
+      </div>
+
+      <!-- Month tumbler -->
+      <div
+        #monthList
+        class="relative h-[132px] snap-y snap-mandatory overflow-y-auto scroll-smooth"
+        (scroll)="onScroll('month', monthList)"
+      >
+        <div [style.height.px]="itemHeight"></div>
+        <button
+          *ngFor="let m of monthNames; let i = index"
+          type="button"
+          (click)="selectMonth(i)"
+          class="flex h-11 w-full snap-center items-center justify-center text-base transition"
+          [ngClass]="i === draftMonth() ? 'font-bold text-violet-700' : 'text-slate-400'"
+        >
+          {{ m }}
+        </button>
+        <div [style.height.px]="itemHeight"></div>
+      </div>
+
+      <!-- Day tumbler -->
+      <div
+        #dayList
+        class="relative h-[132px] snap-y snap-mandatory overflow-y-auto scroll-smooth"
+        (scroll)="onScroll('day', dayList)"
+      >
+        <div [style.height.px]="itemHeight"></div>
+        <button
+          *ngFor="let d of days()"
+          type="button"
+          (click)="selectDay(d)"
+          class="flex h-11 w-full snap-center items-center justify-center text-base transition"
+          [ngClass]="d === draftDay() ? 'font-bold text-violet-700' : 'text-slate-400'"
+        >
+          {{ d }}
+        </button>
+        <div [style.height.px]="itemHeight"></div>
+      </div>
+    </div>
+
+    <!-- Calendar grid -->
+    <p class="mb-3 text-center text-sm font-semibold text-slate-700">{{ monthLabel() }}</p>
+
+    <div class="mb-2 grid grid-cols-7 gap-1 text-center text-xs font-medium text-slate-400">
+      <span *ngFor="let w of weekdayLabels">{{ w }}</span>
+    </div>
+
+    <div class="grid grid-cols-7 gap-1">
+      <button
+        *ngFor="let cell of calendarCells()"
+        type="button"
+        [disabled]="cell.day === null"
+        (click)="selectGridDay(cell)"
+        class="flex h-9 w-9 items-center justify-center rounded-full text-sm transition"
+        [ngClass]="{
+          'invisible': cell.day === null,
+          'bg-violet-600 font-semibold text-white': cell.day === draftDay(),
+          'text-slate-700 hover:bg-violet-50': cell.day !== draftDay()
+        }"
+      >
+        {{ cell.day }}
+      </button>
+    </div>
+
+    <!-- Actions -->
+    <div class="mt-6 flex gap-3">
+      <button
+        type="button"
+        (click)="cancel()"
+        class="flex-1 rounded-xl border border-slate-200 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+      >
+        Cancel
+      </button>
+      <button
+        type="button"
+        (click)="confirm()"
+        class="flex-1 rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-500 py-3 text-sm font-semibold text-white shadow-md shadow-violet-200 transition hover:opacity-90"
+      >
+        Set date
+      </button>
+    </div>
+  </div>
+</div>

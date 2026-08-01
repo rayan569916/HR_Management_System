@@ -149,6 +149,7 @@ public class CareerServiceImpl implements CareerService {
                 .yearsExperienceSaudi(request.getYearsExperienceSaudi())
                 .carAvailable(request.getCarAvailable())
                 .carType(request.getCarType())
+                .gender(request.getGender())
                 .positionsInterestedIn(request.getPositionsInterestedIn() != null
                         ? String.join(",", request.getPositionsInterestedIn()) : null)
                 .languagesKnown(request.getLanguagesKnown() != null
