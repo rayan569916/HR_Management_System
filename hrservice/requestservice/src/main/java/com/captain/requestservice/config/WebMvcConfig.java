@@ -22,5 +22,15 @@ public class WebMvcConfig implements WebMvcConfigurer {
         registry.addResourceHandler("/public/images/templates/**")
                 .addResourceLocations(resourceLocation)
                 .setCachePeriod(3600); // 1 hour cache
+
+        Path careerUploadDir = Paths.get("uploads/careers").toAbsolutePath();
+        String careerResourceLocation = careerUploadDir.toUri().toString();
+        if (!careerResourceLocation.endsWith("/")) {
+            careerResourceLocation += "/";
+        }
+
+        registry.addResourceHandler("/public/images/careers/**")
+                .addResourceLocations(careerResourceLocation)
+                .setCachePeriod(3600); // 1 hour cache
     }
 }

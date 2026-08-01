@@ -92,4 +92,10 @@ public class CareersController {
     public ResponseEntity<CareerPositionsDto> createPosition(@RequestBody PositionCreateRequest request) {
         return ResponseEntity.ok(careerService.createPosition(request));
     }
+
+    @DeleteMapping("/management/applications/{id}")
+    public ResponseEntity<Void> deleteApplication(@PathVariable Long id) {
+        careerService.deleteApplication(id);
+        return ResponseEntity.noContent().build();
+    }
 }

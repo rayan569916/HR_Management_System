@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -10,17 +10,19 @@ import {
   LanguageDto,
   CareerPositionsDto,
 } from '../../services/careers.service';
+import { environment } from '../../environment/environment';
+import { RemarksModalComponent } from '../../shared/components/remarks-modal/remarks-modal.component';
 
-type Tab = 'applicants' | 'countries' | 'states' | 'languages' | 'positions';
+type Tab = 'applicants' | 'lookup';
 
 const ZODIAC_SIGNS = [
-  'Aquarius','Pisces','Aries','Taurus','Gemini','Cancer',
-  'Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn'
+  'Aquarius', 'Pisces', 'Aries', 'Taurus', 'Gemini', 'Cancer',
+  'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn'
 ];
 
 @Component({
   selector: 'app-management',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule,RemarksModalComponent],
   templateUrl: './management.html',
   styleUrl: './management.css',
 })
@@ -31,11 +33,8 @@ export class Management implements OnInit {
   // ─── Tabs ────────────────────────────────────────────────────────────────────
   activeTab: Tab = 'applicants';
   readonly tabs: { id: Tab; label: string; icon: string }[] = [
-    { id: 'applicants', label: 'Applicants',  icon: '👥' },
-    { id: 'countries',  label: 'Countries',   icon: '🌍' },
-    { id: 'states',     label: 'States',      icon: '🗺️'  },
-    { id: 'languages',  label: 'Languages',   icon: '🗣️'  },
-    { id: 'positions',  label: 'Positions',   icon: '💼'  },
+    { id: 'applicants', label: 'Applicants', icon: '👥' },
+    { id: 'lookup', label: 'Lookup Data', icon: '🗂️' },
   ];
 
   // ─── Dashboard data ──────────────────────────────────────────────────────────
@@ -43,36 +42,42 @@ export class Management implements OnInit {
   loading = false;
 
   // ─── Filters ─────────────────────────────────────────────────────────────────
-  filterLanguage  = '';
-  filterCountry   = '';
-  filterState     = '';
-  filterPosition  = '';
-  filterZodiac    = '';
+  filterLanguage = '';
+  filterCountry = '';
+  filterState = '';
+  filterPosition = '';
+  filterZodiac = '';
   readonly zodiacSigns = ZODIAC_SIGNS;
 
   // ─── Lookup lists (fetched once) ─────────────────────────────────────────────
-  countries:  CountryDto[]         = [];
-  states:     StateDto[]           = [];
-  languages:  LanguageDto[]        = [];
-  positions:  CareerPositionsDto[] = [];
-  allStates:  StateDto[]           = [];   // unfiltered for management state list
+  countries: CountryDto[] = [];
+  states: StateDto[] = [];
+  languages: LanguageDto[] = [];
+  positions: CareerPositionsDto[] = [];
+  allStates: StateDto[] = [];   // unfiltered for management state list
 
   // ─── "Add" forms ─────────────────────────────────────────────────────────────
-  newCountry  = { name: '', code: '', flag: '' };
-  newState    = { name: '', countryId: 0 };
+  newCountry = { name: '', code: '', flag: '' };
+  newState = { name: '', countryId: 0 };
   newLanguage = { name: '' };
   newPosition = { positionName: '', status: 'ACTIVE', positionType: 'General' };
 
-  savingCountry   = false;
-  savingState     = false;
-  savingLanguage  = false;
-  savingPosition  = false;
+  savingCountry = false;
+  savingState = false;
+  savingLanguage = false;
+  savingPosition = false;
 
   toast = '';
   private toastTimer: ReturnType<typeof setTimeout> | null = null;
 
+  deleteModalOpen = false;
+  deletingApplicationId: number | null = null;
+  deleting = false;
+
   // ─── Detail drawer ────────────────────────────────────────────────────────────
   selectedApp: CareerApplicationManagementDto | null = null;
+
+  cdr: ChangeDetectorRef = inject(ChangeDetectorRef);
 
   // ─── Lifecycle ───────────────────────────────────────────────────────────────
 
@@ -86,23 +91,27 @@ export class Management implements OnInit {
   loadDashboard(): void {
     this.loading = true;
     this.svc.getDashboard({
-      language:   this.filterLanguage   || undefined,
-      country:    this.filterCountry    || undefined,
-      state:      this.filterState      || undefined,
-      position:   this.filterPosition   || undefined,
-      zodiacSign: this.filterZodiac     || undefined,
+      language: this.filterLanguage || undefined,
+      country: this.filterCountry || undefined,
+      state: this.filterState || undefined,
+      position: this.filterPosition || undefined,
+      zodiacSign: this.filterZodiac || undefined,
     }).subscribe({
-      next: data => { this.dashboard = data; this.loading = false; },
-      error: ()  => { this.loading = false; this.showToast('Failed to load applicants.'); }
+      next: data => {
+        this.dashboard = data;
+        this.loading = false;
+        this.cdr.detectChanges();
+      },
+      error: () => { this.loading = false; this.showToast('Failed to load applicants.'); }
     });
   }
 
   clearFilters(): void {
-    this.filterLanguage  = '';
-    this.filterCountry   = '';
-    this.filterState     = '';
-    this.filterPosition  = '';
-    this.filterZodiac    = '';
+    this.filterLanguage = '';
+    this.filterCountry = '';
+    this.filterState = '';
+    this.filterPosition = '';
+    this.filterZodiac = '';
     this.loadDashboard();
   }
 
@@ -112,11 +121,59 @@ export class Management implements OnInit {
     this.svc.getCountries().subscribe(d => { this.countries = d; });
     this.svc.getLanguages().subscribe(d => { this.languages = d; });
     this.svc.getPositions().subscribe(d => { this.positions = d; });
+    this.cdr.detectChanges();
   }
 
   onManageCountryChange(): void {
     if (!this.newState.countryId) { this.allStates = []; return; }
     this.svc.getStates(this.newState.countryId).subscribe(d => this.allStates = d);
+  }
+
+  // delete application
+  openDeleteModal(applicationId: number): void {
+    this.deletingApplicationId = applicationId;
+    this.deleteModalOpen = true;
+  }
+
+  confirmDelete(remarks: string): void {
+
+    if (!this.deletingApplicationId) return;
+
+    this.deleting = true;
+
+    this.svc.deleteApplication(this.deletingApplicationId).subscribe({
+
+      next: () => {
+
+        this.deleting = false;
+        this.deleteModalOpen = false;
+
+        this.deletingApplicationId = null;
+        this.cdr.detectChanges();
+
+        this.loadDashboard();
+
+        this.showToast('Application deleted successfully.');
+
+      },
+
+      error: () => {
+
+        this.deleting = false;
+
+        this.showToast('Failed to delete application.');
+
+      }
+
+    });
+
+  }
+
+  closeDeleteModal(): void {
+
+    this.deleteModalOpen = false;
+    this.deletingApplicationId = null;
+
   }
 
   // ─── Create helpers ──────────────────────────────────────────────────────────
@@ -129,6 +186,7 @@ export class Management implements OnInit {
         this.countries.push(c);
         this.newCountry = { name: '', code: '', flag: '' };
         this.savingCountry = false;
+        this.cdr.detectChanges();
         this.showToast(`Country "${c.name}" added.`);
       },
       error: () => { this.savingCountry = false; this.showToast('Failed to add country.'); }
@@ -143,6 +201,7 @@ export class Management implements OnInit {
         this.allStates.push(s);
         this.newState = { name: '', countryId: this.newState.countryId };
         this.savingState = false;
+        this.cdr.detectChanges();
         this.showToast(`State "${s.name}" added.`);
       },
       error: () => { this.savingState = false; this.showToast('Failed to add state.'); }
@@ -157,6 +216,7 @@ export class Management implements OnInit {
         this.languages.push(l);
         this.newLanguage = { name: '' };
         this.savingLanguage = false;
+        this.cdr.detectChanges();
         this.showToast(`Language "${l.name}" added.`);
       },
       error: () => { this.savingLanguage = false; this.showToast('Failed to add language.'); }
@@ -171,6 +231,7 @@ export class Management implements OnInit {
         this.positions.push(p);
         this.newPosition = { positionName: '', status: 'ACTIVE', positionType: 'General' };
         this.savingPosition = false;
+        this.cdr.detectChanges();
         this.showToast(`Position "${p.positionName}" added.`);
       },
       error: () => { this.savingPosition = false; this.showToast('Failed to add position.'); }
@@ -184,12 +245,27 @@ export class Management implements OnInit {
   openDetail(app: CareerApplicationManagementDto): void { this.selectedApp = app; }
   closeDetail(): void { this.selectedApp = null; }
 
+  publicImageUrl(path: string | null | undefined): string | null {
+    if (!path) return null;
+    if (/^https?:\/\//i.test(path)) return path;
+    const cleanPath = path.startsWith('/') ? path : `/${path}`;
+    return `${environment.apiUrl}${cleanPath}`;
+  }
+
   zodiacEmoji(sign: string): string {
     const map: Record<string, string> = {
-      Aries:'♈', Taurus:'♉', Gemini:'♊', Cancer:'♋', Leo:'♌', Virgo:'♍',
-      Libra:'♎', Scorpio:'♏', Sagittarius:'♐', Capricorn:'♑', Aquarius:'♒', Pisces:'♓'
+      Aries: '♈', Taurus: '♉', Gemini: '♊', Cancer: '♋', Leo: '♌', Virgo: '♍',
+      Libra: '♎', Scorpio: '♏', Sagittarius: '♐', Capricorn: '♑', Aquarius: '♒', Pisces: '♓'
     };
     return map[sign] ?? '✨';
+  }
+
+  initials(name: string): string {
+    if (!name) return '?';
+    const parts = name.trim().split(/\s+/);
+    const first = parts[0]?.[0] ?? '';
+    const last = parts.length > 1 ? parts[parts.length - 1][0] : '';
+    return (first + last).toUpperCase();
   }
 
   private showToast(msg: string): void {

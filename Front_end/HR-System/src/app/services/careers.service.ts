@@ -54,6 +54,9 @@ export interface CareerApplicationManagementDto {
   carType: string;
   positionsInterestedIn: string[];
   languagesKnown: string[];
+  photoPath: string | null;
+  iqamaPhotoPath: string | null;
+  humanVerImgPath: string | null;
   status: string;
   submittedAt: string;
 }
@@ -143,5 +146,9 @@ export class CareersService {
 
   createPosition(req: PositionCreateRequest): Observable<CareerPositionsDto> {
     return this.http.post<CareerPositionsDto>(`${this.base}/management/positions`, req);
+  }
+
+  deleteApplication(applicationId: number): Observable<void> {
+    return this.http.delete<void>(`${this.base}/management/applications/${applicationId}`);
   }
 }

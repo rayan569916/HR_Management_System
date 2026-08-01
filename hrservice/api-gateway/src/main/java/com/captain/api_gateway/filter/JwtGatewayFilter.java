@@ -38,6 +38,7 @@ public class JwtGatewayFilter implements GlobalFilter, Ordered {
         if (path.startsWith("/api/auth") || path.startsWith("/auth") || 
             path.startsWith("/api/oauth2") || path.startsWith("/oauth2") ||
             path.startsWith("/api/login") || path.startsWith("/login") ||
+            path.startsWith("/api/public/") || path.startsWith("/public/") ||
             path.endsWith("/vapid-public-key") ||
             path.endsWith("/banners/active") ||
             isPublicCareersPath(path) ||

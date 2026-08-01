@@ -221,6 +221,9 @@ public class CareerServiceImpl implements CareerService {
         dto.setYearsExperienceSaudi(app.getYearsExperienceSaudi());
         dto.setCarAvailable(app.getCarAvailable());
         dto.setCarType(app.getCarType());
+        dto.setPhotoPath(toPublicCareerImagePath(app.getPhotoPath()));
+        dto.setIqamaPhotoPath(toPublicCareerImagePath(app.getIqamaPhotoPath()));
+        dto.setHumanVerImgPath(toPublicCareerImagePath(app.getHumanVerImgPath()));
         dto.setStatus(app.getStatus());
         dto.setSubmittedAt(app.getSubmittedAt() != null ? app.getSubmittedAt().toString() : null);
         // Split comma-separated stored lists back into List<String>
@@ -235,6 +238,14 @@ public class CareerServiceImpl implements CareerService {
         // Compute zodiac from realDob
         dto.setZodiacSign(computeZodiac(app.getRealDob()));
         return dto;
+    }
+
+    private String toPublicCareerImagePath(String storedPath) {
+        if (isBlank(storedPath)) return null;
+        String normalized = storedPath.replace("\\", "/");
+        int fileNameStart = normalized.lastIndexOf('/');
+        String fileName = fileNameStart >= 0 ? normalized.substring(fileNameStart + 1) : normalized;
+        return "/public/images/careers/" + fileName;
     }
 
     /**
@@ -297,5 +308,14 @@ public class CareerServiceImpl implements CareerService {
         dto.setLanguageId(language.getLanguageId());
         dto.setName(language.getName());
         return dto;
+    }
+
+    @Override
+    public void deleteApplication(Long id) {
+        
+        if (!careerApplicationRepository.existsById(id)) {
+            throw new RuntimeException("Application not found with ID: " + id);
+        }
+        careerApplicationRepository.deleteById(id);
     }
 }

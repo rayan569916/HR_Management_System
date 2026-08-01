@@ -85,6 +85,9 @@ public class CareersDto {
         private String carType;
         private List<String> positionsInterestedIn;
         private List<String> languagesKnown;
+        private String photoPath;
+        private String iqamaPhotoPath;
+        private String humanVerImgPath;
         private String status;
         private String submittedAt;
     }

@@ -24,5 +24,6 @@ public interface CareerService {
                                                 MultipartFile iqamaPhoto,
                                                 MultipartFile cv,
                                                 MultipartFile humanVerImg);
+    void deleteApplication(Long id);
 }
 
