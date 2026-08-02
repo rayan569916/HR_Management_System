@@ -35,8 +35,16 @@ public class JwtGatewayFilter implements GlobalFilter, Ordered {
         // Check if the path is a public one (e.g., auth)
         String path = request.getURI().getPath();
 
-        if (isPublicPath(path) || request.getMethod() == org.springframework.http.HttpMethod.OPTIONS) {
-            System.out.println("Gateway: Public path bypassed auth: " + path);
+        if (path.startsWith("/api/auth") || path.startsWith("/auth") || 
+            path.startsWith("/api/oauth2") || path.startsWith("/oauth2") ||
+            path.startsWith("/api/login") || path.startsWith("/login") ||
+            path.startsWith("/api/public/") || path.startsWith("/public/") ||
+            path.endsWith("/vapid-public-key") ||
+            path.endsWith("/banners/active") ||
+            isPublicCareersPath(path) ||
+            path.matches(".*(?:/api)?/users/.*/avatar$") ||
+            path.matches(".*(?:/api)?/admin/agreements/templates/\\d+/image$") ||
+            request.getMethod() == org.springframework.http.HttpMethod.OPTIONS) {
             return chain.filter(exchange);
         }
 
@@ -121,18 +129,6 @@ public class JwtGatewayFilter implements GlobalFilter, Ordered {
     }
 
     private record AccountStatusResponse(boolean active) {
-    }
-
-    private boolean isPublicPath(String path) {
-        return path.startsWith("/api/auth") || path.startsWith("/auth") ||
-                path.startsWith("/api/oauth2") || path.startsWith("/oauth2") ||
-                path.startsWith("/api/login") || path.startsWith("/login") ||
-                path.startsWith("/api/public/") || path.startsWith("/public/") ||
-                path.endsWith("/vapid-public-key") ||
-                path.endsWith("/banners/active") ||
-                isPublicCareersPath(path) ||
-                path.matches(".*(?:/api)?/users/.*/avatar$") ||
-                path.matches(".*(?:/api)?/admin/agreements/templates/\\d+/image$");
     }
 
     private boolean isPublicCareersPath(String path) {
