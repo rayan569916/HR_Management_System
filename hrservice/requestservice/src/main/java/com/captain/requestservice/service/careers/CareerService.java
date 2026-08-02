@@ -19,6 +19,10 @@ public interface CareerService {
     StateDto createState(StateCreateRequest request);
     LanguageDto createLanguage(LanguageCreateRequest request);
     CareerPositionsDto createPosition(PositionCreateRequest request);
+    CountryDto updateCountry(Long id, CountryCreateRequest request);
+    StateDto updateState(Long id, StateCreateRequest request);
+    LanguageDto updateLanguage(Long id, LanguageCreateRequest request);
+    CareerPositionsDto updatePosition(Long id, PositionCreateRequest request);
     CareerApplicationResponse submitApplication(CareerApplicationRequest request,
                                                 MultipartFile photo,
                                                 MultipartFile iqamaPhoto,
@@ -26,4 +30,3 @@ public interface CareerService {
                                                 MultipartFile humanVerImg);
     void deleteApplication(Long id);
 }
-

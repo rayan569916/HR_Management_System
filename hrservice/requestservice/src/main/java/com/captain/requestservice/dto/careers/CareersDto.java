@@ -9,6 +9,7 @@ public class CareersDto {
         private Long countryId;
         private String name;
         private String code;
+        private String flag;
     }
 
     @Data

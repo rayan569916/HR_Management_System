@@ -78,9 +78,19 @@ public class CareersController {
         return ResponseEntity.ok(careerService.createCountry(request));
     }
 
+    @PutMapping("/management/countries/{id}")
+    public ResponseEntity<CountryDto> updateCountry(@PathVariable Long id, @RequestBody CountryCreateRequest request) {
+        return ResponseEntity.ok(careerService.updateCountry(id, request));
+    }
+
     @PostMapping("/management/states")
     public ResponseEntity<StateDto> createState(@RequestBody StateCreateRequest request) {
         return ResponseEntity.ok(careerService.createState(request));
+    }
+
+    @PutMapping("/management/states/{id}")
+    public ResponseEntity<StateDto> updateState(@PathVariable Long id, @RequestBody StateCreateRequest request) {
+        return ResponseEntity.ok(careerService.updateState(id, request));
     }
 
     @PostMapping("/management/languages")
@@ -88,9 +98,19 @@ public class CareersController {
         return ResponseEntity.ok(careerService.createLanguage(request));
     }
 
+    @PutMapping("/management/languages/{id}")
+    public ResponseEntity<LanguageDto> updateLanguage(@PathVariable Long id, @RequestBody LanguageCreateRequest request) {
+        return ResponseEntity.ok(careerService.updateLanguage(id, request));
+    }
+
     @PostMapping("/management/positions")
     public ResponseEntity<CareerPositionsDto> createPosition(@RequestBody PositionCreateRequest request) {
         return ResponseEntity.ok(careerService.createPosition(request));
+    }
+
+    @PutMapping("/management/positions/{id}")
+    public ResponseEntity<CareerPositionsDto> updatePosition(@PathVariable Long id, @RequestBody PositionCreateRequest request) {
+        return ResponseEntity.ok(careerService.updatePosition(id, request));
     }
 
     @DeleteMapping("/management/applications/{id}")

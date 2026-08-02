@@ -10,6 +10,7 @@ export interface CountryDto {
   countryId: number;
   name: string;
   code: string;
+  flag?: string;
 }
 
 export interface StateDto {
@@ -136,16 +137,32 @@ export class CareersService {
     return this.http.post<CountryDto>(`${this.base}/management/countries`, req);
   }
 
+  updateCountry(id: number, req: CountryCreateRequest): Observable<CountryDto> {
+    return this.http.put<CountryDto>(`${this.base}/management/countries/${id}`, req);
+  }
+
   createState(req: StateCreateRequest): Observable<StateDto> {
     return this.http.post<StateDto>(`${this.base}/management/states`, req);
+  }
+
+  updateState(id: number, req: StateCreateRequest): Observable<StateDto> {
+    return this.http.put<StateDto>(`${this.base}/management/states/${id}`, req);
   }
 
   createLanguage(req: LanguageCreateRequest): Observable<LanguageDto> {
     return this.http.post<LanguageDto>(`${this.base}/management/languages`, req);
   }
 
+  updateLanguage(id: number, req: LanguageCreateRequest): Observable<LanguageDto> {
+    return this.http.put<LanguageDto>(`${this.base}/management/languages/${id}`, req);
+  }
+
   createPosition(req: PositionCreateRequest): Observable<CareerPositionsDto> {
     return this.http.post<CareerPositionsDto>(`${this.base}/management/positions`, req);
+  }
+
+  updatePosition(id: number, req: PositionCreateRequest): Observable<CareerPositionsDto> {
+    return this.http.put<CareerPositionsDto>(`${this.base}/management/positions/${id}`, req);
   }
 
   deleteApplication(applicationId: number): Observable<void> {

@@ -9,10 +9,6 @@
 
   <!-- Header -->
   <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-    <div>
-      <h1 class="text-2xl font-bold text-slate-800">Career Management</h1>
-      <p class="mt-1 text-sm text-slate-400">Review applicants and manage lookup data</p>
-    </div>
     <div class="flex gap-2">
       <div class="rounded-2xl bg-white border border-slate-100 px-5 py-3 shadow-sm">
         <p class="text-xs font-medium text-slate-400">Total</p>
@@ -485,12 +481,6 @@
 
   <!-- ══════════════════════════ SCREEN: LOOKUP DATA ══════════════════════════ -->
   <div *ngIf="activeTab === 'lookup'">
-    <div class="mb-5">
-      <h2 class="text-lg font-bold text-slate-800">Manage lookup data</h2>
-      <p class="text-sm text-slate-400">
-        Countries, states, languages, and positions used across the application form.
-      </p>
-    </div>
 
     <div class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
       <!-- ─── Countries card ─── -->
@@ -509,40 +499,86 @@
         </div>
 
         <div class="space-y-2 border-b border-slate-100 bg-slate-50/60 px-5 py-4">
-          <input
-            [(ngModel)]="newCountry.name"
-            placeholder="Country name *"
-            class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-violet-400"
-          />
-          <div class="grid grid-cols-2 gap-2">
+          <ng-container *ngIf="!editingCountryId; else editCountryForm">
             <input
-              [(ngModel)]="newCountry.code"
-              placeholder="Code"
+              [(ngModel)]="newCountry.name"
+              placeholder="Country name *"
               class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-violet-400"
             />
+            <div class="grid grid-cols-2 gap-2">
+              <input
+                [(ngModel)]="newCountry.code"
+                placeholder="Code"
+                class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-violet-400"
+              />
+              <input
+                [(ngModel)]="newCountry.flag"
+                placeholder="🇸🇦 flag"
+                class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-violet-400"
+              />
+            </div>
+            <button
+              type="button"
+              (click)="addCountry()"
+              [disabled]="savingCountry || !newCountry.name.trim()"
+              class="w-full rounded-lg bg-violet-600 py-2.5 text-sm font-semibold text-white transition hover:bg-violet-700 disabled:opacity-50"
+            >
+              {{ savingCountry ? 'Saving…' : '+ Add country' }}
+            </button>
+          </ng-container>
+          <ng-template #editCountryForm>
             <input
-              [(ngModel)]="newCountry.flag"
-              placeholder="🇸🇦 flag"
+              [(ngModel)]="editCountry.name"
+              placeholder="Country name *"
               class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-violet-400"
             />
-          </div>
-          <button
-            type="button"
-            (click)="addCountry()"
-            [disabled]="savingCountry || !newCountry.name.trim()"
-            class="w-full rounded-lg bg-violet-600 py-2.5 text-sm font-semibold text-white transition hover:bg-violet-700 disabled:opacity-50"
-          >
-            {{ savingCountry ? 'Saving…' : '+ Add country' }}
-          </button>
+            <div class="grid grid-cols-2 gap-2">
+              <input
+                [(ngModel)]="editCountry.code"
+                placeholder="Code"
+                class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-violet-400"
+              />
+              <input
+                [(ngModel)]="editCountry.flag"
+                placeholder="🇸🇦 flag"
+                class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-violet-400"
+              />
+            </div>
+            <div class="flex gap-2">
+              <button
+                type="button"
+                (click)="saveCountryEdit()"
+                [disabled]="savingLookupEdit || !editCountry.name.trim()"
+                class="flex-1 rounded-lg bg-violet-600 py-2.5 text-sm font-semibold text-white transition hover:bg-violet-700 disabled:opacity-50"
+              >
+                {{ savingLookupEdit ? 'Saving…' : 'Update' }}
+              </button>
+              <button
+                type="button"
+                (click)="cancelLookupEdit()"
+                [disabled]="savingLookupEdit"
+                class="flex-1 rounded-lg bg-slate-200 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-300 disabled:opacity-50"
+              >
+                Cancel
+              </button>
+            </div>
+          </ng-template>
         </div>
 
         <div class="flex-1 space-y-1.5 overflow-y-auto px-5 py-4" style="max-height: 280px">
           <div
             *ngFor="let c of countries"
-            class="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2.5"
+            class="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2.5 group cursor-pointer hover:bg-violet-50 transition-colors"
+            (click)="startEditCountry(c)"
           >
-            <span class="text-sm font-medium text-slate-800">{{ c.name }}</span>
-            <span class="text-xs text-slate-400">{{ c.code }}</span>
+            <div class="flex items-center gap-2">
+              <span *ngIf="c.flag" class="text-lg">{{ c.flag }}</span>
+              <span class="text-sm font-medium text-slate-800">{{ c.name }}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-slate-400">{{ c.code }}</span>
+              <span class="hidden group-hover:block text-xs text-violet-600 font-semibold">Edit</span>
+            </div>
           </div>
           <p *ngIf="!countries.length" class="py-6 text-center text-sm text-slate-400">
             No countries yet
@@ -566,38 +602,74 @@
         </div>
 
         <div class="space-y-2 border-b border-slate-100 bg-slate-50/60 px-5 py-4">
-          <select
-            [(ngModel)]="newState.countryId"
-            (ngModelChange)="onManageCountryChange()"
-            class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-violet-400"
-          >
-            <option [value]="0">Select country *</option>
-            <option *ngFor="let c of countries" [value]="c.countryId">{{ c.name }}</option>
-          </select>
-          <input
-            [(ngModel)]="newState.name"
-            placeholder="State name *"
-            class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-violet-400"
-          />
-          <button
-            type="button"
-            (click)="addState()"
-            [disabled]="savingState || !newState.name.trim() || !newState.countryId"
-            class="w-full rounded-lg bg-violet-600 py-2.5 text-sm font-semibold text-white transition hover:bg-violet-700 disabled:opacity-50"
-          >
-            {{ savingState ? 'Saving…' : '+ Add state' }}
-          </button>
+          <ng-container *ngIf="!editingStateId; else editStateForm">
+            <select
+              [(ngModel)]="newState.countryId"
+              (ngModelChange)="onManageCountryChange()"
+              class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-violet-400"
+            >
+              <option [value]="0">Select country *</option>
+              <option *ngFor="let c of countries" [value]="c.countryId">{{ c.name }}</option>
+            </select>
+            <input
+              [(ngModel)]="newState.name"
+              placeholder="State name *"
+              class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-violet-400"
+            />
+            <button
+              type="button"
+              (click)="addState()"
+              [disabled]="savingState || !newState.name.trim() || !newState.countryId"
+              class="w-full rounded-lg bg-violet-600 py-2.5 text-sm font-semibold text-white transition hover:bg-violet-700 disabled:opacity-50"
+            >
+              {{ savingState ? 'Saving…' : '+ Add state' }}
+            </button>
+          </ng-container>
+          <ng-template #editStateForm>
+            <select
+              [(ngModel)]="editState.countryId"
+              class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-violet-400"
+            >
+              <option [value]="0">Select country *</option>
+              <option *ngFor="let c of countries" [value]="c.countryId">{{ c.name }}</option>
+            </select>
+            <input
+              [(ngModel)]="editState.name"
+              placeholder="State name *"
+              class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-violet-400"
+            />
+            <div class="flex gap-2">
+              <button
+                type="button"
+                (click)="saveStateEdit()"
+                [disabled]="savingLookupEdit || !editState.name.trim() || !editState.countryId"
+                class="flex-1 rounded-lg bg-violet-600 py-2.5 text-sm font-semibold text-white transition hover:bg-violet-700 disabled:opacity-50"
+              >
+                {{ savingLookupEdit ? 'Saving…' : 'Update' }}
+              </button>
+              <button
+                type="button"
+                (click)="cancelLookupEdit()"
+                [disabled]="savingLookupEdit"
+                class="flex-1 rounded-lg bg-slate-200 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-300 disabled:opacity-50"
+              >
+                Cancel
+              </button>
+            </div>
+          </ng-template>
         </div>
 
         <div class="flex-1 space-y-1.5 overflow-y-auto px-5 py-4" style="max-height: 280px">
-          <p *ngIf="!newState.countryId" class="py-6 text-center text-sm text-slate-400">
+          <p *ngIf="!newState.countryId && !editingStateId" class="py-6 text-center text-sm text-slate-400">
             Select a country to see its states
           </p>
           <div
             *ngFor="let s of allStates"
-            class="rounded-lg bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800"
+            class="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2.5 group cursor-pointer hover:bg-violet-50 transition-colors"
+            (click)="startEditState(s)"
           >
-            {{ s.name }}
+            <span class="text-sm font-medium text-slate-800">{{ s.name }}</span>
+            <span class="hidden group-hover:block text-xs text-violet-600 font-semibold">Edit</span>
           </div>
           <p
             *ngIf="newState.countryId && !allStates.length"
@@ -624,26 +696,55 @@
         </div>
 
         <div class="space-y-2 border-b border-slate-100 bg-slate-50/60 px-5 py-4">
-          <input
-            [(ngModel)]="newLanguage.name"
-            placeholder="Language name *"
-            class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-fuchsia-400"
-          />
-          <button
-            type="button"
-            (click)="addLanguage()"
-            [disabled]="savingLanguage || !newLanguage.name.trim()"
-            class="w-full rounded-lg bg-fuchsia-600 py-2.5 text-sm font-semibold text-white transition hover:bg-fuchsia-700 disabled:opacity-50"
-          >
-            {{ savingLanguage ? 'Saving…' : '+ Add language' }}
-          </button>
+          <ng-container *ngIf="!editingLanguageId; else editLanguageForm">
+            <input
+              [(ngModel)]="newLanguage.name"
+              placeholder="Language name *"
+              class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-fuchsia-400"
+            />
+            <button
+              type="button"
+              (click)="addLanguage()"
+              [disabled]="savingLanguage || !newLanguage.name.trim()"
+              class="w-full rounded-lg bg-fuchsia-600 py-2.5 text-sm font-semibold text-white transition hover:bg-fuchsia-700 disabled:opacity-50"
+            >
+              {{ savingLanguage ? 'Saving…' : '+ Add language' }}
+            </button>
+          </ng-container>
+          <ng-template #editLanguageForm>
+            <input
+              [(ngModel)]="editLanguage.name"
+              placeholder="Language name *"
+              class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-fuchsia-400"
+            />
+            <div class="flex gap-2">
+              <button
+                type="button"
+                (click)="saveLanguageEdit()"
+                [disabled]="savingLookupEdit || !editLanguage.name.trim()"
+                class="flex-1 rounded-lg bg-fuchsia-600 py-2.5 text-sm font-semibold text-white transition hover:bg-fuchsia-700 disabled:opacity-50"
+              >
+                {{ savingLookupEdit ? 'Saving…' : 'Update' }}
+              </button>
+              <button
+                type="button"
+                (click)="cancelLookupEdit()"
+                [disabled]="savingLookupEdit"
+                class="flex-1 rounded-lg bg-slate-200 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-300 disabled:opacity-50"
+              >
+                Cancel
+              </button>
+            </div>
+          </ng-template>
         </div>
 
         <div class="flex-1 overflow-y-auto px-5 py-4" style="max-height: 280px">
           <div class="flex flex-wrap gap-2">
             <span
               *ngFor="let l of languages"
-              class="rounded-full bg-fuchsia-100 px-3 py-1.5 text-xs font-medium text-fuchsia-700"
+              class="rounded-full bg-fuchsia-100 hover:bg-fuchsia-200 cursor-pointer transition-colors px-3 py-1.5 text-xs font-medium text-fuchsia-700"
+              (click)="startEditLanguage(l)"
+              title="Click to edit"
               >{{ l.name }}</span
             >
           </div>
@@ -669,54 +770,99 @@
         </div>
 
         <div class="space-y-2 border-b border-slate-100 bg-slate-50/60 px-5 py-4">
-          <input
-            [(ngModel)]="newPosition.positionName"
-            placeholder="Position name *"
-            class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-emerald-400"
-          />
-          <div class="grid grid-cols-2 gap-2">
+          <ng-container *ngIf="!editingPositionId; else editPositionForm">
             <input
-              [(ngModel)]="newPosition.positionType"
-              placeholder="Type"
+              [(ngModel)]="newPosition.positionName"
+              placeholder="Position name *"
               class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-emerald-400"
             />
-            <select
-              [(ngModel)]="newPosition.status"
-              class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-emerald-400"
+            <div class="grid grid-cols-2 gap-2">
+              <input
+                [(ngModel)]="newPosition.positionType"
+                placeholder="Type"
+                class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-emerald-400"
+              />
+              <select
+                [(ngModel)]="newPosition.status"
+                class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-emerald-400"
+              >
+                <option value="ACTIVE">Active</option>
+                <option value="INACTIVE">Inactive</option>
+              </select>
+            </div>
+            <button
+              type="button"
+              (click)="addPosition()"
+              [disabled]="savingPosition || !newPosition.positionName.trim()"
+              class="w-full rounded-lg bg-emerald-600 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-50"
             >
-              <option value="ACTIVE">Active</option>
-              <option value="INACTIVE">Inactive</option>
-            </select>
-          </div>
-          <button
-            type="button"
-            (click)="addPosition()"
-            [disabled]="savingPosition || !newPosition.positionName.trim()"
-            class="w-full rounded-lg bg-emerald-600 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-50"
-          >
-            {{ savingPosition ? 'Saving…' : '+ Add position' }}
-          </button>
+              {{ savingPosition ? 'Saving…' : '+ Add position' }}
+            </button>
+          </ng-container>
+          <ng-template #editPositionForm>
+            <input
+              [(ngModel)]="editPosition.positionName"
+              placeholder="Position name *"
+              class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-emerald-400"
+            />
+            <div class="grid grid-cols-2 gap-2">
+              <input
+                [(ngModel)]="editPosition.positionType"
+                placeholder="Type"
+                class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-emerald-400"
+              />
+              <select
+                [(ngModel)]="editPosition.status"
+                class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-emerald-400"
+              >
+                <option value="ACTIVE">Active</option>
+                <option value="INACTIVE">Inactive</option>
+              </select>
+            </div>
+            <div class="flex gap-2">
+              <button
+                type="button"
+                (click)="savePositionEdit()"
+                [disabled]="savingLookupEdit || !editPosition.positionName.trim()"
+                class="flex-1 rounded-lg bg-emerald-600 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-50"
+              >
+                {{ savingLookupEdit ? 'Saving…' : 'Update' }}
+              </button>
+              <button
+                type="button"
+                (click)="cancelLookupEdit()"
+                [disabled]="savingLookupEdit"
+                class="flex-1 rounded-lg bg-slate-200 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-300 disabled:opacity-50"
+              >
+                Cancel
+              </button>
+            </div>
+          </ng-template>
         </div>
 
         <div class="flex-1 space-y-1.5 overflow-y-auto px-5 py-4" style="max-height: 280px">
           <div
             *ngFor="let p of positions"
-            class="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2.5"
+            class="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2.5 group cursor-pointer hover:bg-emerald-50 transition-colors"
+            (click)="startEditPosition(p)"
           >
-            <div class="min-w-0">
+            <div class="min-w-0 flex-1">
               <p class="truncate text-sm font-semibold text-slate-800">{{ p.positionName }}</p>
               <p class="truncate text-xs text-slate-400">{{ p.positionType }}</p>
             </div>
-            <span
-              class="ml-2 flex-shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold"
-              [ngClass]="
-                p.status === 'ACTIVE'
-                  ? 'bg-emerald-100 text-emerald-700'
-                  : 'bg-slate-100 text-slate-500'
-              "
-            >
-              {{ p.status }}
-            </span>
+            <div class="flex flex-col items-end gap-1">
+              <span
+                class="ml-2 flex-shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold"
+                [ngClass]="
+                  p.status === 'ACTIVE'
+                    ? 'bg-emerald-100 text-emerald-700'
+                    : 'bg-slate-100 text-slate-500'
+                "
+              >
+                {{ p.status }}
+              </span>
+              <span class="hidden group-hover:block text-xs text-emerald-600 font-semibold mr-2">Edit</span>
+            </div>
           </div>
           <p *ngIf="!positions.length" class="py-6 text-center text-sm text-slate-400">
             No positions yet

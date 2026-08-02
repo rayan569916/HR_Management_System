@@ -67,6 +67,16 @@ export class Management implements OnInit {
   savingLanguage = false;
   savingPosition = false;
 
+  editingCountryId: number | null = null;
+  editingStateId: number | null = null;
+  editingLanguageId: number | null = null;
+  editingPositionId: number | null = null;
+  editCountry = { name: '', code: '', flag: '' };
+  editState = { name: '', countryId: 0 };
+  editLanguage = { name: '' };
+  editPosition = { positionName: '', status: 'ACTIVE', positionType: 'General' };
+  savingLookupEdit = false;
+
   toast = '';
   private toastTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -239,6 +249,106 @@ export class Management implements OnInit {
   }
 
   // ─── UI helpers ──────────────────────────────────────────────────────────────
+
+  startEditCountry(country: CountryDto): void {
+    this.editingCountryId = country.countryId;
+    this.editCountry = { name: country.name || '', code: country.code || '', flag: country.flag || '' };
+  }
+
+  saveCountryEdit(): void {
+    if (!this.editingCountryId || !this.editCountry.name.trim()) return;
+    this.savingLookupEdit = true;
+    this.svc.updateCountry(this.editingCountryId, this.editCountry).subscribe({
+      next: updated => {
+        this.countries = this.countries.map(c => c.countryId === updated.countryId ? updated : c);
+        this.savingLookupEdit = false;
+        this.cancelLookupEdit();
+        this.loadDashboard();
+        this.cdr.detectChanges();
+        this.showToast(`Country "${updated.name}" updated.`);
+      },
+      error: () => { this.savingLookupEdit = false; this.showToast('Failed to update country.'); }
+    });
+  }
+
+  startEditState(state: StateDto): void {
+    this.editingStateId = state.stateId;
+    this.editState = { name: state.name || '', countryId: this.newState.countryId };
+  }
+
+  saveStateEdit(): void {
+    if (!this.editingStateId || !this.editState.name.trim() || !this.editState.countryId) return;
+    this.savingLookupEdit = true;
+    this.svc.updateState(this.editingStateId, this.editState).subscribe({
+      next: updated => {
+        this.allStates = this.allStates.map(s => s.stateId === updated.stateId ? updated : s);
+        this.savingLookupEdit = false;
+        this.cancelLookupEdit();
+        this.loadDashboard();
+        this.cdr.detectChanges();
+        this.showToast(`State "${updated.name}" updated.`);
+      },
+      error: () => { this.savingLookupEdit = false; this.showToast('Failed to update state.'); }
+    });
+  }
+
+  startEditLanguage(language: LanguageDto): void {
+    this.editingLanguageId = language.languageId;
+    this.editLanguage = { name: language.name || '' };
+  }
+
+  saveLanguageEdit(): void {
+    if (!this.editingLanguageId || !this.editLanguage.name.trim()) return;
+    this.savingLookupEdit = true;
+    this.svc.updateLanguage(this.editingLanguageId, this.editLanguage).subscribe({
+      next: updated => {
+        this.languages = this.languages.map(l => l.languageId === updated.languageId ? updated : l);
+        this.savingLookupEdit = false;
+        this.cancelLookupEdit();
+        this.loadDashboard();
+        this.cdr.detectChanges();
+        this.showToast(`Language "${updated.name}" updated.`);
+      },
+      error: () => { this.savingLookupEdit = false; this.showToast('Failed to update language.'); }
+    });
+  }
+
+  startEditPosition(position: CareerPositionsDto): void {
+    this.editingPositionId = position.positionId;
+    this.editPosition = {
+      positionName: position.positionName || '',
+      status: position.status || 'ACTIVE',
+      positionType: position.positionType || 'General'
+    };
+  }
+
+  savePositionEdit(): void {
+    if (!this.editingPositionId || !this.editPosition.positionName.trim()) return;
+    this.savingLookupEdit = true;
+    this.svc.updatePosition(this.editingPositionId, this.editPosition).subscribe({
+      next: updated => {
+        this.positions = this.positions.map(p => p.positionId === updated.positionId ? updated : p);
+        this.savingLookupEdit = false;
+        this.cancelLookupEdit();
+        this.loadDashboard();
+        this.cdr.detectChanges();
+        this.showToast(`Position "${updated.positionName}" updated.`);
+      },
+      error: () => { this.savingLookupEdit = false; this.showToast('Failed to update position.'); }
+    });
+  }
+
+  cancelLookupEdit(): void {
+    this.editingCountryId = null;
+    this.editingStateId = null;
+    this.editingLanguageId = null;
+    this.editingPositionId = null;
+    this.editCountry = { name: '', code: '', flag: '' };
+    this.editState = { name: '', countryId: 0 };
+    this.editLanguage = { name: '' };
+    this.editPosition = { positionName: '', status: 'ACTIVE', positionType: 'General' };
+    this.cdr.detectChanges();
+  }
 
   setTab(tab: Tab): void { this.activeTab = tab; }
 
