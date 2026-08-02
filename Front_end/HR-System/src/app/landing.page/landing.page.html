@@ -66,12 +66,12 @@
         </div>
 
         <!-- Desktop Buttons -->
-        <div class="hidden md:flex items-center gap-4">
+        <!-- <div class="hidden md:flex items-center gap-4">
           <button
             (click)="router.navigate(['/careers/form'])"
             class="rounded-full border border-white/15 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xl hover:bg-white/20"
           >
-            Careers
+            Apply for Job
           </button>
 
           <button
@@ -80,10 +80,10 @@
           >
             Employee Login
           </button>
-        </div>
+        </div> -->
 
         <!-- Mobile Burger -->
-        <button
+        <!-- <button
           (click)="toggleMenu()"
           class="md:hidden rounded-xl border border-white/10 bg-white/10 p-3 backdrop-blur-xl"
         >
@@ -101,11 +101,11 @@
               d="M4 6h16M4 12h16M4 18h16"
             />
           </svg>
-        </button>
+        </button> -->
       </nav>
 
       <!-- Mobile Menu -->
-      <div
+      <!-- <div
         class="md:hidden absolute left-4 right-4 top-full mt-2 z-50"
         [class.hidden]="!mobileMenuOpen()"
       >
@@ -145,7 +145,7 @@
             </button>
           </div>
         </div>
-      </div>
+      </div> -->
     </div>
   </header>
   <div
@@ -188,27 +188,25 @@
           </p>
 
           <div
-            class="flex flex-col sm:flex-row flex-wrap justify-center lg:justify-start gap-4 sm:gap-5"
+            class="grid grid-cols-1 md:grid-cols-2 justify-center lg:justify-start gap-4 sm:gap-5"
           >
             <button
-              (click)="scrollTo('content-section')"
+              (click)="router.navigate(['/careers/form'])"
               class="w-full sm:w-auto rounded-full bg-cyan-500 px-8 py-4 font-semibold text-slate-900 transition hover:scale-105"
+            >
+              Apply for Job
+            </button>
+            <button
+              (click)="openWebsite()"
+              class="w-full sm:w-auto rounded-full bg-blue-500 px-8 py-4 font-semibold text-slate-900 transition hover:scale-105"
             >
               Explore Services
             </button>
-            
             <button
-              (click)="router.navigate(['/careers/form'])"
-              class="block md:hidden w-full sm:w-auto rounded-full bg-blue-500 px-8 py-4 font-semibold text-slate-900 transition hover:scale-105"
-            >
-              Join Our Team
-            </button>
-
-            <button
-              (click)="scrollTo('footer-section')"
+              (click)="router.navigate(['/login'])"
               class="w-full sm:w-auto rounded-full border border-white/20 bg-white/10 px-8 py-4 font-semibold text-white backdrop-blur-xl transition hover:bg-white/20"
             >
-              Contact Us
+              Employee Login
             </button>
           </div>
         </div>
@@ -223,10 +221,10 @@
 
           <!-- Glass Card -->
           @if (!isMobile) {
-            <div class="relative overflow-visible">
+            <div class="relative overflow-visible ml-64">
               <img
                 src="/icons/landing_icon.png"
-                class="relative z-10 hero-rocket max-w-[400px] sm:max-w-[500px] md:max-w-[700px] md:scale-125 lg:max-w-[600px] lg:scale-140 xl:max-w-[700px] xl:scale-150 object-contain drop-shadow-[0_60px_100px_rgba(0,0,0,.65)]"
+                class="relative z-15 hero-rocket max-w-[400px] sm:max-w-[500px] md:max-w-[700px] md:scale-125 lg:max-w-[600px] lg:scale-140 xl:max-w-[700px] xl:scale-150 object-contain drop-shadow-[0_60px_100px_rgba(0,0,0,.65)]"
               />
             </div>
           }

@@ -1,5 +1,5 @@
-import { Component, HostListener, inject, OnInit, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, HostListener, inject, OnInit, signal, PLATFORM_ID, Inject } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 
 interface FeatureConfig {
@@ -31,20 +31,24 @@ export class LandingPageComponent implements OnInit {
   isMobile = false;
   mobileMenuOpen = signal(false);
   router = inject(Router);
+  constructor(
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) { }
 
 
 
   ngOnInit() {
     this.checkScreenSize();
   }
-
   @HostListener('window:resize')
-  onResize() {
+  onResize(): void {
     this.checkScreenSize();
   }
 
-  private checkScreenSize() {
-    this.isMobile = window.innerWidth < 768;
+  checkScreenSize(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      this.isMobile = window.innerWidth <= 768;
+    }
   }
   toggleMenu() {
     this.mobileMenuOpen.update(v => !v);
@@ -55,6 +59,9 @@ export class LandingPageComponent implements OnInit {
     if (element) {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+  }
+  openWebsite(): void {
+    window.location.href = 'https://www.captainhabib.com/';
   }
 
   // Internal configuration for all sections (No inputs)

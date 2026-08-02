@@ -120,191 +120,366 @@
     <!-- Table -->
     <div
       *ngIf="!loading && dashboard.applications.length > 0"
-      class="overflow-hidden rounded-2xl bg-white border border-slate-100 shadow-sm"
+      class="hidden overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm md:block"
     >
-      <table class="w-full text-sm">
-        <thead>
-          <tr
-            class="border-b border-slate-100 bg-slate-50 text-left text-xs font-semibold uppercase text-slate-500"
-          >
-            <th class="px-5 py-4">Applicant</th>
-            <th class="hidden px-4 py-4 xl:table-cell">Images</th>
-            <th class="hidden px-4 py-4 md:table-cell">Country / state</th>
-            <th class="hidden px-4 py-4 lg:table-cell">Positions</th>
-            <th class="hidden px-4 py-4 lg:table-cell">Languages</th>
-            <th class="hidden px-4 py-4 md:table-cell">Zodiac</th>
-            <th class="hidden px-4 py-4 md:table-cell">Salary exp.</th>
-            <th class="px-4 py-4">Status</th>
-            <th class="px-4 py-4"></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr
-            *ngFor="let app of dashboard.applications"
-            class="border-b border-slate-50 transition hover:bg-violet-50/30"
-          >
-            <td class="px-5 py-4">
-              <div class="flex items-center gap-3">
-                <img
-                  *ngIf="publicImageUrl(app.photoPath); else applicantInitials"
-                  [src]="publicImageUrl(app.photoPath) || ''"
-                  (error)="app.photoPath = null"
-                  class="h-9 w-9 flex-shrink-0 rounded-full border border-slate-200 object-cover"
-                  [alt]="app.fullName + ' photo'"
-                />
-                <ng-template #applicantInitials>
-                  <div
-                    class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 text-xs font-semibold text-white"
-                  >
-                    {{ initials(app.fullName) }}
-                  </div>
-                </ng-template>
-                <div class="min-w-0">
-                  <p class="truncate font-semibold text-slate-800">{{ app.fullName }}</p>
-                  <p class="truncate text-xs text-slate-400">{{ app.email || app.phone1 }}</p>
-                </div>
-              </div>
-            </td>
-            <td class="hidden px-4 py-4 xl:table-cell">
-              <div class="flex items-center gap-2">
-                <a
-                  *ngIf="publicImageUrl(app.photoPath)"
-                  [href]="publicImageUrl(app.photoPath) || ''"
-                  target="_blank"
-                  rel="noopener"
-                  class="group block"
-                  title="Applicant photo"
-                >
+      <div
+        *ngIf="!loading && dashboard.applications.length > 0"
+        class="overflow-hidden rounded-2xl bg-white border border-slate-100 shadow-sm"
+      >
+        <table class="w-full text-sm">
+          <thead>
+            <tr
+              class="border-b border-slate-100 bg-slate-50 text-left text-xs font-semibold uppercase text-slate-500"
+            >
+              <th class="px-5 py-4">Applicant</th>
+              <th class="hidden px-4 py-4 xl:table-cell">Images</th>
+              <th class="hidden px-4 py-4 md:table-cell">Country / state</th>
+              <th class="hidden px-4 py-4 lg:table-cell">Positions</th>
+              <th class="hidden px-4 py-4 lg:table-cell">Languages</th>
+              <th class="hidden px-4 py-4 md:table-cell">Zodiac</th>
+              <th class="hidden px-4 py-4 md:table-cell">Salary exp.</th>
+              <th class="px-4 py-4">Status</th>
+              <th class="px-4 py-4"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="let app of dashboard.applications"
+              class="border-b border-slate-50 transition hover:bg-violet-50/30"
+            >
+              <td class="px-5 py-4">
+                <div class="flex items-center gap-3">
                   <img
+                    *ngIf="publicImageUrl(app.photoPath); else applicantInitials"
                     [src]="publicImageUrl(app.photoPath) || ''"
                     (error)="app.photoPath = null"
-                    class="h-10 w-10 rounded-lg border border-slate-200 object-cover transition group-hover:border-violet-300"
+                    class="h-9 w-9 flex-shrink-0 rounded-full border border-slate-200 object-cover"
                     [alt]="app.fullName + ' photo'"
                   />
-                </a>
-                <a
-                  *ngIf="publicImageUrl(app.iqamaPhotoPath)"
-                  [href]="publicImageUrl(app.iqamaPhotoPath) || ''"
-                  target="_blank"
-                  rel="noopener"
-                  class="group block"
-                  title="Iqama photo"
-                >
-                  <img
-                    [src]="publicImageUrl(app.iqamaPhotoPath) || ''"
-                    (error)="app.iqamaPhotoPath = null"
-                    class="h-10 w-10 rounded-lg border border-slate-200 object-cover transition group-hover:border-violet-300"
-                    alt="Iqama photo"
-                  />
-                </a>
-                <a
-                  *ngIf="publicImageUrl(app.humanVerImgPath)"
-                  [href]="publicImageUrl(app.humanVerImgPath) || ''"
-                  target="_blank"
-                  rel="noopener"
-                  class="group block"
-                  title="Human verification image"
-                >
-                  <img
-                    [src]="publicImageUrl(app.humanVerImgPath) || ''"
-                    (error)="app.humanVerImgPath = null"
-                    class="h-10 w-10 rounded-lg border border-slate-200 object-cover transition group-hover:border-violet-300"
-                    alt="Human verification image"
-                  />
-                </a>
-                <span
-                  *ngIf="!app.photoPath && !app.iqamaPhotoPath && !app.humanVerImgPath"
-                  class="text-slate-400"
-                  >â€”</span
-                >
-              </div>
-            </td>
-            <td class="hidden px-4 py-4 md:table-cell">
-              <p class="font-medium text-slate-700">{{ app.country || '—' }}</p>
-              <p class="text-xs text-slate-400">{{ app.state || '—' }}</p>
-            </td>
-            <td class="hidden px-4 py-4 lg:table-cell">
-              <div class="flex flex-wrap gap-1">
-                <span
-                  *ngFor="let pos of app.positionsInterestedIn"
-                  class="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-medium text-violet-700"
-                >
-                  {{ pos }}
+                  <ng-template #applicantInitials>
+                    <div
+                      class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 text-xs font-semibold text-white"
+                    >
+                      {{ initials(app.fullName) }}
+                    </div>
+                  </ng-template>
+                  <div class="min-w-0">
+                    <p class="truncate font-semibold text-slate-800">{{ app.fullName }}</p>
+                    <p class="truncate text-xs text-slate-400">{{ app.email || app.phone1 }}</p>
+                  </div>
+                </div>
+              </td>
+              <td class="hidden px-4 py-4 xl:table-cell">
+                <div class="flex items-center gap-2">
+                  <a
+                    *ngIf="publicImageUrl(app.photoPath)"
+                    [href]="publicImageUrl(app.photoPath) || ''"
+                    target="_blank"
+                    rel="noopener"
+                    class="group block"
+                    title="Applicant photo"
+                  >
+                    <img
+                      [src]="publicImageUrl(app.photoPath) || ''"
+                      (error)="app.photoPath = null"
+                      class="h-10 w-10 rounded-lg border border-slate-200 object-cover transition group-hover:border-violet-300"
+                      [alt]="app.fullName + ' photo'"
+                    />
+                  </a>
+                  <a
+                    *ngIf="publicImageUrl(app.iqamaPhotoPath)"
+                    [href]="publicImageUrl(app.iqamaPhotoPath) || ''"
+                    target="_blank"
+                    rel="noopener"
+                    class="group block"
+                    title="Iqama photo"
+                  >
+                    <img
+                      [src]="publicImageUrl(app.iqamaPhotoPath) || ''"
+                      (error)="app.iqamaPhotoPath = null"
+                      class="h-10 w-10 rounded-lg border border-slate-200 object-cover transition group-hover:border-violet-300"
+                      alt="Iqama photo"
+                    />
+                  </a>
+                  <a
+                    *ngIf="publicImageUrl(app.humanVerImgPath)"
+                    [href]="publicImageUrl(app.humanVerImgPath) || ''"
+                    target="_blank"
+                    rel="noopener"
+                    class="group block"
+                    title="Human verification image"
+                  >
+                    <img
+                      [src]="publicImageUrl(app.humanVerImgPath) || ''"
+                      (error)="app.humanVerImgPath = null"
+                      class="h-10 w-10 rounded-lg border border-slate-200 object-cover transition group-hover:border-violet-300"
+                      alt="Human verification image"
+                    />
+                  </a>
+                  <span
+                    *ngIf="!app.photoPath && !app.iqamaPhotoPath && !app.humanVerImgPath"
+                    class="text-slate-400"
+                    >â€”</span
+                  >
+                </div>
+              </td>
+              <td class="hidden px-4 py-4 md:table-cell">
+                <p class="font-medium text-slate-700">{{ app.country || '—' }}</p>
+                <p class="text-xs text-slate-400">{{ app.state || '—' }}</p>
+              </td>
+              <td class="hidden px-4 py-4 lg:table-cell">
+                <div class="flex flex-wrap gap-1">
+                  <span
+                    *ngFor="let pos of app.positionsInterestedIn"
+                    class="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-medium text-violet-700"
+                  >
+                    {{ pos }}
+                  </span>
+                  <span *ngIf="!app.positionsInterestedIn.length" class="text-slate-400">—</span>
+                </div>
+              </td>
+              <td class="hidden px-4 py-4 lg:table-cell">
+                <div class="flex flex-wrap gap-1">
+                  <span
+                    *ngFor="let lang of app.languagesKnown"
+                    class="rounded-full bg-fuchsia-100 px-2 py-0.5 text-xs font-medium text-fuchsia-700"
+                  >
+                    {{ lang }}
+                  </span>
+                  <span *ngIf="!app.languagesKnown.length" class="text-slate-400">—</span>
+                </div>
+              </td>
+              <td class="hidden px-4 py-4 md:table-cell">
+                <span *ngIf="app.zodiacSign" class="text-lg" [title]="app.zodiacSign">
+                  {{ zodiacEmoji(app.zodiacSign) }}
                 </span>
-                <span *ngIf="!app.positionsInterestedIn.length" class="text-slate-400">—</span>
-              </div>
-            </td>
-            <td class="hidden px-4 py-4 lg:table-cell">
-              <div class="flex flex-wrap gap-1">
+                <span class="ml-1 text-xs text-slate-500">{{ app.zodiacSign }}</span>
+              </td>
+              <td class="hidden px-4 py-4 text-slate-700 md:table-cell">
+                {{
+                  app.salaryExpectation != null ? (app.salaryExpectation | number) + ' SAR' : '—'
+                }}
+              </td>
+              <td class="px-4 py-4">
                 <span
-                  *ngFor="let lang of app.languagesKnown"
-                  class="rounded-full bg-fuchsia-100 px-2 py-0.5 text-xs font-medium text-fuchsia-700"
+                  class="rounded-full px-3 py-1 text-xs font-semibold"
+                  [ngClass]="{
+                    'bg-yellow-100 text-yellow-700': app.status === 'PENDING',
+                    'bg-emerald-100 text-emerald-700': app.status === 'REVIEWED',
+                    'bg-slate-100 text-slate-600':
+                      app.status !== 'PENDING' && app.status !== 'REVIEWED',
+                  }"
                 >
-                  {{ lang }}
+                  {{ app.status }}
                 </span>
-                <span *ngIf="!app.languagesKnown.length" class="text-slate-400">—</span>
+              </td>
+              <td class="px-4 py-4 flex gap-2">
+                <button
+                  type="button"
+                  (click)="openDetail(app)"
+                  class="rounded-lg bg-violet-50 px-3 py-1.5 text-xs font-semibold text-violet-700 transition hover:bg-violet-100"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M12 5C7 5 2.73 8.11 1 12c1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7zm0 11a4 4 0 110-8 4 4 0 010 8z"
+                    />
+                    <circle cx="12" cy="12" r="2" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  (click)="openDeleteModal(app.id)"
+                  class="rounded-lg bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-100"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M9 3a1 1 0 00-1 1v1H5a1 1 0 000 2h1l1 13a2 2 0 002 2h6a2 2 0 002-2l1-13h1a1 1 0 100-2h-3V4a1 1 0 00-1-1H9zm1 2h4v1h-4V5zm1 5a1 1 0 012 0v7a1 1 0 11-2 0v-7zm-3 0a1 1 0 012 0v7a1 1 0 11-2 0v-7zm6 0a1 1 0 012 0v7a1 1 0 11-2 0v-7z"
+                    />
+                  </svg>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!-- Mobile Cards -->
+    <div *ngIf="!loading && dashboard.applications.length > 0" class="space-y-4 md:hidden">
+      <div
+        *ngFor="let app of dashboard.applications"
+        class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm"
+      >
+        <!-- Header -->
+        <div class="flex items-center justify-between border-b border-slate-100 p-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <img
+              *ngIf="publicImageUrl(app.photoPath); else mobileInitials"
+              [src]="publicImageUrl(app.photoPath) || ''"
+              class="h-14 w-14 rounded-2xl border object-cover"
+            />
+
+            <ng-template #mobileInitials>
+              <div
+                class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-500 font-bold text-white"
+              >
+                {{ initials(app.fullName) }}
               </div>
-            </td>
-            <td class="hidden px-4 py-4 md:table-cell">
-              <span *ngIf="app.zodiacSign" class="text-lg" [title]="app.zodiacSign">
+            </ng-template>
+
+            <div class="min-w-0">
+              <h3 class="truncate font-semibold text-slate-800">
+                {{ app.fullName }}
+              </h3>
+
+              <p class="truncate text-xs text-slate-500">
+                {{ app.email || app.phone1 }}
+              </p>
+            </div>
+          </div>
+
+          <span
+            class="rounded-full px-3 py-1 text-xs font-semibold"
+            [ngClass]="{
+              'bg-yellow-100 text-yellow-700': app.status === 'PENDING',
+              'bg-emerald-100 text-emerald-700': app.status === 'REVIEWED',
+              'bg-slate-100 text-slate-600': app.status !== 'PENDING' && app.status !== 'REVIEWED',
+            }"
+          >
+            {{ app.status }}
+          </span>
+        </div>
+
+        <!-- Body -->
+        <div class="space-y-4 p-4">
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <p class="text-xs text-slate-400">Country</p>
+              <p class="font-medium">{{ app.country || '—' }}</p>
+            </div>
+
+            <div>
+              <p class="text-xs text-slate-400">State</p>
+              <p class="font-medium">{{ app.state || '—' }}</p>
+            </div>
+
+            <div>
+              <p class="text-xs text-slate-400">Salary</p>
+              <p class="font-medium">
+                {{
+                  app.salaryExpectation != null ? (app.salaryExpectation | number) + ' SAR' : '—'
+                }}
+              </p>
+            </div>
+
+            <div>
+              <p class="text-xs text-slate-400">Zodiac</p>
+              <p>
                 {{ zodiacEmoji(app.zodiacSign) }}
-              </span>
-              <span class="ml-1 text-xs text-slate-500">{{ app.zodiacSign }}</span>
-            </td>
-            <td class="hidden px-4 py-4 text-slate-700 md:table-cell">
-              {{ app.salaryExpectation != null ? (app.salaryExpectation | number) + ' SAR' : '—' }}
-            </td>
-            <td class="px-4 py-4">
+                {{ app.zodiacSign }}
+              </p>
+            </div>
+          </div>
+
+          <!-- Positions -->
+
+          <div>
+            <p class="mb-2 text-xs text-slate-400">Positions</p>
+
+            <div class="flex flex-wrap gap-2">
               <span
-                class="rounded-full px-3 py-1 text-xs font-semibold"
-                [ngClass]="{
-                  'bg-yellow-100 text-yellow-700': app.status === 'PENDING',
-                  'bg-emerald-100 text-emerald-700': app.status === 'REVIEWED',
-                  'bg-slate-100 text-slate-600':
-                    app.status !== 'PENDING' && app.status !== 'REVIEWED',
-                }"
+                *ngFor="let p of app.positionsInterestedIn"
+                class="rounded-full bg-violet-100 px-3 py-1 text-xs font-medium text-violet-700"
               >
-                {{ app.status }}
+                {{ p }}
               </span>
-            </td>
-            <td class="px-4 py-4 flex gap-2">
-              <button
-                type="button"
-                (click)="openDetail(app)"
-                class="rounded-lg bg-violet-50 px-3 py-1.5 text-xs font-semibold text-violet-700 transition hover:bg-violet-100"
+
+              <span *ngIf="!app.positionsInterestedIn.length" class="text-xs text-slate-400">
+                —
+              </span>
+            </div>
+          </div>
+
+          <!-- Languages -->
+
+          <div>
+            <p class="mb-2 text-xs text-slate-400">Languages</p>
+
+            <div class="flex flex-wrap gap-2">
+              <span
+                *ngFor="let lang of app.languagesKnown"
+                class="rounded-full bg-fuchsia-100 px-3 py-1 text-xs font-medium text-fuchsia-700"
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-5 w-5"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                >
-                  <path
-                    d="M12 5C7 5 2.73 8.11 1 12c1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7zm0 11a4 4 0 110-8 4 4 0 010 8z"
-                  />
-                  <circle cx="12" cy="12" r="2" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                (click)="openDeleteModal(app.id)"
-                class="rounded-lg bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-100"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-5 w-5"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                >
-                  <path
-                    d="M9 3a1 1 0 00-1 1v1H5a1 1 0 000 2h1l1 13a2 2 0 002 2h6a2 2 0 002-2l1-13h1a1 1 0 100-2h-3V4a1 1 0 00-1-1H9zm1 2h4v1h-4V5zm1 5a1 1 0 012 0v7a1 1 0 11-2 0v-7zm-3 0a1 1 0 012 0v7a1 1 0 11-2 0v-7zm6 0a1 1 0 012 0v7a1 1 0 11-2 0v-7z"
-                  />
-                </svg>
-              </button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+                {{ lang }}
+              </span>
+
+              <span *ngIf="!app.languagesKnown.length" class="text-xs text-slate-400"> — </span>
+            </div>
+          </div>
+
+          <!-- Images -->
+
+          <div>
+            <p class="mb-2 text-xs text-slate-400">Documents</p>
+
+            <div class="flex gap-3">
+              <img
+                *ngIf="publicImageUrl(app.photoPath)"
+                [src]="publicImageUrl(app.photoPath) || ''"
+                class="h-14 w-14 rounded-xl border object-cover"
+              />
+
+              <img
+                *ngIf="publicImageUrl(app.iqamaPhotoPath)"
+                [src]="publicImageUrl(app.iqamaPhotoPath) || ''"
+                class="h-14 w-14 rounded-xl border object-cover"
+              />
+
+              <img
+                *ngIf="publicImageUrl(app.humanVerImgPath)"
+                [src]="publicImageUrl(app.humanVerImgPath) || ''"
+                class="h-14 w-14 rounded-xl border object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+
+        <div class="flex gap-3 border-t border-slate-100 p-4">
+          <button
+            (click)="openDetail(app)"
+            class="flex-1 rounded-xl bg-violet-600 py-3 font-semibold text-white transition hover:bg-violet-700"
+          >
+            View
+          </button>
+
+          <button
+            (click)="openDeleteModal(app.id)"
+            class="rounded-xl bg-red-50 px-5 text-red-600 transition hover:bg-red-100"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path
+                d="M9 3a1 1 0 00-1 1v1H5a1 1 0 000 2h1l1 13a2 2 0 002 2h6a2 2 0 002-2l1-13h1a1 1 0 100-2h-3V4a1 1 0 00-1-1H9z"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
