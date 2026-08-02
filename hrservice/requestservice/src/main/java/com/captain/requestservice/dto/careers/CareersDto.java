@@ -89,6 +89,7 @@ public class CareersDto {
         private String photoPath;
         private String iqamaPhotoPath;
         private String humanVerImgPath;
+        private String cvPath;
         private String status;
         private String submittedAt;
     }

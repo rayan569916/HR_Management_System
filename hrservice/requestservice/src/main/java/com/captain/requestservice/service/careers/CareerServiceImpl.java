@@ -264,6 +264,7 @@ public class CareerServiceImpl implements CareerService {
         dto.setPhotoPath(toPublicCareerImagePath(app.getPhotoPath()));
         dto.setIqamaPhotoPath(toPublicCareerImagePath(app.getIqamaPhotoPath()));
         dto.setHumanVerImgPath(toPublicCareerImagePath(app.getHumanVerImgPath()));
+        dto.setCvPath(toPublicCareerImagePath(app.getCvPath()));
         dto.setStatus(app.getStatus());
         dto.setSubmittedAt(app.getSubmittedAt() != null ? app.getSubmittedAt().toString() : null);
         // Split comma-separated stored lists back into List<String>

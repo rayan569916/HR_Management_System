@@ -58,6 +58,7 @@ export interface CareerApplicationManagementDto {
   photoPath: string | null;
   iqamaPhotoPath: string | null;
   humanVerImgPath: string | null;
+  cvPath: string | null;
   status: string;
   submittedAt: string;
 }
