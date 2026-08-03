@@ -22,7 +22,7 @@ const ZODIAC_SIGNS = [
 
 @Component({
   selector: 'app-management',
-  imports: [CommonModule, FormsModule,RemarksModalComponent],
+  imports: [CommonModule, FormsModule, RemarksModalComponent],
   templateUrl: './management.html',
   styleUrl: './management.css',
 })
@@ -34,7 +34,7 @@ export class Management implements OnInit {
   activeTab: Tab = 'applicants';
   readonly tabs: { id: Tab; label: string; icon: string }[] = [
     { id: 'applicants', label: 'Applicants', icon: '👥' },
-    { id: 'lookup', label: 'Lookup Data', icon: '🗂️' },
+    // { id: 'lookup', label: 'Lookup Data', icon: '🗂️' },
   ];
 
   // ─── Dashboard data ──────────────────────────────────────────────────────────
@@ -48,6 +48,8 @@ export class Management implements OnInit {
   filterPosition = '';
   filterZodiac = '';
   readonly zodiacSigns = ZODIAC_SIGNS;
+
+  filterOpen = false;
 
   // ─── Lookup lists (fetched once) ─────────────────────────────────────────────
   countries: CountryDto[] = [];
@@ -88,6 +90,30 @@ export class Management implements OnInit {
   selectedApp: CareerApplicationManagementDto | null = null;
 
   cdr: ChangeDetectorRef = inject(ChangeDetectorRef);
+
+
+
+  private readonly styles: Record<'purple' | 'green' | 'blue' | 'amber' | 'pink', { bg: string; glow: string }> = {
+    purple: { bg: 'from-[#c9b8f5] to-[#8b7ae0]', glow: 'shadow-[0_25px_60px_-10px_rgba(139,122,224,0.55)]' },
+    green: { bg: 'from-[#7fe8b8] to-[#3fc98a]', glow: 'shadow-[0_25px_60px_-10px_rgba(63,201,138,0.55)]' },
+    blue: { bg: 'from-[#6fa8f5] to-[#3d6fe0]', glow: 'shadow-[0_25px_60px_-10px_rgba(61,111,224,0.55)]' },
+    amber: { bg: 'from-[#f5cf7f] to-[#e0a13d]', glow: 'shadow-[0_25px_60px_-10px_rgba(224,161,61,0.55)]' },
+    pink: { bg: 'from-[#f5a8d0] to-[#e0619f]', glow: 'shadow-[0_25px_60px_-10px_rgba(224,97,159,0.55)]' },
+  };
+
+  get bgClass(): string {
+    return this.styles['purple'].bg;
+  }
+
+  get glowClass(): string {
+    return this.styles['purple'].glow;
+  }
+
+  tabGlowClass(tabId: string): string {
+    const color = tabId === 'lookup' ? 'green' : 'purple';
+    const s = this.styles[color];
+    return `bg-gradient-to-br ${s.bg} ${s.glow}`;
+  }
 
   // ─── Lifecycle ───────────────────────────────────────────────────────────────
 
