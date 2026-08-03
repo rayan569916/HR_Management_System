@@ -742,6 +742,7 @@ export class Form implements OnInit, OnDestroy {
       yearsExperienceSaudi: v.yearsExperienceSaudi ? Number(v.yearsExperienceSaudi) : null,
       carAvailable: v.carAvailable,
       carType: v.carType,
+      gender: v.gender,
       positionsInterestedIn: this.selectedPositions,
       languagesKnown: this.selectedLanguages,
     };
