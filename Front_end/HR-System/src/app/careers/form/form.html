@@ -532,7 +532,7 @@
                         class="rounded-xl border px-4 py-2 text-sm font-medium transition-all duration-200"
                         [ngClass]="
                           form.get('country')?.value === c.name
-                            ? 'border-violet-500 bg-violet-500 text-white shadow-lg shadow-violet-500/20'
+                            ? 'border-transparent bg-gradient-to-br from-[#c9b8f5] to-[#8b7ae0] text-white shadow-[0_10px_25px_-6px_rgba(139,122,224,0.5)]'
                             : 'border-slate-200 bg-white text-slate-700 hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700'
                         "
                       >
@@ -623,7 +623,7 @@
                         class="rounded-xl border px-4 py-2 text-sm font-medium transition-all duration-200"
                         [ngClass]="
                           form.get('state')?.value === s.name
-                            ? 'border-violet-500 bg-violet-500 text-white shadow-lg shadow-violet-500/20'
+                            ? 'border-transparent bg-gradient-to-br from-[#c9b8f5] to-[#8b7ae0] text-white shadow-[0_10px_25px_-6px_rgba(139,122,224,0.5)]'
                             : 'border-slate-200 bg-white text-slate-700 hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700'
                         "
                       >
@@ -797,7 +797,7 @@
                   >
                     <div
                       *ngFor="let position of selectedPositions"
-                      class="flex items-center gap-2 rounded-full bg-violet-500 px-4 py-2 text-sm text-white shadow"
+                      class="flex items-center gap-2 rounded-full bg-gradient-to-br from-[#c9b8f5] to-[#8b7ae0] px-4 py-2 text-sm text-white shadow-[0_10px_25px_-6px_rgba(139,122,224,0.5)]"
                     >
                       {{ position }}
 
@@ -849,7 +849,7 @@
                         class="flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium transition-all duration-200"
                         [ngClass]="
                           selectedPositions.includes(position)
-                            ? 'border-violet-500 bg-violet-500 text-white shadow-lg shadow-violet-500/20'
+                            ? 'border-transparent bg-gradient-to-br from-[#c9b8f5] to-[#8b7ae0] text-white shadow-[0_10px_25px_-6px_rgba(139,122,224,0.5)]'
                             : 'border-slate-200 bg-white text-slate-700 hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700'
                         "
                       >
@@ -895,16 +895,16 @@
                   >
                     <div
                       *ngFor="let language of selectedLanguages"
-                      class="flex items-center gap-2 rounded-full bg-violet-500 px-4 py-2 text-sm font-medium text-white shadow"
+                      class="flex items-center gap-2 rounded-full bg-gradient-to-br from-[#c9b8f5] to-[#8b7ae0] px-4 py-2 text-sm text-white shadow-[0_10px_25px_-6px_rgba(139,122,224,0.5)]"
                     >
                       {{ language }}
 
                       <button
                         type="button"
                         (click)="removeLanguage(language)"
-                        class="rounded-full transition hover:text-red-200"
+                        class="font-bold transition hover:text-red-200"
                       >
-                        ✕
+                        ×
                       </button>
                     </div>
                   </div>
@@ -953,8 +953,8 @@
                         class="flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium transition-all duration-200"
                         [ngClass]="
                           selectedLanguages.includes(language.name)
-                            ? 'border-fuchsia-500 bg-fuchsia-500 text-white shadow-lg shadow-fuchsia-500/20'
-                            : 'border-slate-200 bg-white text-slate-700 hover:border-fuchsia-300 hover:bg-fuchsia-50 hover:text-fuchsia-700'
+                            ? 'border-transparent bg-gradient-to-br from-[#c9b8f5] to-[#8b7ae0] text-white shadow-[0_10px_25px_-6px_rgba(139,122,224,0.5)]'
+                            : 'border-slate-200 bg-white text-slate-700 hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700'
                         "
                       >
                         <span>{{ language.name }}</span>
@@ -1010,55 +1010,59 @@
                   <button
                     type="button"
                     (click)="form.patchValue({ carAvailable: 'yes' })"
-                    class="rounded-2xl border p-5 transition-all duration-200"
+                    class="group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[28px] bg-gradient-to-br p-5 text-left transition-all duration-200 active:scale-[0.97]"
                     [ngClass]="
                       form.get('carAvailable')?.value === 'yes'
-                        ? 'border-violet-500 bg-violet-500 text-white shadow-lg shadow-violet-500/20'
-                        : 'border-slate-200 bg-white hover:border-violet-300 hover:bg-violet-50'
+                        ? [carClass, glowClass]
+                        : 'border border-slate-200 bg-white hover:border-violet-300 hover:shadow-lg'
                     "
                   >
-                    <div class="flex flex-col items-center gap-3">
-                      <div
-                        class="flex h-14 w-14 items-center justify-center rounded-full"
+                    <!-- Icon -->
+                    <div
+                      class="flex h-11 w-11 items-center justify-center rounded-full ring-1 transition-all"
+                      [ngClass]="
+                        form.get('carAvailable')?.value === 'yes'
+                          ? 'bg-white/25 text-white ring-white/40 backdrop-blur-sm'
+                          : 'bg-violet-100 text-violet-600 ring-violet-100'
+                      "
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-5 w-5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M8 7h8l2 5H6l2-5z"
+                        />
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M5 12h14a2 2 0 012 2v2h-2v2h-2v-2H7v2H5v-2H3v-2a2 2 0 012-2z"
+                        />
+                        <circle cx="7.5" cy="14.5" r="1" fill="currentColor" />
+                        <circle cx="16.5" cy="14.5" r="1" fill="currentColor" />
+                      </svg>
+                    </div>
+
+                    <div class="mt-8">
+                      <h4
+                        class="text-lg font-semibold"
                         [ngClass]="
                           form.get('carAvailable')?.value === 'yes'
-                            ? 'bg-white/20'
-                            : 'bg-violet-100'
+                            ? 'text-white'
+                            : 'text-slate-800'
                         "
                       >
-                        <!-- Car Icon -->
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          class="h-7 w-7"
-                          [ngClass]="
-                            form.get('carAvailable')?.value === 'yes'
-                              ? 'text-white'
-                              : 'text-violet-600'
-                          "
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                          stroke-width="1.8"
-                        >
-                          <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            d="M8 7h8l2 5H6l2-5z"
-                          />
-                          <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            d="M5 12h14a2 2 0 012 2v2h-2v2h-2v-2H7v2H5v-2H3v-2a2 2 0 012-2z"
-                          />
-                          <circle cx="7.5" cy="14.5" r="1" fill="currentColor" />
-                          <circle cx="16.5" cy="14.5" r="1" fill="currentColor" />
-                        </svg>
-                      </div>
-
-                      <h4 class="text-lg font-semibold">Yes</h4>
+                        Yes
+                      </h4>
 
                       <p
-                        class="text-sm"
+                        class="mt-1 text-sm"
                         [ngClass]="
                           form.get('carAvailable')?.value === 'yes'
                             ? 'text-white/80'
@@ -1074,46 +1078,50 @@
                   <button
                     type="button"
                     (click)="form.patchValue({ carAvailable: 'no', carType: '' })"
-                    class="rounded-2xl border p-5 transition-all duration-200"
+                    class="group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[28px] bg-gradient-to-br p-5 text-left transition-all duration-200 active:scale-[0.97]"
                     [ngClass]="
                       form.get('carAvailable')?.value === 'no'
-                        ? 'border-violet-500 bg-violet-500 text-white shadow-lg shadow-violet-500/20'
-                        : 'border-slate-200 bg-white hover:border-violet-300 hover:bg-violet-50'
+                        ? [carNoClass, glowClass]
+                        : 'border border-slate-200 bg-white hover:border-violet-300 hover:shadow-lg'
                     "
                   >
-                    <div class="flex flex-col items-center gap-3">
-                      <div
-                        class="flex h-14 w-14 items-center justify-center rounded-full"
+                    <!-- Icon -->
+                    <div
+                      class="flex h-11 w-11 items-center justify-center rounded-full ring-1 transition-all"
+                      [ngClass]="
+                        form.get('carAvailable')?.value === 'no'
+                          ? 'bg-white/25 text-white ring-white/40 backdrop-blur-sm'
+                          : 'bg-slate-100 text-slate-500 ring-slate-200'
+                      "
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-5 w-5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M6 18L18 6M6 6l12 12"
+                        />
+                      </svg>
+                    </div>
+
+                    <div class="mt-8">
+                      <h4
+                        class="text-lg font-semibold"
                         [ngClass]="
-                          form.get('carAvailable')?.value === 'no' ? 'bg-white/20' : 'bg-slate-100'
+                          form.get('carAvailable')?.value === 'no' ? 'text-white' : 'text-slate-800'
                         "
                       >
-                        <!-- X Icon -->
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          class="h-7 w-7"
-                          [ngClass]="
-                            form.get('carAvailable')?.value === 'no'
-                              ? 'text-white'
-                              : 'text-slate-500'
-                          "
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                        >
-                          <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M6 18L18 6M6 6l12 12"
-                          />
-                        </svg>
-                      </div>
-
-                      <h4 class="text-lg font-semibold">No</h4>
+                        No
+                      </h4>
 
                       <p
-                        class="text-sm"
+                        class="mt-1 text-sm"
                         [ngClass]="
                           form.get('carAvailable')?.value === 'no'
                             ? 'text-white/80'
@@ -2012,28 +2020,107 @@
                       {{ humanVerificationError }}
                     </p>
 
-                    <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-                      <button
-                        type="button"
-                        (click)="closeHumanVerification()"
-                        class="flex-1 rounded-2xl border border-slate-200 bg-white py-4 font-semibold text-slate-700 transition hover:bg-slate-100"
-                      >
-                        Cancel
-                      </button>
-                    </div>
+<div class="mt-6 flex flex-col gap-3 sm:flex-row">
+  <button
+    type="button"
+    (click)="closeHumanVerification()"
+    class="group relative flex-1 overflow-hidden rounded-[22px] border border-slate-200 bg-white px-6 py-4 font-semibold text-slate-700 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-red-200 hover:bg-red-50 hover:text-red-600 hover:shadow-lg active:scale-[0.98]"
+  >
+    <span class="relative z-10 flex items-center justify-center gap-2">
+
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-5 w-5 transition-transform duration-300 group-hover:rotate-90"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M6 18L18 6M6 6l12 12"
+        />
+      </svg>
+
+      <span>Cancel Verification</span>
+
+    </span>
+
+    <!-- Hover shine -->
+    <span
+      class="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/60 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+    ></span>
+  </button>
+</div>
                   </div>
                 </div>
               }
 
-              <button
-                id="verifyHumanBtn"
-                *ngIf="!humanVerificationOpen && !humanVerImg"
-                type="button"
-                (click)="openHumanVerification()"
-                class="w-full rounded-2xl bg-slate-900 py-4 font-semibold text-white transition hover:scale-[1.02]"
-              >
-                Verify human
-              </button>
+<button
+  id="verifyHumanBtn"
+  *ngIf="!humanVerificationOpen && !humanVerImg"
+  type="button"
+  (click)="openHumanVerification()"
+  class="group relative w-full overflow-hidden rounded-[24px] bg-gradient-to-br px-6 py-5 text-white transition-all duration-300 hover:-translate-y-1 active:scale-[0.98]"
+  [ngClass]="[bgClass, glowClass]"
+>
+  <!-- Shine -->
+  <span
+    class="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-1000 group-hover:translate-x-full"
+  ></span>
+
+  <div class="relative z-10 flex items-center justify-center gap-4">
+    <!-- Icon -->
+    <div
+      class="flex h-12 w-12 items-center justify-center rounded-full bg-white/20 ring-1 ring-white/30 backdrop-blur-sm"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-6 w-6"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="1.8"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M12 11c2.21 0 4-1.79 4-4S14.21 3 12 3 8 4.79 8 7s1.79 4 4 4zm0 2c-3.31 0-6 2.69-6 6h12c0-3.31-2.69-6-6-6z"
+        />
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M18 9l1.5 1.5L22 8"
+        />
+      </svg>
+    </div>
+
+    <!-- Text -->
+    <div class="text-left">
+      <h3 class="text-lg font-bold">Verify Your Identity</h3>
+      <p class="text-sm text-white/80">
+        Take a quick selfie to continue
+      </p>
+    </div>
+
+    <!-- Arrow -->
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="ml-auto h-6 w-6 transition-transform duration-300 group-hover:translate-x-1"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      stroke-width="2"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M9 5l7 7-7 7"
+      />
+    </svg>
+  </div>
+</button>
             </div>
 
             <div
@@ -2046,51 +2133,106 @@
         </div>
 
         <!-- Bottom nav -->
-        <div
-          class="sticky bottom-0 flex shrink-0 items-center gap-3 border-t border-slate-100 bg-white/95 px-5 py-4 backdrop-blur md:px-12 md:py-6"
-        >
-          <button
-            type="button"
-            (click)="prevQuestion()"
-            [class.invisible]="currentIndex === 0 && !showingSummary"
-            class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition hover:bg-slate-50"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="h-5 w-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
+<div
+  class="sticky bottom-0 shrink-0 border-t border-slate-100 bg-white/80 px-5 py-4 backdrop-blur-xl md:px-12 md:py-6"
+>
+  <div class="flex items-center gap-3">
 
-          <button
-            *ngIf="!showingSummary"
-            type="button"
-            (click)="nextQuestion()"
-            class="flex-1 rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-500 px-6 py-3.5 font-semibold text-white shadow-lg shadow-violet-200 transition hover:opacity-90"
-          >
-            {{ isLastQuestion ? 'Review answers' : 'Next' }}
-          </button>
+    <!-- Previous -->
 
-          <button
-            *ngIf="showingSummary"
-            id="submitButton"
-            type="button"
-            (click)="submitForm()"
-            [disabled]="isSubmitting || !humanVerImg"
-            class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-500 px-6 py-3.5 font-semibold text-white shadow-lg shadow-violet-200 transition hover:opacity-90 disabled:opacity-50"
-          >
-            <span
-              *ngIf="isSubmitting"
-              class="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"
-            ></span>
-            {{ isSubmitting ? 'Submitting…' : 'Submit application' }}
-          </button>
-        </div>
+    <button
+      type="button"
+      (click)="prevQuestion()"
+      [class.invisible]="currentIndex === 0 && !showingSummary"
+      class="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-500 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-violet-300 hover:text-violet-600 hover:shadow-lg"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-5 w-5"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M15 19l-7-7 7-7"
+        />
+      </svg>
+    </button>
+
+    <!-- Next -->
+
+    <button
+      *ngIf="!showingSummary"
+      type="button"
+      (click)="nextQuestion()"
+      class="group flex flex-1 items-center justify-center gap-3 overflow-hidden rounded-[22px] bg-gradient-to-br px-7 py-4 font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98]"
+      [ngClass]="[footerBgClass, footerGlowClass]"
+    >
+      <span>
+        {{ isLastQuestion ? 'Review answers' : 'Continue' }}
+      </span>
+
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M9 5l7 7-7 7"
+        />
+      </svg>
+
+    </button>
+
+    <!-- Submit -->
+
+    <button
+      *ngIf="showingSummary"
+      id="submitButton"
+      type="button"
+      (click)="submitForm()"
+      [disabled]="isSubmitting || !humanVerImg"
+      class="group flex flex-1 items-center justify-center gap-3 overflow-hidden rounded-[22px] bg-gradient-to-br px-7 py-4 font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
+      [ngClass]="[footerBgClass, footerGlowClass]"
+    >
+
+      <span
+        *ngIf="isSubmitting"
+        class="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent"
+      ></span>
+
+      <span>
+        {{ isSubmitting ? 'Submitting...' : 'Submit application' }}
+      </span>
+
+      <svg
+        *ngIf="!isSubmitting"
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M5 13l4 4L19 7"
+        />
+      </svg>
+
+    </button>
+
+  </div>
+</div>
       </div>
 
       <!-- ════════════════ Decorative panel (md and up only) ════════════════ -->

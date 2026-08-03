@@ -110,7 +110,7 @@ export class Management implements OnInit {
   }
 
   tabGlowClass(tabId: string): string {
-    const color = tabId === 'lookup' ? 'green' : 'purple';
+    const color = tabId === 'lookup' ? 'green' : tabId === 'approval' ? 'blue' : 'purple';
     const s = this.styles[color];
     return `bg-gradient-to-br ${s.bg} ${s.glow}`;
   }

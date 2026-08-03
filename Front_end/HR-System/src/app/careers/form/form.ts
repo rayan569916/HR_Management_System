@@ -119,8 +119,8 @@ export class Form implements OnInit, OnDestroy {
     { key: 'iqamaPhoto', type: 'file-iqama', label: 'Upload your Resident ID (Front Side) Photo', section: 'Career details' },
     // 13
     { key: 'photo', type: 'photo', label: 'Add a profile photo', sub: 'Optional \u2014 helps us put a face to your name.', section: 'Personal information' },
-     // 14
-    {key: 'gender', type: 'gender', label: 'Gender', sub: 'Select your gender.', section: 'Personal information'}
+    // 14
+    { key: 'gender', type: 'gender', label: 'Gender', sub: 'Select your gender.', section: 'Personal information' }
   ];
 
   // ─── Reactive form ───────────────────────────────────────────────────────────
@@ -155,7 +155,7 @@ export class Form implements OnInit, OnDestroy {
   iqamaPhotoPreview: string | ArrayBuffer | null = null;
   cvName = '';
   cvFile: File | null = null;
-  cvwarning=true;
+  cvwarning = true;
   humanVerImg: File | null = null;
   humanVerImgPreview: string | ArrayBuffer | null = null;
   humanVerificationOpen = false;
@@ -233,6 +233,60 @@ export class Form implements OnInit, OnDestroy {
       next: data => { this.countries = data; this.loadingCountries = false; },
       error: () => { this.loadingCountries = false; }
     });
+  }
+
+  private readonly styles: Record<'purple' | 'green' | 'blue' | 'amber' | 'pink', { bg: string; glow: string }> = {
+    purple: { bg: 'from-[#c9b8f5] to-[#8b7ae0]', glow: 'shadow-[0_25px_60px_-10px_rgba(139,122,224,0.55)]' },
+    green: { bg: 'from-[#7fe8b8] to-[#3fc98a]', glow: 'shadow-[0_25px_60px_-10px_rgba(63,201,138,0.55)]' },
+    blue: { bg: 'from-[#6fa8f5] to-[#3d6fe0]', glow: 'shadow-[0_25px_60px_-10px_rgba(61,111,224,0.55)]' },
+    amber: { bg: 'from-[#f5cf7f] to-[#e0a13d]', glow: 'shadow-[0_25px_60px_-10px_rgba(224,161,61,0.55)]' },
+    pink: { bg: 'from-[#f5a8d0] to-[#e0619f]', glow: 'shadow-[0_25px_60px_-10px_rgba(224,97,159,0.55)]' },
+  };
+
+  get bgClass(): string {
+    return this.styles['purple'].bg;
+  }
+
+  get glowClass(): string {
+    return this.styles['purple'].glow;
+  }
+
+  get carClass(): string {
+    return this.styles['green'].bg;
+  }
+
+  get carNoClass(): string {
+    return this.styles['amber'].bg;
+  }
+
+  private readonly footerVariants = [
+    'purple',
+    'blue',
+    'green',
+    'amber',
+    'pink',
+  ] as const;
+
+  get footerBgClass(): string {
+    const index = this.showingSummary
+      ? 2 // green on submit page
+      : this.currentIndex % this.footerVariants.length;
+
+    return this.styles[this.footerVariants[index]].bg;
+  }
+
+  get footerGlowClass(): string {
+    const index = this.showingSummary
+      ? 2
+      : this.currentIndex % this.footerVariants.length;
+
+    return this.styles[this.footerVariants[index]].glow;
+  }
+
+  tabGlowClass(tabId: string): string {
+    const color = tabId === 'lookup' ? 'green' : tabId === 'approval' ? 'blue' : 'purple';
+    const s = this.styles[color];
+    return `bg-gradient-to-br ${s.bg} ${s.glow}`;
   }
 
   scrollTo(elementId: string): void {
@@ -592,16 +646,16 @@ export class Form implements OnInit, OnDestroy {
         img.onload = () => {
           const canvas = document.createElement('canvas');
           const ctx = canvas.getContext('2d')!;
-          
+
           let scale = 1;
           if (img.width > maxWidth) {
             scale = maxWidth / img.width;
           }
-          
+
           canvas.width = img.width * scale;
           canvas.height = img.height * scale;
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          
+
           canvas.toBlob((blob) => {
             if (blob) {
               const newFile = new File([blob], file.name.replace(/\.[^/.]+$/, "") + ".webp", { type: 'image/webp' });

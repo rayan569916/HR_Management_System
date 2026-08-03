@@ -101,7 +101,8 @@
     <div class="flex items-center gap-3">
 
       <div
-        class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white"
+        [ngClass]="tabGlowClass('approval')"
+        class="relative flex items-center rounded-xl px-5 py-4 text-sm font-semibold whitespace-nowrap transition-all duration-200"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -593,30 +594,30 @@
 
         <!-- Footer -->
 
-        <div class="flex gap-3 border-t border-slate-100 p-4">
-          <button
-            (click)="openDetail(app)"
-            class="flex-1 rounded-xl bg-violet-600 py-3 font-semibold text-white transition hover:bg-violet-700"
-          >
-            View
-          </button>
+<div class="flex gap-3 border-t border-slate-100 p-4">
+  <button
+    (click)="openDetail(app)"
+    class="flex-1 rounded-xl bg-gradient-to-br from-[#c9b8f5] to-[#8b7ae0] py-3 font-semibold text-white shadow-[0_15px_35px_-8px_rgba(139,122,224,0.5)] transition hover:opacity-90"
+  >
+    View
+  </button>
 
-          <button
-            (click)="openDeleteModal(app.id)"
-            class="rounded-xl bg-red-50 px-5 text-red-600 transition hover:bg-red-100"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="h-5 w-5"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-            >
-              <path
-                d="M9 3a1 1 0 00-1 1v1H5a1 1 0 000 2h1l1 13a2 2 0 002 2h6a2 2 0 002-2l1-13h1a1 1 0 100-2h-3V4a1 1 0 00-1-1H9z"
-              />
-            </svg>
-          </button>
-        </div>
+  <button
+    (click)="openDeleteModal(app.id)"
+    class="rounded-xl bg-gradient-to-br from-[#f5a3a3] to-[#e03d3d] px-5 text-white shadow-[0_15px_35px_-8px_rgba(224,61,61,0.5)] transition hover:opacity-90"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="h-5 w-5"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+    >
+      <path
+        d="M9 3a1 1 0 00-1 1v1H5a1 1 0 000 2h1l1 13a2 2 0 002 2h6a2 2 0 002-2l1-13h1a1 1 0 100-2h-3V4a1 1 0 00-1-1H9z"
+      />
+    </svg>
+  </button>
+</div>
       </div>
     </div>
   </div>
