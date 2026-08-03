@@ -90,154 +90,124 @@
   <!-- ══════════════════════════ SCREEN: APPLICANTS ══════════════════════════ -->
   <div *ngIf="activeTab === 'applicants'">
     <!-- Filters -->
-<div class="mb-6 rounded-3xl border border-slate-200 bg-white shadow-sm">
-
-  <!-- Header -->
-  <button
-    type="button"
-    (click)="filterOpen = !filterOpen"
-    class="flex w-full items-center justify-between p-5"
-  >
-    <div class="flex items-center gap-3">
-
-      <div
-        [ngClass]="tabGlowClass('approval')"
-        class="relative flex items-center rounded-xl px-5 py-4 text-sm font-semibold whitespace-nowrap transition-all duration-200"
+    <div class="mb-6 rounded-3xl border border-slate-200 bg-white shadow-sm">
+      <!-- Header -->
+      <button
+        type="button"
+        (click)="filterOpen = !filterOpen"
+        class="flex w-full items-center justify-between p-5"
       >
+        <div class="flex items-center gap-3">
+          <div
+            [ngClass]="tabGlowClass('approval')"
+            class="relative flex items-center rounded-xl px-5 py-4 text-sm font-semibold whitespace-nowrap transition-all duration-200"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 4h18M6 12h12M10 20h4" />
+            </svg>
+          </div>
+
+          <div class="text-left">
+            <h3 class="font-semibold text-slate-800">Filter Applicants</h3>
+
+            <p class="text-xs text-slate-500">Country • Position • Language • Zodiac</p>
+          </div>
+        </div>
+
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          class="h-5 w-5"
+          class="h-5 w-5 text-slate-400 transition duration-300"
+          [ngClass]="{ 'rotate-180': filterOpen }"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
-          stroke-width="2"
         >
           <path
             stroke-linecap="round"
             stroke-linejoin="round"
-            d="M3 4h18M6 12h12M10 20h4"
+            stroke-width="2"
+            d="M19 9l-7 7-7-7"
           />
         </svg>
-      </div>
-
-      <div class="text-left">
-        <h3 class="font-semibold text-slate-800">
-          Filter Applicants
-        </h3>
-
-        <p class="text-xs text-slate-500">
-          Country • Position • Language • Zodiac
-        </p>
-      </div>
-
-    </div>
-
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      class="h-5 w-5 text-slate-400 transition duration-300"
-      [ngClass]="{ 'rotate-180': filterOpen }"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-    >
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M19 9l-7 7-7-7"
-      />
-    </svg>
-
-  </button>
-
-  <!-- Content -->
-
-  <div
-    *ngIf="filterOpen"
-    class="border-t border-slate-100 p-5"
-  >
-
-    <div class="grid gap-3 grid-cols-2 md:grid-cols-5">
-
-      <select
-        [(ngModel)]="filterCountry"
-        class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-violet-500 focus:bg-white"
-      >
-        <option value="">🌍 Country</option>
-        <option *ngFor="let c of countries" [value]="c.name">
-          {{ c.name }}
-        </option>
-      </select>
-
-      <select
-        [(ngModel)]="filterLanguage"
-        class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-violet-500 focus:bg-white"
-      >
-        <option value="">🗣 Language</option>
-        <option *ngFor="let l of languages" [value]="l.name">
-          {{ l.name }}
-        </option>
-      </select>
-
-      <select
-        [(ngModel)]="filterPosition"
-        class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-violet-500 focus:bg-white"
-      >
-        <option value="">💼 Position</option>
-        <option
-          *ngFor="let p of positions"
-          [value]="p.positionName"
-        >
-          {{ p.positionName }}
-        </option>
-      </select>
-
-      <input
-        [(ngModel)]="filterState"
-        placeholder="📍 State"
-        class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-violet-500 focus:bg-white"
-      />
-
-      <select
-        [(ngModel)]="filterZodiac"
-        class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-violet-500 focus:bg-white"
-      >
-        <option value="">✨ Zodiac</option>
-        <option
-          *ngFor="let z of zodiacSigns"
-          [value]="z"
-        >
-          {{ zodiacEmoji(z) }} {{ z }}
-        </option>
-      </select>
-
-    </div>
-
-    <!-- Buttons -->
-
-    <div class="mt-5 flex flex-col gap-3 sm:flex-row">
-
-      <button
-        type="button"
-        (click)="loadDashboard()"
-        class="flex-1 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-500/20 transition hover:scale-[1.02]"
-      >
-        Apply Filters
       </button>
 
-      <button
-        type="button"
-        (click)="clearFilters()"
-        class="rounded-xl border border-slate-200 px-6 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-100"
-      >
-        Reset
-      </button>
+      <!-- Content -->
 
+      <div *ngIf="filterOpen" class="border-t border-slate-100 p-5">
+        <div class="grid gap-3 grid-cols-2 md:grid-cols-5">
+          <select
+            [(ngModel)]="filterCountry"
+            class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-violet-500 focus:bg-white"
+          >
+            <option value="">🌍 Country</option>
+            <option *ngFor="let c of countries" [value]="c.name">
+              {{ c.name }}
+            </option>
+          </select>
+
+          <select
+            [(ngModel)]="filterLanguage"
+            class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-violet-500 focus:bg-white"
+          >
+            <option value="">🗣 Language</option>
+            <option *ngFor="let l of languages" [value]="l.name">
+              {{ l.name }}
+            </option>
+          </select>
+
+          <select
+            [(ngModel)]="filterPosition"
+            class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-violet-500 focus:bg-white"
+          >
+            <option value="">💼 Position</option>
+            <option *ngFor="let p of positions" [value]="p.positionName">
+              {{ p.positionName }}
+            </option>
+          </select>
+
+          <input
+            [(ngModel)]="filterState"
+            placeholder="📍 State"
+            class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-violet-500 focus:bg-white"
+          />
+
+          <select
+            [(ngModel)]="filterZodiac"
+            class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-violet-500 focus:bg-white"
+          >
+            <option value="">✨ Zodiac</option>
+            <option *ngFor="let z of zodiacSigns" [value]="z">{{ zodiacEmoji(z) }} {{ z }}</option>
+          </select>
+        </div>
+
+        <!-- Buttons -->
+
+        <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+          <button
+            type="button"
+            (click)="loadDashboard()"
+            class="flex-1 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-500/20 transition hover:scale-[1.02]"
+          >
+            Apply Filters
+          </button>
+
+          <button
+            type="button"
+            (click)="clearFilters()"
+            class="rounded-xl border border-slate-200 px-6 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-100"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
     </div>
-
-  </div>
-
-</div>
 
     <!-- Loading -->
     <div *ngIf="loading" class="flex justify-center py-16">
@@ -594,30 +564,30 @@
 
         <!-- Footer -->
 
-<div class="flex gap-3 border-t border-slate-100 p-4">
-  <button
-    (click)="openDetail(app)"
-    class="flex-1 rounded-xl bg-gradient-to-br from-[#c9b8f5] to-[#8b7ae0] py-3 font-semibold text-white shadow-[0_15px_35px_-8px_rgba(139,122,224,0.5)] transition hover:opacity-90"
-  >
-    View
-  </button>
+        <div class="flex gap-3 border-t border-slate-100 p-4">
+          <button
+            (click)="openDetail(app)"
+            class="flex-1 rounded-xl bg-gradient-to-br from-[#c9b8f5] to-[#8b7ae0] py-3 font-semibold text-white shadow-[0_15px_35px_-8px_rgba(139,122,224,0.5)] transition hover:opacity-90"
+          >
+            View
+          </button>
 
-  <button
-    (click)="openDeleteModal(app.id)"
-    class="rounded-xl bg-gradient-to-br from-[#f5a3a3] to-[#e03d3d] px-5 text-white shadow-[0_15px_35px_-8px_rgba(224,61,61,0.5)] transition hover:opacity-90"
-  >
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      class="h-5 w-5"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-    >
-      <path
-        d="M9 3a1 1 0 00-1 1v1H5a1 1 0 000 2h1l1 13a2 2 0 002 2h6a2 2 0 002-2l1-13h1a1 1 0 100-2h-3V4a1 1 0 00-1-1H9z"
-      />
-    </svg>
-  </button>
-</div>
+          <button
+            (click)="openDeleteModal(app.id)"
+            class="rounded-xl bg-gradient-to-br from-[#f5a3a3] to-[#e03d3d] px-5 text-white shadow-[0_15px_35px_-8px_rgba(224,61,61,0.5)] transition hover:opacity-90"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path
+                d="M9 3a1 1 0 00-1 1v1H5a1 1 0 000 2h1l1 13a2 2 0 002 2h6a2 2 0 002-2l1-13h1a1 1 0 100-2h-3V4a1 1 0 00-1-1H9z"
+              />
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -708,31 +678,31 @@
         </div>
 
         <div class="flex-1 overflow-y-auto px-5 py-4" style="max-height: 280px">
-          <div class="flex flex-wrap gap-3">
+          <div class="grid grid-cols-3 gap-2 sm:grid-cols-3 lg:grid-cols-4">
             <button
               *ngFor="let c of countries"
               type="button"
               (click)="startEditCountry(c)"
               title="Click to edit"
-              class="group inline-flex items-center gap-2 rounded-full border border-fuchsia-200 bg-fuchsia-100 px-4 py-2 text-sm font-medium text-fuchsia-700 transition-all duration-200 hover:border-violet-300 hover:bg-violet-100 hover:text-violet-700 hover:shadow-md"
+              class="group flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 transition-all duration-200 hover:border-violet-300 hover:bg-violet-50 hover:shadow-sm"
             >
-              <span *ngIf="c.flag" class="text-base leading-none">
+              <span *ngIf="c.flag" class="text-sm leading-none">
                 {{ c.flag }}
               </span>
 
-              <span class="font-medium text-slate-800">
-                {{ c.name }}
-              </span>
+              <div class="min-w-0 flex-1 text-left">
+                <p class="truncate text-xs font-semibold text-slate-800">
+                  {{ c.name }}
+                </p>
 
-              <span
-                class="rounded-full bg-white/70 px-2 py-0.5 text-[10px] font-semibold text-slate-500"
-              >
-                {{ c.code }}
-              </span>
+                <p class="text-[10px] text-slate-400">
+                  {{ c.code }}
+                </p>
+              </div>
 
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                class="h-3.5 w-3.5 opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
+                class="h-3 w-3 flex-shrink-0 text-violet-500 opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -831,22 +801,25 @@
             Select a country to see its states
           </p>
 
-          <!-- State Chips -->
-          <div *ngIf="newState.countryId || editingStateId" class="flex flex-wrap gap-3">
+          <!-- State Grid -->
+          <div
+            *ngIf="newState.countryId || editingStateId"
+            class="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-5"
+          >
             <button
               *ngFor="let s of allStates"
               type="button"
               (click)="startEditState(s)"
               title="Click to edit"
-              class="group inline-flex items-center gap-2 rounded-full border border-violet-200 bg-violet-100 px-4 py-2 text-sm font-medium text-violet-700 transition-all duration-200 hover:border-violet-300 hover:bg-violet-200 hover:shadow-md"
+              class="group flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 transition-all duration-200 hover:border-violet-300 hover:bg-violet-50 hover:shadow-sm"
             >
-              <span class="font-medium text-slate-800">
+              <span class="min-w-0 flex-1 truncate text-left text-xs font-semibold text-slate-800">
                 {{ s.name }}
               </span>
 
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                class="h-3.5 w-3.5 opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
+                class="h-3 w-3 flex-shrink-0 text-violet-500 opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -1028,29 +1001,28 @@
         </div>
 
         <div class="flex-1 overflow-y-auto px-5 py-4" style="max-height: 280px">
-          <div class="flex flex-wrap gap-3">
+          <div class="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-5">
             <button
               *ngFor="let p of positions"
               type="button"
               (click)="startEditPosition(p)"
               title="Click to edit"
-              class="group inline-flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-emerald-100 hover:shadow-md"
+              class="group rounded-xl border border-slate-200 bg-white px-3 py-2 text-left transition-all duration-200 hover:border-emerald-300 hover:bg-emerald-50 hover:shadow-sm"
             >
-              <!-- Position Info -->
               <div class="min-w-0">
-                <p class="truncate text-sm font-semibold text-slate-800">
+                <p class="truncate text-xs font-semibold text-slate-800">
                   {{ p.positionName }}
                 </p>
 
-                <div class="mt-1 flex items-center gap-2">
+                <div class="mt-1 flex flex-wrap items-center gap-1">
                   <span
-                    class="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-500"
+                    class="rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-semibold text-slate-500"
                   >
                     {{ p.positionType }}
                   </span>
 
                   <span
-                    class="rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                    class="rounded-full px-2 py-0.5 text-[9px] font-semibold"
                     [ngClass]="
                       p.status === 'ACTIVE'
                         ? 'bg-emerald-100 text-emerald-700'
@@ -1062,10 +1034,9 @@
                 </div>
               </div>
 
-              <!-- Arrow -->
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                class="h-4 w-4 text-emerald-600 opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
+                class="mt-2 h-3 w-3 text-emerald-600 opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
