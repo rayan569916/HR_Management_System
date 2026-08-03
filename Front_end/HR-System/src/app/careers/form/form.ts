@@ -537,10 +537,20 @@ export class Form implements OnInit, OnDestroy {
   onPhotoSelected(event: any): void {
     const file: File = event.target.files[0];
     if (!file) return;
-    this.photoFile = file;
-    const reader = new FileReader();
-    reader.onload = () => { this.photoPreview = reader.result as string; };
-    reader.readAsDataURL(file);
+
+    if (file.type.startsWith('image/')) {
+      this.convertToWebPFile(file, 400).then(webpFile => {
+        this.photoFile = webpFile;
+        const reader = new FileReader();
+        reader.onload = () => { this.photoPreview = reader.result as string; };
+        reader.readAsDataURL(webpFile);
+      });
+    } else {
+      this.photoFile = file;
+      const reader = new FileReader();
+      reader.onload = () => { this.photoPreview = reader.result as string; };
+      reader.readAsDataURL(file);
+    }
   }
 
   onCvSelected(event: Event): void {
@@ -555,14 +565,58 @@ export class Form implements OnInit, OnDestroy {
     const input = event.target as HTMLInputElement;
     if (!input.files?.length) return;
     const file = input.files[0];
-    this.iqamaPhotoFile = file;
-    this.iqamaPhotoName = file.name;
-    this.form.patchValue({ iqamaPhoto: file });
-    this.form.get('iqamaPhoto')?.markAsDirty();
-    this.form.get('iqamaPhoto')?.updateValueAndValidity();
-    const reader = new FileReader();
-    reader.onload = () => { this.iqamaPhotoPreview = reader.result; };
-    reader.readAsDataURL(file);
+
+    const processFile = (processedFile: File) => {
+      this.iqamaPhotoFile = processedFile;
+      this.iqamaPhotoName = processedFile.name;
+      this.form.patchValue({ iqamaPhoto: processedFile });
+      this.form.get('iqamaPhoto')?.markAsDirty();
+      this.form.get('iqamaPhoto')?.updateValueAndValidity();
+      const reader = new FileReader();
+      reader.onload = () => { this.iqamaPhotoPreview = reader.result; };
+      reader.readAsDataURL(processedFile);
+    };
+
+    if (file.type.startsWith('image/')) {
+      this.convertToWebPFile(file, 800).then(webpFile => processFile(webpFile));
+    } else {
+      processFile(file);
+    }
+  }
+
+  private convertToWebPFile(file: File, maxWidth: number): Promise<File> {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (e: any) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d')!;
+          
+          let scale = 1;
+          if (img.width > maxWidth) {
+            scale = maxWidth / img.width;
+          }
+          
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          
+          canvas.toBlob((blob) => {
+            if (blob) {
+              const newFile = new File([blob], file.name.replace(/\.[^/.]+$/, "") + ".webp", { type: 'image/webp' });
+              resolve(newFile);
+            } else {
+              resolve(file); // fallback to original file if blob fails
+            }
+          }, 'image/webp', 0.8);
+        };
+        img.onerror = () => resolve(file); // fallback
+        img.src = e.target.result;
+      };
+      reader.onerror = () => resolve(file); // fallback
+      reader.readAsDataURL(file);
+    });
   }
 
   removeIqamaPhoto(): void {
