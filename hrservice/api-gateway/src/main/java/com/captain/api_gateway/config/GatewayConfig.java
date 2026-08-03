@@ -3,7 +3,6 @@ package com.captain.api_gateway.config;
 import org.springframework.boot.web.codec.CodecCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.codec.ServerCodecConfigurer;
 
 /**
  * Raises the in-memory buffer limit for Spring Cloud Gateway (WebFlux).
