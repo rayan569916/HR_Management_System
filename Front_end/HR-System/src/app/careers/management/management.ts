@@ -1,4 +1,5 @@
-import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnDestroy, OnInit } from '@angular/core';
+import { Subject, debounceTime, distinctUntilChanged, takeUntil } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -26,7 +27,7 @@ const ZODIAC_SIGNS = [
   templateUrl: './management.html',
   styleUrl: './management.css',
 })
-export class Management implements OnInit {
+export class Management implements OnInit, OnDestroy {
 
   private svc = inject(CareersService);
 
@@ -50,6 +51,9 @@ export class Management implements OnInit {
   readonly zodiacSigns = ZODIAC_SIGNS;
 
   filterOpen = false;
+  filterSearch = '';
+  private searchSubject = new Subject<string>();
+  private destroy$ = new Subject<void>();
 
   // ─── Lookup lists (fetched once) ─────────────────────────────────────────────
   countries: CountryDto[] = [];
@@ -120,6 +124,16 @@ export class Management implements OnInit {
   ngOnInit(): void {
     this.loadDashboard();
     this.loadLookups();
+    this.searchSubject.pipe(
+      debounceTime(300),
+      distinctUntilChanged(),
+      takeUntil(this.destroy$)
+    ).subscribe(() => this.cdr.detectChanges());
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   // ─── Dashboard / filter ──────────────────────────────────────────────────────
@@ -142,12 +156,27 @@ export class Management implements OnInit {
     });
   }
 
+  get filteredApplications() {
+    const q = this.filterSearch.trim().toLowerCase();
+    if (!q) return this.dashboard.applications;
+    return this.dashboard.applications.filter(a =>
+      (a.fullName  ?? '').toLowerCase().includes(q) ||
+      (a.email     ?? '').toLowerCase().includes(q) ||
+      (a.phone1    ?? '').toLowerCase().includes(q)
+    );
+  }
+
+  onSearchInput(): void {
+    this.searchSubject.next(this.filterSearch);
+  }
+
   clearFilters(): void {
     this.filterLanguage = '';
     this.filterCountry = '';
     this.filterState = '';
     this.filterPosition = '';
     this.filterZodiac = '';
+    this.filterSearch = '';
     this.loadDashboard();
   }
 
