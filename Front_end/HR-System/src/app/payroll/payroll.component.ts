@@ -39,8 +39,7 @@ export class PayrollComponent implements OnInit {
     { route: 'overview',    label: 'My Payroll',  icon: 'wallet',   managerOnly: false },
     { route: 'employees',   label: 'Employees',   icon: 'users',    managerOnly: true  },
     { route: 'operations',  label: 'Operations',  icon: 'cog',      managerOnly: true  },
-    { route: 'reports',     label: 'Reports',     icon: 'chart',    managerOnly: true, reportOnly: true },
-    { route: 'permissions', label: 'Access',      icon: 'key',      managerOnly: true  },
+    { route: 'reports',     label: 'Reports',     icon: 'chart',    managerOnly: true, reportOnly: true }
   ];
 
   get visibleNavItems(): NavEntry[] {

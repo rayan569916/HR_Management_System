@@ -26,30 +26,8 @@ export const routes: Routes = [
         canActivate: [roleGuard],
         data: { expectedRoles: ['SUPER_ADMIN', 'ADMINISTRATOR', 'DEPARTMENT_MANAGER'] }
       },
-      {
-        path: "careers",
-        loadComponent: () => import('./careers/management/management').then(c => c.Management),
-        canActivate: [careerManagementGuard]
-      },
       // Permissions management
       { path: 'permissions', loadComponent: () => import('./payroll/permissions/permissions').then(c => c.Permissions) },
-      // Agreements admin (renamed from 'admin' to avoid duplicate)
-      {
-        path: 'agreements',
-        loadComponent: () => import('./agreements/admin/admin').then(m => m.Admin),
-        children: [
-          { path: '', redirectTo: 'templates', pathMatch: 'full' },
-          { path: 'create', loadComponent: () => import('./agreements/admin/create/create').then(m => m.CreateAgreement) },
-          { path: 'templates', loadComponent: () => import('./agreements/admin/templates/templates').then(m => m.Templates) },
-          { path: 'placeholders', loadComponent: () => import('./agreements/admin/placeholders/placeholders').then(m => m.Placeholders) },
-          { path: 'sections', loadComponent: () => import('./agreements/admin/sections/sections').then(m => m.Sections) },
-          { path: 'workflows', loadComponent: () => import('./agreements/admin/workflows/workflows').then(m => m.Workflows) },
-          { path: 'list', loadComponent: () => import('./agreements/admin/list/list').then(m => m.List) },
-          { path: 'lookups', loadComponent: () => import('./agreements/admin/lookups/lookups').then(m => m.Lookups) },
-          { path: 'agreement-category', loadComponent: () => import('./agreements/agreement.category/agreement.category').then(m => m.AgreementCategory) },
-          { path: 'category-access', loadComponent: () => import('./agreements/admin/category-access/category-access').then(m => m.CategoryAccess) },
-        ]
-      },
       // Shared sidebar links
       { path: 'profile', loadComponent: () => import('./dashboard/profile/profile.component').then(c => c.ProfileComponent) },
       { path: 'tasks/my-tasks', loadComponent: () => import('./dashboard/tasks/my-tasks/my-tasks.component').then(c => c.MyTasksComponent) },
@@ -141,9 +119,15 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'form', pathMatch: 'full' },
       {
-        path: 'management',
-        loadComponent: () => import('./careers/management/management').then(m => m.Management),
-        canActivate: [careerManagementGuard]
+        path: 'dashboard', loadComponent: () => import('./careers/dashboard/dashboard').then(m => m.Dashboard),
+        canActivate: [careerManagementGuard],
+        children: [
+          {
+            path: 'management',
+            loadComponent: () => import('./careers/management/management').then(m => m.Management),
+            canActivate: [careerManagementGuard]
+          },
+        ]
       },
       { path: 'form', loadComponent: () => import('./careers/form/form').then(m => m.Form) },
     ]

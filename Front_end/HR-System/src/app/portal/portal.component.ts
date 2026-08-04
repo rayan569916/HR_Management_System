@@ -26,6 +26,17 @@ export class PortalComponent implements OnInit, OnDestroy {
   accessibleAgreementIds: Set<number> = new Set();
   errorMessage = '';
   creatingTemplateId: number | null = null;
+  // readonly myPermissions = toSignal(
+  //   this.payrollService.getMyPermissions(),
+  //   {
+  //     initialValue: {
+  //       userId: 0,
+  //       employeeName: '',
+  //       email: '',
+  //       permissions: []
+  //     }
+  //   }
+  // );
 
   backgroundImages = [
     '/icons/1.png',
@@ -45,6 +56,7 @@ export class PortalComponent implements OnInit, OnDestroy {
   userFullName = '';
   userRole = '';
   canOpenPayroll = false;
+  canOpenCareers=false;
 
   // Agreements expanded state
   isAgreementsExpanded = false;
@@ -59,6 +71,7 @@ export class PortalComponent implements OnInit, OnDestroy {
       this.userRole = this.authService.getUserRole() || 'Staff';
       this.payrollService.getMyPermissions().subscribe({
         next: (response) => {
+          this.canOpenCareers = response.permissions.includes('CAREER_MANAGEMENT') || response.permissions.includes('CAREER_MANAGEMENT');
           this.canOpenPayroll = response.permissions.includes('PAYROLL_VIEW') || response.permissions.includes('PAYROLL_MANAGER');
           this.cdr.detectChanges();
         },
@@ -74,6 +87,10 @@ export class PortalComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.stopRotationInterval();
+  }
+
+  openCareers(){
+    this.router.navigate(['/careers/dashboard/management'])
   }
 
   startRotationInterval() {

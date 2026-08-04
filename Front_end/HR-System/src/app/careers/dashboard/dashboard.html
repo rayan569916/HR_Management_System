@@ -1,0 +1,132 @@
+<div class="min-h-screen w-full relative overflow-x-hidden font-sans bg-black">
+  <!-- Dynamic Background Image -->
+  <div class="absolute inset-0 z-0">
+    <img src="/background.png" alt="Background" class="w-full h-full object-cover" />
+    <!-- <div class="absolute inset-0 bg-black/20 backdrop-blur-[4px]"></div> -->
+  </div>
+
+  <!-- Main Content Wrapper -->
+  <!-- Note: Added pb-20 on mobile to avoid content being hidden behind the bottom nav -->
+  <main class="relative z-10 flex flex-col min-h-screen w-full overflow-x-hidden pb-24 md:pb-0">
+    <!-- Top Navbar -->
+    <header
+      class="h-16 sm:h-20 bg-white/15 backdrop-blur-md border-b border-[rgba(255,255,255,0.35)] flex items-center justify-between px-4 sm:px-6 z-20 shadow-sm"
+    >
+      <div class="flex items-center gap-4 min-w-0">
+        <button
+          type="button"
+          routerLink="/portal"
+          class="text-[#111827] hover:text-[#7C3AED] transition-colors shrink-0"
+        >
+          <img src="/icons/logo-no_bg.png" alt="" class="w-12 h-12" />
+        </button>
+
+        <div class="flex flex-col leading-none min-w-0">
+          <span
+            class="text-xl text-purple-600 tracking-widest"
+            style="font-family: Broadway, 'Limelight', serif; font-weight: normal"
+          >
+            CAPTAIN
+          </span>
+          <span class="font-medium text-gray-500 tracking-[0.3em] uppercase">STAFFS</span>
+        </div>
+      </div>
+
+      <!-- Right Navbar Items -->
+      <div class="flex items-center gap-4 sm:gap-6 relative">
+        <!-- Notifications -->
+        <button
+          routerLink="notifications"
+          class="relative text-[#6B7280] hover:text-[#111827] transition-colors"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+            ></path>
+          </svg>
+          <span
+            *ngIf="notificationCount() > 0"
+            class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full animate-bounce"
+          ></span>
+        </button>
+
+        <div class="profile-dropdown-container">
+          <!-- Profile Pic (Click to open dropdown) -->
+          <div
+            (click)="toggleProfile()"
+            class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-[rgba(255,255,255,0.35)] cursor-pointer shadow-lg overflow-hidden relative flex items-center justify-center bg-gradient-to-tr from-[#7C3AED] to-[#EC4899] text-white font-bold text-xs sm:text-sm"
+          >
+            <img
+              *ngIf="userProfile?.id"
+              [src]="getAvatarUrl(userProfile?.id)"
+              (error)="
+                $any($event.target).style.display = 'none'; desktopFallback.style.display = 'block'
+              "
+              class="w-full h-full object-cover absolute inset-0"
+              alt="Avatar"
+            />
+            <span #desktopFallback [style.display]="userProfile?.id ? 'none' : 'block'">{{
+              getInitials()
+            }}</span>
+          </div>
+
+          <!-- Profile Dropdown -->
+          <div
+            *ngIf="isProfileOpen()"
+            class="absolute top-12 right-0 w-52 bg-white/40 backdrop-blur-3xl border border-[rgba(255,255,255,0.35)] rounded-xl shadow-2xl py-2 z-50"
+          >
+            <div class="px-4 py-2 border-b border-white/25 flex items-center gap-2.5">
+              <div
+                class="w-8 h-8 rounded-full border border-white/30 overflow-hidden relative flex items-center justify-center bg-gradient-to-tr from-[#7C3AED] to-[#EC4899] text-white font-bold text-xs shrink-0"
+              >
+                <img
+                  *ngIf="userProfile?.id"
+                  [src]="getAvatarUrl(userProfile?.id)"
+                  (error)="$any($event.target).style.display = 'none'"
+                  class="w-full h-full object-cover absolute inset-0"
+                  alt="Avatar"
+                />
+                <span>{{ getInitials() }}</span>
+              </div>
+              <div class="overflow-hidden">
+                <p class="text-xs font-bold text-[#111827] truncate">{{ userProfile?.fullName }}</p>
+                <p class="text-[10px] text-[#6B7280] truncate">{{ userEmail }}</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              routerLink="/portal"
+              class="w-full text-left px-4 py-2 text-[#111827] hover:bg-white/20 hover:text-[#DC2626] transition-colors flex items-center gap-2 text-sm font-semibold mt-1"
+            >
+              <span aria-hidden="true">&larr;</span> Portal
+            </button>
+            <button
+              (click)="logout()"
+              class="w-full text-left px-4 py-2 text-[#111827] hover:bg-white/20 hover:text-[#DC2626] transition-colors flex items-center gap-2 text-sm font-semibold mt-1"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                ></path>
+              </svg>
+              Sign Out
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Router Outlet Area -->
+    <div class="flex-1 overflow-y-auto p-4 sm:p-8 relative">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+
+
+</div>
