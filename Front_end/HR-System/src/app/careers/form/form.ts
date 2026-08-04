@@ -225,6 +225,7 @@ export class Form implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.stopCamera();
+    document.body.classList.remove('overflow-hidden');
   }
 
   // ─── API loaders ─────────────────────────────────────────────────────────────
@@ -355,6 +356,7 @@ export class Form implements OnInit, OnDestroy {
     }
   }
   async openHumanVerification(): Promise<void> {
+    document.body.classList.add('overflow-hidden');
     this.humanVerificationOpen = true;
     this.humanVerificationError = '';
     this.scrollTo('submitButton');
@@ -549,6 +551,7 @@ export class Form implements OnInit, OnDestroy {
   }
 
   closeHumanVerification(): void {
+    document.body.classList.remove('overflow-hidden');
     this.humanVerificationOpen = false;
     this.stopCamera();
   }
