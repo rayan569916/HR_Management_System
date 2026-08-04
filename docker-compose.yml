@@ -54,6 +54,8 @@ services:
     depends_on:
       postgres-db:
         condition: service_healthy
+    volumes:
+      - ./hrservice/requestservice/uploads:/app/uploads
     restart: unless-stopped
 
   api-gateway:

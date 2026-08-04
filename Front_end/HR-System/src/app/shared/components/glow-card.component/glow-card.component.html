@@ -1,0 +1,17 @@
+<button
+  type="button"
+  class="group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[28px] bg-gradient-to-br p-5 text-left transition-transform duration-200 active:scale-[0.97]"
+  [ngClass]="[bgClass, glowClass]"
+>
+  <!-- icon circle -->
+  <div
+    class="flex h-11 w-11 items-center justify-center rounded-full bg-white/25 text-white ring-1 ring-white/40 backdrop-blur-sm"
+  >
+    <ng-content></ng-content>
+  </div>
+
+  <!-- label -->
+  <span class="text-lg font-medium text-white drop-shadow-sm">
+    {{ label() }}
+  </span>
+</button>

@@ -160,6 +160,7 @@ export class Form implements OnInit, OnDestroy {
   humanVerImgPreview: string | ArrayBuffer | null = null;
   humanVerificationOpen = false;
   humanVerificationError = '';
+  cvPreviewUrl: string | null = null;
 
   // ─── Dropdown / search state ─────────────────────────────────────────────────
   countries: CountryDto[] = [];
@@ -174,6 +175,7 @@ export class Form implements OnInit, OnDestroy {
   countrySearch = '';
   stateSearch: string | undefined;
   whatsappSource: 'phone1' | 'phone2' | '' = '';
+  toastType: 'error' | 'success' | 'info' = 'error';
 
   // Loading flags
   loadingCountries = false;
@@ -532,7 +534,7 @@ export class Form implements OnInit, OnDestroy {
       this.humanVerificationError = '';
       this.stopCamera();
       this.humanVerificationOpen = false;
-      this.showToast('Human verification completed.');
+      this.showToast('Human verification completed.', 'success');
       this.cdr.detectChanges();
     }, 'image/jpeg', 0.92);
   }
@@ -595,24 +597,28 @@ export class Form implements OnInit, OnDestroy {
     if (file.type.startsWith('image/')) {
       this.convertToWebPFile(file, 400).then(webpFile => {
         if (webpFile.size > 2 * 1024 * 1024) {
-          this.showToast('Photo is too large or format not supported. Max 2MB.');
+          this.showToast('Photo is too large or format not supported. Max 2MB.', 'error');
           return;
         }
         this.photoFile = webpFile;
         const reader = new FileReader();
         reader.onload = () => { this.photoPreview = reader.result as string; };
         reader.readAsDataURL(webpFile);
+        this.cdr.detectChanges();
       });
     } else {
       if (file.size > 2 * 1024 * 1024) {
-        this.showToast('Photo is too large. Max 2MB.');
+        this.showToast('Photo is too large. Max 2MB.', 'error');
         return;
       }
       this.photoFile = file;
       const reader = new FileReader();
       reader.onload = () => { this.photoPreview = reader.result as string; };
       reader.readAsDataURL(file);
+      this.cdr.detectChanges();
     }
+    this.cdr.detectChanges();
+
   }
 
   onCvSelected(event: Event): void {
@@ -620,7 +626,7 @@ export class Form implements OnInit, OnDestroy {
     const file = input.files?.[0] ?? null;
     if (file) {
       if (file.size > 5 * 1024 * 1024) {
-        this.showToast('CV file size exceeds 5MB. Please upload a smaller file.');
+        this.showToast('CV file size exceeds 5MB. Please upload a smaller file.', 'error');
         input.value = '';
         return;
       }
@@ -628,6 +634,24 @@ export class Form implements OnInit, OnDestroy {
     this.cvFile = file;
     this.cvName = file?.name ?? '';
     this.form.patchValue({ cv: file });
+    if (file) {
+      this.cvPreviewUrl = URL.createObjectURL(file);
+    }
+    this.cdr.detectChanges();
+  }
+  removeCv(): void {
+    if (this.cvPreviewUrl) {
+      URL.revokeObjectURL(this.cvPreviewUrl);
+    }
+
+    this.cvPreviewUrl = null;
+    this.cvName = '';
+    this.cvFile = null;
+  }
+  openCvPreview(): void {
+    if (!this.cvPreviewUrl) return;
+
+    window.open(this.cvPreviewUrl, '_blank', 'noopener,noreferrer');
   }
 
   onIqamaPhotoSelected(event: Event): void {
@@ -637,7 +661,7 @@ export class Form implements OnInit, OnDestroy {
 
     const processFile = (processedFile: File) => {
       if (processedFile.size > 2 * 1024 * 1024) {
-        this.showToast('Iqama photo is too large or format not supported. Max 2MB.');
+        this.showToast('Iqama photo is too large or format not supported. Max 2MB.', 'error');
         return;
       }
       this.iqamaPhotoFile = processedFile;
@@ -648,6 +672,7 @@ export class Form implements OnInit, OnDestroy {
       const reader = new FileReader();
       reader.onload = () => { this.iqamaPhotoPreview = reader.result; };
       reader.readAsDataURL(processedFile);
+          this.cdr.detectChanges();
     };
 
     if (file.type.startsWith('image/')) {
@@ -655,6 +680,8 @@ export class Form implements OnInit, OnDestroy {
     } else {
       processFile(file);
     }
+    this.cdr.detectChanges();
+
   }
 
   private convertToWebPFile(file: File, maxWidth: number): Promise<File> {
@@ -748,7 +775,7 @@ export class Form implements OnInit, OnDestroy {
     else if (this.currentQuestion.key === 'cv' && !this.cvFile && this.cvwarning) {
       allValid = false;
       this.cvwarning = false;
-      this.showToast(`CV not uploaded. It's optional, but helps us get to know you better.`);
+      this.showToast(`CV not uploaded. It's optional, but helps us get to know you better.`, 'info');
       return;
     }
     else {
@@ -763,7 +790,7 @@ export class Form implements OnInit, OnDestroy {
     }
 
     if (!allValid) {
-      this.showToast('Please answer this question to continue.');
+      this.showToast('Please answer this question to continue.', 'error');
       return;
     }
 
@@ -822,8 +849,10 @@ export class Form implements OnInit, OnDestroy {
     this.form.get('whatsapp')?.updateValueAndValidity({ emitEvent: false });
   }
 
-  private showToast(message: string): void {
+  private showToast(message: string, type: 'error' | 'success' | 'info'): void {
     this.toastMessage = message;
+    this.toastType = type;
+ 
     if (this.toastTimer) clearTimeout(this.toastTimer);
     this.toastTimer = setTimeout(() => {
       this.toastMessage = '';
@@ -838,13 +867,13 @@ export class Form implements OnInit, OnDestroy {
 
     if (!this.photoFile) {
       this.submitError = 'Please upload a profile photo before submitting.';
-      this.showToast('Please upload a profile photo before submitting.');
+      this.showToast('Please upload a profile photo before submitting.', 'error');
       return;
     }
 
     if (!this.humanVerImg) {
       this.submitError = 'Please complete human verification before submitting.';
-      this.showToast('Please complete human verification before submitting.');
+      this.showToast('Please complete human verification before submitting.', 'error');
       return;
     }
 
