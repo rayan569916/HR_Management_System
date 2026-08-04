@@ -435,7 +435,9 @@ export class Form implements OnInit, OnDestroy {
           const getBlend = (name: string) => blendshapes.find(b => b.categoryName === name)?.score || 0;
 
           const lookLeft = getBlend('eyeLookOutLeft') > 0.4 || getBlend('eyeLookInRight') > 0.4;
-          const lookForward = !lookLeft && getBlend('eyeLookUpLeft') < 0.2 && getBlend('eyeLookDownLeft') < 0.2;
+          const lookRight = getBlend('eyeLookOutRight') > 0.4 || getBlend('eyeLookInLeft') > 0.4;
+          const turnedHead = lookLeft || lookRight;
+          const lookForward = !turnedHead && getBlend('eyeLookUpLeft') < 0.2 && getBlend('eyeLookDownLeft') < 0.2;
           this.lookingForward = lookForward;
 
           const blinkLeft = getBlend('eyeBlinkLeft');
@@ -452,17 +454,6 @@ export class Form implements OnInit, OnDestroy {
 
           // Challenge State Machine
           if (this.livenessStep === 1) {
-            this.livenessStatus = 'Turn your head left';
-            if (lookLeft) {
-              this.livenessStep = 2;
-              this.blinkCount = 0;
-            }
-          } else if (this.livenessStep === 2) {
-            this.livenessStatus = 'Blink twice';
-            if (this.blinkCount >= 2) {
-              this.livenessStep = 3;
-            }
-          } else if (this.livenessStep === 3) {
             this.livenessStatus = 'Smile';
             if (isSmiling) {
               this.livenessStep = 4;

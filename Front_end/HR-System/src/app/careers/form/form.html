@@ -2431,8 +2431,6 @@
             >
               {{ cameraOpened ? livenessStatus : 'Starting...' }}
             </span>
-          </div>
-
           <!-- ── Step instruction panel (bottom overlay) ── -->
           <div
             *ngIf="cameraOpened"
@@ -2441,16 +2439,14 @@
           >
             <p class="text-sm font-semibold text-white">
               <ng-container [ngSwitch]="livenessStep">
-                <ng-container *ngSwitchCase="1">Step 1 of 3 — <strong>Turn your head LEFT</strong> 👈</ng-container>
-                <ng-container *ngSwitchCase="2">Step 2 of 3 — <strong>Blink twice</strong> 👁️</ng-container>
-                <ng-container *ngSwitchCase="3">Step 3 of 3 — <strong>Smile!</strong> 😊</ng-container>
+                <ng-container *ngSwitchCase="1"><strong>Smile!</strong> 😊</ng-container>
                 <ng-container *ngSwitchDefault>✅ Verified! Hold still...</ng-container>
               </ng-container>
             </p>
           </div>
         </div>
 
-        <!-- Checklist pills -->
+      <!-- Checklist pills -->
         <div class="flex flex-wrap justify-center gap-2 px-3 py-2">
           <span class="hv-pill" [ngClass]="faceCentered ? 'hv-pill-on' : 'hv-pill-off'">
             <span class="hv-dot" [ngClass]="faceCentered ? 'bg-emerald-400' : 'bg-white/20'"></span>
@@ -2478,5 +2474,6 @@
         <div class="h-2"></div>
       </div>
     </div>
+  </div>
   </div>
 }
