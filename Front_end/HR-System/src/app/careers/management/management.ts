@@ -13,6 +13,7 @@ import {
 } from '../../services/careers.service';
 import { environment } from '../../environment/environment';
 import { RemarksModalComponent } from '../../shared/components/remarks-modal/remarks-modal.component';
+import { AuthService } from '../../services/auth.service';
 
 type Tab = 'applicants' | 'lookup';
 
@@ -49,6 +50,8 @@ export class Management implements OnInit, OnDestroy {
   filterPosition = '';
   filterZodiac = '';
   readonly zodiacSigns = ZODIAC_SIGNS;
+
+  userRole = '';
 
   filterOpen = false;
   filterSearch = '';
@@ -90,6 +93,8 @@ export class Management implements OnInit, OnDestroy {
   deletingApplicationId: number | null = null;
   deleting = false;
 
+  authService = inject(AuthService);
+
   // ─── Detail drawer ────────────────────────────────────────────────────────────
   selectedApp: CareerApplicationManagementDto | null = null;
 
@@ -122,6 +127,8 @@ export class Management implements OnInit, OnDestroy {
   // ─── Lifecycle ───────────────────────────────────────────────────────────────
 
   ngOnInit(): void {
+    this.userRole = this.authService.getUserRole() || 'Staff';
+
     this.loadDashboard();
     this.loadLookups();
     this.searchSubject.pipe(
@@ -160,9 +167,9 @@ export class Management implements OnInit, OnDestroy {
     const q = this.filterSearch.trim().toLowerCase();
     if (!q) return this.dashboard.applications;
     return this.dashboard.applications.filter(a =>
-      (a.fullName  ?? '').toLowerCase().includes(q) ||
-      (a.email     ?? '').toLowerCase().includes(q) ||
-      (a.phone1    ?? '').toLowerCase().includes(q)
+      (a.fullName ?? '').toLowerCase().includes(q) ||
+      (a.email ?? '').toLowerCase().includes(q) ||
+      (a.phone1 ?? '').toLowerCase().includes(q)
     );
   }
 
