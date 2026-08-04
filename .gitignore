@@ -25,3 +25,6 @@ dist/
 # Agreement Uploads
 hrservice/requestservice/uploads/agreements/generated/
 hrservice/requestservice/uploads/agreements/templates/
+
+# Image uploads
+hrservice/requestservice/uploads/

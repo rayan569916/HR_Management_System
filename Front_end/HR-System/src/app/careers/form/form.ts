@@ -594,12 +594,20 @@ export class Form implements OnInit, OnDestroy {
 
     if (file.type.startsWith('image/')) {
       this.convertToWebPFile(file, 400).then(webpFile => {
+        if (webpFile.size > 2 * 1024 * 1024) {
+          this.showToast('Photo is too large or format not supported. Max 2MB.');
+          return;
+        }
         this.photoFile = webpFile;
         const reader = new FileReader();
         reader.onload = () => { this.photoPreview = reader.result as string; };
         reader.readAsDataURL(webpFile);
       });
     } else {
+      if (file.size > 2 * 1024 * 1024) {
+        this.showToast('Photo is too large. Max 2MB.');
+        return;
+      }
       this.photoFile = file;
       const reader = new FileReader();
       reader.onload = () => { this.photoPreview = reader.result as string; };
@@ -610,6 +618,13 @@ export class Form implements OnInit, OnDestroy {
   onCvSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0] ?? null;
+    if (file) {
+      if (file.size > 5 * 1024 * 1024) {
+        this.showToast('CV file size exceeds 5MB. Please upload a smaller file.');
+        input.value = '';
+        return;
+      }
+    }
     this.cvFile = file;
     this.cvName = file?.name ?? '';
     this.form.patchValue({ cv: file });
@@ -621,6 +636,10 @@ export class Form implements OnInit, OnDestroy {
     const file = input.files[0];
 
     const processFile = (processedFile: File) => {
+      if (processedFile.size > 2 * 1024 * 1024) {
+        this.showToast('Iqama photo is too large or format not supported. Max 2MB.');
+        return;
+      }
       this.iqamaPhotoFile = processedFile;
       this.iqamaPhotoName = processedFile.name;
       this.form.patchValue({ iqamaPhoto: processedFile });
