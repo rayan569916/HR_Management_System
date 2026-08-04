@@ -7,40 +7,77 @@
   <!-- All page content sits above the background -->
   <div class="relative z-10">
     <!-- Toast -->
-<div
-  *ngIf="toastMessage"
-  class="fixed left-1/2 top-4 z-50 w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 md:left-auto md:right-4 md:translate-x-0"
->
-  <div
-    class="relative flex items-center gap-3 overflow-hidden rounded-[28px] bg-gradient-to-br p-4"
-    [ngClass]="{
-      'from-[#f0997b] to-[#d85a30] shadow-[0_30px_70px_-12px_rgba(216,90,48,0.6)]': toastType === 'error',
-      'from-[#7fe8b8] to-[#3fc98a] shadow-[0_30px_70px_-12px_rgba(63,201,138,0.6)]': toastType === 'success',
-      'from-[#6fa8f5] to-[#3d6fe0] shadow-[0_30px_70px_-12px_rgba(61,111,224,0.6)]': toastType === 'info'
-    }"
-  >
-    <!-- glossy top-left highlight, matching the reference cards -->
     <div
-      class="pointer-events-none absolute -left-6 -top-10 h-28 w-28 rounded-full bg-white/25 blur-2xl"
-    ></div>
-
-    <div
-      class="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/20 ring-1 ring-white/40 backdrop-blur-md"
+      *ngIf="toastMessage"
+      class="fixed left-1/2 top-4 z-50 w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 md:left-auto md:right-4 md:translate-x-0"
     >
-      <svg *ngIf="toastType === 'error'" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86l-8.18 14.18A1.5 1.5 0 003.5 20.5h17a1.5 1.5 0 001.39-2.46L13.71 3.86a1.5 1.5 0 00-2.42 0z" />
-      </svg>
-      <svg *ngIf="toastType === 'success'" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-      </svg>
-      <svg *ngIf="toastType === 'info'" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-      </svg>
-    </div>
+      <div
+        class="relative flex items-center gap-3 overflow-hidden rounded-[28px] bg-gradient-to-br p-4"
+        [ngClass]="{
+          'from-[#f0997b] to-[#d85a30] shadow-[0_30px_70px_-12px_rgba(216,90,48,0.6)]':
+            toastType === 'error',
+          'from-[#7fe8b8] to-[#3fc98a] shadow-[0_30px_70px_-12px_rgba(63,201,138,0.6)]':
+            toastType === 'success',
+          'from-[#6fa8f5] to-[#3d6fe0] shadow-[0_30px_70px_-12px_rgba(61,111,224,0.6)]':
+            toastType === 'info',
+        }"
+      >
+        <!-- glossy top-left highlight, matching the reference cards -->
+        <div
+          class="pointer-events-none absolute -left-6 -top-10 h-28 w-28 rounded-full bg-white/25 blur-2xl"
+        ></div>
 
-    <p class="relative z-10 text-sm font-medium text-white drop-shadow-sm">{{ toastMessage }}</p>
-  </div>
-</div>
+        <div
+          class="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/20 ring-1 ring-white/40 backdrop-blur-md"
+        >
+          <svg
+            *ngIf="toastType === 'error'"
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5 text-white"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 9v4m0 4h.01M10.29 3.86l-8.18 14.18A1.5 1.5 0 003.5 20.5h17a1.5 1.5 0 001.39-2.46L13.71 3.86a1.5 1.5 0 00-2.42 0z"
+            />
+          </svg>
+          <svg
+            *ngIf="toastType === 'success'"
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5 text-white"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          <svg
+            *ngIf="toastType === 'info'"
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5 text-white"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
+          </svg>
+        </div>
+
+        <p class="relative z-10 text-sm font-medium text-white drop-shadow-sm">
+          {{ toastMessage }}
+        </p>
+      </div>
+    </div>
 
     <!-- Wizard -->
     <div [formGroup]="form" class="flex min-h-screen md:h-screen flex-col md:flex-row">
@@ -1984,8 +2021,6 @@
                 </button>
               </div>
 
-
-
               <button
                 id="verifyHumanBtn"
                 *ngIf="!humanVerificationOpen && !humanVerImg"
@@ -2222,7 +2257,8 @@
 <!-- Modal -->
 <div
   *ngIf="showModal"
-  class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 p-2 sm:p-4 backdrop-blur-md">
+  class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 p-2 sm:p-4 backdrop-blur-md"
+>
   <div
     class="w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl animate-in zoom-in-95 duration-300"
   >
@@ -2369,8 +2405,9 @@
 @if (humanVerificationOpen) {
   <div class="fixed inset-0 z-9999 overflow-y-auto bg-black/90 backdrop-blur-md">
     <div class="flex min-h-full items-center justify-center p-4">
-      <div class="relative w-full max-w-md md:max-w-lg overflow-hidden rounded-3xl bg-[#111] shadow-[0_40px_80px_rgba(0,0,0,0.8)]">
-
+      <div
+        class="relative w-full max-w-md md:max-w-lg overflow-hidden rounded-3xl bg-[#111] shadow-[0_40px_80px_rgba(0,0,0,0.8)]"
+      >
         <!-- Header -->
         <div class="flex items-center justify-between px-4 py-3">
           <div>
@@ -2382,15 +2419,24 @@
             (click)="closeHumanVerification()"
             class="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/70 transition hover:bg-red-500 hover:text-white"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
 
         <!-- Camera Preview Area -->
-        <div class="relative mx-2 sm:mx-3 overflow-hidden rounded-[22px] bg-black" style="aspect-ratio:3/4; max-height:68vh;">
-
+        <div
+          class="relative mx-2 sm:mx-3 overflow-hidden rounded-[22px] bg-black"
+          style="aspect-ratio: 3/4; max-height: 68vh"
+        >
           <!-- Video — mirrored so it feels like a selfie camera -->
           <video
             #video
@@ -2398,24 +2444,34 @@
             playsinline
             muted
             class="h-full w-full object-cover"
-            style="transform: scaleX(-1);"
+            style="transform: scaleX(-1)"
           ></video>
 
           <!-- No-camera placeholder -->
-          <div *ngIf="!cameraOpened" class="absolute inset-0 flex flex-col items-center justify-center gap-3 text-white/40">
+          <div
+            *ngIf="!cameraOpened"
+            class="absolute inset-0 flex flex-col items-center justify-center gap-3 text-white/40"
+          >
             <svg class="h-14 w-14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                d="M15 10l4.55-2.28A1 1 0 0121 8.62v6.76a1 1 0 01-1.45.9L15 14" />
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                d="M15 10l4.55-2.28A1 1 0 0121 8.62v6.76a1 1 0 01-1.45.9L15 14"
+              />
               <rect x="3" y="6" width="12" height="12" rx="2" stroke-width="1.5" />
             </svg>
             <p class="text-sm font-medium">Opening camera...</p>
           </div>
 
           <!-- Face-guide oval — helps user position their face -->
-          <div class="pointer-events-none absolute inset-0 flex items-center justify-center" style="padding-bottom: 10%">
+          <div
+            class="pointer-events-none absolute inset-0 flex items-center justify-center"
+            style="padding-bottom: 10%"
+          >
             <div
               class="rounded-full border-[3px] border-dashed border-white/50"
-              style="width: 58%; aspect-ratio: 3/4; box-shadow: 0 0 0 9999px rgba(0,0,0,0.35);"
+              style="width: 58%; aspect-ratio: 3/4; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35)"
             ></div>
           </div>
 
@@ -2423,57 +2479,67 @@
           <div class="absolute inset-x-0 top-3 flex justify-center">
             <span
               class="rounded-full px-4 py-1.5 text-sm font-bold shadow-lg backdrop-blur-sm transition-colors duration-300"
-              [ngClass]="livenessStep >= 4
-                ? 'bg-emerald-500 text-white'
-                : cameraOpened
-                  ? 'bg-black/60 text-white border border-white/25'
-                  : 'bg-black/50 text-white/60 border border-white/10'"
+              [ngClass]="
+                livenessStep >= 4
+                  ? 'bg-emerald-500 text-white'
+                  : cameraOpened
+                    ? 'bg-black/60 text-white border border-white/25'
+                    : 'bg-black/50 text-white/60 border border-white/10'
+              "
             >
               {{ cameraOpened ? livenessStatus : 'Starting...' }}
             </span>
-          <!-- ── Step instruction panel (bottom overlay) ── -->
-          <div
-            *ngIf="cameraOpened"
-            class="absolute inset-x-3 bottom-3 rounded-2xl px-4 py-3 text-center backdrop-blur-md"
-            [ngClass]="livenessStep >= 4 ? 'bg-emerald-500/80' : 'bg-black/60 border border-white/15'"
-          >
-            <p class="text-sm font-semibold text-white">
-              <ng-container [ngSwitch]="livenessStep">
-                <ng-container *ngSwitchCase="1"><strong>Smile!</strong> 😊</ng-container>
-                <ng-container *ngSwitchDefault>✅ Verified! Hold still...</ng-container>
-              </ng-container>
-            </p>
+            <!-- ── Step instruction panel (bottom overlay) ── -->
+            <div
+              *ngIf="cameraOpened"
+              class="absolute inset-x-3 bottom-3 rounded-2xl px-4 py-3 text-center backdrop-blur-md"
+              [ngClass]="
+                livenessStep >= 4 ? 'bg-emerald-500/80' : 'bg-black/60 border border-white/15'
+              "
+            >
+              <p class="text-sm font-semibold text-white">
+                <ng-container [ngSwitch]="livenessStep">
+                  <ng-container *ngSwitchCase="1"><strong>Smile!</strong> 😊</ng-container>
+                  <ng-container *ngSwitchDefault>✅ Verified! Hold still...</ng-container>
+                </ng-container>
+              </p>
+            </div>
           </div>
+
+          <!-- Checklist pills -->
+          <div class="flex flex-wrap justify-center gap-2 px-3 py-2">
+            <span class="hv-pill" [ngClass]="faceCentered ? 'hv-pill-on' : 'hv-pill-off'">
+              <span
+                class="hv-dot"
+                [ngClass]="faceCentered ? 'bg-emerald-400' : 'bg-white/20'"
+              ></span>
+              Face centred
+            </span>
+            <span class="hv-pill" [ngClass]="lookingForward ? 'hv-pill-on' : 'hv-pill-off'">
+              <span
+                class="hv-dot"
+                [ngClass]="lookingForward ? 'bg-emerald-400' : 'bg-white/20'"
+              ></span>
+              Forward
+            </span>
+            <span class="hv-pill" [ngClass]="oneFace ? 'hv-pill-on' : 'hv-pill-off'">
+              <span class="hv-dot" [ngClass]="oneFace ? 'bg-emerald-400' : 'bg-white/20'"></span>
+              One person
+            </span>
+          </div>
+
+          <!-- Error message -->
+          <p
+            *ngIf="humanVerificationError"
+            class="mx-4 mb-3 rounded-2xl border border-red-500/30 bg-red-500/20 px-4 py-3 text-sm text-red-300"
+          >
+            ⚠️ {{ humanVerificationError }}
+          </p>
+
+          <!-- Bottom padding -->
+          <div class="h-2"></div>
         </div>
-
-      <!-- Checklist pills -->
-        <div class="flex flex-wrap justify-center gap-2 px-3 py-2">
-          <span class="hv-pill" [ngClass]="faceCentered ? 'hv-pill-on' : 'hv-pill-off'">
-            <span class="hv-dot" [ngClass]="faceCentered ? 'bg-emerald-400' : 'bg-white/20'"></span>
-            Face centred
-          </span>
-          <span class="hv-pill" [ngClass]="lookingForward ? 'hv-pill-on' : 'hv-pill-off'">
-            <span class="hv-dot" [ngClass]="lookingForward ? 'bg-emerald-400' : 'bg-white/20'"></span>
-            Forward
-          </span>
-          <span class="hv-pill" [ngClass]="oneFace ? 'hv-pill-on' : 'hv-pill-off'">
-            <span class="hv-dot" [ngClass]="oneFace ? 'bg-emerald-400' : 'bg-white/20'"></span>
-            One person
-          </span>
-        </div>
-
-        <!-- Error message -->
-        <p
-          *ngIf="humanVerificationError"
-          class="mx-4 mb-3 rounded-2xl border border-red-500/30 bg-red-500/20 px-4 py-3 text-sm text-red-300"
-        >
-          ⚠️ {{ humanVerificationError }}
-        </p>
-
-        <!-- Bottom padding -->
-        <div class="h-2"></div>
       </div>
     </div>
-  </div>
   </div>
 }
