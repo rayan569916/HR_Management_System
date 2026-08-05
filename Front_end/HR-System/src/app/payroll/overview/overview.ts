@@ -23,17 +23,48 @@ export class Overview implements OnInit {
   
   userFullName = signal(this.authService.getUserFullName() || 'Employee');
 
-  walletStats = computed(() => {
-    const w = this.wallet();
-    if (!w) return [];
-    return [
-      { label: 'Pending Salary',   value: this.formatMoney(w.pendingBalance) },
-      { label: 'Paid Salary',      value: this.formatMoney(w.paidBalance) },
-      { label: 'Bonus Total',      value: this.formatMoney(w.bonusTotal) },
-      { label: 'Commission Total', value: this.formatMoney(w.commissionTotal) },
-      { label: 'Deduction Total',  value: this.formatMoney(w.deductionTotal) }
-    ];
-  });
+walletStats = computed(() => {
+  const w = this.wallet();
+  if (!w) return [];
+
+  return [
+    {
+      label: 'Pending Salary',
+      value: this.formatMoney(w.pendingBalance),
+      icon: 'pending',
+      accent: 'yellow',
+      sub: 'Awaiting payout'
+    },
+    {
+      label: 'Paid Salary',
+      value: this.formatMoney(w.paidBalance),
+      icon: 'salary',
+      accent: 'green',
+      sub: 'Successfully paid'
+    },
+    {
+      label: 'Bonus',
+      value: this.formatMoney(w.bonusTotal),
+      icon: 'bonus',
+      accent: 'lime',
+      sub: 'Extra earnings'
+    },
+    {
+      label: 'Commission',
+      value: this.formatMoney(w.commissionTotal),
+      icon: 'commission',
+      accent: 'cyan',
+      sub: 'Performance'
+    },
+    {
+      label: 'Deductions',
+      value: this.formatMoney(w.deductionTotal),
+      icon: 'deduction',
+      accent: 'red',
+      sub: 'Salary deductions'
+    }
+  ];
+});
 
   ngOnInit() {
     this.payrollService.getMyWallet().subscribe(w => this.wallet.set(w));
