@@ -1,72 +1,158 @@
-:host {
-  display: block;
+/* Main Layout */
+.min-h-screen {
+  background-color: #000;
 }
 
-/* ── Mobile Bottom Navigation ──────────────────────────────── */
 .bottom-nav-container {
-  display: none;
   position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 64px;
-  background: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-top: 1px solid rgba(255, 255, 255, 0.3);
-  z-index: 50;
-  padding: 0 8px;
-  align-items: center;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  height: 70px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 35px;
+  border: 1px solid rgba(127, 232, 184, 0.15);
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.08),
+    0 8px 25px rgba(63, 201, 138, 0.08);
+  display: flex;
   justify-content: space-around;
-  gap: 4px;
-  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.12);
+  align-items: center;
+  z-index: 1000;
+  padding: 0 10px;
 }
 
-@media (max-width: 767px) {
+@media (min-width: 768px) {
   .bottom-nav-container {
-    display: flex;
+    display: none !important;
   }
 }
 
 .nav-item {
+  position: relative;
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  flex: 1;
-  min-width: 48px;
-  padding: 6px 4px;
-  border-radius: 12px;
-  color: #6b7280;
+  height: 100%;
   text-decoration: none;
+  background: transparent;
+  border: 0;
   cursor: pointer;
-  transition: all 0.2s ease;
-  background: none;
-  border: none;
-  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.nav-item:hover,
-.nav-item.active {
-  background: rgba(255, 255, 255, 0.25);
-  color: #111827;
-}
-
-.icon-wrapper {
-  width: 28px;
-  height: 28px;
+.nav-item .icon-wrapper {
+  position: relative;
+  z-index: 10;
   display: flex;
+  width: 24px;
+  height: 24px;
   align-items: center;
   justify-content: center;
+  color: #94a3b8;
+  transition: all .45s cubic-bezier(.175,.885,.32,1.275);
 }
 
-.nav-text {
-  font-size: 9px;
+.nav-item.active .icon-wrapper {
+  width: 58px;
+  height: 58px;
+  transform: translateY(-24px);
+  border-radius: 50%;
+  background: #fff;
+  color: #fff;
+  box-shadow:
+    0 12px 35px rgba(63, 201, 138, .35),
+    0 4px 15px rgba(63, 201, 138, .25);
+}
+
+/* Premium Green Circle */
+.nav-item .icon-wrapper::before {
+  position: absolute;
+  inset: 7px;
+  z-index: -1;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    #7fe8b8 0%,
+    #3fc98a 100%
+  );
+  box-shadow:
+    0 10px 25px rgba(63, 201, 138, .45),
+    0 4px 10px rgba(63, 201, 138, .25);
+  content: '';
+  opacity: 0;
+  transform: scale(.75);
+  transition: all .4s cubic-bezier(.175,.885,.32,1.275);
+}
+
+.nav-item.active .icon-wrapper::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.nav-item .icon-wrapper svg {
+  position: relative;
+  z-index: 10;
+  width: 24px;
+  height: 24px;
+  transition: .35s;
+}
+
+.nav-item.active .icon-wrapper svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Label */
+.nav-item .nav-text {
+  position: absolute;
+  bottom: 11px;
+  width: 100%;
+  text-align: center;
+  font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 56px;
+  color: #94a3b8;
+  transition: .35s;
+  pointer-events: none;
+  letter-spacing: .02em;
+}
+
+.nav-item.active .nav-text {
+  color: #3fc98a;
+  font-weight: 700;
+  transform: translateY(4px);
+}
+
+/* Active Indicator */
+.nav-item::after {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  width: 18px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #7fe8b8,
+    #3fc98a
+  );
+  content: '';
+  opacity: 0;
+  transform: translateX(-50%) translateY(10px);
+  transition: .35s;
+}
+
+.nav-item.active::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .bottom-nav-container {
+    bottom: calc(20px + env(safe-area-inset-bottom));
+  }
 }

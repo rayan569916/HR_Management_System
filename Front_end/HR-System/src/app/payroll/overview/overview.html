@@ -1,91 +1,298 @@
 <div *ngIf="wallet() as w; else noWallet">
-  <!-- Stats Cards -->
+
+
+  <!-- Wallet + History -->
+  <div class="grid grid-cols-1 xl:grid-cols-[0.9fr_1.1fr] gap-4 sm:gap-6">
+  <div
+    class="relative pl-4 mx-auto w-full max-w-[360px] overflow-hidden rounded-[32px] border border-white/15 bg-[linear-gradient(135deg,rgba(127,232,184,0.16),rgba(63,201,138,0.08))] backdrop-blur-3xl shadow-[0_20px_60px_rgba(63,201,138,0.22)]"
+  >
+    <!-- Ambient Glow -->
+    <div class="absolute -top-20 -left-20 h-48 w-48 rounded-full bg-[#7fe8b8]/20 blur-[70px]"></div>
+
+    <div
+      class="absolute -bottom-16 -right-16 h-44 w-44 rounded-full bg-[#3fc98a]/18 blur-[60px]"
+    ></div>
+
+    <!-- Glass Reflection -->
+    <div
+      class="absolute inset-0 rounded-[32px] bg-gradient-to-br from-white/15 via-white/[0.05] to-transparent"
+    ></div>
+
+    <!-- Top Highlight -->
+    <div
+      class="absolute left-4 right-4 top-0 h-20 rounded-b-full bg-gradient-to-b from-white/15 to-transparent blur-xl"
+    ></div>
+
+    <!-- Decorative Orbs -->
+    <div
+      class="absolute left-2 top-10 h-20 w-20 rounded-full border border-white/10 bg-white/5"
+    ></div>
+
+    <div
+      class="absolute right-4 bottom-6 h-16 w-16 rounded-full border border-white/10 bg-white/5"
+    ></div>
+
+    <!-- Wallet -->
+    <div class="relative z-10">
+      <!-- Paste your existing wallet code here -->
+
+      <div class="relative -mt-20 -mb-20 select-none" style="width: 320px">
+        <img src="/icons/wallet.png" alt="" class="block w-full h-auto pointer-events-none" />
+
+        <!-- Cardholder name -->
+        <!-- <p
+      class="absolute font-medium text-white"
+      style="left: 67px; top: 158px; width: 120px; font-size: 13px"
+    >
+      Abin
+    </p> -->
+
+        <!-- Masked card digits -->
+        <p
+          class="absolute text-white"
+          style="left: 67px; top: 175px; width: 120px; font-size: 10px; letter-spacing: 0.05em"
+        >
+          XXXX XXXX XXXX XXXX
+        </p>
+
+        <!-- VISA mark -->
+        <p
+          class="absolute font-bold italic text-white text-right"
+          style="left: 170px; top: 158px; width: 90px; font-size: 20px"
+        >
+          VISA
+        </p>
+
+        <!-- Valid thru -->
+        <p
+          class="absolute text-white/85 text-right"
+          style="left: 170px; top: 185px; width: 90px; font-size: 9px"
+        >
+          Valid: XX/XX
+        </p>
+
+        <!-- <p class="absolute text-white/80" style="left: 60px; top: 235px; width: 150px; font-size: 10px">
+      Total Balance
+    </p> -->
+
+        <!-- Balance amount -->
+        <p
+          class="absolute font-bold text-white text-right rounded-full border py-0.5 px-1.5 bg-white/10 border-white/20 backdrop-blur-xl shadow-[0_8px_25px_rgba(0,0,0,0.18),inset_0_1px_1px_rgba(255,255,255,0.25)] transition-all duration-300 hover:bg-white/15 hover:scale-105 active:scale-95"
+          style="left: 60px; top: 243px; min-width: 150px; font-size: 19px"
+        >
+          {{ formatMoney(w.pendingBalance) }}
+        </p>
+        <!-- Add Balance button (real, visible label on top of the pill artwork) -->
+        <button
+          type="button"
+          class="absolute flex items-center justify-center rounded-full border text-white border-white/20 bg-white/10 backdrop-blur-xl shadow-[0_8px_25px_rgba(0,0,0,0.18),inset_0_1px_1px_rgba(255,255,255,0.25)] transition-all duration-300 hover:bg-white/15 hover:scale-105 active:scale-95"
+          style="left: 60px; top: 285px; width: 122px; height: 26px; font-size: 9px"
+          aria-label="Add balance"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-3 w-3"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="3"
+          >
+            <path stroke-linecap="round" d="M12 5v14m-7-7h14" />
+          </svg>
+          Add Balance
+        </button>
+
+        <!-- Swap icon -->
+        <button
+          type="button"
+          class="absolute flex items-center justify-center rounded-full border text-white border-white/20 bg-white/10 backdrop-blur-xl shadow-[0_8px_25px_rgba(0,0,0,0.18),inset_0_1px_1px_rgba(255,255,255,0.25)] transition-all duration-300 hover:bg-white/15 hover:scale-105 active:scale-95"
+          style="left: 205px; top: 285px; width: 27px; height: 27px"
+          aria-label="Swap"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-3.5 w-3.5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2.2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M7 7h11l-3-3m3 3l-3 3M17 17H6l3 3m-3-3l3-3"
+            />
+          </svg>
+        </button>
+
+        <!-- Hide balance icon -->
+        <button
+          type="button"
+          class="absolute flex items-center justify-center rounded-full border text-white border-white/20 bg-white/10 backdrop-blur-xl shadow-[0_8px_25px_rgba(0,0,0,0.18),inset_0_1px_1px_rgba(255,255,255,0.25)] transition-all duration-300 hover:bg-white/15 hover:scale-105 active:scale-95"
+          style="left: 240px; top: 285px; width: 27px; height: 27px"
+          aria-label="Hide balance"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-3.5 w-3.5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2.2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M3 3l18 18M10.58 10.58a2 2 0 002.83 2.83M9.88 4.24A9.5 9.5 0 0112 4c5 0 9 4 10 8-.32 1.2-.9 2.36-1.68 3.4M6.6 6.6C4.4 8 2.8 10 2 12c1 4 5 8 10 8 1.5 0 2.9-.35 4.15-.96"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+    <!-- Stats Cards -->
   <div class="grid grid-cols-2 xl:grid-cols-5 gap-3 mb-4 sm:mb-6">
-    <app-glass-card *ngFor="let stat of walletStats()" customClass="p-3 sm:p-5 min-h-[95px] sm:min-h-[132px]">
+    <app-glass-card
+      *ngFor="let stat of walletStats()"
+      customClass="p-3 sm:p-5 min-h-[95px] sm:min-h-[132px]"
+    >
       <div class="flex h-full justify-between">
-        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white/50 flex items-center justify-center">
+        <div
+          class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white/50 flex items-center justify-center"
+        >
           <ng-container [ngSwitch]="stat.label">
-            <svg *ngSwitchCase="'Pending Salary'" class="w-5 h-5 sm:w-6 sm:h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-3.314 0-6 2.239-6 5s2.686 5 6 5 6-2.239 6-5-2.686-5-6-5zm0 0V4m0 14v2"/>
+            <svg
+              *ngSwitchCase="'Pending Salary'"
+              class="w-5 h-5 sm:w-6 sm:h-6 text-emerald-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 8c-3.314 0-6 2.239-6 5s2.686 5 6 5 6-2.239 6-5-2.686-5-6-5zm0 0V4m0 14v2"
+              />
             </svg>
-            <svg *ngSwitchCase="'Paid Salary'" class="w-5 h-5 sm:w-6 sm:h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            <svg
+              *ngSwitchCase="'Paid Salary'"
+              class="w-5 h-5 sm:w-6 sm:h-6 text-blue-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 13l4 4L19 7"
+              />
             </svg>
-            <svg *ngSwitchCase="'Bonus Total'" class="w-5 h-5 sm:w-6 sm:h-6 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.955a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.364 1.118l1.287 3.955c.3.922-.755 1.688-1.54 1.118l-3.367-2.447a1 1 0 00-1.176 0l-3.367 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.955a1 1 0 00-.363-1.118L2.98 9.382c-.783-.57-.38-1.81.588-1.81H7.73a1 1 0 00.951-.69l1.368-3.955z"/>
+            <svg
+              *ngSwitchCase="'Bonus Total'"
+              class="w-5 h-5 sm:w-6 sm:h-6 text-pink-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.955a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.364 1.118l1.287 3.955c.3.922-.755 1.688-1.54 1.118l-3.367-2.447a1 1 0 00-1.176 0l-3.367 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.955a1 1 0 00-.363-1.118L2.98 9.382c-.783-.57-.38-1.81.588-1.81H7.73a1 1 0 00.951-.69l1.368-3.955z"
+              />
             </svg>
-            <svg *ngSwitchCase="'Commission Total'" class="w-5 h-5 sm:w-6 sm:h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-2.21 0-4 1.343-4 3s1.79 3 4 3 4 1.343 4 3-1.79 3-4 3m0-14V4m0 16v-2"/>
+            <svg
+              *ngSwitchCase="'Commission Total'"
+              class="w-5 h-5 sm:w-6 sm:h-6 text-orange-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 8c-2.21 0-4 1.343-4 3s1.79 3 4 3 4 1.343 4 3-1.79 3-4 3m0-14V4m0 16v-2"
+              />
             </svg>
-            <svg *ngSwitchCase="'Deduction Total'" class="w-5 h-5 sm:w-6 sm:h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/>
+            <svg
+              *ngSwitchCase="'Deduction Total'"
+              class="w-5 h-5 sm:w-6 sm:h-6 text-red-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" />
             </svg>
-            <svg *ngSwitchDefault class="w-5 h-5 sm:w-6 sm:h-6 text-[#111827]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v8m-4-4h8"/>
+            <svg
+              *ngSwitchDefault
+              class="w-5 h-5 sm:w-6 sm:h-6 text-[#111827]"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 8v8m-4-4h8"
+              />
             </svg>
           </ng-container>
         </div>
         <div>
           <p class="text-[10px] sm:text-sm text-[#6B7280] leading-tight">{{ stat.label }}</p>
-          <p class="text-lg sm:text-2xl font-black mt-1 truncate text-[#111827]">{{ stat.value }}</p>
+          <p class="text-lg sm:text-2xl font-black mt-1 truncate text-[#111827]">
+            {{ stat.value }}
+          </p>
         </div>
       </div>
     </app-glass-card>
   </div>
-
-  <!-- Wallet + History -->
-  <div class="grid grid-cols-1 xl:grid-cols-[0.9fr_1.1fr] gap-4 sm:gap-6">
-    <!-- Wallet Card -->
-    <app-glass-card customClass="p-4 sm:p-6">
-      <div class="flex items-center justify-between gap-3 mb-4 sm:mb-5">
-        <div>
-          <h2 class="text-lg sm:text-xl font-black text-[#111827]">My Wallet</h2>
-          <p class="text-xs sm:text-sm text-[#6B7280]">Live balance from payroll wallet</p>
-        </div>
-        <span class="px-2.5 py-1 rounded-full bg-emerald-400/15 text-emerald-700 text-[10px] sm:text-xs font-bold border border-emerald-300/25">Active</span>
-      </div>
-      <div class="rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-600 to-slate-900 p-4 sm:p-6 min-h-[180px] sm:min-h-[220px] flex flex-col justify-between shadow-2xl">
-        <div class="flex items-start justify-between gap-4">
-          <div>
-            <p class="text-white/70 text-xs sm:text-sm">Employee Wallet</p>
-            <p class="text-lg sm:text-2xl font-black mt-1 text-white">{{ w.employeeName || userFullName() }}</p>
-          </div>
-          <span class="text-[10px] sm:text-xs font-bold bg-white/20 rounded-full px-2.5 py-1 text-white">PAYROLL</span>
-        </div>
-        <div>
-          <p class="text-white/70 text-xs sm:text-sm">Pending Balance</p>
-          <p class="text-3xl sm:text-4xl font-black mt-1 break-words text-white">{{ formatMoney(w.pendingBalance) }}</p>
-        </div>
-      </div>
-    </app-glass-card>
 
     <!-- History -->
     <app-glass-card customClass="p-4 sm:p-6">
       <div class="flex items-center justify-between gap-3 mb-4 sm:mb-5">
         <div>
           <h2 class="text-lg sm:text-xl font-black text-[#111827]">Payroll History</h2>
-          <p class="text-xs sm:text-sm text-[#6B7280]">Daily salary, bonuses, commissions, deductions and payments</p>
+          <p class="text-xs sm:text-sm text-[#6B7280]">
+            Daily salary, bonuses, commissions, deductions and payments
+          </p>
         </div>
         <span class="text-xs sm:text-sm text-[#6B7280]">{{ transactions().length }} records</span>
       </div>
-      <div *ngIf="transactions().length === 0"
-        class="py-10 text-center text-[#6B7280] border border-[rgba(0,0,0,0.1)] rounded-2xl bg-white/50 text-sm">
+      <div
+        *ngIf="transactions().length === 0"
+        class="py-10 text-center text-[#6B7280] border border-[rgba(0,0,0,0.1)] rounded-2xl bg-white/50 text-sm"
+      >
         No payroll transactions found.
       </div>
       <div *ngIf="transactions().length > 0" class="space-y-3 max-h-[420px] overflow-y-auto pr-1">
-        <div *ngFor="let t of transactions()"
-          class="flex items-center justify-between gap-3 rounded-2xl bg-white/50 border border-[rgba(0,0,0,0.1)] p-3 sm:p-4">
+        <div
+          *ngFor="let t of transactions()"
+          class="flex items-center justify-between gap-3 rounded-2xl bg-white/50 border border-[rgba(0,0,0,0.1)] p-3 sm:p-4"
+        >
           <div class="min-w-0">
-            <p class="font-black text-sm sm:text-base truncate text-[#111827]">{{ transactionLabel(t.transactionType) }}</p>
+            <p class="font-black text-sm sm:text-base truncate text-[#111827]">
+              {{ transactionLabel(t.transactionType) }}
+            </p>
             <p class="text-[11px] sm:text-sm text-[#6B7280] truncate">
               {{ t.transactionDate }}<span *ngIf="t.reason"> – {{ t.reason }}</span>
             </p>
           </div>
-          <p class="font-black whitespace-nowrap text-sm sm:text-base text-[#111827]">{{ formatMoney(t.amount) }}</p>
+          <p class="font-black whitespace-nowrap text-sm sm:text-base text-[#111827]">
+            {{ formatMoney(t.amount) }}
+          </p>
         </div>
       </div>
     </app-glass-card>
   </div>
+
+
 </div>
 
 <ng-template #noWallet>

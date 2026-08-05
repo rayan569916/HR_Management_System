@@ -22,7 +22,7 @@ export class PayrollComponent implements OnInit {
   authService = inject(AuthService);
   payrollService = inject(PayrollService);
 
-  isProfileOpen = false;
+  isProfileOpen = signal(false);
   apiUrl = environment.apiUrl;
 
   userProfile: any = null;
@@ -73,14 +73,20 @@ constructor(
     this.router.navigate(['/payroll', route]);
   }
 
-  toggleProfile() { this.isProfileOpen = !this.isProfileOpen; }
+  toggleProfile() {
+    this.isProfileOpen.update(v => !v);
+  }
 
   logout() { this.authService.logout(); }
 
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent) {
-    if (this.isProfileOpen && !(event.target as HTMLElement).closest('.profile-dropdown-container')) {
-      this.isProfileOpen = false;
+    if (this.isProfileOpen()) {
+      const target = event.target as HTMLElement;
+      // If the click is not inside the profile section
+      if (!target.closest('.profile-dropdown-container')) {
+        this.isProfileOpen.set(false);
+      }
     }
   }
 
