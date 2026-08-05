@@ -117,7 +117,7 @@
           <div class="text-left">
             <h3 class="font-semibold text-slate-800">Filter Applicants</h3>
 
-            <p class="text-xs text-slate-500">Country • Position • Language • Zodiac</p>
+            <p class="text-xs text-slate-500">Country • Position • Language</p>
           </div>
         </div>
 
@@ -311,6 +311,7 @@
           </div>
 
           <!-- Zodiac -->
+           @if (userRole === 'SUPER_ADMIN') {
           <div class="relative">
             <div
               class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-violet-500"
@@ -343,6 +344,7 @@
               <option *ngFor="let z of zodiacSigns" [value]="z">{{ z }}</option>
             </select>
           </div>
+          }
         </div>
 
         <!-- Buttons -->
@@ -403,7 +405,9 @@
               <th class="hidden px-4 py-4 md:table-cell">Country / state</th>
               <th class="hidden px-4 py-4 lg:table-cell">Positions</th>
               <th class="hidden px-4 py-4 lg:table-cell">Languages</th>
+              @if (userRole === 'SUPER_ADMIN') {
               <th class="hidden px-4 py-4 md:table-cell">Zodiac</th>
+              }
               <th class="hidden px-4 py-4 md:table-cell">Salary exp.</th>
               <th class="px-4 py-4">Status</th>
               <th class="px-4 py-4"></th>
@@ -468,6 +472,7 @@
                       alt="Iqama photo"
                     />
                   </a>
+                  @if(userRole==="SUPER_ADMIN"){
                   <a
                     *ngIf="publicImageUrl(app.humanVerImgPath)"
                     [href]="publicImageUrl(app.humanVerImgPath) || ''"
@@ -483,6 +488,7 @@
                       alt="Human verification image"
                     />
                   </a>
+                  }
                   <span
                     *ngIf="!app.photoPath && !app.iqamaPhotoPath && !app.humanVerImgPath"
                     class="text-slate-400"
@@ -516,12 +522,14 @@
                   <span *ngIf="!app.languagesKnown.length" class="text-slate-400">—</span>
                 </div>
               </td>
+              @if (userRole === 'SUPER_ADMIN') {
               <td class="hidden px-4 py-4 md:table-cell">
                 <span *ngIf="app.zodiacSign" class="text-lg" [title]="app.zodiacSign">
                   {{ zodiacEmoji(app.zodiacSign) }}
                 </span>
                 <span class="ml-1 text-xs text-slate-500">{{ app.zodiacSign }}</span>
               </td>
+              }
               <td class="hidden px-4 py-4 text-slate-700 md:table-cell">
                 {{
                   app.salaryExpectation != null ? (app.salaryExpectation | number) + ' SAR' : '—'
@@ -647,7 +655,7 @@
                 }}
               </p>
             </div>
-
+            @if (userRole === 'SUPER_ADMIN') {
             <div>
               <p class="text-xs text-slate-400">Zodiac</p>
               <p>
@@ -655,6 +663,7 @@
                 {{ app.zodiacSign }}
               </p>
             </div>
+            }
           </div>
 
           <!-- Positions -->
@@ -710,12 +719,13 @@
                 [src]="publicImageUrl(app.iqamaPhotoPath) || ''"
                 class="h-14 w-14 rounded-xl border object-cover"
               />
-
+              @if(userRole === "SUPER_ADMIN") {
               <img
                 *ngIf="publicImageUrl(app.humanVerImgPath)"
                 [src]="publicImageUrl(app.humanVerImgPath) || ''"
                 class="h-14 w-14 rounded-xl border object-cover"
               />
+              }
             </div>
           </div>
         </div>
@@ -1322,12 +1332,14 @@
         >
           {{ selectedApp.status }}
         </span>
+        @if (userRole === 'SUPER_ADMIN') {
         <span
           *ngIf="selectedApp.zodiacSign"
           class="flex items-center gap-1.5 rounded-full bg-indigo-50 px-4 py-1.5 text-sm font-semibold text-indigo-700"
         >
           {{ zodiacEmoji(selectedApp.zodiacSign) }} {{ selectedApp.zodiacSign }}
         </span>
+        }
         <span class="ml-auto text-xs text-slate-400">
           {{ selectedApp.submittedAt | date: 'dd MMM yyyy' }}
         </span>
@@ -1407,6 +1419,7 @@
             />
             <span class="block px-3 py-2 text-xs font-semibold text-slate-600">Iqama</span>
           </a>
+          @if(userRole === 'SUPER_ADMIN') {
           <a
             *ngIf="publicImageUrl(selectedApp.humanVerImgPath)"
             [href]="publicImageUrl(selectedApp.humanVerImgPath) || ''"
@@ -1422,6 +1435,7 @@
             />
             <span class="block px-3 py-2 text-xs font-semibold text-slate-600">Human ver.</span>
           </a>
+          }
           <a
             *ngIf="publicImageUrl(selectedApp.cvPath)"
             [href]="publicImageUrl(selectedApp.cvPath) || ''"
