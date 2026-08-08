@@ -10,8 +10,11 @@ export const serverRoutes: ServerRoute[] = [
   {
     path: 'agreements/fill/:id',
     renderMode: RenderMode.Server
+  }, 
+  {
+    path: 'careers/management/:section',
+    renderMode: RenderMode.Server
   },
-
   {
     path: '**',
     renderMode: RenderMode.Prerender
