@@ -1,5 +1,6 @@
 package com.captain.requestservice.controller.Careers;
 
+import com.captain.requestservice.dto.careers.CareerFolderDto;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -65,10 +66,16 @@ public class CareersController {
             @RequestParam(required = false) String country,
             @RequestParam(required = false) String state,
             @RequestParam(required = false) String position,
-            @RequestParam(required = false) String zodiacSign) {
+            @RequestParam(required = false) String zodiacSign,
+            @RequestParam(required = false) String gender,
+            @RequestParam(required = false) String carAvailable,
+            @RequestParam(required = false) Long folderId,
+            @RequestParam(required = false) String search,
+            @RequestParam(defaultValue = "0")  int page,
+            @RequestParam(defaultValue = "10") int size) {
 
         return ResponseEntity.ok(
-                careerService.getManagementDashboard(language, country, state, position, zodiacSign));
+                careerService.getManagementDashboard(language, country, state, position, zodiacSign, gender, carAvailable, folderId, search, page, size));
     }
 
     // ─── Lookup create endpoints ──────────────────────────────────────────────
@@ -116,6 +123,35 @@ public class CareersController {
     @DeleteMapping("/management/applications/{id}")
     public ResponseEntity<Void> deleteApplication(@PathVariable Long id) {
         careerService.deleteApplication(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    // ─── Folder endpoints ─────────────────────────────────────────────────────
+
+    @GetMapping("/management/folders")
+    public ResponseEntity<List<CareerFolderDto>> getAllFolders() {
+        return ResponseEntity.ok(careerService.getAllFolders());
+    }
+
+    @PostMapping("/management/folders")
+    public ResponseEntity<CareerFolderDto> createFolder(@RequestBody CareerFolderDto request) {
+        return ResponseEntity.ok(careerService.createFolder(request));
+    }
+
+    @PutMapping("/management/folders/{id}")
+    public ResponseEntity<CareerFolderDto> updateFolder(@PathVariable Long id, @RequestBody CareerFolderDto request) {
+        return ResponseEntity.ok(careerService.updateFolder(id, request));
+    }
+
+    @PutMapping("/management/applications/{id}/folder/{folderId}")
+    public ResponseEntity<Void> assignToFolder(@PathVariable Long id, @PathVariable Long folderId) {
+        careerService.assignToFolder(id, folderId);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/management/applications/{id}/bin")
+    public ResponseEntity<Void> moveToBin(@PathVariable Long id) {
+        careerService.moveToBin(id);
         return ResponseEntity.noContent().build();
     }
 }

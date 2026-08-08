@@ -7,4 +7,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface CareerApplicationRepository extends JpaRepository<CareerApplication, Long>, JpaSpecificationExecutor<CareerApplication> {
+    long countByFolderId(Long folderId);
 }

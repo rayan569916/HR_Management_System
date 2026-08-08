@@ -29,10 +29,12 @@ export class DatePicker implements ControlValueAccessor, AfterViewInit {
   invalid = input<boolean>(false);
   minYear = input<number>(new Date().getFullYear() - 90);
   maxYear = input<number>(new Date().getFullYear() + 5);
+  extraClass = input<string>('');
 
   @ViewChild('yearList') yearListRef?: ElementRef<HTMLDivElement>;
   @ViewChild('monthList') monthListRef?: ElementRef<HTMLDivElement>;
   @ViewChild('dayList') dayListRef?: ElementRef<HTMLDivElement>;
+  @ViewChild('modal') modalRef?: ElementRef<HTMLDialogElement>;
 
   itemHeight = ITEM_HEIGHT;
   monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -115,6 +117,10 @@ export class DatePicker implements ControlValueAccessor, AfterViewInit {
     this.isOpen.set(true);
     this.onTouched();
 
+    if (this.modalRef?.nativeElement && !this.modalRef.nativeElement.open) {
+      this.modalRef.nativeElement.showModal();
+    }
+    
     setTimeout(() => {
       this.scrollTo(this.yearListRef, this.years().indexOf(this.draftYear()));
       this.scrollTo(this.monthListRef, this.draftMonth());
@@ -123,6 +129,9 @@ export class DatePicker implements ControlValueAccessor, AfterViewInit {
   }
 
   cancel(): void {
+    if (this.modalRef?.nativeElement?.open) {
+      this.modalRef.nativeElement.close();
+    }
     this.isOpen.set(false);
   }
 
@@ -130,6 +139,9 @@ export class DatePicker implements ControlValueAccessor, AfterViewInit {
     const iso = this.toIso(this.draftYear(), this.draftMonth(), this.draftDay());
     this.committedIso.set(iso);
     this.onChange(iso);
+    if (this.modalRef?.nativeElement?.open) {
+      this.modalRef.nativeElement.close();
+    }
     this.isOpen.set(false);
   }
 

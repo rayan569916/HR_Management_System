@@ -1,6 +1,6 @@
-import { ChangeDetectorRef, Component, inject, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnDestroy, OnInit, ViewChild, ElementRef, AfterViewInit, PLATFORM_ID } from '@angular/core';
 import { Subject, debounceTime, distinctUntilChanged, takeUntil } from 'rxjs';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
   CareersService,
@@ -10,12 +10,15 @@ import {
   StateDto,
   LanguageDto,
   CareerPositionsDto,
+  CareerFolderDto,
 } from '../../services/careers.service';
 import { environment } from '../../environment/environment';
 import { RemarksModalComponent } from '../../shared/components/remarks-modal/remarks-modal.component';
 import { AuthService } from '../../services/auth.service';
+import { ActivatedRoute } from '@angular/router';
+import { GlassConfirmModal, GlassModalIcon } from '../../shared/components/glass-confirm-modal/glass-confirm-modal';
 
-type Tab = 'applicants' | 'lookup';
+type Tab = 'applicants' | 'folders' | 'lookup';
 
 const ZODIAC_SIGNS = [
   'Aquarius', 'Pisces', 'Aries', 'Taurus', 'Gemini', 'Cancer',
@@ -24,19 +27,29 @@ const ZODIAC_SIGNS = [
 
 @Component({
   selector: 'app-management',
-  imports: [CommonModule, FormsModule, RemarksModalComponent],
+  imports: [CommonModule, FormsModule, RemarksModalComponent, GlassConfirmModal],
   templateUrl: './management.html',
   styleUrl: './management.css',
 })
 export class Management implements OnInit, OnDestroy {
 
   private svc = inject(CareersService);
+  private route = inject(ActivatedRoute);
+  authService = inject(AuthService);
+  cdr: ChangeDetectorRef = inject(ChangeDetectorRef);
+  platformId = inject(PLATFORM_ID);
+
+  @ViewChild('scrollTrigger') scrollTrigger!: ElementRef;
+
+  currentPage = 0;
+  totalPages = 0;
+  totalElements = 0;
+  pageSize = 10;
 
   // ─── Tabs ────────────────────────────────────────────────────────────────────
   activeTab: Tab = 'applicants';
   readonly tabs: { id: Tab; label: string; icon: string }[] = [
     { id: 'applicants', label: 'Applicants', icon: '👥' },
-    // { id: 'lookup', label: 'Lookup Data', icon: '🗂️' },
   ];
 
   // ─── Dashboard data ──────────────────────────────────────────────────────────
@@ -49,6 +62,9 @@ export class Management implements OnInit, OnDestroy {
   filterState = '';
   filterPosition = '';
   filterZodiac = '';
+  filterGender = '';
+  filterCarAvailable = '';
+  filterFolderId: number | null = null;
   readonly zodiacSigns = ZODIAC_SIGNS;
 
   userRole = '';
@@ -93,14 +109,89 @@ export class Management implements OnInit, OnDestroy {
   deletingApplicationId: number | null = null;
   deleting = false;
 
-  authService = inject(AuthService);
+  mobileFilterOpen = false;
+focusMobileSearch = false;
+
+toggleCountry(name: string) { this.filterCountry = this.filterCountry === name ? '' : name; }
+toggleLanguage(name: string) { this.filterLanguage = this.filterLanguage === name ? '' : name; }
+togglePosition(name: string) { this.filterPosition = this.filterPosition === name ? '' : name; }
+toggleZodiac(sign: string) { this.filterZodiac = this.filterZodiac === sign ? '' : sign; }
+toggleGender(g: string) { this.filterGender = this.filterGender === g ? '' : g; }
+toggleCarAvailable(v: string) { this.filterCarAvailable = this.filterCarAvailable === v ? '' : v; }
+toggleFolder(id: number | null | undefined) { 
+  const resolvedId = id ?? null;
+  this.filterFolderId = this.filterFolderId === resolvedId ? null : resolvedId; 
+}
+
+applyMobileFilters() {
+  this.mobileFilterOpen = false;
+  this.loadDashboard();
+}
+
+removeChip(key: string) {
+  switch (key) {
+    case 'filterCountry': this.filterCountry = ''; break;
+    case 'filterLanguage': this.filterLanguage = ''; break;
+    case 'filterPosition': this.filterPosition = ''; break;
+    case 'filterState': this.filterState = ''; break;
+    case 'filterZodiac': this.filterZodiac = ''; break;
+    case 'filterGender': this.filterGender = ''; break;
+    case 'filterCarAvailable': this.filterCarAvailable = ''; break;
+    case 'filterFolderId': this.filterFolderId = null; break;
+  }
+  this.loadDashboard();
+}
+
+activeFilterChips(): { key: string; label: string }[] {
+  const chips: { key: string; label: string }[] = [];
+  if (this.filterCountry) chips.push({ key: 'filterCountry', label: this.filterCountry });
+  if (this.filterLanguage) chips.push({ key: 'filterLanguage', label: this.filterLanguage });
+  if (this.filterPosition) chips.push({ key: 'filterPosition', label: this.filterPosition });
+  if (this.filterState) chips.push({ key: 'filterState', label: this.filterState });
+  if (this.userRole === 'SUPER_ADMIN' && this.filterZodiac) chips.push({ key: 'filterZodiac', label: this.filterZodiac });
+  if (this.filterGender) chips.push({ key: 'filterGender', label: this.filterGender });
+  if (this.filterCarAvailable) chips.push({ key: 'filterCarAvailable', label: this.filterCarAvailable === 'yes' ? 'Has car' : 'No car' });
+  if (this.filterFolderId) {
+    const folder = this.folders.find(f => f.id === this.filterFolderId);
+    if (folder) chips.push({ key: 'filterFolderId', label: folder.name });
+  }
+  return chips;
+}
+
+  // ─── Glass Confirm Modal (pink / careers) ─────────────────────────────────────
+  glassModalVisible = false;
+  glassModalTitle = '';
+  glassModalMessage = '';
+  glassModalIcon: GlassModalIcon = 'warning';
+  glassModalLoading = false;
+  private glassModalAction: (() => void) | null = null;
+
+  private openGlassConfirm(title: string, message: string, icon: GlassModalIcon, action: () => void): void {
+    this.glassModalTitle = title;
+    this.glassModalMessage = message;
+    this.glassModalIcon = icon;
+    this.glassModalAction = action;
+    this.glassModalVisible = true;
+    this.cdr.detectChanges();
+  }
+
+  onGlassModalConfirm(): void {
+    if (this.glassModalAction) {
+      this.glassModalAction();
+      this.glassModalAction = null;
+    }
+  }
+
+  onGlassModalCancel(): void {
+    this.glassModalVisible = false;
+    this.glassModalLoading = false;
+    this.glassModalAction = null;
+  }
+
+
 
   // ─── Detail drawer ────────────────────────────────────────────────────────────
   selectedApp: CareerApplicationManagementDto | null = null;
-
-  cdr: ChangeDetectorRef = inject(ChangeDetectorRef);
-
-
 
   private readonly styles: Record<'purple' | 'green' | 'blue' | 'amber' | 'pink', { bg: string; glow: string }> = {
     purple: { bg: 'from-[#c9b8f5] to-[#8b7ae0]', glow: 'shadow-[0_25px_60px_-10px_rgba(139,122,224,0.55)]' },
@@ -128,14 +219,25 @@ export class Management implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.userRole = this.authService.getUserRole() || 'Staff';
-
-    this.loadDashboard();
-    this.loadLookups();
+    this.route.params.subscribe(params => {
+      this.activeTab = params['section'] || 'applicants';
+      if(this.activeTab==='folders'){
+        this.loadFolders();
+      }
+      else if(this.activeTab==='applicants'){
+        this.loadDashboard();
+        this.loadLookups();
+        this.loadFolders();
+      }
+      else if(this.activeTab==='lookup'){
+        this.loadLookups();
+      }
+    });
     this.searchSubject.pipe(
       debounceTime(300),
       distinctUntilChanged(),
       takeUntil(this.destroy$)
-    ).subscribe(() => this.cdr.detectChanges());
+    ).subscribe(() => this.loadDashboard(true));
   }
 
   ngOnDestroy(): void {
@@ -143,9 +245,40 @@ export class Management implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
+  private observer!: IntersectionObserver;
+
+  ngAfterViewInit() {
+    if (isPlatformBrowser(this.platformId)) {
+      this.observer = new IntersectionObserver(
+        (entries) => {
+          if (
+            entries[0].isIntersecting &&
+            !this.loading &&
+            this.currentPage < this.totalPages - 1
+          ) {
+            this.loadNextPage();
+          }
+        },
+        { threshold: 0.2 }
+      );
+
+      if (this.scrollTrigger) {
+        this.observer.observe(this.scrollTrigger.nativeElement);
+      } else {
+        // Fallback if scrollTrigger isn't immediately available due to *ngIf
+        setTimeout(() => {
+          if (this.scrollTrigger) this.observer.observe(this.scrollTrigger.nativeElement);
+        }, 1000);
+      }
+    }
+  }
+
   // ─── Dashboard / filter ──────────────────────────────────────────────────────
 
-  loadDashboard(): void {
+  loadDashboard(resetPage = true): void {
+    if (resetPage) {
+      this.currentPage = 0;
+    }
     this.loading = true;
     this.svc.getDashboard({
       language: this.filterLanguage || undefined,
@@ -153,24 +286,47 @@ export class Management implements OnInit, OnDestroy {
       state: this.filterState || undefined,
       position: this.filterPosition || undefined,
       zodiacSign: this.filterZodiac || undefined,
+      gender: this.filterGender || undefined,
+      carAvailable: this.filterCarAvailable || undefined,
+      folderId: this.filterFolderId ?? undefined,
+      search: this.filterSearch.trim() || undefined,
+      page: this.currentPage,
+      size: this.pageSize
     }).subscribe({
       next: data => {
-        this.dashboard = data;
+        if (this.currentPage === 0) {
+          this.dashboard = data;
+        } else {
+          this.dashboard.applications = [...this.dashboard.applications, ...data.applications];
+          this.dashboard.totalRequests = data.totalRequests;
+          this.dashboard.filteredRequests = data.filteredRequests;
+          this.dashboard.totalPages = data.totalPages;
+          this.dashboard.totalElements = data.totalElements;
+        }
+        this.totalPages = data.totalPages ?? 0;
+        this.totalElements = data.totalElements ?? 0;
         this.loading = false;
+        
+        if (this.scrollTrigger && this.observer && isPlatformBrowser(this.platformId)) {
+            // Re-observe if it wasn't observed yet
+            this.observer.observe(this.scrollTrigger.nativeElement);
+        }
+        
         this.cdr.detectChanges();
       },
       error: () => { this.loading = false; this.showToast('Failed to load applicants.'); }
     });
   }
 
+  loadNextPage() {
+    if (this.currentPage < this.totalPages - 1) {
+      this.currentPage++;
+      this.loadDashboard(false);
+    }
+  }
+
   get filteredApplications() {
-    const q = this.filterSearch.trim().toLowerCase();
-    if (!q) return this.dashboard.applications;
-    return this.dashboard.applications.filter(a =>
-      (a.fullName ?? '').toLowerCase().includes(q) ||
-      (a.email ?? '').toLowerCase().includes(q) ||
-      (a.phone1 ?? '').toLowerCase().includes(q)
-    );
+    return this.dashboard.applications;
   }
 
   onSearchInput(): void {
@@ -183,8 +339,11 @@ export class Management implements OnInit, OnDestroy {
     this.filterState = '';
     this.filterPosition = '';
     this.filterZodiac = '';
+    this.filterGender = '';
+    this.filterCarAvailable = '';
+    this.filterFolderId = null;
     this.filterSearch = '';
-    this.loadDashboard();
+    this.loadDashboard(true);
   }
 
   // ─── Lookup loaders ──────────────────────────────────────────────────────────
@@ -204,48 +363,43 @@ export class Management implements OnInit, OnDestroy {
   // delete application
   openDeleteModal(applicationId: number): void {
     this.deletingApplicationId = applicationId;
-    this.deleteModalOpen = true;
+    this.openGlassConfirm(
+      'Delete Application',
+      'Are you sure you want to permanently delete this application? This action cannot be undone.',
+      'delete',
+      () => {
+        if (!this.deletingApplicationId) return;
+        this.glassModalLoading = true;
+        this.deleting = true;
+        this.svc.deleteApplication(this.deletingApplicationId).subscribe({
+          next: () => {
+            this.glassModalVisible = false;
+            this.glassModalLoading = false;
+            this.deleting = false;
+            this.deleteModalOpen = false;
+            this.deletingApplicationId = null;
+            this.cdr.detectChanges();
+            this.loadDashboard();
+            this.showToast('Application deleted successfully.');
+          },
+          error: () => {
+            this.glassModalVisible = false;
+            this.glassModalLoading = false;
+            this.deleting = false;
+            this.showToast('Failed to delete application.');
+          }
+        });
+      }
+    );
   }
 
   confirmDelete(remarks: string): void {
-
-    if (!this.deletingApplicationId) return;
-
-    this.deleting = true;
-
-    this.svc.deleteApplication(this.deletingApplicationId).subscribe({
-
-      next: () => {
-
-        this.deleting = false;
-        this.deleteModalOpen = false;
-
-        this.deletingApplicationId = null;
-        this.cdr.detectChanges();
-
-        this.loadDashboard();
-
-        this.showToast('Application deleted successfully.');
-
-      },
-
-      error: () => {
-
-        this.deleting = false;
-
-        this.showToast('Failed to delete application.');
-
-      }
-
-    });
-
+    // kept for backward compat with remarks-modal in html (no-op; glass modal handles it now)
   }
 
   closeDeleteModal(): void {
-
     this.deleteModalOpen = false;
     this.deletingApplicationId = null;
-
   }
 
   // ─── Create helpers ──────────────────────────────────────────────────────────
@@ -412,7 +566,10 @@ export class Management implements OnInit, OnDestroy {
     this.cdr.detectChanges();
   }
 
-  setTab(tab: Tab): void { this.activeTab = tab; }
+  setTab(tab: Tab): void {
+    this.activeTab = tab;
+    if (tab === 'folders') this.loadFolders();
+  }
 
   openDetail(app: CareerApplicationManagementDto): void { this.selectedApp = app; }
   closeDetail(): void { this.selectedApp = null; }
@@ -444,5 +601,124 @@ export class Management implements OnInit, OnDestroy {
     this.toast = msg;
     if (this.toastTimer) clearTimeout(this.toastTimer);
     this.toastTimer = setTimeout(() => { this.toast = ''; }, 3500);
+  }
+
+  // ─── Folder Management ──────────────────────────────────────────────────────
+
+  folders: CareerFolderDto[] = [];
+  folderLoading = false;
+  showFolderForm = false;
+  editingFolder: CareerFolderDto | null = null;
+  savingFolder = false;
+  newFolder: CareerFolderDto = { name: '', minimumCount: null, priorityOrder: null };
+
+  loadFolders(): void {
+    this.folderLoading = true;
+    this.svc.getFolders().subscribe({
+      next: d => { this.folders = d; this.folderLoading = false; this.cdr.detectChanges(); },
+      error: () => { this.folderLoading = false; this.showToast('Failed to load folders.'); }
+    });
+  }
+
+  openNewFolderForm(): void {
+    this.editingFolder = null;
+    this.newFolder = { name: '', minimumCount: null, priorityOrder: null };
+    this.showFolderForm = true;
+  }
+
+  openEditFolder(f: CareerFolderDto): void {
+    if (f.isBin) return;
+    this.editingFolder = f;
+    this.newFolder = { name: f.name, minimumCount: f.minimumCount ?? null, priorityOrder: f.priorityOrder ?? null };
+    this.showFolderForm = true;
+  }
+
+  cancelFolderForm(): void { this.showFolderForm = false; this.editingFolder = null; }
+
+  saveFolder(): void {
+    if (!this.newFolder.name.trim()) return;
+    this.savingFolder = true;
+    const obs = this.editingFolder?.id
+      ? this.svc.updateFolder(this.editingFolder.id, this.newFolder)
+      : this.svc.createFolder(this.newFolder);
+    obs.subscribe({
+      next: () => {
+        this.savingFolder = false;
+        this.showFolderForm = false;
+        this.loadFolders();
+        this.showToast(this.editingFolder ? 'Folder updated.' : 'Folder created.');
+      },
+      error: () => { this.savingFolder = false; this.showToast('Failed to save folder.'); }
+    });
+  }
+
+  filterByFolder(folderId: number | null): void {
+    this.filterFolderId = folderId;
+    this.setTab('applicants');
+    this.loadDashboard(true);
+  }
+
+  doMoveToBin(app: CareerApplicationManagementDto): void {
+    this.openGlassConfirm(
+      'Move to Bin',
+      `Move "${app.fullName}" to the Bin? You can view them from the Bin folder later.`,
+      'folder',
+      () => {
+        this.glassModalLoading = true;
+        this.svc.moveToBin(app.id).subscribe({
+          next: () => {
+            this.glassModalVisible = false;
+            this.glassModalLoading = false;
+            this.showToast(`${app.fullName} moved to Bin.`);
+            this.dashboard.applications = this.dashboard.applications.filter(a => a.id !== app.id);
+            this.closeDetail();
+            this.loadFolders();
+            this.cdr.detectChanges();
+          },
+          error: () => {
+            this.glassModalLoading = false;
+            this.glassModalVisible = false;
+            this.showToast('Failed to move to bin.');
+          }
+        });
+      }
+    );
+  }
+
+  assigningFolderId: number | null = null;
+
+  doAssignToFolder(app: CareerApplicationManagementDto, folderId: number): void {
+    const folder = this.folders.find(f => f.id === folderId);
+    this.openGlassConfirm(
+      'Assign to Folder',
+      `Move "${app.fullName}" into folder "${folder?.name ?? folderId}"?`,
+      'folder',
+      () => {
+        this.glassModalLoading = true;
+        this.svc.assignToFolder(app.id, folderId).subscribe({
+          next: () => {
+            this.glassModalVisible = false;
+            this.glassModalLoading = false;
+            this.showToast(`${app.fullName} assigned to folder.`);
+            this.assigningFolderId = null;
+            this.closeDetail();
+            this.loadFolders();
+          },
+          error: () => {
+            this.glassModalLoading = false;
+            this.glassModalVisible = false;
+            this.showToast('Failed to assign to folder.');
+          }
+        });
+      }
+    );
+  }
+
+  get regularFolders(): CareerFolderDto[] {
+    return this.folders.filter(f => !f.isBin);
+  }
+
+  get binFolder(): CareerFolderDto | undefined {
+    return this.folders.find(f => f.isBin);
   }
 }

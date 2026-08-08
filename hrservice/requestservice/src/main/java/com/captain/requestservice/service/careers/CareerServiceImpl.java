@@ -1,12 +1,15 @@
 package com.captain.requestservice.service.careers;
 
 import com.captain.requestservice.dto.careers.CareersDto.*;
+import com.captain.requestservice.dto.careers.CareerFolderDto;
 import com.captain.requestservice.entity.careers.CareerApplication;
+import com.captain.requestservice.entity.careers.CareerFolder;
 import com.captain.requestservice.entity.careers.CareerPositions;
 import com.captain.requestservice.entity.careers.Country;
 import com.captain.requestservice.entity.careers.Language;
 import com.captain.requestservice.entity.careers.State;
 import com.captain.requestservice.repository.careers.CareerApplicationRepository;
+import com.captain.requestservice.repository.careers.CareerFolderRepository;
 import com.captain.requestservice.repository.careers.CareerPositionsRepository;
 import com.captain.requestservice.repository.careers.CountryRepository;
 import com.captain.requestservice.repository.careers.LanguageRepository;
@@ -14,6 +17,9 @@ import com.captain.requestservice.repository.careers.StateRepository;
 
 import lombok.RequiredArgsConstructor;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.web.multipart.MultipartFile;
@@ -40,6 +46,7 @@ public class CareerServiceImpl implements CareerService {
     private final LanguageRepository languageRepository;
     private final StateRepository stateRepository;
     private final CareerApplicationRepository careerApplicationRepository;
+    private final CareerFolderRepository careerFolderRepository;
 
     private static final String UPLOAD_DIR = "uploads/careers/";
 
@@ -72,16 +79,55 @@ public class CareerServiceImpl implements CareerService {
                                                            String country,
                                                            String state,
                                                            String position,
-                                                           String zodiacSign) {
-        Specification<CareerApplication> spec = buildApplicationFilter(language, country, state, position);
-        List<CareerApplicationManagementDto> applications = careerApplicationRepository.findAll(spec).stream()
+                                                           String zodiacSign,
+                                                           String gender,
+                                                           String carAvailable,
+                                                           Long folderId,
+                                                           String search,
+                                                           int page,
+                                                           int size) {
+
+        Specification<CareerApplication> spec = buildApplicationFilter(language, country, state, position, gender, carAvailable, folderId, search);
+
+        // Zodiac sign is a computed field (not a DB column), so if it is requested
+        // we cannot filter it at the DB level. We fall back to fetching all matched
+        // records in-memory for that specific filter, then paginate ourselves.
+        if (!isBlank(zodiacSign)) {
+            List<CareerApplicationManagementDto> all = careerApplicationRepository.findAll(spec).stream()
+                    .map(this::mapToManagementDto)
+                    .filter(dto -> zodiacSign.equalsIgnoreCase(dto.getZodiacSign()))
+                    .collect(Collectors.toList());
+
+            int total = all.size();
+            int fromIndex = page * size;
+            int toIndex   = Math.min(fromIndex + size, total);
+            List<CareerApplicationManagementDto> pageSlice =
+                    fromIndex >= total ? Collections.emptyList() : all.subList(fromIndex, toIndex);
+
+            int totalPages = size == 0 ? 0 : (int) Math.ceil((double) total / size);
+
+            CareerManagementDashboard dashboard = new CareerManagementDashboard();
+            dashboard.setTotalRequests(careerApplicationRepository.count());
+            dashboard.setFilteredRequests(total);
+            dashboard.setTotalElements(total);
+            dashboard.setTotalPages(totalPages);
+            dashboard.setApplications(pageSlice);
+            return dashboard;
+        }
+
+        // Standard path: let the DB handle pagination.
+        PageRequest pageRequest = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "submittedAt"));
+        Page<CareerApplication> resultPage = careerApplicationRepository.findAll(spec, pageRequest);
+
+        List<CareerApplicationManagementDto> applications = resultPage.getContent().stream()
                 .map(this::mapToManagementDto)
-                .filter(dto -> isBlank(zodiacSign) || zodiacSign.equalsIgnoreCase(dto.getZodiacSign()))
                 .collect(Collectors.toList());
 
         CareerManagementDashboard dashboard = new CareerManagementDashboard();
         dashboard.setTotalRequests(careerApplicationRepository.count());
-        dashboard.setFilteredRequests(applications.size());
+        dashboard.setFilteredRequests(resultPage.getTotalElements());
+        dashboard.setTotalElements(resultPage.getTotalElements());
+        dashboard.setTotalPages(resultPage.getTotalPages());
         dashboard.setApplications(applications);
         return dashboard;
     }
@@ -227,7 +273,8 @@ public class CareerServiceImpl implements CareerService {
     }
 
     private Specification<CareerApplication> buildApplicationFilter(
-            String language, String country, String state, String position) {
+            String language, String country, String state, String position,
+            String gender, String carAvailable, Long folderId, String search) {
         return (root, query, cb) -> {
             var predicates = new java.util.ArrayList<jakarta.persistence.criteria.Predicate>();
             if (!isBlank(country)) {
@@ -241,6 +288,24 @@ public class CareerServiceImpl implements CareerService {
             }
             if (!isBlank(position)) {
                 predicates.add(cb.like(cb.lower(root.get("positionsInterestedIn")), "%" + position.toLowerCase() + "%"));
+            }
+            if (!isBlank(gender)) {
+                predicates.add(cb.equal(cb.lower(root.get("gender")), gender.toLowerCase()));
+            }
+            if (!isBlank(carAvailable)) {
+                predicates.add(cb.equal(cb.lower(root.get("carAvailable")), carAvailable.toLowerCase()));
+            }
+            if (folderId != null) {
+                predicates.add(cb.equal(root.get("folderId"), folderId));
+            }
+            if (!isBlank(search)) {
+                String pattern = "%" + search.toLowerCase() + "%";
+                var searchOr = cb.or(
+                    cb.like(cb.lower(root.get("fullName")), pattern),
+                    cb.like(cb.lower(root.get("email")),    pattern),
+                    cb.like(cb.lower(root.get("phone1")),   pattern)
+                );
+                predicates.add(searchOr);
             }
             return cb.and(predicates.toArray(new jakarta.persistence.criteria.Predicate[0]));
         };
@@ -383,5 +448,71 @@ public class CareerServiceImpl implements CareerService {
         } catch (IOException e) {
             throw new RuntimeException("Failed to delete application file: " + storedPath, e);
         }
+    }
+
+    // ─── Folder Management ───────────────────────────────────────────────────────
+
+    @Override
+    public List<CareerFolderDto> getAllFolders() {
+        return careerFolderRepository.findAll(Sort.by(Sort.Direction.ASC, "priorityOrder")).stream()
+                .map(this::mapToFolderDto)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public CareerFolderDto createFolder(CareerFolderDto request) {
+        CareerFolder folder = CareerFolder.builder()
+                .name(request.getName())
+                .minimumCount(request.getMinimumCount())
+                .priorityOrder(request.getPriorityOrder())
+                .isBin(false)
+                .build();
+        return mapToFolderDto(careerFolderRepository.save(folder));
+    }
+
+    @Override
+    public CareerFolderDto updateFolder(Long id, CareerFolderDto request) {
+        CareerFolder folder = careerFolderRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Folder not found: " + id));
+        if (Boolean.TRUE.equals(folder.getIsBin())) {
+            throw new RuntimeException("Cannot modify the Bin folder");
+        }
+        folder.setName(request.getName());
+        folder.setMinimumCount(request.getMinimumCount());
+        folder.setPriorityOrder(request.getPriorityOrder());
+        return mapToFolderDto(careerFolderRepository.save(folder));
+    }
+
+    @Override
+    public void assignToFolder(Long applicationId, Long folderId) {
+        CareerApplication app = careerApplicationRepository.findById(applicationId)
+                .orElseThrow(() -> new RuntimeException("Application not found: " + applicationId));
+        careerFolderRepository.findById(folderId)
+                .orElseThrow(() -> new RuntimeException("Folder not found: " + folderId));
+        app.setFolderId(folderId);
+        careerApplicationRepository.save(app);
+    }
+
+    @Override
+    public void moveToBin(Long applicationId) {
+        CareerApplication app = careerApplicationRepository.findById(applicationId)
+                .orElseThrow(() -> new RuntimeException("Application not found: " + applicationId));
+        CareerFolder bin = careerFolderRepository.findByIsBinTrue()
+                .orElseGet(() -> careerFolderRepository.save(
+                        CareerFolder.builder().name("Bin").priorityOrder(999).isBin(true).build()));
+        app.setFolderId(bin.getId());
+        careerApplicationRepository.save(app);
+    }
+
+    private CareerFolderDto mapToFolderDto(CareerFolder folder) {
+        long count = careerApplicationRepository.countByFolderId(folder.getId());
+        return CareerFolderDto.builder()
+                .id(folder.getId())
+                .name(folder.getName())
+                .minimumCount(folder.getMinimumCount())
+                .priorityOrder(folder.getPriorityOrder())
+                .isBin(folder.getIsBin())
+                .applicantCount(count)
+                .build();
     }
 }

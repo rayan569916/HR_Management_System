@@ -1,7 +1,9 @@
 <div class="min-h-screen w-full flex relative overflow-hidden font-sans bg-black">
   <!-- Background -->
   <div class="absolute inset-0 z-0">
-    <img src="/payroll-bg.jpg" alt="Background" class="w-full h-full object-cover" />
+    <img src="/payroll-bg.jpg" alt="Background" class="w-full h-full object-cover md:hidden" />
+    <img src="/payroll-bg-md.png" alt="Background" class="w-full h-full object-cover md:block hidden" />
+
   </div>
   <!-- Main -->
   <main class="flex-1 flex flex-col h-screen overflow-hidden relative z-10 w-full pb-20 md:pb-0">
@@ -38,7 +40,7 @@
                 [ngClass]="
                   activeRoute === item.route
                     ? 'bg-gradient-to-br from-[#7fe8b8] to-[#3fc98a] text-white shadow-[0_20px_50px_-12px_rgba(63,201,138,0.55)]'
-                    : 'bg-white/5 text-[#6B7280] hover:bg-white/20 hover:text-[#111827] hover:shadow-lg'
+                    : 'bg-white/20 text-[#6B7280] hover:bg-white/20 hover:text-[#111827] hover:shadow-lg'
                 "
               >
                 <!-- Soft glow -->

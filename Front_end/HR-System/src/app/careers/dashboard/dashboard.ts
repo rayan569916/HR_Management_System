@@ -37,6 +37,25 @@ constructor(
   @Inject(PLATFORM_ID) private platformId: Object
 ) {}
 
+
+navItems = [
+    {
+      label: 'Applicants',
+      route: 'management/applicants',
+      icon: 'applicants'
+    },
+    {
+      label: 'Folders',
+      route: 'management/folders',
+      icon: 'folders'
+    },
+    {
+      label: 'Lookup',
+      route: 'management/lookup',
+      icon: 'lookup'
+    }
+  ];
+
   ngOnInit() {
     this.userFullName.set(this.authService.getUserFullName() || 'Employee');
     const stored = isPlatformBrowser(this.platformId) ? localStorage.getItem('loginTimestamp') : null;

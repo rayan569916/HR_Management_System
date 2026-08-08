@@ -1,10 +1,19 @@
-<div class="min-h-screen w-full relative overflow-x-hidden font-sans bg-black">
-  <!-- Dynamic Background Image -->
-  <div class="absolute inset-0 z-0">
-    <img src="/background.png" alt="Background" class="w-full h-full object-cover" />
-    <!-- <div class="absolute inset-0 bg-black/20 backdrop-blur-[4px]"></div> -->
-  </div>
+<div class="fixed inset-0 -z-10">
+  <img src="/careers-bg.jpg" alt="Background" class="w-full h-full object-cover md:hidden" />
+  <img
+    src="/careers-bg-md.png"
+    alt="Background"
+    class="w-full h-full object-cover md:block hidden"
+  />
+  <!-- Glass Overlay -->
+  <div class="absolute inset-0 backdrop-blur-[1px] md:backdrop-blur-sm"></div>
 
+  <!-- Soft Glow -->
+  <div
+    class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(245,168,208,0.25),transparent_45%),radial-gradient(circle_at_bottom_left,rgba(173,216,255,0.18),transparent_45%)]"
+  ></div>
+</div>
+<div class="min-h-screen w-full relative font-sans">
   <!-- Main Content Wrapper -->
   <!-- Note: Added pb-20 on mobile to avoid content being hidden behind the bottom nav -->
   <main class="relative z-10 flex flex-col min-h-screen w-full overflow-x-hidden pb-24 md:pb-0">
@@ -29,6 +38,114 @@
             CAPTAIN
           </span>
           <span class="font-medium text-gray-500 tracking-[0.3em] uppercase">STAFFS</span>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="hidden md:block w-full">
+        <div class="hidden items-start gap-3 md:flex md:justify-end pe-10">
+          @for (item of navItems; track item.route) {
+            <a
+              [routerLink]="item.route"
+              routerLinkActive="active"
+              #rla="routerLinkActive"
+              class="group relative flex items-center gap-3 overflow-hidden rounded-2xl p-2 transition-all duration-300 active:scale-[0.98]"
+              [ngClass]="
+                rla.isActive
+                  ? 'bg-gradient-to-br from-[#f5a8d0] to-[#e0619f] text-white shadow-[0_25px_60px_-10px_rgba(224,97,159,0.55)]'
+                  : 'border border-white/40 bg-white/20 text-slate-600 backdrop-blur-xl hover:bg-white/35 hover:text-slate-800 hover:shadow-lg'
+              "
+            >
+              <!-- Active Glow -->
+              <div
+                *ngIf="rla.isActive"
+                class="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-transparent opacity-70"
+              ></div>
+
+              <!-- Icon -->
+              <div
+                class="relative flex h-10 w-10 items-center justify-center rounded-xl transition-all duration-300"
+                [ngClass]="
+                  rla.isActive
+                    ? 'bg-white/20 ring-1 ring-white/30'
+                    : 'bg-white/60 group-hover:bg-pink-100'
+                "
+              >
+                <!-- Applicants -->
+                <ng-container *ngIf="item.icon === 'applicants'">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M12 8c-2.2 0-4 1.3-4 3s1.8 3 4 3 4 1.3 4 3-1.8 3-4 3m0-12V5m0 14v-2"
+                    />
+                  </svg>
+                </ng-container>
+
+                <!-- Folder -->
+                <ng-container *ngIf="item.icon === 'folders'">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M3 7a2 2 0 012-2h3.586a1 1 0 01.707.293L11 7h9a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"
+                    />
+                  </svg>
+                </ng-container>
+
+                <!-- Lookup -->
+                <ng-container *ngIf="item.icon === 'lookup'">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M7 17V9m5 8V5m5 12v-5"
+                    />
+                  </svg>
+                </ng-container>
+              </div>
+
+              <!-- Text -->
+              <div class="relative flex items-center gap-2">
+                <span class="whitespace-nowrap text-sm font-semibold">
+                  {{ item.label }}
+                </span>
+
+                <svg
+                  *ngIf="rla.isActive"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+            </a>
+          }
         </div>
       </div>
 
@@ -126,6 +243,58 @@
     <div class="flex-1 overflow-y-auto p-4 sm:p-8 relative">
       <router-outlet></router-outlet>
     </div>
-  </main>  
+  </main>
+  <nav class="bottom-nav-container">
+    <a routerLink="management/applicants" routerLinkActive="active" class="nav-item">
+      <div class="icon-wrapper">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="1.8"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 8c-2.2 0-4 1.3-4 3s1.8 3 4 3 4 1.3 4 3-1.8 3-4 3m0-12V5m0 14v-2"
+          />
+        </svg>
+      </div>
+      <span class="nav-text">Applicants</span>
+    </a>
 
+    <a routerLink="management/folders" routerLinkActive="active" class="nav-item">
+      <div class="icon-wrapper">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="1.8"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h3.586a1 1 0 01.707.293L11 7h9a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/>
+        </svg>
+      </div>
+      <span class="nav-text">Folders</span>
+    </a>
+
+    <a routerLink="management/lookup" routerLinkActive="active" class="nav-item">
+      <div class="icon-wrapper">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="1.8"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 17V9m5 8V5m5 12v-5" />
+        </svg>
+      </div>
+      <span class="nav-text">Lookups</span>
+    </a>
+  </nav>
 </div>

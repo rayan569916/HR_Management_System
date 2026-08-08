@@ -62,6 +62,8 @@ public class CareerApplication {
     @Column(nullable = false)
     private String status; // PENDING, REVIEWED, etc.
 
+    private Long folderId;
+
     @Column(nullable = false)
     private LocalDateTime submittedAt;
 

@@ -8,27 +8,232 @@
   <p class="text-emerald-700 font-bold">{{ successMessage() }}</p>
 </app-glass-card>
 <!-- Sub-navigation -->
-<nav class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6">
+<nav class="hidden md:grid md:grid-cols-4 gap-3 mb-6">
   <button
     *ngFor="
       let tab of [
-        { id: 'configure', label: 'Configure Salary' },
-        { id: 'daily', label: 'Daily Entry' },
-        { id: 'bulk', label: 'Bulk Entry' },
-        { id: 'payment', label: 'Payments' },
+        { id: 'configure', label: 'Configure Salary', icon: 'settings' },
+        { id: 'daily', label: 'Daily Entry', icon: 'calendar' },
+        { id: 'bulk', label: 'Bulk Entry', icon: 'upload' },
+        { id: 'payment', label: 'Payments', icon: 'wallet' },
       ]
     "
     (click)="setOpTab($any(tab.id))"
-    class="px-2 py-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold truncate transition-colors"
+    class="group relative flex items-center gap-3 overflow-hidden rounded-2xl p-3 transition-all duration-300 active:scale-[0.98]"
     [ngClass]="
       operationTab() === tab.id
-        ? 'bg-white/50 text-[#111827] border border-[rgba(0,0,0,0.15)]'
-        : 'bg-white/20 text-[#6B7280] border border-transparent hover:bg-white/30 hover:text-[#111827]'
+        ? 'bg-gradient-to-br from-[#7fe8b8] to-[#3fc98a] text-white shadow-[0_20px_50px_-12px_rgba(63,201,138,0.55)]'
+        : 'bg-white/20 text-[#6B7280] hover:bg-white/30 hover:text-[#111827] hover:shadow-lg'
     "
   >
-    {{ tab.label }}
+    <!-- Active shine -->
+    <div
+      *ngIf="operationTab() === tab.id"
+      class="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-transparent"
+    ></div>
+
+    <!-- Icon -->
+    <div
+      class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all duration-300"
+      [ngClass]="
+        operationTab() === tab.id
+          ? 'bg-white/20 ring-1 ring-white/30'
+          : 'bg-slate-100 group-hover:bg-emerald-100'
+      "
+    >
+      <!-- Configure -->
+      <ng-container *ngIf="tab.icon === 'settings'">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+          />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+          />
+        </svg>
+      </ng-container>
+
+      <!-- Daily -->
+      <ng-container *ngIf="tab.icon === 'calendar'">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M8 7V3m8 4V3M5 11h14M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"
+          />
+        </svg>
+      </ng-container>
+
+      <!-- Bulk -->
+      <ng-container *ngIf="tab.icon === 'upload'">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M16 8l-4-4m0 0L8 8m4-4v12"
+          />
+        </svg>
+      </ng-container>
+
+      <!-- Payment -->
+      <ng-container *ngIf="tab.icon === 'wallet'">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-2m0-6h4v6h-4a2 2 0 110-6z"
+          />
+        </svg>
+      </ng-container>
+    </div>
+
+    <!-- Label -->
+    <div class="relative flex flex-1 items-center justify-between overflow-hidden">
+      <span class="truncate text-xs font-semibold sm:text-sm">
+        {{ tab.label }}
+      </span>
+
+      <svg
+        *ngIf="operationTab() === tab.id"
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-4 w-4 shrink-0"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2.5"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </div>
   </button>
 </nav>
+<!-- Mobile -->
+<div class="md:hidden -mx-4 px-4 overflow-x-auto scrollbar-hide">
+  <div class="flex gap-3 w-max pb-2">
+    @for (
+      tab of [
+        { id: 'configure', label: 'Configure Salary', icon: 'settings' },
+        { id: 'daily', label: 'Daily Entry', icon: 'calendar' },
+        { id: 'bulk', label: 'Bulk Entry', icon: 'upload' },
+        { id: 'payment', label: 'Payments', icon: 'wallet' },
+      ];
+      track tab.id
+    ) {
+      <button
+        (click)="setOpTab($any(tab.id))"
+        class="group relative flex w-[170px] items-center gap-3 overflow-hidden rounded-2xl p-3 transition-all duration-300 active:scale-95"
+        [ngClass]="
+          operationTab() === tab.id
+            ? 'bg-gradient-to-br from-[#7fe8b8] to-[#3fc98a] text-white shadow-[0_20px_50px_-12px_rgba(63,201,138,0.55)]'
+            : 'bg-white/20 text-slate-600 hover:bg-white/30'
+        "
+      >
+        <div
+          *ngIf="operationTab() === tab.id"
+          class="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-transparent"
+        ></div>
+
+        <!-- Icon -->
+        <div
+          class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all duration-300"
+          [ngClass]="
+            operationTab() === tab.id
+              ? 'bg-white/20 ring-1 ring-white/30'
+              : 'bg-slate-100 group-hover:bg-emerald-100'
+          "
+        >
+          <!-- Configure -->
+          <ng-container *ngIf="tab.icon === 'settings'">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+              />
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+              />
+            </svg>
+          </ng-container>
+
+          <!-- Daily -->
+          <ng-container *ngIf="tab.icon === 'calendar'">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M8 7V3m8 4V3M5 11h14M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"
+              />
+            </svg>
+          </ng-container>
+
+          <!-- Bulk -->
+          <ng-container *ngIf="tab.icon === 'upload'">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M16 8l-4-4m0 0L8 8m4-4v12"
+              />
+            </svg>
+          </ng-container>
+
+          <!-- Payment -->
+          <ng-container *ngIf="tab.icon === 'wallet'">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-2m0-6h4v6h-4a2 2 0 110-6z"
+              />
+            </svg>
+          </ng-container>
+        </div>
+
+        <div class="relative min-w-0 flex-1 text-left">
+          <p class="truncate text-sm font-semibold">
+            {{ tab.label }}
+          </p>
+
+          <p
+            class="mt-0.5 text-[11px]"
+            [ngClass]="operationTab() === tab.id ? 'text-white/80' : 'text-slate-400'"
+          >
+            Payroll
+          </p>
+        </div>
+
+        <svg
+          *ngIf="operationTab() === tab.id"
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-4 w-4 shrink-0"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2.5"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    }
+  </div>
+</div>
 
 <!-- Configure Salary -->
 <div
@@ -38,13 +243,12 @@
   <app-glass-card customClass="p-6">
     <h2 class="text-xl font-black text-[#111827] mb-1">Configure Salary</h2>
     <p class="text-sm text-[#6B7280] mb-5">Daily salary = monthly ÷ 30.</p>
-    <form (ngSubmit)="saveSalary()" class="space-y-4">
+    <form [formGroup]="salaryFormGroup" (ngSubmit)="saveSalary()" class="space-y-4">
       <label class="block"
         ><span class="text-sm text-[#6B7280]">Employee</span>
         <select
-          [ngModel]="salaryForm.userId"
-          (ngModelChange)="onConfigureUserChange($event)"
-          name="salaryUserId"
+          formControlName="userId"
+          (change)="onConfigureUserChange($any($event.target).value)"
           class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
         >
           <option [ngValue]="0">Select employee</option>
@@ -59,19 +263,13 @@
           type="number"
           min="0"
           step="0.01"
-          [(ngModel)]="salaryForm.monthlySalary"
-          name="monthlySalary"
+          formControlName="monthlySalary"
           class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
         />
       </label>
       <label class="block"
         ><span class="text-sm text-[#6B7280]">Effective Date</span>
-        <input
-          type="date"
-          [(ngModel)]="salaryForm.effectiveDate"
-          name="effectiveDate"
-          class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-        />
+        <input type="date" formControlName="effectiveDate" class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none" />
       </label>
       <div class="rounded-2xl bg-white/50 border border-[rgba(0,0,0,0.1)] p-4">
         <p class="text-sm text-[#6B7280]">Calculated Daily Salary</p>
@@ -79,6 +277,7 @@
           {{ formatMoney(calculatedDailySalary()) }}
         </p>
       </div>
+      
       <button
         type="submit"
         [disabled]="isSaving()"
@@ -104,9 +303,7 @@
         </div>
         <button
           type="button"
-          (click)="
-            salaryForm.userId = config.userId; salaryForm.monthlySalary = config.monthlySalary
-          "
+          (click)="editConfig(config)"
           class="px-3 py-2 rounded-lg bg-white/70 hover:bg-white text-[#111827] text-sm font-bold"
         >
           Edit
@@ -122,12 +319,15 @@
     <app-glass-card customClass="p-6">
       <h2 class="text-xl font-black text-[#111827] mb-1">Daily Salary Entry</h2>
       <p class="text-sm text-[#6B7280] mb-5">Submit daily salary plus optional adjustments.</p>
-      <form (ngSubmit)="submitDailyEntry()" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <form
+        [formGroup]="dailyFormGroup"
+        (ngSubmit)="submitDailyEntry()"
+        class="grid grid-cols-1 md:grid-cols-2 gap-4"
+      >
         <label class="block md:col-span-2"
           ><span class="text-sm text-[#6B7280]">Employee</span>
           <select
-            [(ngModel)]="dailyForm.userId"
-            name="dailyUserId"
+            formControlName="userId"
             class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
           >
             <option *ngFor="let u of employeeWallets()" [ngValue]="u.userId">
@@ -137,12 +337,8 @@
         </label>
         <label class="block"
           ><span class="text-sm text-[#6B7280]">Date</span>
-          <input
-            type="date"
-            [(ngModel)]="dailyForm.date"
-            name="dailyDate"
-            class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-        /></label>
+           <input type="date" formControlName="date" class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none" />
+        </label>
         <div class="rounded-2xl bg-white/50 border border-[rgba(0,0,0,0.1)] p-4">
           <p class="text-sm text-[#6B7280]">Daily Salary</p>
           <p class="text-2xl font-black text-[#111827]">
@@ -155,15 +351,13 @@
             type="number"
             min="0"
             step="0.01"
-            [(ngModel)]="dailyForm.bonus"
-            name="bonus"
+            formControlName="bonus"
             class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
         /></label>
         <label class="block"
           ><span class="text-sm text-[#6B7280]">Bonus Reason</span>
           <input
-            [(ngModel)]="dailyForm.bonusReason"
-            name="bonusReason"
+            formControlName="bonusReason"
             class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
         /></label>
         <label class="block"
@@ -172,15 +366,13 @@
             type="number"
             min="0"
             step="0.01"
-            [(ngModel)]="dailyForm.commission"
-            name="commission"
+            formControlName="commission"
             class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
         /></label>
         <label class="block"
           ><span class="text-sm text-[#6B7280]">Commission Reason</span>
           <input
-            [(ngModel)]="dailyForm.commissionReason"
-            name="commissionReason"
+            formControlName="commissionReason"
             class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
         /></label>
         <label class="block"
@@ -189,22 +381,19 @@
             type="number"
             min="0"
             step="0.01"
-            [(ngModel)]="dailyForm.deduction"
-            name="deduction"
+            formControlName="deduction"
             class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
         /></label>
         <label class="block"
           ><span class="text-sm text-[#6B7280]">Deduction Reason</span>
           <input
-            [(ngModel)]="dailyForm.deductionReason"
-            name="deductionReason"
+            formControlName="deductionReason"
             class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
         /></label>
         <label class="block md:col-span-2"
           ><span class="text-sm text-[#6B7280]">Remarks</span>
           <textarea
-            [(ngModel)]="dailyForm.remarks"
-            name="dailyRemarks"
+            formControlName="remarks"
             rows="2"
             class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
           ></textarea>
@@ -227,10 +416,9 @@
     <app-glass-card customClass="p-6">
       <h2 class="text-xl font-black text-[#111827] mb-1">Add Transaction</h2>
       <p class="text-sm text-[#6B7280] mb-5">Standalone bonus, commission, or deduction.</p>
-      <form (ngSubmit)="addTransaction()" class="space-y-4">
+      <form [formGroup]="transactionFormGroup" (ngSubmit)="addTransaction()" class="space-y-4">
         <select
-          [(ngModel)]="transactionForm.userId"
-          name="txUserId"
+          formControlName="userId"
           class="w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
         >
           <option *ngFor="let u of employeeWallets()" [ngValue]="u.userId">
@@ -238,8 +426,7 @@
           </option>
         </select>
         <select
-          [(ngModel)]="transactionForm.transactionType"
-          name="txType"
+          formControlName="transactionType"
           class="w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
         >
           <option value="BONUS">Bonus</option>
@@ -250,20 +437,17 @@
           type="number"
           min="0"
           step="0.01"
-          [(ngModel)]="transactionForm.amount"
-          name="txAmount"
+          formControlName="amount"
           placeholder="Amount"
           class="w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] placeholder:text-[#6B7280] outline-none"
         />
         <input
           type="date"
-          [(ngModel)]="transactionForm.transactionDate"
-          name="txDate"
+          formControlName="transactionDate"
           class="w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
         />
         <input
-          [(ngModel)]="transactionForm.reason"
-          name="txReason"
+          formControlName="reason"
           placeholder="Reason"
           class="w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] placeholder:text-[#6B7280] outline-none"
         />
@@ -277,12 +461,10 @@
       </form>
     </app-glass-card>
   </div>
-  <div class="lg:hidden space-y-4">
+  <div class="lg:hidden space-y-4" [formGroup]="dailyFormGroup">
     <!-- Employee -->
     <select
-      [ngModel]="dailyForm.userId"
-      (ngModelChange)="onUserChange($event)"
-      name="dailyUserIdMobile"
+      formControlName="userId"
       class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-black/10 text-[#111827]"
     >
       <option *ngFor="let u of employeeWallets()" [ngValue]="u.userId">
@@ -305,13 +487,7 @@
     <app-glass-card customClass="p-4 m-1">
       <label class="block">
         <span class="text-xs text-[#6B7280]">Date</span>
-
-        <input
-          type="date"
-          [(ngModel)]="dailyForm.date"
-          name="dailyDateMobile"
-          class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-black/10"
-        />
+          <input type="date" formControlName="date" class="mt-2 w-full px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none" />
       </label>
     </app-glass-card>
 
@@ -323,13 +499,13 @@
         type="number"
         min="0"
         step="0.01"
-        [(ngModel)]="dailyForm.bonus"
+        formControlName="bonus"
         placeholder="Amount"
         class="w-full px-4 py-3 rounded-xl bg-white/50 border border-black/10"
       />
 
       <input
-        [(ngModel)]="dailyForm.bonusReason"
+        formControlName="bonusReason"
         placeholder="Reason"
         class="w-full px-4 py-3 rounded-xl bg-white/50 border border-black/10 mt-3"
       />
@@ -343,13 +519,13 @@
         type="number"
         min="0"
         step="0.01"
-        [(ngModel)]="dailyForm.commission"
+        formControlName="commission"
         placeholder="Amount"
         class="w-full px-4 py-3 rounded-xl bg-white/50 border border-black/10"
       />
 
       <input
-        [(ngModel)]="dailyForm.commissionReason"
+        formControlName="commissionReason"
         placeholder="Reason"
         class="w-full px-4 py-3 rounded-xl bg-white/50 border border-black/10 mt-3"
       />
@@ -363,13 +539,13 @@
         type="number"
         min="0"
         step="0.01"
-        [(ngModel)]="dailyForm.deduction"
+        formControlName="deduction"
         placeholder="Amount"
         class="w-full px-4 py-3 rounded-xl bg-white/50 border border-black/10"
       />
 
       <input
-        [(ngModel)]="dailyForm.deductionReason"
+        formControlName="deductionReason"
         placeholder="Reason"
         class="w-full px-4 py-3 rounded-xl bg-white/50 border border-black/10 mt-3"
       />
@@ -379,7 +555,7 @@
     <app-glass-card customClass="p-4 m-1">
       <textarea
         rows="3"
-        [(ngModel)]="dailyForm.remarks"
+        formControlName="remarks"
         placeholder="Remarks"
         class="w-full px-4 py-3 rounded-xl bg-white/50 border border-black/10"
       ></textarea>
@@ -398,17 +574,17 @@
 
           <div class="flex justify-between">
             <span>Bonus</span>
-            <span>{{ formatMoney(dailyForm.bonus || 0) }}</span>
+            <span>{{ formatMoney(dailyFormGroup.get('bonus')?.value || 0) }}</span>
           </div>
 
           <div class="flex justify-between">
             <span>Commission</span>
-            <span>{{ formatMoney(dailyForm.commission || 0) }}</span>
+            <span>{{ formatMoney(dailyFormGroup.get('commission')?.value || 0) }}</span>
           </div>
 
           <div class="flex justify-between">
             <span>Deduction</span>
-            <span>-{{ formatMoney(dailyForm.deduction || 0) }}</span>
+            <span>-{{ formatMoney(dailyFormGroup.get('deduction')?.value || 0) }}</span>
           </div>
 
           <hr class="border-white/20 my-3" />
@@ -441,163 +617,157 @@
 
         <p class="text-sm text-[#6B7280]">Process daily payroll for all employees.</p>
       </div>
-
       <input
         type="date"
-        [ngModel]="bulkDate()"
-        (ngModelChange)="bulkDate.set($event)"
+        [value]="bulkDate()"
+        (change)="bulkDate.set($any($event.target).value)"
         class="px-4 py-3 rounded-xl bg-white/50 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
       />
     </div>
 
-    <!-- DESKTOP TABLE -->
-    <div class="hidden lg:block overflow-x-auto">
-      <table class="w-full min-w-[640px] text-left">
-        <thead class="text-xs uppercase text-[#6B7280]">
-          <tr>
-            <th class="py-3 pr-4">Employee</th>
-            <th class="py-3 pr-4">Daily Salary</th>
-            <th class="py-3 pr-4">Bonus</th>
-            <th class="py-3 pr-4">Commission</th>
-            <th class="py-3">Deduction</th>
-          </tr>
-        </thead>
+    <form [formGroup]="bulkFormGroup">
+      <!-- DESKTOP TABLE -->
+      <div class="hidden lg:block overflow-x-auto" formArrayName="rows">
+        <table class="w-full min-w-[640px] text-left">
+          <thead class="text-xs uppercase text-[#6B7280]">
+            <tr>
+              <th class="py-3 pr-4">Employee</th>
+              <th class="py-3 pr-4">Daily Salary</th>
+              <th class="py-3 pr-4">Bonus</th>
+              <th class="py-3 pr-4">Commission</th>
+              <th class="py-3">Deduction</th>
+            </tr>
+          </thead>
 
-        <tbody class="divide-y divide-[rgba(0,0,0,0.08)]">
-          <tr *ngFor="let row of bulkRows()">
-            <td class="py-3 pr-4 font-black text-[#111827]">
-              {{ row.employeeName }}
-            </td>
+          <tbody class="divide-y divide-[rgba(0,0,0,0.08)]">
+            <tr *ngFor="let row of bulkRowsArray.controls; let i = index" [formGroupName]="i">
+              <td class="py-3 pr-4 font-black text-[#111827]">
+                {{ row.get('employeeName')?.value }}
+              </td>
 
-            <td class="py-3 pr-4 text-[#6B7280]">
-              {{ formatMoney(row.dailySalary) }}
-            </td>
+              <td class="py-3 pr-4 text-[#6B7280]">
+                {{ formatMoney(row.get('dailySalary')?.value) }}
+              </td>
 
-            <td class="py-3 pr-4">
+              <td class="py-3 pr-4">
+                <input
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  formControlName="bonus"
+                  class="w-28 px-3 py-2 rounded-lg bg-white/50 border border-[rgba(0,0,0,0.1)]"
+                />
+              </td>
+
+              <td class="py-3 pr-4">
+                <input
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  formControlName="commission"
+                  class="w-28 px-3 py-2 rounded-lg bg-white/50 border border-[rgba(0,0,0,0.1)]"
+                />
+              </td>
+
+              <td class="py-3">
+                <input
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  formControlName="deduction"
+                  class="w-28 px-3 py-2 rounded-lg bg-white/50 border border-[rgba(0,0,0,0.1)]"
+                />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- MOBILE CARDS -->
+      <div class="lg:hidden space-y-4" formArrayName="rows">
+        <div
+          *ngFor="let row of bulkRowsArray.controls; let i = index"
+          [formGroupName]="i"
+          class="rounded-3xl border border-black/10 bg-white/40 backdrop-blur-xl p-4 shadow-sm"
+        >
+          <!-- Employee -->
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <p class="text-xs text-[#6B7280]">Employee</p>
+
+              <p class="font-black text-[#111827] text-lg">
+                {{ row.get('employeeName')?.value }}
+              </p>
+            </div>
+
+            <div class="text-right">
+              <p class="text-xs text-[#6B7280]">Daily Salary</p>
+
+              <p class="font-black text-emerald-600">
+                {{ formatMoney(row.get('dailySalary')?.value) }}
+              </p>
+            </div>
+          </div>
+
+          <!-- Inputs -->
+
+          <div class="space-y-3">
+            <!-- Bonus -->
+            <div>
+              <label class="block text-xs font-semibold text-[#6B7280] mb-1"> Bonus </label>
+
               <input
                 type="number"
                 min="0"
                 step="0.01"
-                [ngModel]="row.bonus"
-                (ngModelChange)="updateBulkRow(row.userId, 'bonus', $event)"
-                class="w-28 px-3 py-2 rounded-lg bg-white/50 border border-[rgba(0,0,0,0.1)]"
+                formControlName="bonus"
+                class="w-full px-4 py-3 rounded-xl bg-white/70 border border-black/10 text-[#111827]"
               />
-            </td>
+            </div>
 
-            <td class="py-3 pr-4">
+            <!-- Commission -->
+            <div>
+              <label class="block text-xs font-semibold text-[#6B7280] mb-1"> Commission </label>
+
               <input
                 type="number"
                 min="0"
                 step="0.01"
-                [ngModel]="row.commission"
-                (ngModelChange)="updateBulkRow(row.userId, 'commission', $event)"
-                class="w-28 px-3 py-2 rounded-lg bg-white/50 border border-[rgba(0,0,0,0.1)]"
+                formControlName="commission"
+                class="w-full px-4 py-3 rounded-xl bg-white/70 border border-black/10 text-[#111827]"
               />
-            </td>
+            </div>
 
-            <td class="py-3">
+            <!-- Deduction -->
+            <div>
+              <label class="block text-xs font-semibold text-[#6B7280] mb-1"> Deduction </label>
+
               <input
                 type="number"
                 min="0"
                 step="0.01"
-                [ngModel]="row.deduction"
-                (ngModelChange)="updateBulkRow(row.userId, 'deduction', $event)"
-                class="w-28 px-3 py-2 rounded-lg bg-white/50 border border-[rgba(0,0,0,0.1)]"
+                formControlName="deduction"
+                class="w-full px-4 py-3 rounded-xl bg-white/70 border border-black/10 text-[#111827]"
               />
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- MOBILE CARDS -->
-    <div class="lg:hidden space-y-4">
-      <div
-        *ngFor="let row of bulkRows()"
-        class="rounded-3xl border border-black/10 bg-white/40 backdrop-blur-xl p-4 shadow-sm"
-      >
-        <!-- Employee -->
-        <div class="flex items-center justify-between mb-4">
-          <div>
-            <p class="text-xs text-[#6B7280]">Employee</p>
-
-            <p class="font-black text-[#111827] text-lg">
-              {{ row.employeeName }}
-            </p>
+            </div>
           </div>
 
-          <div class="text-right">
-            <p class="text-xs text-[#6B7280]">Daily Salary</p>
+          <!-- Net Preview -->
+          <div
+            class="mt-4 rounded-2xl bg-[#111827] text-white p-3 flex items-center justify-between"
+          >
+            <span class="text-sm opacity-80"> Net Entry </span>
 
-            <p class="font-black text-emerald-600">
-              {{ formatMoney(row.dailySalary) }}
-            </p>
+            <span class="font-black">
+              {{ formatMoney(bulkRowTotal(row.value)) }}
+            </span>
           </div>
-        </div>
-
-        <!-- Inputs -->
-
-        <div class="space-y-3">
-          <!-- Bonus -->
-          <div>
-            <label class="block text-xs font-semibold text-[#6B7280] mb-1"> Bonus </label>
-
-            <input
-              type="number"
-              min="0"
-              step="0.01"
-              [ngModel]="row.bonus"
-              (ngModelChange)="updateBulkRow(row.userId, 'bonus', $event)"
-              class="w-full px-4 py-3 rounded-xl bg-white/70 border border-black/10 text-[#111827]"
-            />
-          </div>
-
-          <!-- Commission -->
-          <div>
-            <label class="block text-xs font-semibold text-[#6B7280] mb-1"> Commission </label>
-
-            <input
-              type="number"
-              min="0"
-              step="0.01"
-              [ngModel]="row.commission"
-              (ngModelChange)="updateBulkRow(row.userId, 'commission', $event)"
-              class="w-full px-4 py-3 rounded-xl bg-white/70 border border-black/10 text-[#111827]"
-            />
-          </div>
-
-          <!-- Deduction -->
-          <div>
-            <label class="block text-xs font-semibold text-[#6B7280] mb-1"> Deduction </label>
-
-            <input
-              type="number"
-              min="0"
-              step="0.01"
-              [ngModel]="row.deduction"
-              (ngModelChange)="updateBulkRow(row.userId, 'deduction', $event)"
-              class="w-full px-4 py-3 rounded-xl bg-white/70 border border-black/10 text-[#111827]"
-            />
-          </div>
-        </div>
-
-        <!-- Net Preview -->
-        <div class="mt-4 rounded-2xl bg-[#111827] text-white p-3 flex items-center justify-between">
-          <span class="text-sm opacity-80"> Net Entry </span>
-
-          <span class="font-black">
-            {{
-              formatMoney(
-                row.dailySalary + (row.bonus || 0) + (row.commission || 0) - (row.deduction || 0)
-              )
-            }}
-          </span>
         </div>
       </div>
-    </div>
+    </form>
 
     <!-- Sticky Mobile Save -->
-    <div class="sticky bottom-0 bg-white/90 backdrop-blur-xl pt-4 mt-6">
+    <div class="sticky bottom-0 pt-4 mt-6">
       <button
         type="button"
         (click)="saveBulkEntries()"
@@ -620,14 +790,13 @@
       <p class="text-xs sm:text-sm text-[#6B7280]">Process payment from pending wallet</p>
     </div>
 
-    <form (ngSubmit)="paySalary()" class="space-y-4">
+    <form [formGroup]="paymentFormGroup" (ngSubmit)="paySalary()" class="space-y-4">
       <!-- Employee -->
       <div>
         <label class="block text-xs font-semibold text-[#6B7280] mb-1"> Employee </label>
 
         <select
-          [(ngModel)]="paymentForm.userId"
-          name="payUserId"
+          formControlName="userId"
           class="w-full px-4 py-3 rounded-2xl bg-white/60 border border-black/10 text-[#111827]"
         >
           <option *ngFor="let u of employeeWallets()" [ngValue]="u.userId">
@@ -656,8 +825,7 @@
             type="number"
             min="0"
             step="0.01"
-            [(ngModel)]="paymentForm.amount"
-            name="payAmount"
+            formControlName="amount"
             placeholder="0.00"
             class="w-full px-4 py-3 rounded-2xl bg-white/60 border border-black/10"
           />
@@ -667,8 +835,7 @@
           <label class="block text-xs font-semibold text-[#6B7280] mb-1"> Payment Method </label>
 
           <select
-            [(ngModel)]="paymentForm.paymentMethod"
-            name="payMethod"
+            formControlName="paymentMethod"
             class="w-full px-4 py-3 rounded-2xl bg-white/60 border border-black/10"
           >
             <option value="Cash">Cash</option>
@@ -685,15 +852,13 @@
 
         <div class="p-4 pt-0 space-y-3">
           <input
-            [(ngModel)]="paymentForm.referenceNumber"
-            name="payRef"
+            formControlName="referenceNumber"
             placeholder="Reference Number"
             class="w-full px-4 py-3 rounded-xl bg-white/60 border border-black/10"
           />
 
           <textarea
-            [(ngModel)]="paymentForm.remarks"
-            name="payRemarks"
+            formControlName="remarks"
             rows="3"
             placeholder="Remarks"
             class="w-full px-4 py-3 rounded-xl bg-white/60 border border-black/10 resize-none"
@@ -707,7 +872,7 @@
           <p class="text-xs opacity-70">Payment Amount</p>
 
           <p class="text-xl font-black">
-            {{ formatMoney(paymentForm.amount || 0) }}
+            {{ formatMoney(paymentFormGroup.get('amount')?.value || 0) }}
           </p>
         </div>
 
@@ -737,7 +902,7 @@
         </div>
         <button
           type="button"
-          (click)="paymentForm.userId = item.userId; paymentForm.amount = item.pendingBalance"
+          (click)="selectWalletForPayment(item)"
           class="px-3 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-sm font-bold"
         >
           {{ formatMoney(item.pendingBalance) }}
@@ -746,3 +911,16 @@
     </div>
   </app-glass-card>
 </div>
+
+<!-- ══ Glass Confirm Modal (Green / Payroll) ══ -->
+<app-glass-confirm-modal
+  [visible]="confirmVisible"
+  [title]="confirmTitle"
+  [message]="confirmMessage"
+  [icon]="confirmIcon"
+  [loading]="isSaving()"
+  theme="green"
+  confirmText="Confirm"
+  (confirm)="onConfirmModalConfirm()"
+  (cancel)="onConfirmModalCancel()"
+></app-glass-confirm-modal>

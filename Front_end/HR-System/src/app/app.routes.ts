@@ -123,7 +123,7 @@ export const routes: Routes = [
         canActivate: [careerManagementGuard],
         children: [
           {
-            path: 'management',
+            path: 'management/:section',
             loadComponent: () => import('./careers/management/management').then(m => m.Management),
             canActivate: [careerManagementGuard]
           },

@@ -2,7 +2,8 @@
 <button
   type="button"
   (click)="open()"
-  class="relative w-full rounded-2xl border bg-white py-4 pl-12 pr-4 text-left outline-none transition-all duration-200"
+  [class]="extraClass()"
+  class="relative w-full rounded-2xl border  py-4 pl-12 pr-4 text-left outline-none transition-all duration-200"
   [ngClass]="{
     'border-slate-200 hover:border-slate-300': !invalid(),
     'border-red-400 bg-red-50': invalid()
@@ -19,11 +20,13 @@
 </button>
 
 <!-- Modal -->
-<div *ngIf="isOpen()" class="fixed inset-0 z-[60] flex items-end justify-center bg-black/40 backdrop-blur-sm md:items-center" (click)="cancel()">
-  <div
-    class="w-full max-w-sm rounded-t-3xl bg-white p-6 shadow-2xl md:rounded-3xl"
-    (click)="$event.stopPropagation()"
-  >
+<dialog #modal (cancel)="cancel()" class="m-0 h-full w-full max-w-none max-h-none bg-transparent p-0 border-none outline-none">
+  <ng-container *ngIf="isOpen()">
+    <div class="fixed inset-0 z-[60] flex items-end justify-center bg-black/40 backdrop-blur-sm md:items-center" (click)="cancel()">
+      <div
+        class="relative z-10 w-full max-w-sm rounded-t-3xl bg-white p-6 shadow-2xl md:rounded-3xl"
+        (click)="$event.stopPropagation()"
+      >
     <h3 class="mb-4 text-center text-lg font-bold text-slate-800">{{ label() || 'Select date' }}</h3>
 
     <!-- Tumblers -->
@@ -136,5 +139,7 @@
         Set date
       </button>
     </div>
-  </div>
-</div>
+      </div>
+    </div>
+  </ng-container>
+</dialog>

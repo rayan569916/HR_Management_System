@@ -90,7 +90,7 @@ export class PortalComponent implements OnInit, OnDestroy {
   }
 
   openCareers(){
-    this.router.navigate(['/careers/dashboard/management'])
+    this.router.navigate(['/careers/dashboard/management/applicants'])
   }
 
   startRotationInterval() {

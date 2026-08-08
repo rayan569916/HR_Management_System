@@ -66,6 +66,8 @@ export interface CareerApplicationManagementDto {
 export interface CareerManagementDashboard {
   totalRequests: number;
   filteredRequests: number;
+  totalPages?: number;
+  totalElements?: number;
   applications: CareerApplicationManagementDto[];
 }
 
@@ -73,6 +75,15 @@ export interface CountryCreateRequest { name: string; code: string; flag?: strin
 export interface StateCreateRequest   { name: string; countryId: number; }
 export interface LanguageCreateRequest { name: string; }
 export interface PositionCreateRequest { positionName: string; status: string; positionType: string; }
+
+export interface CareerFolderDto {
+  id?: number;
+  name: string;
+  minimumCount?: number | null;
+  priorityOrder?: number | null;
+  isBin?: boolean;
+  applicantCount?: number;
+}
 
 // ─── Service ──────────────────────────────────────────────────────────────────
 
@@ -120,16 +131,29 @@ export class CareersService {
     state?: string;
     position?: string;
     zodiacSign?: string;
+    gender?: string;
+    carAvailable?: string;
+    folderId?: number | null;
+    search?: string;
+    page?: number;
+    size?: number;
   } = {}): Observable<CareerManagementDashboard> {
     if (!isPlatformBrowser(this.platformId)) {
       return of({ totalRequests: 0, filteredRequests: 0, applications: [] });
     }
     let params = new HttpParams();
-    if (filters.language)   params = params.set('language',   filters.language);
-    if (filters.country)    params = params.set('country',    filters.country);
-    if (filters.state)      params = params.set('state',      filters.state);
-    if (filters.position)   params = params.set('position',   filters.position);
-    if (filters.zodiacSign) params = params.set('zodiacSign', filters.zodiacSign);
+    if (filters.language)     params = params.set('language',     filters.language);
+    if (filters.country)      params = params.set('country',      filters.country);
+    if (filters.state)        params = params.set('state',        filters.state);
+    if (filters.position)     params = params.set('position',     filters.position);
+    if (filters.zodiacSign)   params = params.set('zodiacSign',   filters.zodiacSign);
+    if (filters.gender)       params = params.set('gender',       filters.gender);
+    if (filters.carAvailable) params = params.set('carAvailable', filters.carAvailable);
+    if (filters.folderId != null) params = params.set('folderId', filters.folderId.toString());
+    if (filters.search)       params = params.set('search',       filters.search);
+    if (filters.page !== undefined) params = params.set('page', filters.page.toString());
+    if (filters.size !== undefined) params = params.set('size', filters.size.toString());
+    
     return this.http.get<CareerManagementDashboard>(
       `${this.base}/management/dashboard`, { params });
   }
@@ -168,5 +192,25 @@ export class CareersService {
 
   deleteApplication(applicationId: number): Observable<void> {
     return this.http.delete<void>(`${this.base}/management/applications/${applicationId}`);
+  }
+
+  getFolders(): Observable<CareerFolderDto[]> {
+    return this.http.get<CareerFolderDto[]>(`${this.base}/management/folders`);
+  }
+
+  createFolder(req: CareerFolderDto): Observable<CareerFolderDto> {
+    return this.http.post<CareerFolderDto>(`${this.base}/management/folders`, req);
+  }
+
+  updateFolder(id: number, req: CareerFolderDto): Observable<CareerFolderDto> {
+    return this.http.put<CareerFolderDto>(`${this.base}/management/folders/${id}`, req);
+  }
+
+  assignToFolder(applicationId: number, folderId: number): Observable<void> {
+    return this.http.put<void>(`${this.base}/management/applications/${applicationId}/folder/${folderId}`, {});
+  }
+
+  moveToBin(applicationId: number): Observable<void> {
+    return this.http.put<void>(`${this.base}/management/applications/${applicationId}/bin`, {});
   }
 }

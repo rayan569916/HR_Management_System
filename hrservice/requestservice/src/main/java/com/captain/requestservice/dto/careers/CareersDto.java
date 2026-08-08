@@ -65,6 +65,8 @@ public class CareersDto {
     public static class CareerManagementDashboard {
         private long totalRequests;
         private long filteredRequests;
+        private long totalPages;
+        private long totalElements;
         private List<CareerApplicationManagementDto> applications;
     }
 
