@@ -12,7 +12,7 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Server
   }, 
   {
-    path: 'careers/management/:section',
+    path: 'careers/dashboard/management/:section',
     renderMode: RenderMode.Server
   },
   {
