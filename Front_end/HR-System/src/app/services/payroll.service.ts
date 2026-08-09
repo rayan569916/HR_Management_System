@@ -58,6 +58,9 @@ export interface SalaryConfigurationResponse {
   dailySalary: number;
   effectiveDate: string;
   active: boolean;
+  entryTime: string;
+  exitTime: string;
+  workingHours: number;
 }
 
 export interface PayrollReportResponse {
@@ -81,6 +84,9 @@ export interface SalaryConfigurationRequest {
   userId: number;
   monthlySalary: number;
   effectiveDate?: string;
+  entryTime?: string;
+  exitTime?: string;
+  workingHours?: number;
 }
 
 export interface DailySalaryEntryRequest {
@@ -148,7 +154,7 @@ export class PayrollService {
   }
 
   configureSalary(request: SalaryConfigurationRequest): Observable<SalaryConfigurationResponse> {
-    if (!isPlatformBrowser(this.platformId)) return of({ id: 0, userId: request.userId, employeeName: '', monthlySalary: request.monthlySalary, dailySalary: request.monthlySalary / 30, effectiveDate: request.effectiveDate || '', active: true });
+    if (!isPlatformBrowser(this.platformId)) return of({ id: 0, userId: request.userId, employeeName: '', monthlySalary: request.monthlySalary, dailySalary: request.monthlySalary / 30, effectiveDate: request.effectiveDate || '', active: true, entryTime: request.entryTime || '', exitTime: request.exitTime || '', workingHours: request.workingHours || 0 });
     return this.http.post<SalaryConfigurationResponse>(`${this.apiUrl}/configurations`, request);
   }
 

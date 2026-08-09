@@ -6,13 +6,17 @@ import com.captain.requestservice.enums.PayrollTransactionType;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.List;
 
 public class PayrollDtos {
     public record SalaryConfigurationRequest(
             Long userId,
             BigDecimal monthlySalary,
-            LocalDate effectiveDate
+            LocalDate effectiveDate,
+            LocalTime entryTime,
+            LocalTime exitTime,
+            Double workingHours
     ) {}
 
     public record SalaryConfigurationResponse(
@@ -22,7 +26,10 @@ public class PayrollDtos {
             BigDecimal monthlySalary,
             BigDecimal dailySalary,
             LocalDate effectiveDate,
-            boolean active
+            boolean active,
+            LocalTime entryTime,
+            LocalTime exitTime,
+            Double workingHours
     ) {}
 
     public record PayrollTransactionRequest(

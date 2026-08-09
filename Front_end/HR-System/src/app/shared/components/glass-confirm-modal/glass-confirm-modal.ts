@@ -3,6 +3,7 @@ import {
   EventEmitter,
   HostListener,
   Input,
+  OnChanges,
   Output,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -19,6 +20,7 @@ export type GlassModalIcon =
   | 'warning'
   | 'delete'
   | 'success'
+  | 'error'
   | 'approve'
   | 'reject'
   | 'employee'
@@ -26,13 +28,19 @@ export type GlassModalIcon =
   | 'folder'
   | 'payroll'
   | 'archive';
+
+export type GlassModalMode =
+  | 'confirm'
+  | 'success'
+  | 'error';
+
 @Component({
   selector: 'app-glass-confirm-modal',
   imports: [CommonModule],
   templateUrl: './glass-confirm-modal.html',
   styleUrl: './glass-confirm-modal.css',
 })
-export class GlassConfirmModal {
+export class GlassConfirmModal implements OnChanges{
 
   /* -------------------------
       Visibility
@@ -56,6 +64,15 @@ export class GlassConfirmModal {
 
   @Input()
   cancelText = 'Cancel';
+
+  @Input()
+  mode: GlassModalMode = 'confirm';
+
+  @Input()
+  autoClose = false;
+
+  @Input()
+  autoCloseDelay = 2000;
 
   /* -------------------------
       Behaviour
@@ -102,43 +119,43 @@ export class GlassConfirmModal {
     { bg: string; glow: string }
   > = {
 
-    purple: {
-      bg: 'from-[#c9b8f5] to-[#8b7ae0]',
-      glow:
-        'shadow-[0_25px_60px_-10px_rgba(139,122,224,0.55)]',
-    },
+      purple: {
+        bg: 'from-[#c9b8f5] to-[#8b7ae0]',
+        glow:
+          'shadow-[0_25px_60px_-10px_rgba(139,122,224,0.55)]',
+      },
 
-    green: {
-      bg: 'from-[#7fe8b8] to-[#3fc98a]',
-      glow:
-        'shadow-[0_25px_60px_-10px_rgba(63,201,138,0.55)]',
-    },
+      green: {
+        bg: 'from-[#7fe8b8] to-[#3fc98a]',
+        glow:
+          'shadow-[0_25px_60px_-10px_rgba(63,201,138,0.55)]',
+      },
 
-    blue: {
-      bg: 'from-[#6fa8f5] to-[#3d6fe0]',
-      glow:
-        'shadow-[0_25px_60px_-10px_rgba(61,111,224,0.55)]',
-    },
+      blue: {
+        bg: 'from-[#6fa8f5] to-[#3d6fe0]',
+        glow:
+          'shadow-[0_25px_60px_-10px_rgba(61,111,224,0.55)]',
+      },
 
-    amber: {
-      bg: 'from-[#f5cf7f] to-[#e0a13d]',
-      glow:
-        'shadow-[0_25px_60px_-10px_rgba(224,161,61,0.55)]',
-    },
+      amber: {
+        bg: 'from-[#f5cf7f] to-[#e0a13d]',
+        glow:
+          'shadow-[0_25px_60px_-10px_rgba(224,161,61,0.55)]',
+      },
 
-    pink: {
-      bg: 'from-[#f5a8d0] to-[#e0619f]',
-      glow:
-        'shadow-[0_25px_60px_-10px_rgba(224,97,159,0.55)]',
-    },
+      pink: {
+        bg: 'from-[#f5a8d0] to-[#e0619f]',
+        glow:
+          'shadow-[0_25px_60px_-10px_rgba(224,97,159,0.55)]',
+      },
 
-    orange: {
-      bg: 'from-[#ffbf80] to-[#ff7b2d]',
-      glow:
-        'shadow-[0_25px_60px_-10px_rgba(255,123,45,0.55)]',
-    },
+      orange: {
+        bg: 'from-[#ffbf80] to-[#ff7b2d]',
+        glow:
+          'shadow-[0_25px_60px_-10px_rgba(255,123,45,0.55)]',
+      },
 
-  };
+    };
 
   get themeStyle() {
     return this.themes[this.theme];
@@ -202,5 +219,21 @@ export class GlassConfirmModal {
     this.onCancel();
 
   }
+ngOnChanges(): void {
 
+  if (
+    this.visible &&
+    this.autoClose &&
+    (this.mode === 'success' || this.mode === 'error')
+  ) {
+
+    setTimeout(() => {
+
+      this.cancel.emit();
+
+    }, this.autoCloseDelay);
+
+  }
+
+}
 }

@@ -108,6 +108,9 @@ public class PayrollService {
                 .monthlySalary(request.monthlySalary())
                 .effectiveDate(request.effectiveDate() != null ? request.effectiveDate() : LocalDate.now())
                 .active(true)
+                .entryTime(request.entryTime())
+                .exitTime(request.exitTime())
+                .workingHours(request.workingHours())
                 .build();
         return toSalaryConfigurationResponse(salaryConfigurationRepository.save(configuration));
     }
@@ -318,7 +321,10 @@ public class PayrollService {
                 configuration.getMonthlySalary(),
                 configuration.getDailySalary(),
                 configuration.getEffectiveDate(),
-                configuration.isActive()
+                configuration.isActive(),
+                configuration.getEntryTime(),
+                configuration.getExitTime(),
+                configuration.getWorkingHours()
         );
     }
 

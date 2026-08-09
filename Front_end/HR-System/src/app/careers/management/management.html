@@ -705,7 +705,7 @@
               <button
                 *ngFor="let f of folders"
                 type="button"
-                (click)="toggleFolder(f.id)"
+                (click)="toggleFolder(f.id ?? null)"
                 [ngClass]="
                   filterFolderId === f.id
                     ? 'border-pink-300 bg-gradient-to-r from-[#f5a8d0]/35 to-[#e0619f]/35 text-pink-900'

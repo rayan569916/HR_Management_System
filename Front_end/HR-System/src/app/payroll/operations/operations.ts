@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { GlassCardComponent } from '../../shared/components/glass-card/glass-card.component';
 import { PayrollService, WalletResponse, SalaryConfigurationResponse } from '../../services/payroll.service';
-import { GlassConfirmModal, GlassModalIcon } from '../../shared/components/glass-confirm-modal/glass-confirm-modal';
+import { GlassConfirmModal, GlassModalIcon, GlassModalMode } from '../../shared/components/glass-confirm-modal/glass-confirm-modal';
 import { DatePicker } from '../../shared/components/date.picker/date.picker';
 
 export type OperationTab = 'configure' | 'daily' | 'bulk' | 'payment';
@@ -46,6 +46,8 @@ export class Operations implements OnInit {
   confirmMessage = '';
   confirmIcon: GlassModalIcon = 'payroll';
   private pendingAction: (() => void) | null = null;
+  workingHours = 0;
+  modalMode: GlassModalMode = 'confirm';
 
   // ---------------------------------------------------------------------
   // Reactive Forms
@@ -54,6 +56,9 @@ export class Operations implements OnInit {
     userId: [0, Validators.required],
     monthlySalary: [0, [Validators.required, Validators.min(0)]],
     effectiveDate: [this.today(), Validators.required],
+    entryTime: ['00:00'],
+    exitTime: ['00:00'],
+    workingHours: [9, Validators.required],
   });
 
   dailyFormGroup: FormGroup = this.fb.group({
@@ -96,9 +101,9 @@ export class Operations implements OnInit {
   selectedWallet() {
     const userId = Number(
       this.paymentFormGroup.get('userId')?.value ||
-        this.dailyFormGroup.get('userId')?.value ||
-        this.salaryFormGroup.get('userId')?.value ||
-        0
+      this.dailyFormGroup.get('userId')?.value ||
+      this.salaryFormGroup.get('userId')?.value ||
+      0
     );
     return this.employeeWallets().find((w) => w.userId === userId) || null;
   }
@@ -128,7 +133,42 @@ export class Operations implements OnInit {
     this.dailyFormGroup.get('date')?.valueChanges.subscribe(() => this.cdr.detectChanges());
     this.salaryFormGroup.get('effectiveDate')?.valueChanges.subscribe(() => this.cdr.detectChanges());
 
+    this.salaryFormGroup.get('userId')?.valueChanges.subscribe((userId) => {
+      if (userId) {
+        this.onConfigureUserChange(userId);
+      }
+    });
+
     this.loadData();
+  }
+
+
+
+  calculateWorkingHours(): void {
+
+    const start = this.salaryFormGroup.value.entryTime;
+    const end = this.salaryFormGroup.value.exitTime;
+
+    if (!start || !end) {
+      this.workingHours = 0;
+      return;
+    }
+
+    const [sh, sm] = start.split(':').map(Number);
+    const [eh, em] = end.split(':').map(Number);
+
+    let startMinutes = sh * 60 + sm;
+    let endMinutes = eh * 60 + em;
+
+    // overnight shift support
+    if (endMinutes < startMinutes) {
+      endMinutes += 24 * 60;
+    }
+
+    this.workingHours = Number(
+      ((endMinutes - startMinutes) / 60).toFixed(2)
+    );
+    this.salaryFormGroup.patchValue({ workingHours: this.workingHours });
   }
 
   onUserChange(userId: number) {
@@ -138,16 +178,24 @@ export class Operations implements OnInit {
   onConfigureUserChange(userId: number) {
     const id = Number(userId);
     const config = this.salaryConfigurations().find((x) => x.userId === id);
+    this.workingHours = config?.workingHours ?? 0;
+
     this.salaryFormGroup.patchValue({
-      userId: id,
       monthlySalary: config ? config.monthlySalary : 0,
-    });
+      entryTime: config?.entryTime || '00:00',
+      exitTime: config?.exitTime || '00:00',
+      workingHours: this.workingHours
+    }, { emitEvent: false });
   }
 
   editConfig(config: SalaryConfigurationResponse) {
+    this.workingHours = config.workingHours || 0;
     this.salaryFormGroup.patchValue({
       userId: config.userId,
       monthlySalary: config.monthlySalary,
+      entryTime: config.entryTime || '00:00',
+      exitTime: config.exitTime || '00:00',
+      workingHours: this.workingHours
     });
     this.cdr.detectChanges();
   }
@@ -170,23 +218,22 @@ export class Operations implements OnInit {
         this.salaryConfigurations.set(data.salaryConfigurations);
         this.buildBulkRows();
 
-        if (!this.salaryFormGroup.get('userId')?.value && data.employeeWallets.length > 0) {
-          const id = data.employeeWallets[0].userId;
-          this.salaryFormGroup.patchValue({ userId: id });
-          this.dailyFormGroup.patchValue({ userId: id });
-          this.transactionFormGroup.patchValue({ userId: id });
-          this.paymentFormGroup.patchValue({ userId: id });
-        }
+        // if (!this.salaryFormGroup.get('userId')?.value && data.employeeWallets.length > 0) {
+        //   const id = data.employeeWallets[0].userId;
+        //   this.salaryFormGroup.patchValue({ userId: id });
+        //   this.dailyFormGroup.patchValue({ userId: id });
+        //   this.transactionFormGroup.patchValue({ userId: id });
+        //   this.paymentFormGroup.patchValue({ userId: id });
+        // }
 
         const currentUserId = this.salaryFormGroup.get('userId')?.value;
-        if (currentUserId && !this.salaryFormGroup.get('monthlySalary')?.value) {
-          const config = this.salaryConfigurations().find((x) => x.userId === currentUserId);
-          if (config) this.salaryFormGroup.patchValue({ monthlySalary: config.monthlySalary });
+        if (currentUserId) {
+          this.onConfigureUserChange(currentUserId);
         }
 
         this.cdr.detectChanges();
       },
-      error: () => this.errorMessage.set('Failed to load operations data.'),
+      error: () => this.showError('Failed to load operations data.', 'Failed to load operations data.'),
     });
   }
 
@@ -220,6 +267,24 @@ export class Operations implements OnInit {
     this.confirmMessage = pending.message;
     this.confirmIcon = pending.icon;
     this.pendingAction = pending.action;
+    this.modalMode = 'confirm';
+    this.confirmVisible = true;
+    this.cdr.detectChanges();
+  }
+  showSuccess(title: string, message: string) {
+    this.confirmTitle = title;
+    this.confirmMessage = message;
+    this.confirmIcon = 'success';
+    this.modalMode = 'success';
+    this.confirmVisible = true;
+    this.cdr.detectChanges();
+  }
+
+  showError(title: string, message: string) {
+    this.confirmTitle = title;
+    this.confirmMessage = message;
+    this.confirmIcon = 'error';
+    this.modalMode = 'error';
     this.confirmVisible = true;
     this.cdr.detectChanges();
   }
@@ -250,18 +315,10 @@ export class Operations implements OnInit {
       message: `Set monthly salary to ${this.formatMoney(this.salaryFormGroup.value.monthlySalary)} for ${wallet?.employeeName ?? 'this employee'}?`,
       icon: 'payroll',
       action: () => this.saveRequest(
-        this.payrollService.configureSalary({ ...this.salaryFormGroup.value }).subscribe({
-          next: () => {
-            this.salaryFormGroup.reset();
-          },
-          error: (err) => {
-            this.errorMessage.set(err.error.message);
-          }
-        }),
+        this.payrollService.configureSalary({ ...this.salaryFormGroup.value }),
         'Salary configuration saved.'
       ),
     });
-
   }
 
   submitDailyEntry() {
@@ -272,14 +329,7 @@ export class Operations implements OnInit {
       message: `Submit daily salary entry of ${this.formatMoney(this.dailyTotal())} for ${wallet?.employeeName ?? 'this employee'} on ${this.dailyFormGroup.value.date}?`,
       icon: 'payroll',
       action: () => this.saveRequest(
-        this.payrollService.submitDailySalaryEntry({ ...this.dailyFormGroup.value }).subscribe({
-          next: () => {
-            this.dailyFormGroup.reset();
-          },
-          error: (err) => {
-            this.errorMessage.set(err.error.message);
-          }
-        }),
+        this.payrollService.submitDailySalaryEntry({ ...this.dailyFormGroup.value }),
         'Daily salary entry submitted.'
       ),
     });
@@ -294,14 +344,7 @@ export class Operations implements OnInit {
       message: `Add a ${transactionType} of ${this.formatMoney(amount)} for ${wallet?.employeeName ?? 'this employee'}?`,
       icon: 'payroll',
       action: () => this.saveRequest(
-        this.payrollService.addTransaction({ ...this.transactionFormGroup.value }).subscribe({
-          next: () => {
-            this.transactionFormGroup.reset();
-          },
-          error: (err) => {
-            this.errorMessage.set(err.error.message);
-          }
-        }),
+        this.payrollService.addTransaction({ ...this.transactionFormGroup.value }),
         'Transaction added.'
       ),
     });
@@ -316,14 +359,7 @@ export class Operations implements OnInit {
       message: `Pay ${this.formatMoney(amount)} via ${paymentMethod} to ${wallet?.employeeName ?? 'this employee'}?`,
       icon: 'payroll',
       action: () => this.saveRequest(
-        this.payrollService.processPayment({ ...this.paymentFormGroup.value }).subscribe({
-          next: () => {
-            this.paymentFormGroup.reset();
-          },
-          error: (err) => {
-            this.errorMessage.set(err.error.message);
-          }
-        }),
+        this.payrollService.processPayment({ ...this.paymentFormGroup.value }),
         'Salary payment processed.'
       ),
     });
@@ -346,13 +382,6 @@ export class Operations implements OnInit {
             commission: r.commission,
             deduction: r.deduction,
             remarks: 'Bulk daily salary entry',
-          }).subscribe({
-            next: () => {
-              this.bulkRowsArray.reset();
-            },
-            error: (err) => {
-              this.errorMessage.set(err.error.message);
-            }
           })
         );
         this.saveRequest(forkJoin(reqs), 'Bulk daily salary entries submitted.');
@@ -395,13 +424,21 @@ export class Operations implements OnInit {
     this.clearMessages();
     request.subscribe({
       next: () => {
-        this.successMessage.set(message);
+        this.showSuccess(
+          'Success',
+          message
+        );
         this.isSaving.set(false);
         this.loadData();
         this.cdr.detectChanges();
       },
       error: (err: any) => {
-        this.errorMessage.set(err.error?.error || err.error?.message || 'Action failed.');
+        this.showError(
+    'Operation Failed',
+    err.error?.error ||
+    err.error?.message ||
+    'Something went wrong.'
+);
         this.isSaving.set(false);
         this.cdr.detectChanges();
       },

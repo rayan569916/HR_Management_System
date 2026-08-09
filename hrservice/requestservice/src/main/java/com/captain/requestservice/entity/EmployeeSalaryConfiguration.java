@@ -7,6 +7,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 @Entity
 @Table(name = "employee_salary_configuration")
@@ -41,6 +42,15 @@ public class EmployeeSalaryConfiguration {
 
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
+
+    @Column(name = "entry_time", nullable = false)
+    private LocalTime entryTime;
+
+    @Column(name = "exit_time", nullable = false)
+    private LocalTime exitTime;
+
+    @Column(name = "working_hours", nullable = false)
+    private Double workingHours;
 
     @PrePersist
     public void prePersist() {
