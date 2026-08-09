@@ -113,7 +113,7 @@
 
     <!-- User Profile (Bottom Sidebar) -->
     <div class="p-4 border-t border-[rgba(255,255,255,0.2)] flex flex-col gap-2">
-      <a
+      <!-- <a
         routerLink="profile"
         routerLinkActive="bg-white/30 text-[#111827]"
         class="flex items-center gap-3 px-4 py-3 text-[#6B7280] hover:bg-white/15 hover:text-[#111827] rounded-xl transition-all"
@@ -127,7 +127,7 @@
           ></path>
         </svg>
         My Profile
-      </a>
+      </a> -->
       <button
         (click)="logout()"
         class="w-full flex items-center justify-center gap-3 bg-white/15 text-[#111827] py-3 rounded-xl hover:bg-white/25 hover:text-[#DC2626] transition-all mt-2 font-semibold"
@@ -301,6 +301,20 @@
       </div>
       <span class="nav-text">Tasks</span>
     </a>
+        <!-- Home -->
+    <a routerLink="home" routerLinkActive="active" class="nav-item">
+      <div class="icon-wrapper">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+          ></path>
+        </svg>
+      </div>
+      <span class="nav-text">Home</span>
+    </a>
     <a
       *ngIf="
         userRole === 'DEPARTMENT_MANAGER' ||
@@ -324,23 +338,10 @@
       <span class="nav-text">Activities</span>
     </a>
 
-    <!-- Home -->
-    <a routerLink="home" routerLinkActive="active" class="nav-item">
-      <div class="icon-wrapper">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
-          ></path>
-        </svg>
-      </div>
-      <span class="nav-text">Home</span>
-    </a>
+
 
     <!-- Profile -->
-    <a routerLink="profile" routerLinkActive="active" class="nav-item">
+    <!-- <a routerLink="profile" routerLinkActive="active" class="nav-item">
       <div class="icon-wrapper">
         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
           <path
@@ -351,6 +352,6 @@
         </svg>
       </div>
       <span class="nav-text">Profile</span>
-    </a>
+    </a> -->
   </nav>
 </div>

@@ -12,6 +12,7 @@ export const routes: Routes = [
   { path: 'verify-otp', component: VerifyOtp, canActivate: [redirectIfLoggedInGuard] },
   { path: 'landing', loadComponent: () => import('./landing.page/landing.page').then(m => m.LandingPageComponent) },
   { path: 'portal', loadComponent: () => import('./portal/portal.component').then(m => m.PortalComponent), canActivate: [authGuard] },
+  {path: 'profile', loadComponent: () => import('./dashboard/profile/profile.component').then(c => c.ProfileComponent), canActivate: [authGuard] },
   {
     path: 'admin-portal',
     loadComponent: () => import('./admin.screen/admin.screen').then(m => m.AdminScreen),
@@ -101,7 +102,7 @@ export const routes: Routes = [
       pathMatch: 'full'
     },
     { path: 'home', loadComponent: () => import('./dashboard/home/home.component').then(c => c.HomeComponent) },
-    { path: 'profile', loadComponent: () => import('./dashboard/profile/profile.component').then(c => c.ProfileComponent) },
+    // { path: 'profile', loadComponent: () => import('./dashboard/profile/profile.component').then(c => c.ProfileComponent) },
     { path: 'requests/create', loadComponent: () => import('./dashboard/requests/create/create.component').then(c => c.CreateRequestComponent) },
     { path: 'requests/my-requests', loadComponent: () => import('./dashboard/requests/list/list.component').then(c => c.ListRequestsComponent) },
     // { path: 'approvals/department', loadComponent: () => import('./dashboard/approvals/manager/manager-approvals.component').then(c => c.ManagerApprovalsComponent) },

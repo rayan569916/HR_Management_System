@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy, inject, PLATFORM_ID, ChangeDetectorRef } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { GlassCardComponent } from '../shared/components/glass-card/glass-card.component';
 import { AuthService } from '../services/auth.service';
 import { PayrollService } from '../services/payroll.service';
@@ -11,7 +11,7 @@ import { AgreementTemplate } from '../agreements/admin/create/create';
 @Component({
   selector: 'app-portal',
   standalone: true,
-  imports: [CommonModule, GlassCardComponent],
+  imports: [CommonModule, GlassCardComponent, RouterLink],
   templateUrl: './portal.component.html',
   styleUrl: './portal.component.css'
 })
@@ -56,7 +56,7 @@ export class PortalComponent implements OnInit, OnDestroy {
   userFullName = '';
   userRole = '';
   canOpenPayroll = false;
-  canOpenCareers=false;
+  canOpenCareers = false;
 
   // Agreements expanded state
   isAgreementsExpanded = false;
@@ -64,11 +64,15 @@ export class PortalComponent implements OnInit, OnDestroy {
   agreementsTemplates: any[] = [];
 
   // userRole: string | null = null;
+    avatarTimestamp: number = Date.now();
+      userProfile: any = null;
+
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
       this.userFullName = this.authService.getUserFullName() || 'Employee';
       this.userRole = this.authService.getUserRole() || 'Staff';
+      this.userProfile = this.authService.getUser();
       this.payrollService.getMyPermissions().subscribe({
         next: (response) => {
           this.canOpenCareers = response.permissions.includes('CAREER_MANAGEMENT') || response.permissions.includes('CAREER_MANAGEMENT');
@@ -89,7 +93,7 @@ export class PortalComponent implements OnInit, OnDestroy {
     this.stopRotationInterval();
   }
 
-  openCareers(){
+  openCareers() {
     this.router.navigate(['/careers/dashboard/management/applicants'])
   }
 
@@ -245,5 +249,19 @@ export class PortalComponent implements OnInit, OnDestroy {
   onImageError(event: Event): void {
     const img = event.target as HTMLImageElement;
     img.src = 'icons/template-default.png';
+  }
+
+  getAvatarUrl(userId: string | number | null | undefined): string | null {
+    if (!userId) return null;
+    return `${this.apiUrl}/users/${userId}/avatar?t=${this.avatarTimestamp}`;
+  }
+
+    getInitials(): string {
+    const name = this.userProfile?.fullName || this.userFullName || 'U';
+    if (name.includes(' ')) {
+      const parts = name.split(' ');
+      if (parts.length > 1) return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+    return name.substring(0, 2).toUpperCase();
   }
 }
