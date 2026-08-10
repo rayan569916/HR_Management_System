@@ -13,7 +13,6 @@ import {
   CareerFolderDto,
 } from '../../services/careers.service';
 import { environment } from '../../environment/environment';
-import { RemarksModalComponent } from '../../shared/components/remarks-modal/remarks-modal.component';
 import { AuthService } from '../../services/auth.service';
 import { ActivatedRoute } from '@angular/router';
 import { GlassConfirmModal, GlassModalIcon } from '../../shared/components/glass-confirm-modal/glass-confirm-modal';
@@ -27,7 +26,7 @@ const ZODIAC_SIGNS = [
 
 @Component({
   selector: 'app-management',
-  imports: [CommonModule, FormsModule, RemarksModalComponent, GlassConfirmModal],
+  imports: [CommonModule, FormsModule, GlassConfirmModal],
   templateUrl: './management.html',
   styleUrl: './management.css',
 })

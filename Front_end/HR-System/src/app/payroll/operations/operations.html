@@ -8,216 +8,102 @@
   <p class="text-emerald-700 font-bold">{{ successMessage() }}</p>
 </app-glass-card>
 <!-- Sub-navigation -->
-<nav class="hidden md:grid md:grid-cols-4 gap-3 mb-6">
-  <button
-    *ngFor="
-      let tab of [
-        { id: 'configure', label: 'Configure Salary', icon: 'settings' },
-        { id: 'daily', label: 'Daily Entry', icon: 'calendar' },
-        { id: 'bulk', label: 'Bulk Entry', icon: 'upload' },
-        { id: 'payment', label: 'Payments', icon: 'wallet' },
-      ]
-    "
-    (click)="setOpTab($any(tab.id))"
-    class="group relative flex items-center gap-3 overflow-hidden rounded-2xl p-3 transition-all duration-300 active:scale-[0.98]"
-    [ngClass]="
-      operationTab() === tab.id
-        ? 'bg-gradient-to-br from-[#7fe8b8] to-[#3fc98a] text-white shadow-[0_20px_50px_-12px_rgba(63,201,138,0.55)]'
-        : 'bg-white/20 text-[#6B7280] hover:bg-white/30 hover:text-[#111827] hover:shadow-lg'
-    "
-  >
-    <!-- Active shine -->
-    <div
-      *ngIf="operationTab() === tab.id"
-      class="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-transparent"
-    ></div>
-
-    <!-- Icon -->
-    <div
-      class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all duration-300"
+@if (operationTab() != 'configure' && operationTab() != 'payment') {
+  <nav class="hidden md:grid md:grid-cols-4 gap-3 mb-6">
+    <!-- { id: 'configure', label: 'Configure Salary', icon: 'settings' },
+                    { id: 'payment', label: 'Payments', icon: 'wallet' },
+                -->
+    <button
+      *ngFor="
+        let tab of [
+          { id: 'daily', label: 'Daily Entry', icon: 'calendar' },
+          { id: 'transaction', label: 'Transactions', icon: 'wallet' },
+          { id: 'bulk', label: 'Bulk Entry', icon: 'upload' },
+        ]
+      "
+      (click)="setOpTab($any(tab.id))"
+      class="group relative flex items-center gap-3 overflow-hidden rounded-2xl p-3 transition-all duration-300 active:scale-[0.98]"
       [ngClass]="
         operationTab() === tab.id
-          ? 'bg-white/20 ring-1 ring-white/30'
-          : 'bg-slate-100 group-hover:bg-emerald-100'
+          ? 'bg-gradient-to-br from-[#7fe8b8] to-[#3fc98a] text-white shadow-[0_20px_50px_-12px_rgba(63,201,138,0.55)]'
+          : 'bg-white/20 text-[#6B7280] hover:bg-white/30 hover:text-[#111827] hover:shadow-lg'
       "
     >
-      <!-- Configure -->
-      <ng-container *ngIf="tab.icon === 'settings'">
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
-          />
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-          />
-        </svg>
-      </ng-container>
-
-      <!-- Daily -->
-      <ng-container *ngIf="tab.icon === 'calendar'">
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M8 7V3m8 4V3M5 11h14M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"
-          />
-        </svg>
-      </ng-container>
-
-      <!-- Bulk -->
-      <ng-container *ngIf="tab.icon === 'upload'">
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M16 8l-4-4m0 0L8 8m4-4v12"
-          />
-        </svg>
-      </ng-container>
-
-      <!-- Payment -->
-      <ng-container *ngIf="tab.icon === 'wallet'">
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-2m0-6h4v6h-4a2 2 0 110-6z"
-          />
-        </svg>
-      </ng-container>
-    </div>
-
-    <!-- Label -->
-    <div class="relative flex flex-1 items-center justify-between overflow-hidden">
-      <span class="truncate text-xs font-semibold sm:text-sm">
-        {{ tab.label }}
-      </span>
-
-      <svg
+      <!-- Active shine -->
+      <div
         *ngIf="operationTab() === tab.id"
-        xmlns="http://www.w3.org/2000/svg"
-        class="h-4 w-4 shrink-0"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        stroke-width="2.5"
-      >
-        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-      </svg>
-    </div>
-  </button>
-</nav>
-<!-- Mobile -->
-<div class="md:hidden -mx-4 px-4 overflow-x-auto scrollbar-hide">
-  <div class="flex gap-3 w-max pb-2">
-    @for (
-      tab of [
-        { id: 'configure', label: 'Configure Salary', icon: 'settings' },
-        { id: 'daily', label: 'Daily Entry', icon: 'calendar' },
-        { id: 'bulk', label: 'Bulk Entry', icon: 'upload' },
-        { id: 'payment', label: 'Payments', icon: 'wallet' },
-      ];
-      track tab.id
-    ) {
-      <button
-        (click)="setOpTab($any(tab.id))"
-        class="group relative flex w-[170px] items-center gap-3 overflow-hidden rounded-2xl p-3 transition-all duration-300 active:scale-95"
+        class="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-transparent"
+      ></div>
+
+      <!-- Icon -->
+      <div
+        class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all duration-300"
         [ngClass]="
           operationTab() === tab.id
-            ? 'bg-gradient-to-br from-[#7fe8b8] to-[#3fc98a] text-white shadow-[0_20px_50px_-12px_rgba(63,201,138,0.55)]'
-            : 'bg-white/20 text-slate-600 hover:bg-white/30'
+            ? 'bg-white/20 ring-1 ring-white/30'
+            : 'bg-slate-100 group-hover:bg-emerald-100'
         "
       >
-        <div
-          *ngIf="operationTab() === tab.id"
-          class="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-transparent"
-        ></div>
+        <!-- Configure -->
+        <ng-container *ngIf="tab.icon === 'settings'">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+            />
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+            />
+          </svg>
+        </ng-container>
 
-        <!-- Icon -->
-        <div
-          class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all duration-300"
-          [ngClass]="
-            operationTab() === tab.id
-              ? 'bg-white/20 ring-1 ring-white/30'
-              : 'bg-slate-100 group-hover:bg-emerald-100'
-          "
-        >
-          <!-- Configure -->
-          <ng-container *ngIf="tab.icon === 'settings'">
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
-              />
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-              />
-            </svg>
-          </ng-container>
+        <!-- Daily -->
+        <ng-container *ngIf="tab.icon === 'calendar'">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M8 7V3m8 4V3M5 11h14M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"
+            />
+          </svg>
+        </ng-container>
 
-          <!-- Daily -->
-          <ng-container *ngIf="tab.icon === 'calendar'">
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M8 7V3m8 4V3M5 11h14M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"
-              />
-            </svg>
-          </ng-container>
+        <!-- Bulk -->
+        <ng-container *ngIf="tab.icon === 'upload'">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M16 8l-4-4m0 0L8 8m4-4v12"
+            />
+          </svg>
+        </ng-container>
 
-          <!-- Bulk -->
-          <ng-container *ngIf="tab.icon === 'upload'">
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M16 8l-4-4m0 0L8 8m4-4v12"
-              />
-            </svg>
-          </ng-container>
+        <!-- Payment -->
+        <ng-container *ngIf="tab.icon === 'wallet'">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-2m0-6h4v6h-4a2 2 0 110-6z"
+            />
+          </svg>
+        </ng-container>
+      </div>
 
-          <!-- Payment -->
-          <ng-container *ngIf="tab.icon === 'wallet'">
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-2m0-6h4v6h-4a2 2 0 110-6z"
-              />
-            </svg>
-          </ng-container>
-        </div>
-
-        <div class="relative min-w-0 flex-1 text-left">
-          <p class="truncate text-sm font-semibold">
-            {{ tab.label }}
-          </p>
-
-          <p
-            class="mt-0.5 text-[11px]"
-            [ngClass]="operationTab() === tab.id ? 'text-white/80' : 'text-slate-400'"
-          >
-            Payroll
-          </p>
-        </div>
+      <!-- Label -->
+      <div class="relative flex flex-1 items-center justify-between overflow-hidden">
+        <span class="truncate text-xs font-semibold sm:text-sm">
+          {{ tab.label }}
+        </span>
 
         <svg
           *ngIf="operationTab() === tab.id"
@@ -230,271 +116,391 @@
         >
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
         </svg>
-      </button>
-    }
-  </div>
-</div>
-
-<!-- Configure Salary -->
-<div
-  *ngIf="operationTab() === 'configure'"
-  class="grid grid-cols-1 xl:grid-cols-[0.85fr_1.15fr] gap-6"
->
-  <app-glass-card customClass="p-6">
-    <h2 class="text-xl font-black text-[#111827] mb-1">Configure Salary</h2>
-    <p class="text-sm text-[#6B7280] mb-5">Daily salary = monthly ÷ 30.</p>
-    <form [formGroup]="salaryFormGroup" (ngSubmit)="saveSalary()" class="space-y-4">
-      <label class="block"
-        ><span class="text-sm text-[#6B7280]">Employee</span>
-        <select
-          formControlName="userId"
-          class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-        >
-          <option [ngValue]="0">Select employee</option>
-          <option *ngFor="let u of employeeWallets()" [ngValue]="u.userId">
-            {{ u.employeeName }}
-          </option>
-        </select>
-      </label>
-      <div class="md:grid md:grid-cols-2 md:gap-4">
-        <label class="block"
-          ><span class="text-sm text-[#6B7280]">Monthly Salary</span>
-          <input
-            type="number"
-            min="0"
-            step="0.01"
-            formControlName="monthlySalary"
-            class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-          />
-        </label>
-        <label class="block"
-          ><span class="text-sm text-[#6B7280]">Effective Date</span>
-          <input
-            type="date"
-            formControlName="effectiveDate"
-            class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-          />
-        </label>
       </div>
-      <!-- Salary + Duty Timing -->
-      <div class="grid grid-cols-2 gap-4">
-        <!-- Entry -->
-        <label class="block">
-          <span class="text-sm text-[#6B7280] font-medium"> Entry Time </span>
+    </button>
+  </nav>
 
-          <input
-            type="time"
-            formControlName="entryTime"
-            (change)="calculateWorkingHours()"
-            class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-          />
-        </label>
-
-        <!-- Exit -->
-        <label class="block">
-          <span class="text-sm text-[#6B7280] font-medium"> Exit Time </span>
-
-          <input
-            type="time"
-            formControlName="exitTime"
-            (change)="calculateWorkingHours()"
-            class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-          />
-        </label>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-      <div class="w-full">
-        <div
-          class="relative overflow-hidden rounded-2xl border border-emerald-900/10 bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 p-4 shadow-[0_1px_2px_rgba(16,24,17,0.04)]"
-        >
-        <!-- decorative wave -->
-        <svg
-          class="absolute bottom-0 left-0 w-full h-14 text-white/40"
-          viewBox="0 0 400 80"
-          preserveAspectRatio="none"
-        >
-          <path
-            fill="currentColor"
-            d="M0,50 C80,10 160,80 240,45 C300,20 350,55 400,35 L400,80 L0,80 Z"
-          />
-        </svg>
-
-        <div class="relative flex items-center justify-between">
-          <div>
-            <p class="text-sm text-emerald-900/60 font-medium">Working Hours</p>
-
-            <p class="text-3xl font-black text-emerald-700 mt-1">{{ workingHours }} hrs</p>
-          </div>
-
-          <div
-            class="h-16 w-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-lg"
-          >
-            <!-- clock -->
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="w-8 h-8"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <circle cx="12" cy="12" r="9" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
-            </svg>
-          </div>
-        </div>
-      </div>
-          </div>
-      <div class="w-full">
-        <div
-          class="relative overflow-hidden rounded-2xl border border-emerald-900/10 bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 p-4 shadow-[0_1px_2px_rgba(16,24,17,0.04)]"
-        >
-          <!-- Wave -->
-          <svg
-            class="pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full text-white/50"
-            viewBox="0 0 400 80"
-            preserveAspectRatio="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              fill="currentColor"
-              d="M0,50 C80,10 160,80 240,45 C300,20 350,55 400,35 L400,80 L0,80 Z"
-            />
-          </svg>
-
-          <!-- Sparkles -->
-          <svg
-            class="sparkle absolute right-8 top-4 h-3 w-3 text-emerald-400"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-          >
-            <path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" />
-          </svg>
-          <svg
-            class="sparkle sparkle-2 absolute right-24 top-9 h-2 w-2 text-emerald-300"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-          >
-            <path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" />
-          </svg>
-          <svg
-            class="sparkle sparkle-3 absolute right-16 bottom-8 h-2.5 w-2.5 text-teal-400"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-          >
-            <path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" />
-          </svg>
-
-          <!-- Wallet illustration -->
-          <div class="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2">
-            <svg width="76" height="60" viewBox="0 0 76 60" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="walletBack" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#a7f3d0" />
-                  <stop offset="100%" stop-color="#6ee7b7" />
-                </linearGradient>
-                <linearGradient id="walletFront" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#34d399" />
-                  <stop offset="100%" stop-color="#059669" />
-                </linearGradient>
-              </defs>
-              <!-- back card -->
-              <rect
-                x="18"
-                y="4"
-                width="46"
-                height="34"
-                rx="8"
-                fill="url(#walletBack)"
-                opacity="0.85"
-                transform="rotate(-6 41 21)"
-              />
-              <!-- front wallet body -->
-              <rect x="6" y="16" width="52" height="38" rx="9" fill="url(#walletFront)" />
-              <!-- flap / pocket -->
-              <path
-                d="M6 30 h52 v10 a9 9 0 0 1 -9 9 h-34 a9 9 0 0 1 -9 -9 z"
-                fill="#047857"
-                opacity="0.55"
-              />
-              <!-- clasp -->
-              <circle cx="52" cy="35" r="4.5" fill="#d1fae5" />
-              <circle cx="52" cy="35" r="2" fill="#059669" />
-            </svg>
-          </div>
-
-          <!-- Content -->
-          <div class="relative z-10">
-            <p class="text-sm font-medium text-emerald-900/60">Calculated Daily Salary</p>
-            <p class="text-3xl font-black text-emerald-700 mt-1">
-              {{ formatMoney(calculatedDailySalary()) }}
-            </p>
-          </div>
-        </div>
-      </div>
-      </div>
-      <div class="flex justify-end mt-6">
+  <!-- Mobile -->
+  <div class="md:hidden -mx-4 px-4 overflow-x-auto scrollbar-hide">
+    <div class="flex gap-3 w-max pb-2">
+      <!-- { id: 'configure', label: 'Configure Salary', icon: 'settings' },
+                      { id: 'payment', label: 'Payments', icon: 'wallet' },
+                  -->
+      @for (
+        tab of [
+          { id: 'daily', label: 'Daily Entry', icon: 'calendar' },
+          { id: 'bulk', label: 'Bulk Entry', icon: 'upload' },
+        ];
+        track tab.id
+      ) {
         <button
-          type="submit"
-          [disabled]="isSaving()"
-          class="group relative flex w-full items-center justify-center gap-3 overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-[#000000] via-[#111827] to-[#000000] p-2 text-white shadow-[0_25px_60px_-10px_rgba(0,0,0,0.45)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_30px_70px_-10px_rgba(0,0,0,0.65)] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60"
+          (click)="setOpTab($any(tab.id))"
+          class="group relative flex w-[170px] items-center gap-3 overflow-hidden rounded-2xl p-3 transition-all duration-300 active:scale-95"
+          [ngClass]="
+            operationTab() === tab.id
+              ? 'bg-gradient-to-br from-[#7fe8b8] to-[#3fc98a] text-white shadow-[0_20px_50px_-12px_rgba(63,201,138,0.55)]'
+              : 'bg-white/20 text-slate-600 hover:bg-white/30'
+          "
         >
-          <!-- Premium shine -->
           <div
-            class="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-transparent opacity-70"
+            *ngIf="operationTab() === tab.id"
+            class="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-transparent"
           ></div>
-          <div class="flex gap-2">
-            <!-- Icon -->
-            <div
-              class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/20"
-            >
-              <span
-                *ngIf="isSaving()"
-                class="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white"
-              ></span>
 
-              <svg
-                *ngIf="!isSaving()"
-                xmlns="http://www.w3.org/2000/svg"
-                class="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2"
-              >
+          <!-- Icon -->
+          <div
+            class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all duration-300"
+            [ngClass]="
+              operationTab() === tab.id
+                ? 'bg-white/20 ring-1 ring-white/30'
+                : 'bg-slate-100 group-hover:bg-emerald-100'
+            "
+          >
+            <!-- Configure -->
+            <ng-container *ngIf="tab.icon === 'settings'">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                  d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  stroke-width="2"
+                  d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
                 />
               </svg>
-            </div>
+            </ng-container>
 
-            <!-- Text -->
-            <div class="relative flex flex-1 items-center justify-between">
-              <div class="text-left">
-                <p class="text-sm font-semibold tracking-wide">
-                  {{ isSaving() ? 'Saving Salary...' : 'Save Salary' }}
-                </p>
-              </div>
-
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2.5"
-              >
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            <!-- Daily -->
+            <ng-container *ngIf="tab.icon === 'calendar'">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M8 7V3m8 4V3M5 11h14M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"
+                />
               </svg>
+            </ng-container>
+
+            <!-- Bulk -->
+            <ng-container *ngIf="tab.icon === 'upload'">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M16 8l-4-4m0 0L8 8m4-4v12"
+                />
+              </svg>
+            </ng-container>
+
+            <!-- Payment -->
+            <ng-container *ngIf="tab.icon === 'wallet'">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-2m0-6h4v6h-4a2 2 0 110-6z"
+                />
+              </svg>
+            </ng-container>
+          </div>
+
+          <div class="relative min-w-0 flex-1 text-left">
+            <p class="truncate text-sm font-semibold">
+              {{ tab.label }}
+            </p>
+
+            <p
+              class="mt-0.5 text-[11px]"
+              [ngClass]="operationTab() === tab.id ? 'text-white/80' : 'text-slate-400'"
+            >
+              Payroll
+            </p>
+          </div>
+
+          <svg
+            *ngIf="operationTab() === tab.id"
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-4 w-4 shrink-0"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      }
+    </div>
+  </div>
+}
+
+<!-- Configure Salary -->
+<div *ngIf="operationTab() === 'configure'" class="grid grid-cols-1 gap-6">
+  <div class="flex justify-center">
+    <app-glass-card customClass="w-full max-w-3xl p-6">
+      <h2 class="text-xl font-black text-[#111827] mb-1">Configure Salary & Timing</h2>
+      <p class="text-sm text-[#6B7280] mb-5">Daily salary = monthly ÷ 30.</p>
+      <form [formGroup]="salaryFormGroup" (ngSubmit)="saveSalary()" class="space-y-4">
+        <label class="block"
+          ><span class="text-sm text-[#6B7280]">Employee</span>
+          <select
+            formControlName="userId"
+            class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
+          >
+            <option [ngValue]="0">Select employee</option>
+            <option *ngFor="let u of employeeWallets()" [ngValue]="u.userId">
+              {{ u.employeeName }}
+            </option>
+          </select>
+        </label>
+        <div class="md:grid md:grid-cols-2 md:gap-4">
+          <label class="block"
+            ><span class="text-sm text-[#6B7280]">Monthly Salary</span>
+            <input
+              type="number"
+              min="0"
+              step="0.01"
+              formControlName="monthlySalary"
+              class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
+            />
+          </label>
+          <label class="block"
+            ><span class="text-sm text-[#6B7280]">Effective Date</span>
+            <input
+              type="date"
+              formControlName="effectiveDate"
+              class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
+            />
+          </label>
+        </div>
+        <!-- Salary + Duty Timing -->
+        <div class="grid grid-cols-2 gap-4">
+          <!-- Entry -->
+          <label class="block">
+            <span class="text-sm text-[#6B7280] font-medium"> Entry Time </span>
+
+            <input
+              type="time"
+              formControlName="entryTime"
+              (change)="calculateWorkingHours()"
+              class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
+            />
+          </label>
+
+          <!-- Exit -->
+          <label class="block">
+            <span class="text-sm text-[#6B7280] font-medium"> Exit Time </span>
+
+            <input
+              type="time"
+              formControlName="exitTime"
+              (change)="calculateWorkingHours()"
+              class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
+            />
+          </label>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          <div class="w-full">
+            <div
+              class="relative overflow-hidden rounded-2xl border border-emerald-900/10 bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 p-4 shadow-[0_1px_2px_rgba(16,24,17,0.04)]"
+            >
+              <!-- decorative wave -->
+              <svg
+                class="absolute bottom-0 left-0 w-full h-14 text-white/40"
+                viewBox="0 0 400 80"
+                preserveAspectRatio="none"
+              >
+                <path
+                  fill="currentColor"
+                  d="M0,50 C80,10 160,80 240,45 C300,20 350,55 400,35 L400,80 L0,80 Z"
+                />
+              </svg>
+
+              <div class="relative flex items-center justify-between">
+                <div>
+                  <p class="text-sm text-emerald-900/60 font-medium">Working Hours</p>
+
+                  <p class="text-3xl font-black text-emerald-700 mt-1">{{ workingHours }} hrs</p>
+                </div>
+
+                <div
+                  class="h-16 w-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-lg"
+                >
+                  <!-- clock -->
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-8 h-8"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+                  </svg>
+                </div>
+              </div>
             </div>
           </div>
-        </button>
-      </div>
-    </form>
-  </app-glass-card>
-  <app-glass-card customClass="p-6">
+          <div class="w-full">
+            <div
+              class="relative overflow-hidden rounded-2xl border border-emerald-900/10 bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 p-4 shadow-[0_1px_2px_rgba(16,24,17,0.04)]"
+            >
+              <!-- Wave -->
+              <svg
+                class="pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full text-white/50"
+                viewBox="0 0 400 80"
+                preserveAspectRatio="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  fill="currentColor"
+                  d="M0,50 C80,10 160,80 240,45 C300,20 350,55 400,35 L400,80 L0,80 Z"
+                />
+              </svg>
+
+              <!-- Sparkles -->
+              <svg
+                class="sparkle absolute right-8 top-4 h-3 w-3 text-emerald-400"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" />
+              </svg>
+              <svg
+                class="sparkle sparkle-2 absolute right-24 top-9 h-2 w-2 text-emerald-300"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" />
+              </svg>
+              <svg
+                class="sparkle sparkle-3 absolute right-16 bottom-8 h-2.5 w-2.5 text-teal-400"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" />
+              </svg>
+
+              <!-- Wallet illustration -->
+              <div class="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2">
+                <svg width="76" height="60" viewBox="0 0 76 60" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="walletBack" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#a7f3d0" />
+                      <stop offset="100%" stop-color="#6ee7b7" />
+                    </linearGradient>
+                    <linearGradient id="walletFront" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#34d399" />
+                      <stop offset="100%" stop-color="#059669" />
+                    </linearGradient>
+                  </defs>
+                  <!-- back card -->
+                  <rect
+                    x="18"
+                    y="4"
+                    width="46"
+                    height="34"
+                    rx="8"
+                    fill="url(#walletBack)"
+                    opacity="0.85"
+                    transform="rotate(-6 41 21)"
+                  />
+                  <!-- front wallet body -->
+                  <rect x="6" y="16" width="52" height="38" rx="9" fill="url(#walletFront)" />
+                  <!-- flap / pocket -->
+                  <path
+                    d="M6 30 h52 v10 a9 9 0 0 1 -9 9 h-34 a9 9 0 0 1 -9 -9 z"
+                    fill="#047857"
+                    opacity="0.55"
+                  />
+                  <!-- clasp -->
+                  <circle cx="52" cy="35" r="4.5" fill="#d1fae5" />
+                  <circle cx="52" cy="35" r="2" fill="#059669" />
+                </svg>
+              </div>
+
+              <!-- Content -->
+              <div class="relative z-10">
+                <p class="text-sm font-medium text-emerald-900/60">Calculated Daily Salary</p>
+                <p class="text-3xl font-black text-emerald-700 mt-1">
+                  {{ formatMoney(calculatedDailySalary()) }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-end mt-6">
+          <button
+            type="submit"
+            [disabled]="isSaving()"
+            class="group relative flex w-full items-center justify-center gap-3 overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-[#000000] via-[#111827] to-[#000000] p-2 text-white shadow-[0_25px_60px_-10px_rgba(0,0,0,0.45)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_30px_70px_-10px_rgba(0,0,0,0.65)] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60"
+          >
+            <!-- Premium shine -->
+            <div
+              class="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-transparent opacity-70"
+            ></div>
+            <div class="flex gap-2">
+              <!-- Icon -->
+              <div
+                class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/20"
+              >
+                <span
+                  *ngIf="isSaving()"
+                  class="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white"
+                ></span>
+
+                <svg
+                  *ngIf="!isSaving()"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+              </div>
+
+              <!-- Text -->
+              <div class="relative flex flex-1 items-center justify-between">
+                <div class="text-left">
+                  <p class="text-sm font-semibold tracking-wide">
+                    {{ isSaving() ? 'Saving Salary...' : 'Save Salary' }}
+                  </p>
+                </div>
+
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+            </div>
+          </button>
+        </div>
+      </form>
+    </app-glass-card>
+  </div>
+
+  <!-- <app-glass-card customClass="p-6">
     <h2 class="text-xl font-black text-[#111827] mb-5">Active Configurations</h2>
     <div class="space-y-3 max-h-[560px] overflow-y-auto pr-1">
       <div
@@ -517,388 +523,407 @@
         </button>
       </div>
     </div>
-  </app-glass-card>
+  </app-glass-card> -->
 </div>
 
 <!-- Daily Entry -->
 <div *ngIf="operationTab() === 'daily'">
   <div *ngIf="operationTab() === 'daily'" class="grid gap-6">
-    <app-glass-card customClass="p-6">
-      <h2 class="text-xl font-black text-[#111827] mb-1">Daily Salary Entry</h2>
-      <p class="text-sm text-[#6B7280] mb-5">Submit daily salary plus optional adjustments.</p>
-      <form [formGroup]="dailyFormGroup" (ngSubmit)="submitDailyEntry()">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <label class="block"
-            ><span class="text-sm text-[#6B7280]">Employee</span>
-            <select
-              formControlName="userId"
-              class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-            >
-              <option *ngFor="let u of employeeWallets()" [ngValue]="u.userId">
-                {{ u.employeeName }}
-              </option>
-            </select>
-          </label>
-          <label class="block"
-            ><span class="text-sm text-[#6B7280]">Date</span>
-            <input
-              type="date"
-              formControlName="date"
-              class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-            />
-          </label>
-          <label class="block"
-            ><span class="text-sm text-[#6B7280]">Bonus</span>
-            <input
-              type="number"
-              min="0"
-              step="0.01"
-              formControlName="bonus"
-              class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-          /></label>
-          <label class="block"
-            ><span class="text-sm text-[#6B7280]">Bonus Reason</span>
-            <input
-              formControlName="bonusReason"
-              class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-          /></label>
-          <label class="block"
-            ><span class="text-sm text-[#6B7280]">Commission</span>
-            <input
-              type="number"
-              min="0"
-              step="0.01"
-              formControlName="commission"
-              class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-          /></label>
-          <label class="block"
-            ><span class="text-sm text-[#6B7280]">Commission Reason</span>
-            <input
-              formControlName="commissionReason"
-              class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-          /></label>
-          <label class="block"
-            ><span class="text-sm text-[#6B7280]">Deduction</span>
-            <input
-              type="number"
-              min="0"
-              step="0.01"
-              formControlName="deduction"
-              class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-          /></label>
-          <label class="block"
-            ><span class="text-sm text-[#6B7280]">Deduction Reason</span>
-            <input
-              formControlName="deductionReason"
-              class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-          /></label>
-          <label class="block md:col-span-2"
-            ><span class="text-sm text-[#6B7280]">Remarks</span>
-            <textarea
-              formControlName="remarks"
-              rows="2"
-              class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
-            ></textarea>
-          </label>
-          <div class="w-full">
-            <div
-              class="relative overflow-hidden rounded-2xl border border-emerald-900/10 bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 p-4 shadow-[0_10px_35px_rgba(16,185,129,0.12)]"
-            >
-              <!-- Wave -->
-              <svg
-                class="pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full text-white/50"
-                viewBox="0 0 400 80"
-                preserveAspectRatio="none"
-                xmlns="http://www.w3.org/2000/svg"
+    <div class="flex justify-center">
+      <app-glass-card customClass="w-full max-w-3xl p-6">
+        <h2 class="text-xl font-black text-[#111827] mb-1">Daily Salary Entry</h2>
+        <p class="text-sm text-[#6B7280] mb-5">Submit daily salary plus optional adjustments.</p>
+        <form [formGroup]="dailyFormGroup" (ngSubmit)="submitDailyEntry()">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <label class="block"
+              ><span class="text-sm text-[#6B7280]">Employee</span>
+              <select
+                formControlName="userId"
+                class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
               >
-                <path
-                  fill="currentColor"
-                  d="M0,50 C80,10 160,80 240,45 C300,20 350,55 400,35 L400,80 L0,80 Z"
-                />
-              </svg>
-
-              <!-- Sparkles -->
-              <svg
-                class="absolute right-8 top-4 h-3 w-3 text-emerald-400 animate-pulse"
-                viewBox="0 0 24 24"
-                fill="currentColor"
+                <option *ngFor="let u of employeeWallets()" [ngValue]="u.userId">
+                  {{ u.employeeName }}
+                </option>
+              </select>
+            </label>
+            <label class="block"
+              ><span class="text-sm text-[#6B7280]">Date</span>
+              <input
+                type="date"
+                formControlName="date"
+                class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
+              />
+            </label>
+            <label class="block"
+              ><span class="text-sm text-[#6B7280]">Bonus</span>
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                formControlName="bonus"
+                class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
+            /></label>
+            <label class="block"
+              ><span class="text-sm text-[#6B7280]">Bonus Reason</span>
+              <input
+                formControlName="bonusReason"
+                class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
+            /></label>
+            <label class="block"
+              ><span class="text-sm text-[#6B7280]">Commission</span>
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                formControlName="commission"
+                class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
+            /></label>
+            <label class="block"
+              ><span class="text-sm text-[#6B7280]">Commission Reason</span>
+              <input
+                formControlName="commissionReason"
+                class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
+            /></label>
+            <label class="block"
+              ><span class="text-sm text-[#6B7280]">Deduction</span>
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                formControlName="deduction"
+                class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
+            /></label>
+            <label class="block"
+              ><span class="text-sm text-[#6B7280]">Deduction Reason</span>
+              <input
+                formControlName="deductionReason"
+                class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
+            /></label>
+            <label class="block md:col-span-2"
+              ><span class="text-sm text-[#6B7280]">Remarks</span>
+              <textarea
+                formControlName="remarks"
+                rows="2"
+                class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] outline-none"
+              ></textarea>
+            </label>
+            <div class="w-full">
+              <div
+                class="relative overflow-hidden rounded-2xl border border-emerald-900/10 bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 p-4 shadow-[0_10px_35px_rgba(16,185,129,0.12)]"
               >
-                <path d="M12 0L14 10L24 12L14 14L12 24L10 14L0 12L10 10Z" />
-              </svg>
-
-              <svg
-                class="absolute right-24 top-9 h-2 w-2 text-emerald-300 animate-pulse"
-                style="animation-delay: 0.6s"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path d="M12 0L14 10L24 12L14 14L12 24L10 14L0 12L10 10Z" />
-              </svg>
-
-              <svg
-                class="absolute right-16 bottom-8 h-2.5 w-2.5 text-teal-400 animate-pulse"
-                style="animation-delay: 1.1s"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path d="M12 0L14 10L24 12L14 14L12 24L10 14L0 12L10 10Z" />
-              </svg>
-
-              <!-- Wallet -->
-              <div class="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 opacity-95">
-                <svg width="76" height="60" viewBox="0 0 76 60" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <linearGradient id="walletBack2" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#a7f3d0" />
-                      <stop offset="100%" stop-color="#6ee7b7" />
-                    </linearGradient>
-
-                    <linearGradient id="walletFront2" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#34d399" />
-                      <stop offset="100%" stop-color="#059669" />
-                    </linearGradient>
-                  </defs>
-
-                  <!-- Back Card -->
-                  <rect
-                    x="18"
-                    y="4"
-                    width="46"
-                    height="34"
-                    rx="8"
-                    fill="url(#walletBack2)"
-                    opacity=".85"
-                    transform="rotate(-6 41 21)"
-                  />
-
-                  <!-- Wallet -->
-                  <rect x="6" y="16" width="52" height="38" rx="9" fill="url(#walletFront2)" />
-
-                  <!-- Pocket -->
-                  <path
-                    d="M6 30h52v10a9 9 0 0 1-9 9H15a9 9 0 0 1-9-9z"
-                    fill="#047857"
-                    opacity=".55"
-                  />
-
-                  <!-- Button -->
-                  <circle cx="52" cy="35" r="4.5" fill="#d1fae5" />
-                  <circle cx="52" cy="35" r="2" fill="#059669" />
-                </svg>
-              </div>
-
-              <!-- Content -->
-              <div class="relative z-10">
-                <div class="flex items-center gap-2">
-                  <div
-                    class="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-600/10"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      class="h-4 w-4 text-emerald-700"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      stroke-width="2"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                      />
-                    </svg>
-                  </div>
-
-                  <p class="text-sm font-semibold tracking-wide text-emerald-900/70">
-                    Selected Daily Salary
-                  </p>
-                </div>
-
-                <p class="mt-2 text-3xl font-black tracking-tight text-emerald-700">
-                  {{ formatMoney(selectedDailySalary()) }}
-                </p>
-
-                <div
-                  class="mt-3 inline-flex items-center gap-2 rounded-full bg-white/60 px-3 py-1 text-xs font-semibold text-emerald-800 backdrop-blur-sm"
+                <!-- Wave -->
+                <svg
+                  class="pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full text-white/50"
+                  viewBox="0 0 400 80"
+                  preserveAspectRatio="none"
+                  xmlns="http://www.w3.org/2000/svg"
                 >
-                  <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-                  Based on current payroll configuration
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="w-full">
-            <div
-              class="relative overflow-hidden rounded-2xl border border-emerald-900/10 bg-gradient-to-br from-emerald-50/70 via-teal-50/70 to-green-100/70 p-4 shadow-[0_10px_35px_rgba(16,185,129,0.12)]"
-            >
-              <!-- Decorative Wave -->
-              <svg
-                class="pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full text-white/50"
-                viewBox="0 0 400 80"
-                preserveAspectRatio="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  fill="currentColor"
-                  d="M0,50 C80,10 160,80 240,45 C300,20 350,55 400,35 L400,80 L0,80 Z"
-                />
-              </svg>
-
-              <!-- Sparkles -->
-              <svg
-                class="absolute right-8 top-4 h-3 w-3 text-emerald-400 animate-pulse"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path d="M12 0L14 10L24 12L14 14L12 24L10 14L0 12L10 10Z" />
-              </svg>
-
-              <svg
-                class="absolute right-20 top-10 h-2.5 w-2.5 text-teal-400 animate-pulse"
-                style="animation-delay: 0.6s"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path d="M12 0L14 10L24 12L14 14L12 24L10 14L0 12L10 10Z" />
-              </svg>
-
-              <!-- Receipt Illustration -->
-              <div class="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2">
-                <svg width="72" height="72" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <linearGradient id="receiptBg" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#34D399" />
-                      <stop offset="100%" stop-color="#059669" />
-                    </linearGradient>
-                  </defs>
-
                   <path
-                    d="M18 10h36v46l-4-3-4 3-4-3-4 3-4-3-4 3-4-3-4 3V10z"
-                    fill="url(#receiptBg)"
-                    rx="8"
-                  />
-
-                  <line x1="26" y1="22" x2="46" y2="22" stroke="#D1FAE5" stroke-width="2" />
-                  <line x1="26" y1="30" x2="46" y2="30" stroke="#D1FAE5" stroke-width="2" />
-                  <line x1="26" y1="38" x2="40" y2="38" stroke="#D1FAE5" stroke-width="2" />
-
-                  <circle cx="46" cy="48" r="6" fill="#D1FAE5" />
-                  <path
-                    d="M46 45v6M43 48h6"
-                    stroke="#059669"
-                    stroke-width="2"
-                    stroke-linecap="round"
+                    fill="currentColor"
+                    d="M0,50 C80,10 160,80 240,45 C300,20 350,55 400,35 L400,80 L0,80 Z"
                   />
                 </svg>
-              </div>
 
-              <!-- Content -->
-              <div class="relative z-10">
-                <div class="flex items-center gap-2">
-                  <div
-                    class="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-600/10"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      class="h-4 w-4 text-emerald-700"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      stroke-width="2"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M9 14l2 2 4-4m5-2a9 9 0 11-18 0 9 9 0 0118 0z"
-                      />
-                    </svg>
-                  </div>
-
-                  <p class="text-sm font-semibold tracking-wide text-emerald-900/70">Net Entry</p>
-                </div>
-
-                <p class="mt-2 text-3xl font-black tracking-tight text-emerald-700">
-                  {{ formatMoney(dailyTotal()) }}
-                </p>
-
-                <div
-                  class="mt-3 inline-flex items-center gap-2 rounded-full bg-white/60 px-3 py-1 text-xs font-semibold text-emerald-800 backdrop-blur-sm"
+                <!-- Sparkles -->
+                <svg
+                  class="absolute right-8 top-4 h-3 w-3 text-emerald-400 animate-pulse"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
                 >
-                  <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-                  Total net amount for this entry
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="flex justify-end mt-6 w-full">
-          <button
-            type="submit"
-            [disabled]="isSaving()"
-            class="group relative flex w-full items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-[#000000] via-[#111827] to-[#000000] p-2 text-white shadow-[0_25px_60px_-10px_rgba(0,0,0,0.45)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_30px_70px_-10px_rgba(0,0,0,0.65)] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60"
-          >
-            <!-- Premium shine -->
-            <div
-              class="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-transparent opacity-70"
-            ></div>
+                  <path d="M12 0L14 10L24 12L14 14L12 24L10 14L0 12L10 10Z" />
+                </svg>
 
-            <div class="relative flex w-full items-center justify-center px-2">
-              <!-- Left -->
-              <div class="flex items-center gap-3">
-                <!-- Icon -->
-                <div
-                  class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/20"
+                <svg
+                  class="absolute right-24 top-9 h-2 w-2 text-emerald-300 animate-pulse"
+                  style="animation-delay: 0.6s"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
                 >
-                  <!-- Loading -->
-                  <span
-                    *ngIf="isSaving()"
-                    class="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white"
-                  ></span>
+                  <path d="M12 0L14 10L24 12L14 14L12 24L10 14L0 12L10 10Z" />
+                </svg>
 
-                  <!-- Send Icon -->
+                <svg
+                  class="absolute right-16 bottom-8 h-2.5 w-2.5 text-teal-400 animate-pulse"
+                  style="animation-delay: 1.1s"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path d="M12 0L14 10L24 12L14 14L12 24L10 14L0 12L10 10Z" />
+                </svg>
+
+                <!-- Wallet -->
+                <div
+                  class="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 opacity-95"
+                >
                   <svg
-                    *ngIf="!isSaving()"
+                    width="76"
+                    height="60"
+                    viewBox="0 0 76 60"
                     xmlns="http://www.w3.org/2000/svg"
-                    class="h-5 w-5"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
                   >
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13" />
+                    <defs>
+                      <linearGradient id="walletBack2" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#a7f3d0" />
+                        <stop offset="100%" stop-color="#6ee7b7" />
+                      </linearGradient>
+
+                      <linearGradient id="walletFront2" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#34d399" />
+                        <stop offset="100%" stop-color="#059669" />
+                      </linearGradient>
+                    </defs>
+
+                    <!-- Back Card -->
+                    <rect
+                      x="18"
+                      y="4"
+                      width="46"
+                      height="34"
+                      rx="8"
+                      fill="url(#walletBack2)"
+                      opacity=".85"
+                      transform="rotate(-6 41 21)"
+                    />
+
+                    <!-- Wallet -->
+                    <rect x="6" y="16" width="52" height="38" rx="9" fill="url(#walletFront2)" />
+
+                    <!-- Pocket -->
                     <path
+                      d="M6 30h52v10a9 9 0 0 1-9 9H15a9 9 0 0 1-9-9z"
+                      fill="#047857"
+                      opacity=".55"
+                    />
+
+                    <!-- Button -->
+                    <circle cx="52" cy="35" r="4.5" fill="#d1fae5" />
+                    <circle cx="52" cy="35" r="2" fill="#059669" />
+                  </svg>
+                </div>
+
+                <!-- Content -->
+                <div class="relative z-10">
+                  <div class="flex items-center gap-2">
+                    <div
+                      class="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-600/10"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-4 w-4 text-emerald-700"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                        />
+                      </svg>
+                    </div>
+
+                    <p class="text-sm font-semibold tracking-wide text-emerald-900/70">
+                      Selected Daily Salary
+                    </p>
+                  </div>
+
+                  <p class="mt-2 text-3xl font-black tracking-tight text-emerald-700">
+                    {{ formatMoney(selectedDailySalary()) }}
+                  </p>
+
+                  <div
+                    class="mt-3 inline-flex items-center gap-2 rounded-full bg-white/60 px-3 py-1 text-xs font-semibold text-emerald-800 backdrop-blur-sm"
+                  >
+                    <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                    Based on current payroll configuration
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="w-full">
+              <div
+                class="relative overflow-hidden rounded-2xl border border-emerald-900/10 bg-gradient-to-br from-emerald-50/70 via-teal-50/70 to-green-100/70 p-4 shadow-[0_10px_35px_rgba(16,185,129,0.12)]"
+              >
+                <!-- Decorative Wave -->
+                <svg
+                  class="pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full text-white/50"
+                  viewBox="0 0 400 80"
+                  preserveAspectRatio="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M0,50 C80,10 160,80 240,45 C300,20 350,55 400,35 L400,80 L0,80 Z"
+                  />
+                </svg>
+
+                <!-- Sparkles -->
+                <svg
+                  class="absolute right-8 top-4 h-3 w-3 text-emerald-400 animate-pulse"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path d="M12 0L14 10L24 12L14 14L12 24L10 14L0 12L10 10Z" />
+                </svg>
+
+                <svg
+                  class="absolute right-20 top-10 h-2.5 w-2.5 text-teal-400 animate-pulse"
+                  style="animation-delay: 0.6s"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path d="M12 0L14 10L24 12L14 14L12 24L10 14L0 12L10 10Z" />
+                </svg>
+
+                <!-- Receipt Illustration -->
+                <div class="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2">
+                  <svg
+                    width="72"
+                    height="72"
+                    viewBox="0 0 72 72"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <defs>
+                      <linearGradient id="receiptBg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#34D399" />
+                        <stop offset="100%" stop-color="#059669" />
+                      </linearGradient>
+                    </defs>
+
+                    <path
+                      d="M18 10h36v46l-4-3-4 3-4-3-4 3-4-3-4 3-4-3-4 3V10z"
+                      fill="url(#receiptBg)"
+                      rx="8"
+                    />
+
+                    <line x1="26" y1="22" x2="46" y2="22" stroke="#D1FAE5" stroke-width="2" />
+                    <line x1="26" y1="30" x2="46" y2="30" stroke="#D1FAE5" stroke-width="2" />
+                    <line x1="26" y1="38" x2="40" y2="38" stroke="#D1FAE5" stroke-width="2" />
+
+                    <circle cx="46" cy="48" r="6" fill="#D1FAE5" />
+                    <path
+                      d="M46 45v6M43 48h6"
+                      stroke="#059669"
+                      stroke-width="2"
                       stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M22 2L15 22L11 13L2 9L22 2Z"
                     />
                   </svg>
                 </div>
 
-                <!-- Text -->
-                <div class="text-left">
-                  <p class="text-sm font-semibold tracking-wide">
-                    {{ isSaving() ? 'Submitting Entry...' : 'Submit Entry' }}
+                <!-- Content -->
+                <div class="relative z-10">
+                  <div class="flex items-center gap-2">
+                    <div
+                      class="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-600/10"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-4 w-4 text-emerald-700"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M9 14l2 2 4-4m5-2a9 9 0 11-18 0 9 9 0 0118 0z"
+                        />
+                      </svg>
+                    </div>
+
+                    <p class="text-sm font-semibold tracking-wide text-emerald-900/70">Net Entry</p>
+                  </div>
+
+                  <p class="mt-2 text-3xl font-black tracking-tight text-emerald-700">
+                    {{ formatMoney(dailyTotal()) }}
                   </p>
+
+                  <div
+                    class="mt-3 inline-flex items-center gap-2 rounded-full bg-white/60 px-3 py-1 text-xs font-semibold text-emerald-800 backdrop-blur-sm"
+                  >
+                    <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                    Total net amount for this entry
+                  </div>
                 </div>
               </div>
-
-              <!-- Arrow -->
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2.5"
-              >
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
             </div>
-          </button>
-        </div>
-      </form>
-    </app-glass-card>
-    <app-glass-card customClass="p-6">
+          </div>
+          <div class="flex justify-end mt-6 w-full">
+            <button
+              type="submit"
+              [disabled]="isSaving()"
+              class="group relative flex w-full items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-[#000000] via-[#111827] to-[#000000] p-2 text-white shadow-[0_25px_60px_-10px_rgba(0,0,0,0.45)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_30px_70px_-10px_rgba(0,0,0,0.65)] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60"
+            >
+              <!-- Premium shine -->
+              <div
+                class="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-transparent opacity-70"
+              ></div>
+
+              <div class="relative flex w-full items-center justify-center px-2">
+                <!-- Left -->
+                <div class="flex items-center gap-3">
+                  <!-- Icon -->
+                  <div
+                    class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/20"
+                  >
+                    <!-- Loading -->
+                    <span
+                      *ngIf="isSaving()"
+                      class="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white"
+                    ></span>
+
+                    <!-- Send Icon -->
+                    <svg
+                      *ngIf="!isSaving()"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-5 w-5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13" />
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M22 2L15 22L11 13L2 9L22 2Z"
+                      />
+                    </svg>
+                  </div>
+
+                  <!-- Text -->
+                  <div class="text-left">
+                    <p class="text-sm font-semibold tracking-wide">
+                      {{ isSaving() ? 'Submitting Entry...' : 'Submit Entry' }}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Arrow -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+            </button>
+          </div>
+        </form>
+      </app-glass-card>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="operationTab() === 'transaction'">
+  <div class="flex justify-center">
+    <app-glass-card customClass="w-full max-w-3xl p-6">
       <h2 class="text-xl font-black text-[#111827] mb-1">Add Transaction</h2>
       <p class="text-sm text-[#6B7280] mb-5">Standalone bonus, commission, or deduction.</p>
       <form [formGroup]="transactionFormGroup" (ngSubmit)="addTransaction()" class="space-y-4">
@@ -1004,9 +1029,10 @@
     </app-glass-card>
   </div>
 </div>
+
 <!-- Bulk Entry -->
 <div *ngIf="operationTab() === 'bulk'">
-  <app-glass-card customClass="p-4 sm:p-6">
+  <app-glass-card customClass="p-4 sm:p-6 w-full max-w-4xl mx-auto">
     <!-- Header -->
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
       <div>
@@ -1038,9 +1064,21 @@
 
           <tbody class="divide-y divide-[rgba(0,0,0,0.08)]">
             <tr *ngFor="let row of bulkRowsArray.controls; let i = index" [formGroupName]="i">
-              <td class="py-3 pr-4 font-black text-[#111827]">
-                {{ row.get('employeeName')?.value }}
-              </td>
+<td class="py-3 pr-4">
+  <p class="font-black text-[#111827]">
+    {{ row.get('employeeName')?.value }}
+  </p>
+
+  @if (getSalaryConfig(row.get('userId')?.value); as config) {
+    <p class="text-xs text-[#6B7280] mt-1">
+      {{ config.entryTime | slice:0:5 }}
+      -
+      {{ config.exitTime | slice:0:5 }}
+      •
+      {{ config.workingHours }} hrs
+    </p>
+  }
+</td>
 
               <td class="py-3 pr-4 text-[#6B7280]">
                 {{ formatMoney(row.get('dailySalary')?.value) }}
@@ -1162,9 +1200,87 @@
         </div>
       </div>
     </form>
+    <div
+      class="mt-6 overflow-hidden rounded-3xl border border-emerald-900/10 bg-gradient-to-br from-emerald-50/80 via-white/70 to-teal-100/80 shadow-[0_20px_50px_rgba(16,185,129,0.12)]"
+    >
+      <!-- Header -->
+      <div class="flex items-center justify-between border-b border-black/5 px-6 py-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Payroll Summary</p>
+        </div>
 
+        <div
+          class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-lg"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V6m0 12v-2"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Totals -->
+      <div class="grid grid-cols-2 gap-4 p-5 md:grid-cols-5">
+        <!-- Daily Salary -->
+        <div class="rounded-2xl bg-white/70 p-4 text-center shadow-sm">
+          <p class="text-xs font-semibold uppercase text-slate-500">Daily Salary</p>
+
+          <p class="mt-2 text-xl font-black text-[#111827]">
+            {{ formatMoney(bulkSummary.dailySalary) }}
+          </p>
+        </div>
+
+        <!-- Bonus -->
+        <div class="rounded-2xl bg-white/70 p-4 text-center shadow-sm">
+          <p class="text-xs font-semibold uppercase text-slate-500">Bonus</p>
+
+          <p class="mt-2 text-xl font-black text-emerald-600">
+            + {{ formatMoney(bulkSummary.bonus) }}
+          </p>
+        </div>
+
+        <!-- Commission -->
+        <div class="rounded-2xl bg-white/70 p-4 text-center shadow-sm">
+          <p class="text-xs font-semibold uppercase text-slate-500">Commission</p>
+
+          <p class="mt-2 text-xl font-black text-blue-600">
+            + {{ formatMoney(bulkSummary.commission) }}
+          </p>
+        </div>
+
+        <!-- Deduction -->
+        <div class="rounded-2xl bg-white/70 p-4 text-center shadow-sm">
+          <p class="text-xs font-semibold uppercase text-slate-500">Deduction</p>
+
+          <p class="mt-2 text-xl font-black text-red-500">
+            - {{ formatMoney(bulkSummary.deduction) }}
+          </p>
+        </div>
+
+        <!-- Grand Total -->
+        <div
+          class="rounded-2xl bg-gradient-to-br from-[#111827] via-[#1F2937] to-[#000000] p-4 text-center text-white shadow-[0_20px_40px_rgba(0,0,0,0.35)]"
+        >
+          <p class="text-xs font-semibold uppercase tracking-wide text-white/70">Grand Total</p>
+
+          <p class="mt-2 text-xl font-black">
+            {{ formatMoney(bulkSummary.grandTotal) }}
+          </p>
+        </div>
+      </div>
+    </div>
     <!-- Sticky Mobile Save -->
-    <div class="sticky bottom-0 pt-4 mt-6">
+    <!-- <div class="sticky bottom-0 pt-4 mt-6">
       <button
         type="button"
         (click)="saveBulkEntries()"
@@ -1172,253 +1288,317 @@
         class="w-full h-14 rounded-2xl bg-[#111827] text-white font-black disabled:opacity-60 shadow-lg"
       >
         Save All Entries
+      </button> 
+    </div> -->
+    <div class="sticky bottom-4 m-1 pt-4">
+      <button
+        (click)="saveBulkEntries()"
+        [disabled]="isSaving()"
+        class="group relative flex w-full items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-[#000000] via-[#111827] to-[#000000] p-2 text-white shadow-[0_25px_60px_-10px_rgba(0,0,0,0.45)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_30px_70px_-10px_rgba(0,0,0,0.65)] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60"
+      >
+        <!-- Shine -->
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-transparent opacity-70"
+        ></div>
+
+        <div class="relative flex w-full items-center justify-center px-2">
+          <!-- Left -->
+          <div class="flex items-center gap-3">
+            <!-- Icon -->
+            <div
+              class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/20"
+            >
+              <!-- Loading -->
+              <span
+                *ngIf="isSaving()"
+                class="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white"
+              ></span>
+
+              <!-- Payment Icon -->
+              <svg
+                *ngIf="!isSaving()"
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="3" y="6" width="18" height="12" rx="2" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18" />
+                <circle cx="16.5" cy="14" r="1.5" />
+              </svg>
+            </div>
+
+            <!-- Text -->
+            <div class="text-left">
+              <p class="text-sm font-semibold tracking-wide">
+                {{ isSaving() ? 'Processing...' : 'Submit' }}
+              </p>
+            </div>
+          </div>
+
+          <!-- Arrow -->
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </div>
       </button>
     </div>
   </app-glass-card>
 </div>
 
 <!-- Payments -->
-<div *ngIf="operationTab() === 'payment'" class="grid grid-cols-1 xl:grid-cols-[0.8fr_1.2fr] gap-6">
-  <app-glass-card customClass="p-4 sm:p-6">
-    <!-- Header -->
-    <div class="mb-4">
-      <h2 class="text-lg sm:text-xl font-black text-[#111827]">Salary Payment</h2>
+<div *ngIf="operationTab() === 'payment'" class="grid grid-cols-1 gap-6">
+  <div class="flex justify-center">
+    <app-glass-card customClass="w-full max-w-3xl p-4 sm:p-6">
+      <!-- Header -->
+      <div class="mb-4">
+        <h2 class="text-lg sm:text-xl font-black text-[#111827]">Salary Payment</h2>
 
-      <p class="text-xs sm:text-sm text-[#6B7280]">Process payment from pending wallet</p>
-    </div>
-
-    <form [formGroup]="paymentFormGroup" (ngSubmit)="paySalary()" class="space-y-4">
-      <!-- Employee -->
-      <div>
-        <label class="block text-xs font-semibold text-[#6B7280] mb-1"> Employee </label>
-
-        <select
-          formControlName="userId"
-          class="w-full px-4 py-3 rounded-2xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-black/10 text-[#111827]"
-        >
-          <option *ngFor="let u of employeeWallets()" [ngValue]="u.userId">
-            {{ u.employeeName }}
-          </option>
-        </select>
+        <p class="text-xs sm:text-sm text-[#6B7280]">Process payment from pending wallet</p>
       </div>
 
-      <!-- Wallet Hero Card -->
-      <div
-        class="rounded-3xl bg-gradient-to-r from-emerald-500 to-teal-600 p-5 text-white shadow-lg"
-      >
-        <p class="text-xs uppercase tracking-wider opacity-75">Pending Wallet</p>
-
-        <p class="text-3xl font-black mt-1">
-          {{ formatMoney(selectedWallet()?.pendingBalance || 0) }}
-        </p>
-      </div>
-
-      <!-- Amount + Method -->
-      <div class="grid grid-cols-2 gap-3">
+      <form [formGroup]="paymentFormGroup" (ngSubmit)="paySalary()" class="space-y-4">
+        <!-- Employee -->
         <div>
-          <label class="block text-xs font-semibold text-[#6B7280] mb-1"> Amount </label>
-
-          <input
-            type="number"
-            min="0"
-            step="0.01"
-            formControlName="amount"
-            placeholder="0.00"
-            class="w-full px-4 py-3 rounded-2xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-black/10"
-          />
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-[#6B7280] mb-1"> Payment Method </label>
+          <label class="block text-xs font-semibold text-[#6B7280] mb-1"> Employee </label>
 
           <select
-            formControlName="paymentMethod"
-            class="w-full px-4 py-3 rounded-2xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-black/10"
+            formControlName="userId"
+            class="w-full px-4 py-3 rounded-2xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-black/10 text-[#111827]"
           >
-            <option value="Cash">Cash</option>
-            <option value="Bank Transfer">Bank Transfer</option>
+            <option *ngFor="let u of employeeWallets()" [ngValue]="u.userId">
+              {{ u.employeeName }}
+            </option>
           </select>
         </div>
-      </div>
 
-      <!-- Advanced Section -->
-      <details
-        class="rounded-2xl border border-black/10 bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 overflow-hidden"
-      >
-        <summary class="cursor-pointer p-4 font-semibold text-[#111827]">
-          Additional Details
-        </summary>
-
-        <div class="p-4 pt-0 space-y-3">
-          <input
-            formControlName="referenceNumber"
-            placeholder="Reference Number"
-            class="w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-black/10"
-          />
-
-          <textarea
-            formControlName="remarks"
-            rows="3"
-            placeholder="Remarks"
-            class="w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-black/10 resize-none"
-          ></textarea>
-        </div>
-      </details>
-
-      <div class="w-full">
+        <!-- Wallet Hero Card -->
         <div
-          class="relative overflow-hidden rounded-2xl border border-emerald-900/10 bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 p-4 shadow-[0_1px_2px_rgba(16,24,17,0.04)]"
+          class="rounded-3xl bg-gradient-to-r from-emerald-500 to-teal-600 p-5 text-white shadow-lg"
         >
-          <!-- Wave -->
-          <svg
-            class="pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full text-white/50"
-            viewBox="0 0 400 80"
-            preserveAspectRatio="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              fill="currentColor"
-              d="M0,50 C80,10 160,80 240,45 C300,20 350,55 400,35 L400,80 L0,80 Z"
+          <p class="text-xs uppercase tracking-wider opacity-75">Pending Wallet</p>
+
+          <p class="text-3xl font-black mt-1">
+            {{ formatMoney(selectedWallet()?.pendingBalance || 0) }}
+          </p>
+        </div>
+
+        <!-- Amount + Method -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-[#6B7280] mb-1"> Amount </label>
+
+            <input
+              type="number"
+              min="0"
+              step="0.01"
+              formControlName="amount"
+              placeholder="0.00"
+              class="w-full px-4 py-3 rounded-2xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-black/10"
             />
-          </svg>
-
-          <!-- Sparkles -->
-          <svg
-            class="sparkle absolute right-8 top-4 h-3 w-3 text-emerald-400"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-          >
-            <path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" />
-          </svg>
-          <svg
-            class="sparkle sparkle-2 absolute right-24 top-9 h-2 w-2 text-emerald-300"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-          >
-            <path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" />
-          </svg>
-          <svg
-            class="sparkle sparkle-3 absolute right-16 bottom-8 h-2.5 w-2.5 text-teal-400"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-          >
-            <path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" />
-          </svg>
-
-          <!-- Wallet illustration -->
-          <div class="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2">
-            <svg width="76" height="60" viewBox="0 0 76 60" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="walletBack" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#a7f3d0" />
-                  <stop offset="100%" stop-color="#6ee7b7" />
-                </linearGradient>
-                <linearGradient id="walletFront" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#34d399" />
-                  <stop offset="100%" stop-color="#059669" />
-                </linearGradient>
-              </defs>
-              <!-- back card -->
-              <rect
-                x="18"
-                y="4"
-                width="46"
-                height="34"
-                rx="8"
-                fill="url(#walletBack)"
-                opacity="0.85"
-                transform="rotate(-6 41 21)"
-              />
-              <!-- front wallet body -->
-              <rect x="6" y="16" width="52" height="38" rx="9" fill="url(#walletFront)" />
-              <!-- flap / pocket -->
-              <path
-                d="M6 30 h52 v10 a9 9 0 0 1 -9 9 h-34 a9 9 0 0 1 -9 -9 z"
-                fill="#047857"
-                opacity="0.55"
-              />
-              <!-- clasp -->
-              <circle cx="52" cy="35" r="4.5" fill="#d1fae5" />
-              <circle cx="52" cy="35" r="2" fill="#059669" />
-            </svg>
           </div>
 
-          <!-- Content -->
-          <div class="relative z-10">
-            <p class="text-sm font-medium text-emerald-900/60">Payment Amount</p>
-            <p class="text-3xl font-black text-emerald-700 mt-1">
-              {{ formatMoney(paymentFormGroup.get('amount')?.value || 0) }}
-            </p>
+          <div>
+            <label class="block text-xs font-semibold text-[#6B7280] mb-1"> Payment Method </label>
+
+            <select
+              formControlName="paymentMethod"
+              class="w-full px-4 py-3 rounded-2xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-black/10"
+            >
+              <option value="Cash">Cash</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+            </select>
           </div>
         </div>
-      </div>
 
-      <!-- Button -->
-      <div class="sticky bottom-4 m-1 pt-4">
-        <button
-          type="submit"
-          [disabled]="isSaving()"
-          class="group relative flex w-full items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-[#000000] via-[#111827] to-[#000000] p-2 text-white shadow-[0_25px_60px_-10px_rgba(0,0,0,0.45)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_30px_70px_-10px_rgba(0,0,0,0.65)] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60"
+        <!-- Advanced Section -->
+        <details
+          class="rounded-2xl border border-black/10 bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 overflow-hidden"
         >
-          <!-- Shine -->
+          <summary class="cursor-pointer p-4 font-semibold text-[#111827]">
+            Additional Details
+          </summary>
+
+          <div class="p-4 pt-0 space-y-3">
+            <input
+              formControlName="referenceNumber"
+              placeholder="Reference Number"
+              class="w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-black/10"
+            />
+
+            <textarea
+              formControlName="remarks"
+              rows="3"
+              placeholder="Remarks"
+              class="w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-black/10 resize-none"
+            ></textarea>
+          </div>
+        </details>
+
+        <div class="w-full">
           <div
-            class="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-transparent opacity-70"
-          ></div>
+            class="relative overflow-hidden rounded-2xl border border-emerald-900/10 bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 p-4 shadow-[0_1px_2px_rgba(16,24,17,0.04)]"
+          >
+            <!-- Wave -->
+            <svg
+              class="pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full text-white/50"
+              viewBox="0 0 400 80"
+              preserveAspectRatio="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill="currentColor"
+                d="M0,50 C80,10 160,80 240,45 C300,20 350,55 400,35 L400,80 L0,80 Z"
+              />
+            </svg>
 
-          <div class="relative flex w-full items-center justify-center px-2">
-            <!-- Left -->
-            <div class="flex items-center gap-3">
-              <!-- Icon -->
-              <div
-                class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/20"
-              >
-                <!-- Loading -->
-                <span
-                  *ngIf="isSaving()"
-                  class="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white"
-                ></span>
+            <!-- Sparkles -->
+            <svg
+              class="sparkle absolute right-8 top-4 h-3 w-3 text-emerald-400"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" />
+            </svg>
+            <svg
+              class="sparkle sparkle-2 absolute right-24 top-9 h-2 w-2 text-emerald-300"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" />
+            </svg>
+            <svg
+              class="sparkle sparkle-3 absolute right-16 bottom-8 h-2.5 w-2.5 text-teal-400"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" />
+            </svg>
 
-                <!-- Payment Icon -->
-                <svg
-                  *ngIf="!isSaving()"
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-5 w-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <rect x="3" y="6" width="18" height="12" rx="2" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18" />
-                  <circle cx="16.5" cy="14" r="1.5" />
-                </svg>
-              </div>
-
-              <!-- Text -->
-              <div class="text-left">
-                <p class="text-sm font-semibold tracking-wide">
-                  {{ isSaving() ? 'Processing Payment...' : 'Process Payment' }}
-                </p>
-              </div>
+            <!-- Wallet illustration -->
+            <div class="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2">
+              <svg width="76" height="60" viewBox="0 0 76 60" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="walletBack" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#a7f3d0" />
+                    <stop offset="100%" stop-color="#6ee7b7" />
+                  </linearGradient>
+                  <linearGradient id="walletFront" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#34d399" />
+                    <stop offset="100%" stop-color="#059669" />
+                  </linearGradient>
+                </defs>
+                <!-- back card -->
+                <rect
+                  x="18"
+                  y="4"
+                  width="46"
+                  height="34"
+                  rx="8"
+                  fill="url(#walletBack)"
+                  opacity="0.85"
+                  transform="rotate(-6 41 21)"
+                />
+                <!-- front wallet body -->
+                <rect x="6" y="16" width="52" height="38" rx="9" fill="url(#walletFront)" />
+                <!-- flap / pocket -->
+                <path
+                  d="M6 30 h52 v10 a9 9 0 0 1 -9 9 h-34 a9 9 0 0 1 -9 -9 z"
+                  fill="#047857"
+                  opacity="0.55"
+                />
+                <!-- clasp -->
+                <circle cx="52" cy="35" r="4.5" fill="#d1fae5" />
+                <circle cx="52" cy="35" r="2" fill="#059669" />
+              </svg>
             </div>
 
-            <!-- Arrow -->
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              stroke-width="2.5"
-            >
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
+            <!-- Content -->
+            <div class="relative z-10">
+              <p class="text-sm font-medium text-emerald-900/60">Payment Amount</p>
+              <p class="text-3xl font-black text-emerald-700 mt-1">
+                {{ formatMoney(paymentFormGroup.get('amount')?.value || 0) }}
+              </p>
+            </div>
           </div>
-        </button>
-      </div>
-    </form>
-  </app-glass-card>
-  <app-glass-card customClass="p-6">
+        </div>
+
+        <!-- Button -->
+        <div class="sticky bottom-4 m-1 pt-4">
+          <button
+            type="submit"
+            [disabled]="isSaving()"
+            class="group relative flex w-full items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-[#000000] via-[#111827] to-[#000000] p-2 text-white shadow-[0_25px_60px_-10px_rgba(0,0,0,0.45)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_30px_70px_-10px_rgba(0,0,0,0.65)] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60"
+          >
+            <!-- Shine -->
+            <div
+              class="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-transparent opacity-70"
+            ></div>
+
+            <div class="relative flex w-full items-center justify-center px-2">
+              <!-- Left -->
+              <div class="flex items-center gap-3">
+                <!-- Icon -->
+                <div
+                  class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/20"
+                >
+                  <!-- Loading -->
+                  <span
+                    *ngIf="isSaving()"
+                    class="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white"
+                  ></span>
+
+                  <!-- Payment Icon -->
+                  <svg
+                    *ngIf="!isSaving()"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <rect x="3" y="6" width="18" height="12" rx="2" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18" />
+                    <circle cx="16.5" cy="14" r="1.5" />
+                  </svg>
+                </div>
+
+                <!-- Text -->
+                <div class="text-left">
+                  <p class="text-sm font-semibold tracking-wide">
+                    {{ isSaving() ? 'Processing Payment...' : 'Process Payment' }}
+                  </p>
+                </div>
+              </div>
+
+              <!-- Arrow -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2.5"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </div>
+          </button>
+        </div>
+      </form>
+    </app-glass-card>
+  </div>
+  <!-- <app-glass-card customClass="p-6">
     <h2 class="text-xl font-black text-[#111827] mb-5">Employee Wallets</h2>
     <div class="space-y-3 max-h-[520px] overflow-y-auto pr-1">
       <div
@@ -1438,20 +1618,20 @@
         </button>
       </div>
     </div>
-  </app-glass-card>
+  </app-glass-card> -->
 </div>
 
-
 <app-glass-confirm-modal
-    [visible]="confirmVisible"
-    [title]="confirmTitle"
-    [message]="confirmMessage"
-    [mode]="modalMode"
-    [icon]="confirmIcon"
-    [loading]="isSaving()"
-    [theme]="'green'"
-    [autoClose]="modalMode !== 'confirm'"
-    confirmText="Confirm"
-    (confirm)="onConfirmModalConfirm()"
-    (cancel)="onConfirmModalCancel()">
+  [visible]="confirmVisible"
+  [title]="confirmTitle"
+  [message]="confirmMessage"
+  [mode]="modalMode"
+  [icon]="confirmIcon"
+  [loading]="isSaving()"
+  [theme]="'green'"
+  [autoClose]="modalMode !== 'confirm'"
+  confirmText="Confirm"
+  (confirm)="onConfirmModalConfirm()"
+  (cancel)="onConfirmModalCancel()"
+>
 </app-glass-confirm-modal>

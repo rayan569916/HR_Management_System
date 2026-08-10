@@ -27,6 +27,9 @@ export interface WalletResponse {
   commissionTotal: number;
   deductionTotal: number;
   updatedAt: string | null;
+  entryTime?: string;
+  exitTime?: string;
+  workingHours?: number;
 }
 
 export interface PayrollTransactionResponse {

@@ -52,9 +52,7 @@ export class PayrollComponent implements OnInit {
 
 
 
-constructor(
-  @Inject(PLATFORM_ID) private platformId: Object
-) {}
+  constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
 
   canViewReports() {
     return this.permissions().includes('PAYROLL_REPORT_VIEW') || this.permissions().includes('PAYROLL_MANAGER');

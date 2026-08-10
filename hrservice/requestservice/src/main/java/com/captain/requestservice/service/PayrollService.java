@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -93,8 +94,8 @@ public class PayrollService {
 
     public SalaryConfigurationResponse configureSalary(SalaryConfigurationRequest request) {
         User user = findUser(request.userId());
-        if (request.monthlySalary() == null || request.monthlySalary().compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("Monthly salary must be greater than zero");
+        if (request.monthlySalary() == null) {
+            throw new IllegalArgumentException("Monthly salary is required");
         }
 
         salaryConfigurationRepository.findFirstByUserIdAndActiveTrueOrderByEffectiveDateDesc(user.getId())
@@ -129,6 +130,10 @@ public class PayrollService {
         EmployeeSalaryConfiguration configuration = salaryConfigurationRepository
                 .findFirstByUserIdAndActiveTrueOrderByEffectiveDateDesc(user.getId())
                 .orElseThrow(() -> new RuntimeException("No active salary configuration for user: " + user.getId()));
+
+        if (transactionRepository.existsByUserIdAndTransactionDateAndTransactionType(request.userId(), date, PayrollTransactionType.DAILY_SALARY)) {
+            throw new RuntimeException("Daily salary already credited for user: " + user.getId());
+        }
 
         List<PayrollTransactionResponse> created = new ArrayList<>();
         created.add(toTransactionResponse(createTransaction(user, actor, PayrollTransactionType.DAILY_SALARY,
@@ -194,14 +199,27 @@ public class PayrollService {
     @Transactional(readOnly = true)
     public WalletResponse getWallet(Long userId) {
         User user = findUser(userId);
-        return toWalletResponse(walletRepository.findByUserId(userId).orElseGet(() -> emptyWallet(user)));
+        EmployeeWallet wallet = walletRepository.findByUserId(userId).orElseGet(() -> emptyWallet(user));
+        Optional<EmployeeSalaryConfiguration> config = salaryConfigurationRepository
+                .findFirstByUserIdAndActiveTrueOrderByEffectiveDateDesc(userId);
+        LocalTime entryTime = config.map(EmployeeSalaryConfiguration::getEntryTime).orElse(null);
+        LocalTime exitTime = config.map(EmployeeSalaryConfiguration::getExitTime).orElse(null);
+        Double workingHours = config.map(EmployeeSalaryConfiguration::getWorkingHours).orElse(null);
+        return toWalletResponse(wallet, entryTime, exitTime, workingHours);
     }
 
     @Transactional(readOnly = true)
     public List<WalletResponse> getWallets() {
         return userRepository.findActiveUsers().stream()
-                .map(user -> walletRepository.findByUserId(user.getId()).orElseGet(() -> emptyWallet(user)))
-                .map(this::toWalletResponse)
+                .map(user -> {
+                    EmployeeWallet wallet = walletRepository.findByUserId(user.getId()).orElseGet(() -> emptyWallet(user));
+                    Optional<EmployeeSalaryConfiguration> config = salaryConfigurationRepository
+                            .findFirstByUserIdAndActiveTrueOrderByEffectiveDateDesc(user.getId());
+                    LocalTime entryTime = config.map(EmployeeSalaryConfiguration::getEntryTime).orElse(null);
+                    LocalTime exitTime = config.map(EmployeeSalaryConfiguration::getExitTime).orElse(null);
+                    Double workingHours = config.map(EmployeeSalaryConfiguration::getWorkingHours).orElse(null);
+                    return toWalletResponse(wallet, entryTime, exitTime, workingHours);
+                })
                 .toList();
     }
 
@@ -344,7 +362,7 @@ public class PayrollService {
         );
     }
 
-    private WalletResponse toWalletResponse(EmployeeWallet wallet) {
+    private WalletResponse toWalletResponse(EmployeeWallet wallet, LocalTime entryTime, LocalTime exitTime, Double workingHours) {
         return new WalletResponse(
                 wallet.getUser().getId(),
                 employeeName(wallet.getUser()),
@@ -353,7 +371,10 @@ public class PayrollService {
                 wallet.getBonusTotal(),
                 wallet.getCommissionTotal(),
                 wallet.getDeductionTotal(),
-                wallet.getUpdatedAt()
+                wallet.getUpdatedAt(),
+                entryTime,
+                exitTime,
+                workingHours
         );
     }
 

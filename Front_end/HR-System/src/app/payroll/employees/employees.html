@@ -62,19 +62,21 @@
 <!-- Employee Action Modal -->
 <div
   *ngIf="selectedModal() as wallet"
-  class="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
+  class="fixed inset-0 z-[100] flex items-center justify-center p-3"
 >
-  <div class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm" (click)="closeModal()"></div>
+  <!-- Backdrop -->
+  <div class="absolute inset-0 bg-slate-950/60 backdrop-blur-md" (click)="closeModal()"></div>
+
+  <!-- Modal -->
   <div
-    class="relative w-full max-w-sm bg-white rounded-3xl p-6 shadow-2xl border border-[rgba(0,0,0,0.1)]"
+    class="relative w-full max-w-sm overflow-hidden rounded-3xl border border-white/30 bg-white/70 backdrop-blur-3xl shadow-2xl"
   >
     <!-- Close -->
     <button
-      type="button"
       (click)="closeModal()"
-      class="absolute top-4 right-4 text-[#6B7280] hover:text-[#111827] transition-colors"
+      class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-xl bg-white/60"
     >
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
           stroke-linecap="round"
           stroke-linejoin="round"
@@ -84,53 +86,208 @@
       </svg>
     </button>
 
-    <!-- Profile -->
-    <div class="flex flex-col items-center text-center mb-6 mt-2">
-      <img
-        [src]="getAvatarUrl(wallet.userId) || ''"
-        (error)="
-          $any($event.target).src =
-            'https://ui-avatars.com/api/?name=' + wallet.employeeName + '&background=random'
-        "
-        class="w-20 h-20 rounded-3xl object-cover ring-4 ring-[rgba(0,0,0,0.1)] mb-4 shadow-xl"
-        alt="Avatar"
-      />
-      <h3 class="text-xl font-black text-[#111827]">{{ wallet.employeeName }}</h3>
-      <p class="text-sm text-[#6B7280] mt-1">
-        Pending:
-        <span class="font-bold text-[#111827]">{{ formatMoney(wallet.pendingBalance) }}</span>
-      </p>
-      <p class="text-sm text-[#6B7280]">
-        Daily Salary:
-        <span class="font-bold text-[#111827]">{{
-          formatMoney(dailySalaryFor(wallet.userId))
-        }}</span>
-      </p>
-    </div>
+    <div class="p-5">
+      <!-- Profile -->
+      <div class="flex items-center gap-4">
+        <img
+          [src]="getAvatarUrl(wallet.userId)"
+          (error)="
+            $any($event.target).src = 'https://ui-avatars.com/api/?name=' + wallet.employeeName
+          "
+          class="h-16 w-16 rounded-2xl object-cover shadow-lg"
+        />
 
-    <!-- Actions -->
-    <div class="space-y-3">
-      <button
-        type="button"
-        (click)="goEditSalary(wallet)"
-        class="w-full px-5 py-3 rounded-xl bg-[#F3F4F6] hover:bg-[#E5E7EB] text-[#111827] font-bold transition-colors"
-      >
-        Configure Salary
-      </button>
-      <button
-        type="button"
-        (click)="goDaily(wallet)"
-        class="w-full px-5 py-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold transition-colors"
-      >
-        Add Daily Entry
-      </button>
-      <button
-        type="button"
-        (click)="goPayment(wallet)"
-        class="w-full px-5 py-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold transition-colors"
-      >
-        Process Payment
-      </button>
+        <div class="min-w-0 flex-1">
+          <h3 class="truncate text-lg font-black text-slate-800">
+            {{ wallet.employeeName }}
+          </h3>
+
+          <p class="text-sm text-slate-500">Pending Balance</p>
+
+          <p class="text-xl font-black text-emerald-600">
+            {{ formatMoney(wallet.pendingBalance) }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Salary -->
+      <!-- <div class="mt-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 p-4 text-white">
+        <p class="text-xs uppercase tracking-wider text-white/70">Daily Salary</p>
+
+        <p class="text-2xl font-black">
+         
+        </p>
+      </div> -->
+      <div class="w-full mt-2">
+        <div
+          class="relative overflow-hidden rounded-2xl border border-emerald-900/10 bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 p-4 shadow-[0_10px_35px_rgba(16,185,129,0.12)]"
+        >
+          <!-- Wave -->
+          <svg
+            class="pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full text-white/50"
+            viewBox="0 0 400 80"
+            preserveAspectRatio="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fill="currentColor"
+              d="M0,50 C80,10 160,80 240,45 C300,20 350,55 400,35 L400,80 L0,80 Z"
+            />
+          </svg>
+
+          <!-- Sparkles -->
+          <svg
+            class="absolute right-8 top-4 h-3 w-3 text-emerald-400 animate-pulse"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+          >
+            <path d="M12 0L14 10L24 12L14 14L12 24L10 14L0 12L10 10Z" />
+          </svg>
+
+          <svg
+            class="absolute right-24 top-9 h-2 w-2 text-emerald-300 animate-pulse"
+            style="animation-delay: 0.6s"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+          >
+            <path d="M12 0L14 10L24 12L14 14L12 24L10 14L0 12L10 10Z" />
+          </svg>
+
+          <svg
+            class="absolute right-16 bottom-8 h-2.5 w-2.5 text-teal-400 animate-pulse"
+            style="animation-delay: 1.1s"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+          >
+            <path d="M12 0L14 10L24 12L14 14L12 24L10 14L0 12L10 10Z" />
+          </svg>
+
+          <!-- Wallet -->
+          <div class="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 opacity-95">
+            <svg width="76" height="60" viewBox="0 0 76 60" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="walletBack2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#a7f3d0" />
+                  <stop offset="100%" stop-color="#6ee7b7" />
+                </linearGradient>
+
+                <linearGradient id="walletFront2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#34d399" />
+                  <stop offset="100%" stop-color="#059669" />
+                </linearGradient>
+              </defs>
+
+              <!-- Back Card -->
+              <rect
+                x="18"
+                y="4"
+                width="46"
+                height="34"
+                rx="8"
+                fill="url(#walletBack2)"
+                opacity=".85"
+                transform="rotate(-6 41 21)"
+              />
+
+              <!-- Wallet -->
+              <rect x="6" y="16" width="52" height="38" rx="9" fill="url(#walletFront2)" />
+
+              <!-- Pocket -->
+              <path d="M6 30h52v10a9 9 0 0 1-9 9H15a9 9 0 0 1-9-9z" fill="#047857" opacity=".55" />
+
+              <!-- Button -->
+              <circle cx="52" cy="35" r="4.5" fill="#d1fae5" />
+              <circle cx="52" cy="35" r="2" fill="#059669" />
+            </svg>
+          </div>
+
+          <!-- Content -->
+          <div class="relative z-10">
+            <div class="flex items-center gap-2">
+              <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-600/10">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-4 w-4 text-emerald-700"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+              </div>
+
+              <p class="text-sm font-semibold tracking-wide text-emerald-900/70">
+                Daily Salary
+              </p>
+            </div>
+
+            <p class="mt-2 text-3xl font-black tracking-tight text-emerald-700">
+               {{ formatMoney(dailySalaryFor(wallet.userId)) }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timing -->
+      <div class="mt-4 rounded-2xl border border-emerald-100 bg-emerald-50 p-4">
+        <div class="flex items-center justify-between text-center">
+          <div>
+            <p class="text-[11px] text-slate-500">IN</p>
+            <p class="font-black text-slate-800">
+              {{
+                salaryConfigurations().find((x) => x.userId === wallet.userId)?.entryTime || '--:--'
+              }}
+            </p>
+          </div>
+
+          <div class="flex-1 px-3">
+            <div class="h-1 rounded-full bg-emerald-200">
+              <div class="h-1 w-full rounded-full bg-emerald-500"></div>
+            </div>
+
+            <p class="mt-1 text-xs font-bold text-emerald-700">
+              {{ salaryConfigurations().find((x) => x.userId === wallet.userId)?.workingHours }} hrs
+            </p>
+          </div>
+
+          <div>
+            <p class="text-[11px] text-slate-500">OUT</p>
+            <p class="font-black text-slate-800">
+              {{
+                salaryConfigurations().find((x) => x.userId === wallet.userId)?.exitTime || '--:--'
+              }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="mt-5 space-y-2">
+        <button
+          (click)="goEditSalary(wallet)"
+          class="w-full rounded-2xl bg-[#111827] py-3 font-semibold text-white"
+        >
+          Configure Salary & Timing
+        </button>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button class="rounded-2xl bg-emerald-500 py-3 font-semibold text-white">
+            Statement
+          </button>
+
+          <button
+            (click)="goPayment(wallet)"
+            class="rounded-2xl bg-blue-600 py-3 font-semibold text-white"
+          >
+            Payment
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 </div>

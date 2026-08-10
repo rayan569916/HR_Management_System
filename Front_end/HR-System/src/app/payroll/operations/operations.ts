@@ -6,9 +6,8 @@ import { forkJoin } from 'rxjs';
 import { GlassCardComponent } from '../../shared/components/glass-card/glass-card.component';
 import { PayrollService, WalletResponse, SalaryConfigurationResponse } from '../../services/payroll.service';
 import { GlassConfirmModal, GlassModalIcon, GlassModalMode } from '../../shared/components/glass-confirm-modal/glass-confirm-modal';
-import { DatePicker } from '../../shared/components/date.picker/date.picker';
 
-export type OperationTab = 'configure' | 'daily' | 'bulk' | 'payment';
+export type OperationTab = 'configure' | 'daily' | 'transaction' | 'bulk' | 'payment';
 
 // Describes a pending confirmation action
 interface PendingConfirm {
@@ -30,7 +29,7 @@ export class Operations implements OnInit {
   private fb = inject(FormBuilder);
   private cdr = inject(ChangeDetectorRef);
 
-  operationTab = signal<OperationTab>('configure');
+  operationTab = signal<OperationTab>('daily');
   employeeWallets = signal<WalletResponse[]>([]);
   salaryConfigurations = signal<SalaryConfigurationResponse[]>([]);
 
@@ -96,6 +95,42 @@ export class Operations implements OnInit {
 
   get bulkRowsArray(): FormArray {
     return this.bulkFormGroup.get('rows') as FormArray;
+  }
+
+  get bulkSummary() {
+    const rows = this.bulkRowsArray.controls;
+
+    const dailySalary = rows.reduce(
+      (sum, row) => sum + (+row.get('dailySalary')?.value || 0),
+      0
+    );
+
+    const bonus = rows.reduce(
+      (sum, row) => sum + (+row.get('bonus')?.value || 0),
+      0
+    );
+
+    const commission = rows.reduce(
+      (sum, row) => sum + (+row.get('commission')?.value || 0),
+      0
+    );
+
+    const deduction = rows.reduce(
+      (sum, row) => sum + (+row.get('deduction')?.value || 0),
+      0
+    );
+
+    return {
+      dailySalary,
+      bonus,
+      commission,
+      deduction,
+      grandTotal:
+        dailySalary +
+        bonus +
+        commission -
+        deduction,
+    };
   }
 
   selectedWallet() {
@@ -253,6 +288,9 @@ export class Operations implements OnInit {
         })
       );
     });
+  }
+  getSalaryConfig(userId: number) {
+    return this.salaryConfigurations().find(c => c.userId === userId);
   }
 
   setOpTab(tab: any) {
@@ -434,11 +472,11 @@ export class Operations implements OnInit {
       },
       error: (err: any) => {
         this.showError(
-    'Operation Failed',
-    err.error?.error ||
-    err.error?.message ||
-    'Something went wrong.'
-);
+          'Operation Failed',
+          err.error?.error ||
+          err.error?.message ||
+          'Something went wrong.'
+        );
         this.isSaving.set(false);
         this.cdr.detectChanges();
       },

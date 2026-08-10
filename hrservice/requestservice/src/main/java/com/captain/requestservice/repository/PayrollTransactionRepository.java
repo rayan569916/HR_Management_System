@@ -18,4 +18,6 @@ public interface PayrollTransactionRepository extends JpaRepository<PayrollTrans
 
     @Query("select coalesce(sum(t.amount), 0) from PayrollTransaction t where t.transactionType = :type and t.transactionDate between :from and :to")
     BigDecimal sumByTypeBetween(@Param("type") PayrollTransactionType type, @Param("from") LocalDate from, @Param("to") LocalDate to);
+
+    boolean existsByUserIdAndTransactionDateAndTransactionType(Long userId, LocalDate date, PayrollTransactionType transactionType);
 }
