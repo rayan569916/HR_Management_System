@@ -2,7 +2,12 @@ package com.captain.requestservice.entity.careers;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 import java.time.LocalDateTime;
 
 @Entity
@@ -64,6 +69,11 @@ public class CareerApplication {
 
     private Long folderId;
 
+    @Builder.Default
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(columnDefinition = "jsonb")
+    private List<CareerRemark> remarks = new ArrayList<>();
+
     @Column(nullable = false)
     private LocalDateTime submittedAt;
 
@@ -71,5 +81,15 @@ public class CareerApplication {
     public void prePersist() {
         this.submittedAt = LocalDateTime.now();
         if (this.status == null) this.status = "PENDING";
+        if (this.remarks == null) this.remarks = new ArrayList<>();
+    }
+
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class CareerRemark implements Serializable {
+        private String id;
+        private Long userId;
+        private String remarks;
     }
 }

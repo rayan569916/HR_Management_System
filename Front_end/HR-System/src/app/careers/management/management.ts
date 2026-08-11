@@ -56,14 +56,14 @@ export class Management implements OnInit, OnDestroy {
   loading = false;
 
   // ─── Filters ─────────────────────────────────────────────────────────────────
-  filterLanguage = '';
-  filterCountry = '';
-  filterState = '';
-  filterPosition = '';
-  filterZodiac = '';
-  filterGender = '';
-  filterCarAvailable = '';
-  filterFolderId: number | null = null;
+  filterLanguage: string[] = [];
+  filterCountry: string[] = [];
+  filterState: string[] = [];
+  filterPosition: string[] = [];
+  filterZodiac: string[] = [];
+  filterGender: string[] = [];
+  filterCarAvailable: string[] = [];
+  filterFolderId: number[] = [];
   readonly zodiacSigns = ZODIAC_SIGNS;
 
   userRole = '';
@@ -109,53 +109,273 @@ export class Management implements OnInit, OnDestroy {
   deleting = false;
 
   mobileFilterOpen = false;
-focusMobileSearch = false;
+  focusMobileSearch = false;
 
-toggleCountry(name: string) { this.filterCountry = this.filterCountry === name ? '' : name; }
-toggleLanguage(name: string) { this.filterLanguage = this.filterLanguage === name ? '' : name; }
-togglePosition(name: string) { this.filterPosition = this.filterPosition === name ? '' : name; }
-toggleZodiac(sign: string) { this.filterZodiac = this.filterZodiac === sign ? '' : sign; }
-toggleGender(g: string) { this.filterGender = this.filterGender === g ? '' : g; }
-toggleCarAvailable(v: string) { this.filterCarAvailable = this.filterCarAvailable === v ? '' : v; }
-toggleFolder(id: number | null | undefined) { 
-  const resolvedId = id ?? null;
-  this.filterFolderId = this.filterFolderId === resolvedId ? null : resolvedId; 
-}
+  toggleCountry(name: string): void {
+    this.filterCountry = this.toggleArrayValue(
+      this.filterCountry,
+      name
+    );
 
-applyMobileFilters() {
-  this.mobileFilterOpen = false;
-  this.loadDashboard();
-}
-
-removeChip(key: string) {
-  switch (key) {
-    case 'filterCountry': this.filterCountry = ''; break;
-    case 'filterLanguage': this.filterLanguage = ''; break;
-    case 'filterPosition': this.filterPosition = ''; break;
-    case 'filterState': this.filterState = ''; break;
-    case 'filterZodiac': this.filterZodiac = ''; break;
-    case 'filterGender': this.filterGender = ''; break;
-    case 'filterCarAvailable': this.filterCarAvailable = ''; break;
-    case 'filterFolderId': this.filterFolderId = null; break;
+    this.loadDashboard(true);
   }
-  this.loadDashboard();
-}
 
-activeFilterChips(): { key: string; label: string }[] {
-  const chips: { key: string; label: string }[] = [];
-  if (this.filterCountry) chips.push({ key: 'filterCountry', label: this.filterCountry });
-  if (this.filterLanguage) chips.push({ key: 'filterLanguage', label: this.filterLanguage });
-  if (this.filterPosition) chips.push({ key: 'filterPosition', label: this.filterPosition });
-  if (this.filterState) chips.push({ key: 'filterState', label: this.filterState });
-  if (this.userRole === 'SUPER_ADMIN' && this.filterZodiac) chips.push({ key: 'filterZodiac', label: this.filterZodiac });
-  if (this.filterGender) chips.push({ key: 'filterGender', label: this.filterGender });
-  if (this.filterCarAvailable) chips.push({ key: 'filterCarAvailable', label: this.filterCarAvailable === 'yes' ? 'Has car' : 'No car' });
-  if (this.filterFolderId) {
-    const folder = this.folders.find(f => f.id === this.filterFolderId);
-    if (folder) chips.push({ key: 'filterFolderId', label: folder.name });
+  toggleLanguage(name: string): void {
+    this.filterLanguage = this.toggleArrayValue(
+      this.filterLanguage,
+      name
+    );
+
+    this.loadDashboard(true);
   }
-  return chips;
-}
+
+  togglePosition(name: string): void {
+    this.filterPosition = this.toggleArrayValue(
+      this.filterPosition,
+      name
+    );
+
+    this.loadDashboard(true);
+  }
+
+  toggleState(name: string): void {
+    this.filterState = this.toggleArrayValue(
+      this.filterState,
+      name
+    );
+
+    this.loadDashboard(true);
+  }
+
+  toggleZodiac(sign: string): void {
+    this.filterZodiac = this.toggleArrayValue(
+      this.filterZodiac,
+      sign
+    );
+
+    this.loadDashboard(true);
+  }
+
+  toggleGender(gender: string): void {
+    this.filterGender = this.toggleArrayValue(
+      this.filterGender,
+      gender
+    );
+
+    this.loadDashboard(true);
+  }
+
+  toggleCarAvailable(value: string): void {
+    this.filterCarAvailable = this.toggleArrayValue(
+      this.filterCarAvailable,
+      value
+    );
+
+    this.loadDashboard(true);
+  }
+
+  toggleFolder(id: number | null | undefined): void {
+
+    if (id == null) {
+      this.filterFolderId = [];
+    } else {
+
+      const index = this.filterFolderId.indexOf(id);
+
+      if (index === -1) {
+        this.filterFolderId = [
+          ...this.filterFolderId,
+          id
+        ];
+      } else {
+        this.filterFolderId =
+          this.filterFolderId.filter(
+            folderId => folderId !== id
+          );
+      }
+
+    }
+
+    this.loadDashboard(true);
+  }
+
+  applyMobileFilters() {
+    this.mobileFilterOpen = false;
+    this.loadDashboard(true);
+  }
+
+  private toggleArrayValue<T>(
+    array: T[],
+    value: T
+  ): T[] {
+
+    const index = array.indexOf(value);
+
+    if (index === -1) {
+      return [...array, value];
+    }
+
+    return array.filter(item => item !== value);
+  }
+
+  removeChip(
+    key: string,
+    value?: string | number
+  ): void {
+
+    switch (key) {
+
+      case 'filterCountry':
+        if (value !== undefined) {
+          this.filterCountry =
+            this.filterCountry.filter(x => x !== value);
+        }
+        break;
+
+      case 'filterLanguage':
+        if (value !== undefined) {
+          this.filterLanguage =
+            this.filterLanguage.filter(x => x !== value);
+        }
+        break;
+
+      case 'filterPosition':
+        if (value !== undefined) {
+          this.filterPosition =
+            this.filterPosition.filter(x => x !== value);
+        }
+        break;
+
+      case 'filterState':
+        if (value !== undefined) {
+          this.filterState =
+            this.filterState.filter(x => x !== value);
+        }
+        break;
+
+      case 'filterZodiac':
+        if (value !== undefined) {
+          this.filterZodiac =
+            this.filterZodiac.filter(x => x !== value);
+        }
+        break;
+
+      case 'filterGender':
+        if (value !== undefined) {
+          this.filterGender =
+            this.filterGender.filter(x => x !== value);
+        }
+        break;
+
+      case 'filterCarAvailable':
+        if (value !== undefined) {
+          this.filterCarAvailable =
+            this.filterCarAvailable.filter(x => x !== value);
+        }
+        break;
+
+      case 'filterFolderId':
+        if (typeof value === 'number') {
+          this.filterFolderId =
+            this.filterFolderId.filter(x => x !== value);
+        }
+        break;
+    }
+
+    this.loadDashboard(true);
+  }
+
+  activeFilterChips(): { key: string; label: string; value?: string | number }[] {
+    const chips: {
+      key: string;
+      label: string;
+      value?: string | number;
+    }[] = [];
+
+    // Countries
+    this.filterCountry.forEach(country => {
+      chips.push({
+        key: 'filterCountry',
+        label: `Country: ${country}`,
+        value: country
+      });
+    });
+
+    // Languages
+    this.filterLanguage.forEach(language => {
+      chips.push({
+        key: 'filterLanguage',
+        label: `Language: ${language}`,
+        value: language
+      });
+    });
+
+    // Positions
+    this.filterPosition.forEach(position => {
+      chips.push({
+        key: 'filterPosition',
+        label: `Position: ${position}`,
+        value: position
+      });
+    });
+
+    // States
+    this.filterState.forEach(state => {
+      chips.push({
+        key: 'filterState',
+        label: `State: ${state}`,
+        value: state
+      });
+    });
+
+    // Zodiac
+    if (this.userRole === 'SUPER_ADMIN') {
+      this.filterZodiac.forEach(zodiac => {
+        chips.push({
+          key: 'filterZodiac',
+          label: `Zodiac: ${zodiac}`,
+          value: zodiac
+        });
+      });
+    }
+
+    // Gender
+    this.filterGender.forEach(gender => {
+      chips.push({
+        key: 'filterGender',
+        label: `Gender: ${gender}`,
+        value: gender
+      });
+    });
+
+    // Car
+    this.filterCarAvailable.forEach(car => {
+      chips.push({
+        key: 'filterCarAvailable',
+        label: car === 'yes' ? 'Has car' : 'No car',
+        value: car
+      });
+    });
+
+    // Folders
+    this.filterFolderId.forEach(folderId => {
+
+      const folder = this.folders.find(
+        f => f.id === folderId
+      );
+
+      if (folder) {
+        chips.push({
+          key: 'filterFolderId',
+          label: `Folder: ${folder.name}`,
+          value: folderId
+        });
+      }
+
+    });
+
+    return chips;
+  }
 
   // ─── Glass Confirm Modal (pink / careers) ─────────────────────────────────────
   glassModalVisible = false;
@@ -220,15 +440,15 @@ activeFilterChips(): { key: string; label: string }[] {
     this.userRole = this.authService.getUserRole() || 'Staff';
     this.route.params.subscribe(params => {
       this.activeTab = params['section'] || 'applicants';
-      if(this.activeTab==='folders'){
+      if (this.activeTab === 'folders') {
         this.loadFolders();
       }
-      else if(this.activeTab==='applicants'){
+      else if (this.activeTab === 'applicants') {
         this.loadDashboard();
         this.loadLookups();
         this.loadFolders();
       }
-      else if(this.activeTab==='lookup'){
+      else if (this.activeTab === 'lookup') {
         this.loadLookups();
       }
     });
@@ -274,20 +494,23 @@ activeFilterChips(): { key: string; label: string }[] {
 
   // ─── Dashboard / filter ──────────────────────────────────────────────────────
 
-  loadDashboard(resetPage = true): void {
+  loadDashboard(resetPage = false): void {
+
     if (resetPage) {
       this.currentPage = 0;
     }
+
     this.loading = true;
+
     this.svc.getDashboard({
-      language: this.filterLanguage || undefined,
-      country: this.filterCountry || undefined,
-      state: this.filterState || undefined,
-      position: this.filterPosition || undefined,
-      zodiacSign: this.filterZodiac || undefined,
-      gender: this.filterGender || undefined,
-      carAvailable: this.filterCarAvailable || undefined,
-      folderId: this.filterFolderId ?? undefined,
+      country: this.filterCountry,
+      language: this.filterLanguage,
+      state: this.filterState,
+      position: this.filterPosition,
+      zodiacSign: this.filterZodiac,
+      gender: this.filterGender,
+      carAvailable: this.filterCarAvailable,
+      folderId: this.filterFolderId,
       search: this.filterSearch.trim() || undefined,
       page: this.currentPage,
       size: this.pageSize
@@ -305,12 +528,11 @@ activeFilterChips(): { key: string; label: string }[] {
         this.totalPages = data.totalPages ?? 0;
         this.totalElements = data.totalElements ?? 0;
         this.loading = false;
-        
+
         if (this.scrollTrigger && this.observer && isPlatformBrowser(this.platformId)) {
-            // Re-observe if it wasn't observed yet
-            this.observer.observe(this.scrollTrigger.nativeElement);
+          this.observer.observe(this.scrollTrigger.nativeElement);
         }
-        
+
         this.cdr.detectChanges();
       },
       error: () => { this.loading = false; this.showToast('Failed to load applicants.'); }
@@ -333,15 +555,18 @@ activeFilterChips(): { key: string; label: string }[] {
   }
 
   clearFilters(): void {
-    this.filterLanguage = '';
-    this.filterCountry = '';
-    this.filterState = '';
-    this.filterPosition = '';
-    this.filterZodiac = '';
-    this.filterGender = '';
-    this.filterCarAvailable = '';
-    this.filterFolderId = null;
+
+    this.filterLanguage = [];
+    this.filterCountry = [];
+    this.filterState = [];
+    this.filterPosition = [];
+    this.filterZodiac = [];
+    this.filterGender = [];
+    this.filterCarAvailable = [];
+    this.filterFolderId = [];
+
     this.filterSearch = '';
+
     this.loadDashboard(true);
   }
 
@@ -570,8 +795,17 @@ activeFilterChips(): { key: string; label: string }[] {
     if (tab === 'folders') this.loadFolders();
   }
 
-  openDetail(app: CareerApplicationManagementDto): void { this.selectedApp = app; }
-  closeDetail(): void { this.selectedApp = null; }
+  openDetail(app: CareerApplicationManagementDto): void {
+    this.selectedApp = app;
+    this.assigningFolderId = app.folder?.folderId ?? null;
+    this.newRemark = '';
+  }
+
+  closeDetail(): void {
+    this.selectedApp = null;
+    this.assigningFolderId = null;
+    this.newRemark = '';
+  }
 
   publicImageUrl(path: string | null | undefined): string | null {
     if (!path) return null;
@@ -652,7 +886,7 @@ activeFilterChips(): { key: string; label: string }[] {
   }
 
   filterByFolder(folderId: number | null): void {
-    this.filterFolderId = folderId;
+    this.filterFolderId = folderId != null ? [folderId] : [];
     this.setTab('applicants');
     this.loadDashboard(true);
   }
@@ -685,6 +919,8 @@ activeFilterChips(): { key: string; label: string }[] {
   }
 
   assigningFolderId: number | null = null;
+  newRemark = '';
+  savingRemark = false;
 
   doAssignToFolder(app: CareerApplicationManagementDto, folderId: number): void {
     const folder = this.folders.find(f => f.id === folderId);
@@ -699,9 +935,16 @@ activeFilterChips(): { key: string; label: string }[] {
             this.glassModalVisible = false;
             this.glassModalLoading = false;
             this.showToast(`${app.fullName} assigned to folder.`);
-            this.assigningFolderId = null;
-            this.closeDetail();
+            app.folder = {
+              folderId,
+              folderName: folder?.name ?? null
+            };
+            this.dashboard.applications = this.dashboard.applications.map(item =>
+              item.id === app.id ? app : item
+            );
+            this.assigningFolderId = folderId;
             this.loadFolders();
+            this.cdr.detectChanges();
           },
           error: () => {
             this.glassModalLoading = false;
@@ -719,5 +962,29 @@ activeFilterChips(): { key: string; label: string }[] {
 
   get binFolder(): CareerFolderDto | undefined {
     return this.folders.find(f => f.isBin);
+  }
+
+  addRemark(app: CareerApplicationManagementDto): void {
+    const remarks = this.newRemark.trim();
+    if (!remarks || this.savingRemark) return;
+
+    this.savingRemark = true;
+    this.svc.addRemark(app.id, remarks).subscribe({
+      next: updated => {
+        this.savingRemark = false;
+        this.newRemark = '';
+        this.selectedApp = updated;
+        this.assigningFolderId = updated.folder?.folderId ?? null;
+        this.dashboard.applications = this.dashboard.applications.map(item =>
+          item.id === updated.id ? updated : item
+        );
+        this.cdr.detectChanges();
+        this.showToast('Remark added.');
+      },
+      error: () => {
+        this.savingRemark = false;
+        this.showToast('Failed to add remark.');
+      }
+    });
   }
 }

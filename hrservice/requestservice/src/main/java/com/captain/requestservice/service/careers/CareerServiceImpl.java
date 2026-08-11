@@ -14,6 +14,8 @@ import com.captain.requestservice.repository.careers.CareerPositionsRepository;
 import com.captain.requestservice.repository.careers.CountryRepository;
 import com.captain.requestservice.repository.careers.LanguageRepository;
 import com.captain.requestservice.repository.careers.StateRepository;
+import com.captain.requestservice.repository.UserRepository;
+import com.captain.requestservice.entity.User;
 
 import lombok.RequiredArgsConstructor;
 
@@ -31,9 +33,12 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -47,6 +52,7 @@ public class CareerServiceImpl implements CareerService {
     private final StateRepository stateRepository;
     private final CareerApplicationRepository careerApplicationRepository;
     private final CareerFolderRepository careerFolderRepository;
+    private final UserRepository userRepository;
 
     private static final String UPLOAD_DIR = "uploads/careers/";
 
@@ -75,14 +81,14 @@ public class CareerServiceImpl implements CareerService {
     }
 
     @Override
-    public CareerManagementDashboard getManagementDashboard(String language,
-                                                           String country,
-                                                           String state,
-                                                           String position,
-                                                           String zodiacSign,
-                                                           String gender,
-                                                           String carAvailable,
-                                                           Long folderId,
+    public CareerManagementDashboard getManagementDashboard(List<String> language,
+                                                           List<String> country,
+                                                           List<String> state,
+                                                           List<String> position,
+                                                           List<String> zodiacSign,
+                                                           List<String> gender,
+                                                           List<String> carAvailable,
+                                                           List<String> folderId,
                                                            String search,
                                                            int page,
                                                            int size) {
@@ -92,35 +98,48 @@ public class CareerServiceImpl implements CareerService {
         // Zodiac sign is a computed field (not a DB column), so if it is requested
         // we cannot filter it at the DB level. We fall back to fetching all matched
         // records in-memory for that specific filter, then paginate ourselves.
-        if (!isBlank(zodiacSign)) {
-            List<CareerApplicationManagementDto> all = careerApplicationRepository.findAll(spec).stream()
-                    .map(this::mapToManagementDto)
-                    .filter(dto -> zodiacSign.equalsIgnoreCase(dto.getZodiacSign()))
-                    .collect(Collectors.toList());
+        if (zodiacSign != null) {
+            List<String> validZodiacs = normalizeFilterValues(zodiacSign);
+            if (!validZodiacs.isEmpty()) {
+                List<String> lowerZodiac = validZodiacs.stream()
+                        .map(String::toLowerCase)
+                        .collect(Collectors.toList());
+                List<CareerApplication> matchedApplications =
+                        careerApplicationRepository.findAll(spec, Sort.by(Sort.Direction.DESC, "submittedAt"));
+                Map<Long, CareerFolder> foldersById = loadFoldersForApplications(matchedApplications);
+                Map<Long, User> usersById = loadUsersForRemarks(matchedApplications);
+                List<CareerApplicationManagementDto> all = matchedApplications.stream()
+                        .map(app -> mapToManagementDto(app, foldersById, usersById))
+                        .filter(dto -> dto.getZodiacSign() != null && lowerZodiac.contains(dto.getZodiacSign().toLowerCase()))
+                        .collect(Collectors.toList());
 
-            int total = all.size();
-            int fromIndex = page * size;
-            int toIndex   = Math.min(fromIndex + size, total);
-            List<CareerApplicationManagementDto> pageSlice =
-                    fromIndex >= total ? Collections.emptyList() : all.subList(fromIndex, toIndex);
+                int total = all.size();
+                int fromIndex = page * size;
+                int toIndex   = Math.min(fromIndex + size, total);
+                List<CareerApplicationManagementDto> pageSlice =
+                        fromIndex >= total ? Collections.emptyList() : all.subList(fromIndex, toIndex);
 
-            int totalPages = size == 0 ? 0 : (int) Math.ceil((double) total / size);
+                int totalPages = size == 0 ? 0 : (int) Math.ceil((double) total / size);
 
-            CareerManagementDashboard dashboard = new CareerManagementDashboard();
-            dashboard.setTotalRequests(careerApplicationRepository.count());
-            dashboard.setFilteredRequests(total);
-            dashboard.setTotalElements(total);
-            dashboard.setTotalPages(totalPages);
-            dashboard.setApplications(pageSlice);
-            return dashboard;
+                CareerManagementDashboard dashboard = new CareerManagementDashboard();
+                dashboard.setTotalRequests(careerApplicationRepository.count());
+                dashboard.setFilteredRequests(total);
+                dashboard.setTotalElements(total);
+                dashboard.setTotalPages(totalPages);
+                dashboard.setApplications(pageSlice);
+                return dashboard;
+            }
         }
 
         // Standard path: let the DB handle pagination.
         PageRequest pageRequest = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "submittedAt"));
         Page<CareerApplication> resultPage = careerApplicationRepository.findAll(spec, pageRequest);
 
-        List<CareerApplicationManagementDto> applications = resultPage.getContent().stream()
-                .map(this::mapToManagementDto)
+        List<CareerApplication> pageContent = resultPage.getContent();
+        Map<Long, CareerFolder> foldersById = loadFoldersForApplications(pageContent);
+        Map<Long, User> usersById = loadUsersForRemarks(pageContent);
+        List<CareerApplicationManagementDto> applications = pageContent.stream()
+                .map(app -> mapToManagementDto(app, foldersById, usersById))
                 .collect(Collectors.toList());
 
         CareerManagementDashboard dashboard = new CareerManagementDashboard();
@@ -273,30 +292,75 @@ public class CareerServiceImpl implements CareerService {
     }
 
     private Specification<CareerApplication> buildApplicationFilter(
-            String language, String country, String state, String position,
-            String gender, String carAvailable, Long folderId, String search) {
+            List<String> language, List<String> country, List<String> state, List<String> position,
+            List<String> gender, List<String> carAvailable, List<String> folderId, String search) {
         return (root, query, cb) -> {
             var predicates = new java.util.ArrayList<jakarta.persistence.criteria.Predicate>();
-            if (!isBlank(country)) {
-                predicates.add(cb.like(cb.lower(root.get("country")), "%" + country.toLowerCase() + "%"));
+            
+            if (country != null) {
+                var valid = normalizeFilterValues(country);
+                if (!valid.isEmpty()) {
+                    var ors = valid.stream()
+                            .map(c -> cb.like(cb.lower(root.get("country")), "%" + c.toLowerCase() + "%"))
+                            .toArray(jakarta.persistence.criteria.Predicate[]::new);
+                    predicates.add(cb.or(ors));
+                }
             }
-            if (!isBlank(state)) {
-                predicates.add(cb.like(cb.lower(root.get("state")), "%" + state.toLowerCase() + "%"));
+            if (state != null) {
+                var valid = normalizeFilterValues(state);
+                if (!valid.isEmpty()) {
+                    var ors = valid.stream()
+                            .map(s -> cb.like(cb.lower(root.get("state")), "%" + s.toLowerCase() + "%"))
+                            .toArray(jakarta.persistence.criteria.Predicate[]::new);
+                    predicates.add(cb.or(ors));
+                }
             }
-            if (!isBlank(language)) {
-                predicates.add(cb.like(cb.lower(root.get("languagesKnown")), "%" + language.toLowerCase() + "%"));
+            if (language != null) {
+                var valid = normalizeFilterValues(language);
+                if (!valid.isEmpty()) {
+                    var ors = valid.stream()
+                            .map(l -> cb.like(cb.lower(root.get("languagesKnown")), "%" + l.toLowerCase() + "%"))
+                            .toArray(jakarta.persistence.criteria.Predicate[]::new);
+                    predicates.add(cb.or(ors));
+                }
             }
-            if (!isBlank(position)) {
-                predicates.add(cb.like(cb.lower(root.get("positionsInterestedIn")), "%" + position.toLowerCase() + "%"));
+            if (position != null) {
+                var valid = normalizeFilterValues(position);
+                if (!valid.isEmpty()) {
+                    var ors = valid.stream()
+                            .map(p -> cb.like(cb.lower(root.get("positionsInterestedIn")), "%" + p.toLowerCase() + "%"))
+                            .toArray(jakarta.persistence.criteria.Predicate[]::new);
+                    predicates.add(cb.or(ors));
+                }
             }
-            if (!isBlank(gender)) {
-                predicates.add(cb.equal(cb.lower(root.get("gender")), gender.toLowerCase()));
+            if (gender != null) {
+                var valid = normalizeFilterValues(gender);
+                if (!valid.isEmpty()) {
+                    var ors = valid.stream()
+                            .map(g -> cb.equal(cb.lower(root.get("gender")), g.toLowerCase()))
+                            .toArray(jakarta.persistence.criteria.Predicate[]::new);
+                    predicates.add(cb.or(ors));
+                }
             }
-            if (!isBlank(carAvailable)) {
-                predicates.add(cb.equal(cb.lower(root.get("carAvailable")), carAvailable.toLowerCase()));
+            if (carAvailable != null) {
+                var valid = normalizeFilterValues(carAvailable);
+                if (!valid.isEmpty()) {
+                    var ors = valid.stream()
+                            .map(c -> cb.equal(cb.lower(root.get("carAvailable")), c.toLowerCase()))
+                            .toArray(jakarta.persistence.criteria.Predicate[]::new);
+                    predicates.add(cb.or(ors));
+                }
             }
             if (folderId != null) {
-                predicates.add(cb.equal(root.get("folderId"), folderId));
+                List<Long> ids = normalizeFilterValues(folderId).stream()
+                        .map(f -> {
+                            try { return Long.valueOf(f); } catch (Exception e) { return null; }
+                        })
+                        .filter(java.util.Objects::nonNull)
+                        .collect(Collectors.toList());
+                if (!ids.isEmpty()) {
+                    predicates.add(root.get("folderId").in(ids));
+                }
             }
             if (!isBlank(search)) {
                 String pattern = "%" + search.toLowerCase() + "%";
@@ -307,11 +371,59 @@ public class CareerServiceImpl implements CareerService {
                 );
                 predicates.add(searchOr);
             }
+            
+            if (predicates.isEmpty()) {
+                return cb.conjunction();
+            }
             return cb.and(predicates.toArray(new jakarta.persistence.criteria.Predicate[0]));
         };
     }
 
-    private CareerApplicationManagementDto mapToManagementDto(CareerApplication app) {
+    private List<String> normalizeFilterValues(List<String> values) {
+        if (values == null) return Collections.emptyList();
+        return values.stream()
+                .filter(s -> s != null && !s.trim().isEmpty())
+                .flatMap(s -> Arrays.stream(s.split(",")))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .distinct()
+                .collect(Collectors.toList());
+    }
+
+    private Map<Long, CareerFolder> loadFoldersForApplications(List<CareerApplication> applications) {
+        List<Long> folderIds = applications.stream()
+                .map(CareerApplication::getFolderId)
+                .filter(Objects::nonNull)
+                .distinct()
+                .collect(Collectors.toList());
+
+        if (folderIds.isEmpty()) {
+            return Collections.emptyMap();
+        }
+
+        return careerFolderRepository.findAllById(folderIds).stream()
+                .collect(Collectors.toMap(CareerFolder::getId, folder -> folder));
+    }
+
+    private Map<Long, User> loadUsersForRemarks(List<CareerApplication> applications) {
+        List<Long> userIds = applications.stream()
+                .map(CareerApplication::getRemarks)
+                .filter(Objects::nonNull)
+                .flatMap(List::stream)
+                .map(CareerApplication.CareerRemark::getUserId)
+                .filter(Objects::nonNull)
+                .distinct()
+                .collect(Collectors.toList());
+
+        if (userIds.isEmpty()) {
+            return Collections.emptyMap();
+        }
+
+        return userRepository.findAllById(userIds).stream()
+                .collect(Collectors.toMap(User::getId, user -> user));
+    }
+
+    private CareerApplicationManagementDto mapToManagementDto(CareerApplication app, Map<Long, CareerFolder> foldersById, Map<Long, User> usersById) {
         CareerApplicationManagementDto dto = new CareerApplicationManagementDto();
         dto.setId(app.getId());
         dto.setFullName(app.getFullName());
@@ -332,6 +444,14 @@ public class CareerServiceImpl implements CareerService {
         dto.setCvPath(toPublicCareerImagePath(app.getCvPath()));
         dto.setStatus(app.getStatus());
         dto.setSubmittedAt(app.getSubmittedAt() != null ? app.getSubmittedAt().toString() : null);
+        if (app.getFolderId() != null) {
+            CareerFolder folder = foldersById.get(app.getFolderId());
+            FolderDto folderDto = new FolderDto();
+            folderDto.setFolderId(app.getFolderId());
+            folderDto.setFolderName(folder != null ? folder.getName() : null);
+            dto.setFolder(folderDto);
+        }
+        dto.setRemarks(mapRemarks(app.getRemarks(), usersById));
         // Split comma-separated stored lists back into List<String>
         dto.setPositionsInterestedIn(
             app.getPositionsInterestedIn() != null
@@ -344,6 +464,22 @@ public class CareerServiceImpl implements CareerService {
         // Compute zodiac from realDob
         dto.setZodiacSign(computeZodiac(app.getRealDob()));
         return dto;
+    }
+
+    private List<CareerRemarkDto> mapRemarks(List<CareerApplication.CareerRemark> remarks, Map<Long, User> usersById) {
+        if (remarks == null) return Collections.emptyList();
+        return remarks.stream()
+                .filter(Objects::nonNull)
+                .map(remark -> {
+                    CareerRemarkDto dto = new CareerRemarkDto();
+                    dto.setId(remark.getId());
+                    dto.setUserId(remark.getUserId());
+                    dto.setRemarks(remark.getRemarks());
+                    User user = usersById.get(remark.getUserId());
+                    dto.setUserFullName(user != null ? user.getName() : "Unknown User");
+                    return dto;
+                })
+                .collect(Collectors.toList());
     }
 
     private String toPublicCareerImagePath(String storedPath) {
@@ -451,6 +587,32 @@ public class CareerServiceImpl implements CareerService {
     }
 
     // ─── Folder Management ───────────────────────────────────────────────────────
+
+    @Override
+    public CareerApplicationManagementDto addApplicationRemark(Long applicationId, Long userId, AddCareerRemarkRequest request) {
+        if (request == null || isBlank(request.getRemarks())) {
+            throw new RuntimeException("Remarks cannot be empty");
+        }
+
+        CareerApplication application = careerApplicationRepository.findById(applicationId)
+                .orElseThrow(() -> new RuntimeException("Application not found: " + applicationId));
+
+        List<CareerApplication.CareerRemark> remarks = application.getRemarks() == null
+                ? new ArrayList<>()
+                : new ArrayList<>(application.getRemarks());
+
+        remarks.add(new CareerApplication.CareerRemark(
+                UUID.randomUUID().toString(),
+                userId,
+                request.getRemarks().trim()
+        ));
+
+        application.setRemarks(remarks);
+        CareerApplication saved = careerApplicationRepository.save(application);
+        Map<Long, CareerFolder> foldersById = loadFoldersForApplications(List.of(saved));
+        Map<Long, User> usersById = loadUsersForRemarks(List.of(saved));
+        return mapToManagementDto(saved, foldersById, usersById);
+    }
 
     @Override
     public List<CareerFolderDto> getAllFolders() {

@@ -161,6 +161,13 @@ public class PayrollService {
         if (!isPositive(request.amount())) {
             throw new IllegalArgumentException("Amount must be greater than zero");
         }
+
+        LocalDate date = request.transactionDate() != null ? request.transactionDate() : LocalDate.now();
+
+        if (transactionRepository.existsByUserIdAndTransactionDateAndTransactionType(request.userId(), date, PayrollTransactionType.DAILY_SALARY)) {
+            throw new RuntimeException("Daily salary already credited for user: " + request.userId());
+        }
+
         return toTransactionResponse(createTransaction(
                 findUser(request.userId()),
                 findUser(actorId),

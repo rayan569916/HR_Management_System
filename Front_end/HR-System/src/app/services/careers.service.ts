@@ -36,6 +36,18 @@ export interface CareerApplicationResponse {
   message: string;
 }
 
+export interface FolderDto {
+  folderName: string | null;
+  folderId: number;
+}
+
+export interface CareerRemarkDto {
+  id: string;
+  userId: number;
+  userFullName: string;
+  remarks: string;
+}
+
 // ─── Management DTOs ──────────────────────────────────────────────────────────
 
 export interface CareerApplicationManagementDto {
@@ -61,6 +73,8 @@ export interface CareerApplicationManagementDto {
   cvPath: string | null;
   status: string;
   submittedAt: string;
+  folder: FolderDto | null;
+  remarks: CareerRemarkDto[];
 }
 
 export interface CareerManagementDashboard {
@@ -72,7 +86,7 @@ export interface CareerManagementDashboard {
 }
 
 export interface CountryCreateRequest { name: string; code: string; flag?: string; }
-export interface StateCreateRequest   { name: string; countryId: number; }
+export interface StateCreateRequest { name: string; countryId: number; }
 export interface LanguageCreateRequest { name: string; }
 export interface PositionCreateRequest { positionName: string; status: string; positionType: string; }
 
@@ -126,36 +140,75 @@ export class CareersService {
   // ─── Management (requires CAREER_MANAGEMENT permission / auth token) ────────
 
   getDashboard(filters: {
-    language?: string;
-    country?: string;
-    state?: string;
-    position?: string;
-    zodiacSign?: string;
-    gender?: string;
-    carAvailable?: string;
-    folderId?: number | null;
+    language?: string[];
+    country?: string[];
+    state?: string[];
+    position?: string[];
+    zodiacSign?: string[];
+    gender?: string[];
+    carAvailable?: string[];
+    folderId?: number[];
     search?: string;
     page?: number;
     size?: number;
   } = {}): Observable<CareerManagementDashboard> {
     if (!isPlatformBrowser(this.platformId)) {
-      return of({ totalRequests: 0, filteredRequests: 0, applications: [] });
+      return of({
+        totalRequests: 0,
+        filteredRequests: 0,
+        applications: []
+      });
     }
+
     let params = new HttpParams();
-    if (filters.language)     params = params.set('language',     filters.language);
-    if (filters.country)      params = params.set('country',      filters.country);
-    if (filters.state)        params = params.set('state',        filters.state);
-    if (filters.position)     params = params.set('position',     filters.position);
-    if (filters.zodiacSign)   params = params.set('zodiacSign',   filters.zodiacSign);
-    if (filters.gender)       params = params.set('gender',       filters.gender);
-    if (filters.carAvailable) params = params.set('carAvailable', filters.carAvailable);
-    if (filters.folderId != null) params = params.set('folderId', filters.folderId.toString());
-    if (filters.search)       params = params.set('search',       filters.search);
-    if (filters.page !== undefined) params = params.set('page', filters.page.toString());
-    if (filters.size !== undefined) params = params.set('size', filters.size.toString());
-    
+
+    /*
+     * Helper for multi-value parameters.
+     *
+     * Example:
+     * country = ['Saudi Arabia', 'India']
+     *
+     * produces:
+     * ?country=Saudi%20Arabia&country=India
+     */
+    const appendArray = (
+      key: string,
+      values?: string[] | number[]
+    ) => {
+      if (!values || values.length === 0) {
+        return;
+      }
+
+      values.forEach(value => {
+        params = params.append(key, value.toString());
+      });
+    };
+
+    appendArray('language', filters.language);
+    appendArray('country', filters.country);
+    appendArray('state', filters.state);
+    appendArray('position', filters.position);
+    appendArray('zodiacSign', filters.zodiacSign);
+    appendArray('gender', filters.gender);
+    appendArray('carAvailable', filters.carAvailable);
+    appendArray('folderId', filters.folderId);
+
+    if (filters.search) {
+      params = params.set('search', filters.search);
+    }
+
+    if (filters.page !== undefined) {
+      params = params.set('page', filters.page.toString());
+    }
+
+    if (filters.size !== undefined) {
+      params = params.set('size', filters.size.toString());
+    }
+
     return this.http.get<CareerManagementDashboard>(
-      `${this.base}/management/dashboard`, { params });
+      `${this.base}/management/dashboard`,
+      { params }
+    );
   }
 
   createCountry(req: CountryCreateRequest): Observable<CountryDto> {
@@ -212,5 +265,12 @@ export class CareersService {
 
   moveToBin(applicationId: number): Observable<void> {
     return this.http.put<void>(`${this.base}/management/applications/${applicationId}/bin`, {});
+  }
+
+  addRemark(applicationId: number, remarks: string): Observable<CareerApplicationManagementDto> {
+    return this.http.post<CareerApplicationManagementDto>(
+      `${this.base}/management/applications/${applicationId}/remarks`,
+      { remarks }
+    );
   }
 }

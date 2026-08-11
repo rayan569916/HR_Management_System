@@ -29,7 +29,7 @@ export class Operations implements OnInit {
   private fb = inject(FormBuilder);
   private cdr = inject(ChangeDetectorRef);
 
-  operationTab = signal<OperationTab>('daily');
+  operationTab = signal<OperationTab>('transaction');
   employeeWallets = signal<WalletResponse[]>([]);
   salaryConfigurations = signal<SalaryConfigurationResponse[]>([]);
 
@@ -133,6 +133,56 @@ export class Operations implements OnInit {
     };
   }
 
+
+
+  private updateTransactionAmount(): void {
+    const transactionType =
+      this.transactionFormGroup.get('transactionType')?.value;
+
+    const userId =
+      this.transactionFormGroup.get('userId')?.value;
+
+    const amountControl =
+      this.transactionFormGroup.get('amount');
+
+    if (!amountControl) {
+      return;
+    }
+
+    if (transactionType === 'DAILY_SALARY') {
+
+      // No employee selected yet
+      if (!userId) {
+        amountControl.setValue(0, { emitEvent: false });
+        amountControl.disable({ emitEvent: false });
+        return;
+      }
+
+      // Get salary for currently selected employee
+      const dailySalary = this.selectedDailySalary('transaction')
+
+      amountControl.setValue(dailySalary, {
+        emitEvent: false
+      });
+
+      amountControl.disable({
+        emitEvent: false
+      });
+
+    } else {
+
+      // Other transaction types
+      amountControl.enable({
+        emitEvent: false
+      });
+
+      amountControl.setValue(0, {
+        emitEvent: false
+      });
+    }
+  }
+
+
   selectedWallet() {
     const userId = Number(
       this.paymentFormGroup.get('userId')?.value ||
@@ -143,11 +193,19 @@ export class Operations implements OnInit {
     return this.employeeWallets().find((w) => w.userId === userId) || null;
   }
 
-  selectedDailySalary() {
-    const userId = Number(this.dailyFormGroup.get('userId')?.value || 0);
-    const config = this.salaryConfigurations().find((c) => Number(c.userId) === userId);
-    return config?.dailySalary ?? 0;
+  selectedDailySalary(type: 'daily' | 'transaction') {
+    if (type === 'transaction') {
+      const userId = Number(this.transactionFormGroup.get('userId')?.value || 0);
+      const config = this.salaryConfigurations().find((c) => Number(c.userId) === userId);
+      return config?.dailySalary ?? 0;
+    }
+    else {
+      const userId = Number(this.dailyFormGroup.get('userId')?.value || 0);
+      const config = this.salaryConfigurations().find((c) => Number(c.userId) === userId);
+      return config?.dailySalary ?? 0;
+    }
   }
+
 
   ngOnInit() {
     const navState = history.state;
@@ -175,6 +233,19 @@ export class Operations implements OnInit {
     });
 
     this.loadData();
+    this.transactionFormGroup
+      .get('transactionType')
+      ?.valueChanges
+      .subscribe((type) => {
+        this.updateTransactionAmount();
+      });
+
+    this.transactionFormGroup
+      .get('userId')
+      ?.valueChanges
+      .subscribe((userId) => {
+        this.updateTransactionAmount();
+      });
   }
 
 
@@ -374,7 +445,7 @@ export class Operations implements OnInit {
   }
 
   addTransaction() {
-    const { userId, amount, transactionType } = this.transactionFormGroup.value;
+    const { userId, amount, transactionType } = this.transactionFormGroup.getRawValue();
     if (!userId || !amount) return;
     const wallet = this.employeeWallets().find(w => w.userId === Number(userId));
     this.openConfirm({
@@ -382,7 +453,7 @@ export class Operations implements OnInit {
       message: `Add a ${transactionType} of ${this.formatMoney(amount)} for ${wallet?.employeeName ?? 'this employee'}?`,
       icon: 'payroll',
       action: () => this.saveRequest(
-        this.payrollService.addTransaction({ ...this.transactionFormGroup.value }),
+        this.payrollService.addTransaction({ ...this.transactionFormGroup.getRawValue() }),
         'Transaction added.'
       ),
     });
@@ -438,7 +509,7 @@ export class Operations implements OnInit {
   dailyTotal() {
     const v = this.dailyFormGroup.value;
     return (
-      this.selectedDailySalary() + Number(v.bonus || 0) + Number(v.commission || 0) - Number(v.deduction || 0)
+      this.selectedDailySalary('daily') + Number(v.bonus || 0) + Number(v.commission || 0) - Number(v.deduction || 0)
     );
   }
 

@@ -6,3 +6,17 @@
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
+
+@keyframes wallet-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-wallet-marquee {
+  animation: wallet-marquee 22s linear infinite;
+}
+
+.marquee-track:hover .animate-wallet-marquee {
+  animation-play-state: paused;
+}
+

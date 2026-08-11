@@ -1,14 +1,17 @@
 package com.captain.requestservice.controller.Careers;
 
 import com.captain.requestservice.dto.careers.CareerFolderDto;
+import com.captain.requestservice.service.UserService;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import com.captain.requestservice.dto.careers.CareersDto.*;
 import com.captain.requestservice.service.careers.CareerService;
 
 import java.util.List;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 
 @RestController
@@ -16,6 +19,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class CareersController {
     private final CareerService careerService;
+    private final UserService userService;
 
     // ─── Public endpoints (no auth required) ─────────────────────────────────
 
@@ -62,14 +66,14 @@ public class CareersController {
      */
     @GetMapping("/management/dashboard")
     public ResponseEntity<CareerManagementDashboard> getDashboard(
-            @RequestParam(required = false) String language,
-            @RequestParam(required = false) String country,
-            @RequestParam(required = false) String state,
-            @RequestParam(required = false) String position,
-            @RequestParam(required = false) String zodiacSign,
-            @RequestParam(required = false) String gender,
-            @RequestParam(required = false) String carAvailable,
-            @RequestParam(required = false) Long folderId,
+            @RequestParam(required = false) List<String> language,
+            @RequestParam(required = false) List<String> country,
+            @RequestParam(required = false) List<String> state,
+            @RequestParam(required = false) List<String> position,
+            @RequestParam(required = false) List<String> zodiacSign,
+            @RequestParam(required = false) List<String> gender,
+            @RequestParam(required = false) List<String> carAvailable,
+            @RequestParam(required = false) List<String> folderId,
             @RequestParam(required = false) String search,
             @RequestParam(defaultValue = "0")  int page,
             @RequestParam(defaultValue = "10") int size) {
@@ -126,6 +130,13 @@ public class CareersController {
         return ResponseEntity.noContent().build();
     }
 
+    @PostMapping("/management/applications/{id}/remarks")
+    public ResponseEntity<CareerApplicationManagementDto> addRemark(
+            @PathVariable Long id,
+            @RequestBody AddCareerRemarkRequest request) {
+        return ResponseEntity.ok(careerService.addApplicationRemark(id, getCurrentUserId(), request));
+    }
+
     // ─── Folder endpoints ─────────────────────────────────────────────────────
 
     @GetMapping("/management/folders")
@@ -153,5 +164,16 @@ public class CareersController {
     public ResponseEntity<Void> moveToBin(@PathVariable Long id) {
         careerService.moveToBin(id);
         return ResponseEntity.noContent().build();
+    }
+
+    private Long getCurrentUserId() {
+        Object details = SecurityContextHolder.getContext().getAuthentication().getDetails();
+        if (details instanceof Map) {
+            Long userId = (Long) ((Map<?, ?>) details).get("userId");
+            if (userId != null) return userId;
+        }
+
+        String username = (String) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        return userService.findByName(username).getId();
     }
 }

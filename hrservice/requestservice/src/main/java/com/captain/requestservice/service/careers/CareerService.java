@@ -11,14 +11,14 @@ public interface CareerService {
     List<CountryDto> getAllCountries();
     List<StateDto> getAllStates(Long countryId);
     List<LanguageDto> getAllLanguages();
-    CareerManagementDashboard getManagementDashboard(String language,
-                                                     String country,
-                                                     String state,
-                                                     String position,
-                                                     String zodiacSign,
-                                                     String gender,
-                                                     String carAvailable,
-                                                     Long folderId,
+    CareerManagementDashboard getManagementDashboard(List<String> language,
+                                                     List<String> country,
+                                                     List<String> state,
+                                                     List<String> position,
+                                                     List<String> zodiacSign,
+                                                     List<String> gender,
+                                                     List<String> carAvailable,
+                                                     List<String> folderId,
                                                      String search,
                                                      int page,
                                                      int size);
@@ -27,6 +27,7 @@ public interface CareerService {
     CareerFolderDto updateFolder(Long id, CareerFolderDto request);
     void assignToFolder(Long applicationId, Long folderId);
     void moveToBin(Long applicationId);
+    CareerApplicationManagementDto addApplicationRemark(Long applicationId, Long userId, AddCareerRemarkRequest request);
     CountryDto createCountry(CountryCreateRequest request);
     StateDto createState(StateCreateRequest request);
     LanguageDto createLanguage(LanguageCreateRequest request);

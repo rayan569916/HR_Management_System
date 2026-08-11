@@ -94,6 +94,27 @@ public class CareersDto {
         private String cvPath;
         private String status;
         private String submittedAt;
+        private FolderDto folder;
+        private List<CareerRemarkDto> remarks;
+    }
+
+    @Data
+    public static class FolderDto {
+        private String folderName;
+        private Long folderId;
+    }
+
+    @Data
+    public static class CareerRemarkDto {
+        private String id;
+        private Long userId;
+        private String userFullName;
+        private String remarks;
+    }
+
+    @Data
+    public static class AddCareerRemarkRequest {
+        private String remarks;
     }
 
     @Data

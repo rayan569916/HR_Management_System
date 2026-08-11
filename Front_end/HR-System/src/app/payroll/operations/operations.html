@@ -12,11 +12,11 @@
   <nav class="hidden md:grid md:grid-cols-4 gap-3 mb-6">
     <!-- { id: 'configure', label: 'Configure Salary', icon: 'settings' },
                     { id: 'payment', label: 'Payments', icon: 'wallet' },
+                               { id: 'daily', label: 'Daily Entry', icon: 'calendar' },
                 -->
     <button
       *ngFor="
         let tab of [
-          { id: 'daily', label: 'Daily Entry', icon: 'calendar' },
           { id: 'transaction', label: 'Transactions', icon: 'wallet' },
           { id: 'bulk', label: 'Bulk Entry', icon: 'upload' },
         ]
@@ -125,10 +125,12 @@
     <div class="flex gap-3 w-max pb-2">
       <!-- { id: 'configure', label: 'Configure Salary', icon: 'settings' },
                       { id: 'payment', label: 'Payments', icon: 'wallet' },
+                       
+          { id: 'daily', label: 'Daily Entry', icon: 'calendar' },
                   -->
       @for (
         tab of [
-          { id: 'daily', label: 'Daily Entry', icon: 'calendar' },
+          { id: 'transaction', label: 'Transactions', icon: 'wallet' },
           { id: 'bulk', label: 'Bulk Entry', icon: 'upload' },
         ];
         track tab.id
@@ -729,7 +731,7 @@
                   </div>
 
                   <p class="mt-2 text-3xl font-black tracking-tight text-emerald-700">
-                    {{ formatMoney(selectedDailySalary()) }}
+                    {{ formatMoney(selectedDailySalary('daily')) }}
                   </p>
 
                   <div
@@ -943,6 +945,7 @@
             <option value="BONUS">Bonus</option>
             <option value="COMMISSION">Commission</option>
             <option value="DEDUCTION">Deduction</option>
+            <option value="DAILY_SALARY">Daily Salary</option>
           </select>
           <input
             type="number"
@@ -950,7 +953,13 @@
             step="0.01"
             formControlName="amount"
             placeholder="Amount"
-            class="w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] placeholder:text-[#6B7280] outline-none"
+            [readonly]="transactionFormGroup.get('transactionType')?.value === 'DAILY_SALARY'"
+            class="w-full px-4 py-3 rounded-xl border border-[rgba(0,0,0,0.1)] text-[#111827] placeholder:text-[#6B7280] outline-none transition-all"
+            [ngClass]="
+              transactionFormGroup.get('transactionType')?.value === 'DAILY_SALARY'
+                ? 'bg-slate-100/80 cursor-not-allowed text-slate-500'
+                : 'bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70'
+            "
           />
           <input
             type="date"
@@ -964,6 +973,144 @@
           rows="2"
           class="w-full px-4 py-3 rounded-xl bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 border border-[rgba(0,0,0,0.1)] text-[#111827] placeholder:text-[#6B7280] outline-none"
         ></textarea>
+
+        <div class="w-full">
+          <div
+            class="relative overflow-hidden rounded-2xl border border-emerald-900/10 bg-gradient-to-br from-emerald-50/70 via-emerald-50/70 to-teal-100/70 p-4 shadow-[0_10px_35px_rgba(16,185,129,0.12)]"
+          >
+            <!-- Wave -->
+            <svg
+              class="pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full text-white/50"
+              viewBox="0 0 400 80"
+              preserveAspectRatio="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill="currentColor"
+                d="M0,50 C80,10 160,80 240,45 C300,20 350,55 400,35 L400,80 L0,80 Z"
+              />
+            </svg>
+
+            <!-- Sparkles -->
+            <svg
+              class="absolute right-8 top-4 h-3 w-3 text-emerald-400 animate-pulse"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path d="M12 0L14 10L24 12L14 14L12 24L10 14L0 12L10 10Z" />
+            </svg>
+
+            <svg
+              class="absolute right-24 top-9 h-2 w-2 text-emerald-300 animate-pulse"
+              style="animation-delay: 0.6s"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path d="M12 0L14 10L24 12L14 14L12 24L10 14L0 12L10 10Z" />
+            </svg>
+
+            <svg
+              class="absolute right-16 bottom-8 h-2.5 w-2.5 text-teal-400 animate-pulse"
+              style="animation-delay: 1.1s"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path d="M12 0L14 10L24 12L14 14L12 24L10 14L0 12L10 10Z" />
+            </svg>
+
+            <!-- Wallet -->
+            <div class="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 opacity-95">
+              <svg width="76" height="60" viewBox="0 0 76 60" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="walletBack2" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#a7f3d0" />
+                    <stop offset="100%" stop-color="#6ee7b7" />
+                  </linearGradient>
+
+                  <linearGradient id="walletFront2" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#34d399" />
+                    <stop offset="100%" stop-color="#059669" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Back Card -->
+                <rect
+                  x="18"
+                  y="4"
+                  width="46"
+                  height="34"
+                  rx="8"
+                  fill="url(#walletBack2)"
+                  opacity=".85"
+                  transform="rotate(-6 41 21)"
+                />
+
+                <!-- Wallet -->
+                <rect x="6" y="16" width="52" height="38" rx="9" fill="url(#walletFront2)" />
+
+                <!-- Pocket -->
+                <path
+                  d="M6 30h52v10a9 9 0 0 1-9 9H15a9 9 0 0 1-9-9z"
+                  fill="#047857"
+                  opacity=".55"
+                />
+
+                <!-- Button -->
+                <circle cx="52" cy="35" r="4.5" fill="#d1fae5" />
+                <circle cx="52" cy="35" r="2" fill="#059669" />
+              </svg>
+            </div>
+
+            <!-- Content -->
+            <div class="relative z-10">
+              <div class="flex items-center gap-2">
+                <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-600/10">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-4 w-4 text-emerald-700"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                </div>
+                @if(transactionFormGroup.get('transactionType')?.value === 'DAILY_SALARY') {
+                <p class="text-sm font-semibold tracking-wide text-emerald-900/70">
+                  Selected Daily Salary
+                </p>
+               }
+               @else {
+                <p class="text-sm font-semibold tracking-wide text-emerald-900/70">
+                  Transaction Amount
+                </p>
+               }
+              </div>
+
+              <p class="mt-2 text-3xl font-black tracking-tight text-emerald-700">
+                {{ transactionFormGroup.get('amount')?.value }}
+              </p>
+
+              <div
+                class="mt-3 inline-flex items-center gap-2 rounded-full bg-white/60 px-3 py-1 text-xs font-semibold text-emerald-800 backdrop-blur-sm"
+              >
+                @if(transactionFormGroup.get('transactionType')?.value === 'DAILY_SALARY') {
+                <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                Based on current payroll configuration
+                } @else {
+                <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                Based on amount added
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="flex justify-end mt-6">
           <button
             type="submit"
@@ -1064,21 +1211,21 @@
 
           <tbody class="divide-y divide-[rgba(0,0,0,0.08)]">
             <tr *ngFor="let row of bulkRowsArray.controls; let i = index" [formGroupName]="i">
-<td class="py-3 pr-4">
-  <p class="font-black text-[#111827]">
-    {{ row.get('employeeName')?.value }}
-  </p>
+              <td class="py-3 pr-4">
+                <p class="font-black text-[#111827]">
+                  {{ row.get('employeeName')?.value }}
+                </p>
 
-  @if (getSalaryConfig(row.get('userId')?.value); as config) {
-    <p class="text-xs text-[#6B7280] mt-1">
-      {{ config.entryTime | slice:0:5 }}
-      -
-      {{ config.exitTime | slice:0:5 }}
-      •
-      {{ config.workingHours }} hrs
-    </p>
-  }
-</td>
+                @if (getSalaryConfig(row.get('userId')?.value); as config) {
+                  <p class="text-xs text-[#6B7280] mt-1">
+                    {{ config.entryTime | slice: 0 : 5 }}
+                    -
+                    {{ config.exitTime | slice: 0 : 5 }}
+                    •
+                    {{ config.workingHours }} hrs
+                  </p>
+                }
+              </td>
 
               <td class="py-3 pr-4 text-[#6B7280]">
                 {{ formatMoney(row.get('dailySalary')?.value) }}
