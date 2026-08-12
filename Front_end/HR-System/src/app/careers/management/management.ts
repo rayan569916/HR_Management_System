@@ -192,55 +192,68 @@ export class Management implements OnInit, OnDestroy {
     this.loadDashboard(true);
   }
 
-  toggleFolder(id: number | null | undefined): void {
+  // toggleFolder(id: number | null | undefined): void {
 
-    if (id == null) {
+  //   if (id == null) {
+  //     this.filterFolderId = [];
+  //   } else {
+
+  //     const index = this.filterFolderId.indexOf(id);
+
+  //     if (index === -1) {
+  //       this.filterFolderId = [
+  //         ...this.filterFolderId,
+  //         id
+  //       ];
+  //     } else {
+  //       this.filterFolderId =
+  //         this.filterFolderId.filter(
+  //           folderId => folderId !== id
+  //         );
+  //     }
+
+  //   }
+
+  //   this.loadDashboard(true);
+  // }
+  toggleFolder(id: number | null | undefined): void {
+    const resolvedId = id ?? null;
+
+    if (resolvedId === null) {
+      // All folders
       this.filterFolderId = [];
     } else {
-
-      const index = this.filterFolderId.indexOf(id);
-
-      if (index === -1) {
-        this.filterFolderId = [
-          ...this.filterFolderId,
-          id
-        ];
-      } else {
-        this.filterFolderId =
-          this.filterFolderId.filter(
-            folderId => folderId !== id
-          );
-      }
-
+      // Single folder selection
+      this.filterFolderId = [resolvedId];
     }
 
     this.loadDashboard(true);
   }
 
-userAge(dob?: string | null): number {
-  if (!dob) return 0;
+  userAge(dob?: string | null): number {
+    if (!dob) return 0;
 
-  const birthDate = new Date(dob);
+    const birthDate = new Date(dob);
 
-  if (isNaN(birthDate.getTime())) {
-    return 0;
+    if (isNaN(birthDate.getTime())) {
+      return 0;
+    }
+
+    const today = new Date();
+
+    let age = today.getFullYear() - birthDate.getFullYear();
+
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+
+    if (
+      monthDiff < 0 ||
+      (monthDiff === 0 && today.getDate() < birthDate.getDate())
+    ) {
+      age--;
+    }
+
+    return age;
   }
-
-  const today = new Date();
-
-  let age = today.getFullYear() - birthDate.getFullYear();
-
-  const monthDiff = today.getMonth() - birthDate.getMonth();
-
-  if (
-    monthDiff < 0 ||
-    (monthDiff === 0 && today.getDate() < birthDate.getDate())
-  ) {
-    age--;
-  }
-
-  return age;
-}
 
 
   applyMobileFilters() {
@@ -403,19 +416,25 @@ userAge(dob?: string | null): number {
 
     // Folders
     this.filterFolderId.forEach(folderId => {
-
-      const folder = this.folders.find(
-        f => f.id === folderId
-      );
-
-      if (folder) {
+      if (folderId === -1) {
         chips.push({
           key: 'filterFolderId',
-          label: `Folder: ${folder.name}`,
+          label: `Folder: Unassigned`,
           value: folderId
         });
-      }
+      } else {
+        const folder = this.folders.find(
+          f => f.id === folderId
+        );
 
+        if (folder) {
+          chips.push({
+            key: 'filterFolderId',
+            label: `Folder: ${folder.name}`,
+            value: folderId
+          });
+        }
+      }
     });
 
     return chips;
@@ -876,12 +895,18 @@ userAge(dob?: string | null): number {
     return (first + last).toUpperCase();
   }
 
-  private showToast(msg: string): void {
-    this.toast = msg;
-    if (this.toastTimer) clearTimeout(this.toastTimer);
-    this.toastTimer = setTimeout(() => { this.toast = ''; }, 3500);
+private showToast(msg: string): void {
+  this.toast = msg;
+
+  if (this.toastTimer) {
+    clearTimeout(this.toastTimer);
   }
 
+  this.toastTimer = setTimeout(() => {
+    this.toast = '';
+    this.toastTimer = null;
+  }, 500);
+}
   // ─── Folder Management ──────────────────────────────────────────────────────
 
   folders: CareerFolderDto[] = [];

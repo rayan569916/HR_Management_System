@@ -72,7 +72,7 @@
               <p class="text-[9px] font-semibold uppercase tracking-wide text-slate-400">Total</p>
 
               <p class="text-sm font-black text-slate-800">
-                {{ dashboard.totalRequests}}
+                {{ dashboard.totalRequests }}
               </p>
             </div>
           </div>
@@ -100,7 +100,7 @@
               <p class="text-[9px] font-semibold uppercase tracking-wide text-pink-500">Filtered</p>
 
               <p class="text-sm font-black text-pink-900">
-                {{ dashboard.filteredRequests}}
+                {{ dashboard.filteredRequests }}
               </p>
             </div>
           </div>
@@ -387,138 +387,119 @@
 
     <!-- Mobile filter bar -->
     <div class="md:hidden">
-<!-- Mobile Filter / Search / Statistics -->
-<div class="flex items-center gap-2 pb-4 overflow-x-auto scrollbar-hide">
+      <!-- Mobile Filter / Search / Statistics -->
+      <div class="flex items-center gap-2 pb-4 overflow-x-auto scrollbar-hide">
+        <!-- Filters -->
+        <button
+          type="button"
+          (click)="mobileFilterOpen = true"
+          class="relative flex h-10 shrink-0 items-center gap-1.5 rounded-2xl border border-white/40 bg-white/45 px-3.5 backdrop-blur-xl shadow-lg shadow-black/5 transition-all active:scale-95"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-4 w-4 text-violet-500"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 4h18M6 12h12M10 20h4" />
+          </svg>
 
-  <!-- Filters -->
-  <button
-    type="button"
-    (click)="mobileFilterOpen = true"
-    class="relative flex h-10 shrink-0 items-center gap-1.5 rounded-2xl border border-white/40 bg-white/45 px-3.5 backdrop-blur-xl shadow-lg shadow-black/5 transition-all active:scale-95"
-  >
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      class="h-4 w-4 text-violet-500"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      stroke-width="2"
-    >
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        d="M3 4h18M6 12h12M10 20h4"
-      />
-    </svg>
+          <span class="text-xs font-bold text-slate-700"> Filters </span>
 
-    <span class="text-xs font-bold text-slate-700">
-      Filters
-    </span>
+          <!-- Active filter count -->
+          <span
+            *ngIf="activeFilterChips().length"
+            class="flex h-4 min-w-4 items-center justify-center rounded-full bg-gradient-to-r from-[#f5a8d0] to-[#e0619f] px-1 text-[10px] font-bold text-white"
+          >
+            {{ activeFilterChips().length }}
+          </span>
+        </button>
 
-    <!-- Active filter count -->
-    <span
-      *ngIf="activeFilterChips().length"
-      class="flex h-4 min-w-4 items-center justify-center rounded-full bg-gradient-to-r from-[#f5a8d0] to-[#e0619f] px-1 text-[10px] font-bold text-white"
-    >
-      {{ activeFilterChips().length }}
-    </span>
-  </button>
+        <!-- Search -->
+        <button
+          type="button"
+          (click)="mobileFilterOpen = true; focusMobileSearch = true"
+          class="flex h-10 shrink-0 items-center justify-center rounded-2xl border border-white/40 bg-white/45 px-3 text-violet-500 backdrop-blur-xl shadow-lg shadow-black/5 transition-all active:scale-95"
+          aria-label="Search applicants"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-4 w-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"
+            />
+          </svg>
+        </button>
 
+        <!-- Total Requests -->
+        <div
+          class="flex h-10 shrink-0 items-center gap-2 rounded-2xl border border-white/40 bg-white/35 px-3 backdrop-blur-xl shadow-sm"
+        >
+          <div
+            class="flex h-6 w-6 items-center justify-center rounded-lg bg-slate-800/10 text-slate-700"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-3.5 w-3.5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M17 20h5v-2a4 4 0 00-4-4h-1M9 20H4v-2a4 4 0 014-4h1m4-4a4 4 0 100-8 4 4 0 000-8z"
+              />
+            </svg>
+          </div>
 
-  <!-- Search -->
-  <button
-    type="button"
-    (click)="mobileFilterOpen = true; focusMobileSearch = true"
-    class="flex h-10 shrink-0 items-center justify-center rounded-2xl border border-white/40 bg-white/45 px-3 text-violet-500 backdrop-blur-xl shadow-lg shadow-black/5 transition-all active:scale-95"
-    aria-label="Search applicants"
-  >
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      class="h-4 w-4"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      stroke-width="2"
-    >
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"
-      />
-    </svg>
-  </button>
+          <div class="leading-none">
+            <p class="text-[8px] font-semibold uppercase tracking-wide text-slate-400">Total</p>
 
+            <p class="mt-0.5 text-xs font-black text-slate-800">
+              {{ dashboard.totalRequests }}
+            </p>
+          </div>
+        </div>
 
-  <!-- Total Requests -->
-  <div
-    class="flex h-10 shrink-0 items-center gap-2 rounded-2xl border border-white/40 bg-white/35 px-3 backdrop-blur-xl shadow-sm"
-  >
-    <div
-      class="flex h-6 w-6 items-center justify-center rounded-lg bg-slate-800/10 text-slate-700"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        class="h-3.5 w-3.5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        stroke-width="2"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="M17 20h5v-2a4 4 0 00-4-4h-1M9 20H4v-2a4 4 0 014-4h1m4-4a4 4 0 100-8 4 4 0 000-8z"
-        />
-      </svg>
-    </div>
+        <!-- Filtered Requests -->
+        <div
+          class="flex h-10 shrink-0 items-center gap-2 rounded-2xl border border-pink-200/50 bg-gradient-to-br from-pink-50/60 to-pink-100/40 px-3 backdrop-blur-xl shadow-sm"
+        >
+          <div
+            class="flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-[#f5a8d0] to-[#e0619f] text-white shadow-sm"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-3.5 w-3.5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 4h18M6 12h12M10 20h4" />
+            </svg>
+          </div>
 
-    <div class="leading-none">
-      <p class="text-[8px] font-semibold uppercase tracking-wide text-slate-400">
-        Total
-      </p>
+          <div class="leading-none">
+            <p class="text-[8px] font-semibold uppercase tracking-wide text-pink-500">Filtered</p>
 
-      <p class="mt-0.5 text-xs font-black text-slate-800">
-        {{ dashboard.totalRequests}}
-      </p>
-    </div>
-  </div>
-
-
-  <!-- Filtered Requests -->
-  <div
-    class="flex h-10 shrink-0 items-center gap-2 rounded-2xl border border-pink-200/50 bg-gradient-to-br from-pink-50/60 to-pink-100/40 px-3 backdrop-blur-xl shadow-sm"
-  >
-    <div
-      class="flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-[#f5a8d0] to-[#e0619f] text-white shadow-sm"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        class="h-3.5 w-3.5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        stroke-width="2"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="M3 4h18M6 12h12M10 20h4"
-        />
-      </svg>
-    </div>
-
-    <div class="leading-none">
-      <p class="text-[8px] font-semibold uppercase tracking-wide text-pink-500">
-        Filtered
-      </p>
-
-      <p class="mt-0.5 text-xs font-black text-pink-900">
-        {{ dashboard.filteredRequests}}
-      </p>
-    </div>
-  </div>
-
-</div>
+            <p class="mt-0.5 text-xs font-black text-pink-900">
+              {{ dashboard.filteredRequests }}
+            </p>
+          </div>
+        </div>
+      </div>
       <div>
         <div
           *ngFor="let country of filterCountry"
@@ -611,6 +592,49 @@
           <span class="text-sm sm:text-base">📂</span>
 
           <span class="text-[10px] sm:text-[11px] font-semibold whitespace-nowrap"> All </span>
+        </button>
+        <!-- Unassigned -->
+        <button
+          type="button"
+          (click)="toggleFolder(-1)"
+          [ngClass]="
+            filterFolderId.includes(-1)
+              ? 'border-amber-300 bg-gradient-to-br from-amber-100/70 to-orange-100/70 text-amber-900 shadow-[0_8px_20px_rgba(245,158,11,.18)]'
+              : 'border-white/40 bg-white/40 text-slate-600 hover:bg-white/60'
+          "
+          class="group flex h-9 sm:h-10 min-w-[100px] shrink-0 snap-start items-center gap-1.5 rounded-xl sm:rounded-2xl border px-3 transition-all duration-200 active:scale-95"
+        >
+          <!-- Unassigned icon -->
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-4 w-4 shrink-0"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M15 19a4 4 0 00-8 0m4-6a4 4 0 100-8 4 4 0 000 8zm7-3v6m3-3h-6"
+            />
+          </svg>
+
+          <span class="text-[10px] sm:text-[11px] font-semibold whitespace-nowrap">
+            Unassigned
+          </span>
+
+          <svg
+            *ngIf="filterFolderId.includes(-1)"
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-3.5 w-3.5 shrink-0 text-amber-600"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
         </button>
 
         <!-- Individual folders -->
@@ -1097,12 +1121,38 @@
             <tr
               class="border-b border-white/30 text-xs uppercase tracking-wider text-slate-600 bg-gray-50"
             >
-              <th class="px-5 py-4 cursor-pointer hover:bg-white/40 transition-colors" (click)="toggleSort('id')">
+              <th
+                class="px-5 py-4 cursor-pointer hover:bg-white/40 transition-colors"
+                (click)="toggleSort('id')"
+              >
                 <div class="flex items-center gap-1.5">
                   Id
-                  <div class="flex flex-col opacity-40" [ngClass]="{'opacity-100 text-pink-600': sortColumn === 'id'}">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-2 w-2 mb-px" [ngClass]="{'opacity-20': sortColumn === 'id' && sortDirection === 'desc'}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" /></svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-2 w-2" [ngClass]="{'opacity-20': sortColumn === 'id' && sortDirection === 'asc'}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                  <div
+                    class="flex flex-col opacity-40"
+                    [ngClass]="{ 'opacity-100 text-pink-600': sortColumn === 'id' }"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-2 w-2 mb-px"
+                      [ngClass]="{ 'opacity-20': sortColumn === 'id' && sortDirection === 'desc' }"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="3"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                    </svg>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-2 w-2"
+                      [ngClass]="{ 'opacity-20': sortColumn === 'id' && sortDirection === 'asc' }"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="3"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
                   </div>
                 </div>
               </th>
@@ -1114,12 +1164,43 @@
               @if (userRole === 'SUPER_ADMIN') {
                 <th class="hidden px-4 py-4 md:table-cell">Zodiac</th>
               }
-              <th class="hidden px-4 py-4 md:table-cell cursor-pointer hover:bg-white/40 transition-colors" (click)="toggleSort('salaryExpectation')">
+              <th
+                class="hidden px-4 py-4 md:table-cell cursor-pointer hover:bg-white/40 transition-colors"
+                (click)="toggleSort('salaryExpectation')"
+              >
                 <div class="flex items-center gap-1.5">
                   Salary exp.
-                  <div class="flex flex-col opacity-40" [ngClass]="{'opacity-100 text-pink-600': sortColumn === 'salaryExpectation'}">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-2 w-2 mb-px" [ngClass]="{'opacity-20': sortColumn === 'salaryExpectation' && sortDirection === 'desc'}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" /></svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-2 w-2" [ngClass]="{'opacity-20': sortColumn === 'salaryExpectation' && sortDirection === 'asc'}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                  <div
+                    class="flex flex-col opacity-40"
+                    [ngClass]="{ 'opacity-100 text-pink-600': sortColumn === 'salaryExpectation' }"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-2 w-2 mb-px"
+                      [ngClass]="{
+                        'opacity-20':
+                          sortColumn === 'salaryExpectation' && sortDirection === 'desc',
+                      }"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="3"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                    </svg>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-2 w-2"
+                      [ngClass]="{
+                        'opacity-20': sortColumn === 'salaryExpectation' && sortDirection === 'asc',
+                      }"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="3"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
                   </div>
                 </div>
               </th>
@@ -2211,9 +2292,7 @@
         </div>
 
         <div class="flex-1 overflow-y-auto px-4 sm:px-5 py-4" style="max-height: 280px">
-          <div
-            class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 md:gap-3"
-          >
+          <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 md:gap-3">
             <button
               *ngFor="let p of positions"
               type="button"

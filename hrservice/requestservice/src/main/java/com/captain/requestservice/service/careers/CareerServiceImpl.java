@@ -82,20 +82,21 @@ public class CareerServiceImpl implements CareerService {
 
     @Override
     public CareerManagementDashboard getManagementDashboard(List<String> language,
-                                                           List<String> country,
-                                                           List<String> state,
-                                                           List<String> position,
-                                                           List<String> zodiacSign,
-                                                           List<String> gender,
-                                                           List<String> carAvailable,
-                                                           List<String> folderId,
-                                                           String search,
-                                                           String sortBy,
-                                                           String sortDir,
-                                                           int page,
-                                                           int size) {
+            List<String> country,
+            List<String> state,
+            List<String> position,
+            List<String> zodiacSign,
+            List<String> gender,
+            List<String> carAvailable,
+            List<String> folderId,
+            String search,
+            String sortBy,
+            String sortDir,
+            int page,
+            int size) {
 
-        Specification<CareerApplication> spec = buildApplicationFilter(language, country, state, position, gender, carAvailable, folderId, search);
+        Specification<CareerApplication> spec = buildApplicationFilter(language, country, state, position, gender,
+                carAvailable, folderId, search);
 
         // Zodiac sign is a computed field (not a DB column), so if it is requested
         // we cannot filter it at the DB level. We fall back to fetching all matched
@@ -106,13 +107,14 @@ public class CareerServiceImpl implements CareerService {
                 List<String> lowerZodiac = validZodiacs.stream()
                         .map(String::toLowerCase)
                         .collect(Collectors.toList());
-                List<CareerApplication> matchedApplications =
-                        careerApplicationRepository.findAll(spec, Sort.by(Sort.Direction.DESC, "submittedAt"));
+                List<CareerApplication> matchedApplications = careerApplicationRepository.findAll(spec,
+                        Sort.by(Sort.Direction.DESC, "submittedAt"));
                 Map<Long, CareerFolder> foldersById = loadFoldersForApplications(matchedApplications);
                 Map<Long, User> usersById = loadUsersForRemarks(matchedApplications);
                 List<CareerApplicationManagementDto> all = matchedApplications.stream()
                         .map(app -> mapToManagementDto(app, foldersById, usersById))
-                        .filter(dto -> dto.getZodiacSign() != null && lowerZodiac.contains(dto.getZodiacSign().toLowerCase()))
+                        .filter(dto -> dto.getZodiacSign() != null
+                                && lowerZodiac.contains(dto.getZodiacSign().toLowerCase()))
                         .collect(Collectors.toList());
 
                 if (sortBy != null && !sortBy.trim().isEmpty()) {
@@ -123,7 +125,7 @@ public class CareerServiceImpl implements CareerService {
                             cmp = Long.compare(a.getId() != null ? a.getId() : 0, b.getId() != null ? b.getId() : 0);
                         } else if ("salaryExpectation".equalsIgnoreCase(sortBy)) {
                             cmp = Double.compare(a.getSalaryExpectation() != null ? a.getSalaryExpectation() : 0,
-                                                 b.getSalaryExpectation() != null ? b.getSalaryExpectation() : 0);
+                                    b.getSalaryExpectation() != null ? b.getSalaryExpectation() : 0);
                         } else {
                             // Default fallback
                             cmp = 0;
@@ -134,9 +136,9 @@ public class CareerServiceImpl implements CareerService {
 
                 int total = all.size();
                 int fromIndex = page * size;
-                int toIndex   = Math.min(fromIndex + size, total);
-                List<CareerApplicationManagementDto> pageSlice =
-                        fromIndex >= total ? Collections.emptyList() : all.subList(fromIndex, toIndex);
+                int toIndex = Math.min(fromIndex + size, total);
+                List<CareerApplicationManagementDto> pageSlice = fromIndex >= total ? Collections.emptyList()
+                        : all.subList(fromIndex, toIndex);
 
                 int totalPages = size == 0 ? 0 : (int) Math.ceil((double) total / size);
 
@@ -260,13 +262,13 @@ public class CareerServiceImpl implements CareerService {
 
     @Override
     public CareerApplicationResponse submitApplication(CareerApplicationRequest request,
-                                                       MultipartFile photo,
-                                                       MultipartFile iqamaPhoto,
-                                                       MultipartFile cv,
-                                                       MultipartFile humanVerImg) {
-        String photoPath = saveFile(photo,      "photo_");
+            MultipartFile photo,
+            MultipartFile iqamaPhoto,
+            MultipartFile cv,
+            MultipartFile humanVerImg) {
+        String photoPath = saveFile(photo, "photo_");
         String iqamaPath = saveFile(iqamaPhoto, "iqama_");
-        String cvPath    = saveFile(cv,          "cv_");
+        String cvPath = saveFile(cv, "cv_");
         String humanVerImgPath = saveFile(humanVerImg, "humanVerImg_");
 
         CareerApplication application = CareerApplication.builder()
@@ -287,9 +289,11 @@ public class CareerServiceImpl implements CareerService {
                 .carType(request.getCarType())
                 .gender(request.getGender())
                 .positionsInterestedIn(request.getPositionsInterestedIn() != null
-                        ? String.join(",", request.getPositionsInterestedIn()) : null)
+                        ? String.join(",", request.getPositionsInterestedIn())
+                        : null)
                 .languagesKnown(request.getLanguagesKnown() != null
-                        ? String.join(",", request.getLanguagesKnown()) : null)
+                        ? String.join(",", request.getLanguagesKnown())
+                        : null)
                 .photoPath(photoPath)
                 .iqamaPhotoPath(iqamaPath)
                 .cvPath(cvPath)
@@ -309,7 +313,8 @@ public class CareerServiceImpl implements CareerService {
     // ─── File storage helper ─────────────────────────────────────────────────────
 
     private String saveFile(MultipartFile file, String prefix) {
-        if (file == null || file.isEmpty()) return null;
+        if (file == null || file.isEmpty())
+            return null;
         try {
             Path dir = Paths.get(UPLOAD_DIR).toAbsolutePath();
             Files.createDirectories(dir);
@@ -327,7 +332,7 @@ public class CareerServiceImpl implements CareerService {
             List<String> gender, List<String> carAvailable, List<String> folderId, String search) {
         return (root, query, cb) -> {
             var predicates = new java.util.ArrayList<jakarta.persistence.criteria.Predicate>();
-            
+
             if (country != null) {
                 var valid = normalizeFilterValues(country);
                 if (!valid.isEmpty()) {
@@ -383,26 +388,40 @@ public class CareerServiceImpl implements CareerService {
                 }
             }
             if (folderId != null) {
-                List<Long> ids = normalizeFilterValues(folderId).stream()
+                List<String> normFolders = normalizeFilterValues(folderId);
+                boolean includeUnassigned = normFolders.contains("-1");
+                List<Long> ids = normFolders.stream()
+                        .filter(f -> !"-1".equals(f))
                         .map(f -> {
-                            try { return Long.valueOf(f); } catch (Exception e) { return null; }
+                            try {
+                                return Long.valueOf(f);
+                            } catch (Exception e) {
+                                return null;
+                            }
                         })
                         .filter(java.util.Objects::nonNull)
                         .collect(Collectors.toList());
-                if (!ids.isEmpty()) {
+
+                if (includeUnassigned && !ids.isEmpty()) {
+                    predicates.add(cb.or(
+                            root.get("folderId").isNull(),
+                            root.get("folderId").in(ids)
+                    ));
+                } else if (includeUnassigned) {
+                    predicates.add(root.get("folderId").isNull());
+                } else if (!ids.isEmpty()) {
                     predicates.add(root.get("folderId").in(ids));
                 }
             }
             if (!isBlank(search)) {
                 String pattern = "%" + search.toLowerCase() + "%";
                 var searchOr = cb.or(
-                    cb.like(cb.lower(root.get("fullName")), pattern),
-                    cb.like(cb.lower(root.get("email")),    pattern),
-                    cb.like(cb.lower(root.get("phone1")),   pattern)
-                );
+                        cb.like(cb.lower(root.get("fullName")), pattern),
+                        cb.like(cb.lower(root.get("email")), pattern),
+                        cb.like(cb.lower(root.get("phone1")), pattern));
                 predicates.add(searchOr);
             }
-            
+
             if (predicates.isEmpty()) {
                 return cb.conjunction();
             }
@@ -411,7 +430,8 @@ public class CareerServiceImpl implements CareerService {
     }
 
     private List<String> normalizeFilterValues(List<String> values) {
-        if (values == null) return Collections.emptyList();
+        if (values == null)
+            return Collections.emptyList();
         return values.stream()
                 .filter(s -> s != null && !s.trim().isEmpty())
                 .flatMap(s -> Arrays.stream(s.split(",")))
@@ -454,7 +474,8 @@ public class CareerServiceImpl implements CareerService {
                 .collect(Collectors.toMap(User::getId, user -> user));
     }
 
-    private CareerApplicationManagementDto mapToManagementDto(CareerApplication app, Map<Long, CareerFolder> foldersById, Map<Long, User> usersById) {
+    private CareerApplicationManagementDto mapToManagementDto(CareerApplication app,
+            Map<Long, CareerFolder> foldersById, Map<Long, User> usersById) {
         CareerApplicationManagementDto dto = new CareerApplicationManagementDto();
         dto.setId(app.getId());
         dto.setFullName(app.getFullName());
@@ -485,20 +506,21 @@ public class CareerServiceImpl implements CareerService {
         dto.setRemarks(mapRemarks(app.getRemarks(), usersById));
         // Split comma-separated stored lists back into List<String>
         dto.setPositionsInterestedIn(
-            app.getPositionsInterestedIn() != null
-                ? Arrays.asList(app.getPositionsInterestedIn().split(","))
-                : Collections.emptyList());
+                app.getPositionsInterestedIn() != null
+                        ? Arrays.asList(app.getPositionsInterestedIn().split(","))
+                        : Collections.emptyList());
         dto.setLanguagesKnown(
-            app.getLanguagesKnown() != null
-                ? Arrays.asList(app.getLanguagesKnown().split(","))
-                : Collections.emptyList());
+                app.getLanguagesKnown() != null
+                        ? Arrays.asList(app.getLanguagesKnown().split(","))
+                        : Collections.emptyList());
         // Compute zodiac from realDob
         dto.setZodiacSign(computeZodiac(app.getRealDob()));
         return dto;
     }
 
     private List<CareerRemarkDto> mapRemarks(List<CareerApplication.CareerRemark> remarks, Map<Long, User> usersById) {
-        if (remarks == null) return Collections.emptyList();
+        if (remarks == null)
+            return Collections.emptyList();
         return remarks.stream()
                 .filter(Objects::nonNull)
                 .map(remark -> {
@@ -514,7 +536,8 @@ public class CareerServiceImpl implements CareerService {
     }
 
     private String toPublicCareerImagePath(String storedPath) {
-        if (isBlank(storedPath)) return null;
+        if (isBlank(storedPath))
+            return null;
         String normalized = storedPath.replace("\\", "/");
         int fileNameStart = normalized.lastIndexOf('/');
         String fileName = fileNameStart >= 0 ? normalized.substring(fileNameStart + 1) : normalized;
@@ -526,22 +549,34 @@ public class CareerServiceImpl implements CareerService {
      * Returns an empty string if the date cannot be parsed.
      */
     private String computeZodiac(String dateStr) {
-        if (isBlank(dateStr)) return "";
+        if (isBlank(dateStr))
+            return "";
         try {
             LocalDate date = LocalDate.parse(dateStr);
             int month = date.getMonthValue();
-            int day   = date.getDayOfMonth();
-            if ((month == 1 && day >= 20) || (month == 2 && day <= 18))  return "Aquarius";
-            if ((month == 2 && day >= 19) || (month == 3 && day <= 20))  return "Pisces";
-            if ((month == 3 && day >= 21) || (month == 4 && day <= 19))  return "Aries";
-            if ((month == 4 && day >= 20) || (month == 5 && day <= 20))  return "Taurus";
-            if ((month == 5 && day >= 21) || (month == 6 && day <= 20))  return "Gemini";
-            if ((month == 6 && day >= 21) || (month == 7 && day <= 22))  return "Cancer";
-            if ((month == 7 && day >= 23) || (month == 8 && day <= 22))  return "Leo";
-            if ((month == 8 && day >= 23) || (month == 9 && day <= 22))  return "Virgo";
-            if ((month == 9 && day >= 23) || (month == 10 && day <= 22)) return "Libra";
-            if ((month == 10 && day >= 23) || (month == 11 && day <= 21)) return "Scorpio";
-            if ((month == 11 && day >= 22) || (month == 12 && day <= 21)) return "Sagittarius";
+            int day = date.getDayOfMonth();
+            if ((month == 1 && day >= 20) || (month == 2 && day <= 18))
+                return "Aquarius";
+            if ((month == 2 && day >= 19) || (month == 3 && day <= 20))
+                return "Pisces";
+            if ((month == 3 && day >= 21) || (month == 4 && day <= 19))
+                return "Aries";
+            if ((month == 4 && day >= 20) || (month == 5 && day <= 20))
+                return "Taurus";
+            if ((month == 5 && day >= 21) || (month == 6 && day <= 20))
+                return "Gemini";
+            if ((month == 6 && day >= 21) || (month == 7 && day <= 22))
+                return "Cancer";
+            if ((month == 7 && day >= 23) || (month == 8 && day <= 22))
+                return "Leo";
+            if ((month == 8 && day >= 23) || (month == 9 && day <= 22))
+                return "Virgo";
+            if ((month == 9 && day >= 23) || (month == 10 && day <= 22))
+                return "Libra";
+            if ((month == 10 && day >= 23) || (month == 11 && day <= 21))
+                return "Scorpio";
+            if ((month == 11 && day >= 22) || (month == 12 && day <= 21))
+                return "Sagittarius";
             return "Capricorn";
         } catch (DateTimeParseException e) {
             return "";
@@ -598,7 +633,8 @@ public class CareerServiceImpl implements CareerService {
     }
 
     private void deleteStoredFile(String storedPath) {
-        if (isBlank(storedPath)) return;
+        if (isBlank(storedPath))
+            return;
         try {
             Path uploadRoot = Paths.get(UPLOAD_DIR).toAbsolutePath().normalize();
             Path stored = Paths.get(storedPath.replace("\\", "/"));
@@ -620,7 +656,8 @@ public class CareerServiceImpl implements CareerService {
     // ─── Folder Management ───────────────────────────────────────────────────────
 
     @Override
-    public CareerApplicationManagementDto addApplicationRemark(Long applicationId, Long userId, AddCareerRemarkRequest request) {
+    public CareerApplicationManagementDto addApplicationRemark(Long applicationId, Long userId,
+            AddCareerRemarkRequest request) {
         if (request == null || isBlank(request.getRemarks())) {
             throw new RuntimeException("Remarks cannot be empty");
         }
@@ -635,8 +672,7 @@ public class CareerServiceImpl implements CareerService {
         remarks.add(new CareerApplication.CareerRemark(
                 UUID.randomUUID().toString(),
                 userId,
-                request.getRemarks().trim()
-        ));
+                request.getRemarks().trim()));
 
         application.setRemarks(remarks);
         CareerApplication saved = careerApplicationRepository.save(application);
