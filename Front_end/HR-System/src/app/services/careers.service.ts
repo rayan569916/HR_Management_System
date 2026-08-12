@@ -149,6 +149,8 @@ export class CareersService {
     carAvailable?: string[];
     folderId?: number[];
     search?: string;
+    sortBy?: string;
+    sortDir?: string;
     page?: number;
     size?: number;
   } = {}): Observable<CareerManagementDashboard> {
@@ -195,6 +197,14 @@ export class CareersService {
 
     if (filters.search) {
       params = params.set('search', filters.search);
+    }
+
+    if (filters.sortBy) {
+      params = params.set('sortBy', filters.sortBy);
+    }
+
+    if (filters.sortDir) {
+      params = params.set('sortDir', filters.sortDir);
     }
 
     if (filters.page !== undefined) {

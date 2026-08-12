@@ -147,6 +147,24 @@ export class Management implements OnInit, OnDestroy {
     this.loadDashboard(true);
   }
 
+  sortColumn: string = '';
+  sortDirection: 'asc' | 'desc' = 'asc';
+
+  toggleSort(column: string): void {
+    if (this.sortColumn === column) {
+      if (this.sortDirection === 'asc') {
+        this.sortDirection = 'desc';
+      } else {
+        this.sortColumn = '';
+        this.sortDirection = 'asc';
+      }
+    } else {
+      this.sortColumn = column;
+      this.sortDirection = 'asc';
+    }
+    this.loadDashboard(true);
+  }
+
   toggleZodiac(sign: string): void {
     this.filterZodiac = this.toggleArrayValue(
       this.filterZodiac,
@@ -538,6 +556,8 @@ userAge(dob?: string | null): number {
       carAvailable: this.filterCarAvailable,
       folderId: this.filterFolderId,
       search: this.filterSearch.trim() || undefined,
+      sortBy: this.sortColumn || undefined,
+      sortDir: this.sortColumn ? this.sortDirection : undefined,
       page: this.currentPage,
       size: this.pageSize
     }).subscribe({

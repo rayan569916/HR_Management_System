@@ -20,6 +20,8 @@ public interface CareerService {
                                                      List<String> carAvailable,
                                                      List<String> folderId,
                                                      String search,
+                                                     String sortBy,
+                                                     String sortDir,
                                                      int page,
                                                      int size);
     List<CareerFolderDto> getAllFolders();

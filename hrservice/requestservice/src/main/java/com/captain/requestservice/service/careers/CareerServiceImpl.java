@@ -90,6 +90,8 @@ public class CareerServiceImpl implements CareerService {
                                                            List<String> carAvailable,
                                                            List<String> folderId,
                                                            String search,
+                                                           String sortBy,
+                                                           String sortDir,
                                                            int page,
                                                            int size) {
 
@@ -113,6 +115,23 @@ public class CareerServiceImpl implements CareerService {
                         .filter(dto -> dto.getZodiacSign() != null && lowerZodiac.contains(dto.getZodiacSign().toLowerCase()))
                         .collect(Collectors.toList());
 
+                if (sortBy != null && !sortBy.trim().isEmpty()) {
+                    boolean isDesc = "desc".equalsIgnoreCase(sortDir);
+                    all.sort((a, b) -> {
+                        int cmp = 0;
+                        if ("id".equalsIgnoreCase(sortBy)) {
+                            cmp = Long.compare(a.getId() != null ? a.getId() : 0, b.getId() != null ? b.getId() : 0);
+                        } else if ("salaryExpectation".equalsIgnoreCase(sortBy)) {
+                            cmp = Double.compare(a.getSalaryExpectation() != null ? a.getSalaryExpectation() : 0,
+                                                 b.getSalaryExpectation() != null ? b.getSalaryExpectation() : 0);
+                        } else {
+                            // Default fallback
+                            cmp = 0;
+                        }
+                        return isDesc ? -cmp : cmp;
+                    });
+                }
+
                 int total = all.size();
                 int fromIndex = page * size;
                 int toIndex   = Math.min(fromIndex + size, total);
@@ -131,8 +150,20 @@ public class CareerServiceImpl implements CareerService {
             }
         }
 
-        // Standard path: let the DB handle pagination.
-        PageRequest pageRequest = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "submittedAt"));
+        // Standard path: let the DB handle pagination and sorting.
+        Sort sort = Sort.by(Sort.Direction.DESC, "submittedAt");
+        if (sortBy != null && !sortBy.trim().isEmpty()) {
+            Sort.Direction direction = "desc".equalsIgnoreCase(sortDir) ? Sort.Direction.DESC : Sort.Direction.ASC;
+            String dbSortCol = "submittedAt";
+            if ("id".equalsIgnoreCase(sortBy)) {
+                dbSortCol = "id";
+            } else if ("salaryExpectation".equalsIgnoreCase(sortBy)) {
+                dbSortCol = "salaryExpectation";
+            }
+            sort = Sort.by(direction, dbSortCol);
+        }
+
+        PageRequest pageRequest = PageRequest.of(page, size, sort);
         Page<CareerApplication> resultPage = careerApplicationRepository.findAll(spec, pageRequest);
 
         List<CareerApplication> pageContent = resultPage.getContent();

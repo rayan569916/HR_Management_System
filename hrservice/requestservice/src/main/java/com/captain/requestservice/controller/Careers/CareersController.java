@@ -75,11 +75,13 @@ public class CareersController {
             @RequestParam(required = false) List<String> carAvailable,
             @RequestParam(required = false) List<String> folderId,
             @RequestParam(required = false) String search,
+            @RequestParam(required = false) String sortBy,
+            @RequestParam(required = false) String sortDir,
             @RequestParam(defaultValue = "0")  int page,
             @RequestParam(defaultValue = "10") int size) {
 
         return ResponseEntity.ok(
-                careerService.getManagementDashboard(language, country, state, position, zodiacSign, gender, carAvailable, folderId, search, page, size));
+                careerService.getManagementDashboard(language, country, state, position, zodiacSign, gender, carAvailable, folderId, search, sortBy, sortDir, page, size));
     }
 
     // ─── Lookup create endpoints ──────────────────────────────────────────────

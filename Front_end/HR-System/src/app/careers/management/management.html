@@ -1097,6 +1097,15 @@
             <tr
               class="border-b border-white/30 text-xs uppercase tracking-wider text-slate-600 bg-gray-50"
             >
+              <th class="px-5 py-4 cursor-pointer hover:bg-white/40 transition-colors" (click)="toggleSort('id')">
+                <div class="flex items-center gap-1.5">
+                  Id
+                  <div class="flex flex-col opacity-40" [ngClass]="{'opacity-100 text-pink-600': sortColumn === 'id'}">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-2 w-2 mb-px" [ngClass]="{'opacity-20': sortColumn === 'id' && sortDirection === 'desc'}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" /></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-2 w-2" [ngClass]="{'opacity-20': sortColumn === 'id' && sortDirection === 'asc'}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                  </div>
+                </div>
+              </th>
               <th class="px-5 py-4">Applicant</th>
               <!-- <th class="hidden px-4 py-4 xl:table-cell">Images</th> -->
               <th class="hidden px-4 py-4 md:table-cell">Country / state</th>
@@ -1105,7 +1114,15 @@
               @if (userRole === 'SUPER_ADMIN') {
                 <th class="hidden px-4 py-4 md:table-cell">Zodiac</th>
               }
-              <th class="hidden px-4 py-4 md:table-cell">Salary exp.</th>
+              <th class="hidden px-4 py-4 md:table-cell cursor-pointer hover:bg-white/40 transition-colors" (click)="toggleSort('salaryExpectation')">
+                <div class="flex items-center gap-1.5">
+                  Salary exp.
+                  <div class="flex flex-col opacity-40" [ngClass]="{'opacity-100 text-pink-600': sortColumn === 'salaryExpectation'}">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-2 w-2 mb-px" [ngClass]="{'opacity-20': sortColumn === 'salaryExpectation' && sortDirection === 'desc'}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" /></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-2 w-2" [ngClass]="{'opacity-20': sortColumn === 'salaryExpectation' && sortDirection === 'asc'}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                  </div>
+                </div>
+              </th>
               <th class="px-4 py-4">Folder</th>
               <th class="px-4 py-4"></th>
             </tr>
@@ -1116,6 +1133,7 @@
               class="group border-b border-white/20 transition-all duration-300 hover:bg-gray-50 hover:backdrop-blur-xl"
               (click)="openDetail(app)"
             >
+              <td class="px-5 py-4">{{ app.id }}</td>
               <td class="px-5 py-4">
                 <div class="flex items-center gap-3">
                   <img
