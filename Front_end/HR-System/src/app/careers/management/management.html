@@ -72,7 +72,7 @@
               <p class="text-[9px] font-semibold uppercase tracking-wide text-slate-400">Total</p>
 
               <p class="text-sm font-black text-slate-800">
-                {{ dashboard?.totalRequests ?? 0 }}
+                {{ dashboard.totalRequests}}
               </p>
             </div>
           </div>
@@ -100,7 +100,7 @@
               <p class="text-[9px] font-semibold uppercase tracking-wide text-pink-500">Filtered</p>
 
               <p class="text-sm font-black text-pink-900">
-                {{ dashboard?.filteredRequests ?? 0 }}
+                {{ dashboard.filteredRequests}}
               </p>
             </div>
           </div>
@@ -478,7 +478,7 @@
       </p>
 
       <p class="mt-0.5 text-xs font-black text-slate-800">
-        {{ dashboard?.totalRequests ?? 0 }}
+        {{ dashboard.totalRequests}}
       </p>
     </div>
   </div>
@@ -513,7 +513,7 @@
       </p>
 
       <p class="mt-0.5 text-xs font-black text-pink-900">
-        {{ dashboard?.filteredRequests ?? 0 }}
+        {{ dashboard.filteredRequests}}
       </p>
     </div>
   </div>
@@ -842,7 +842,7 @@
           <div>
             <p class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2.5">State</p>
             <input
-              [ngModel]="filterState[0] ?? ''"
+              [ngModel]="filterState[0]"
               (ngModelChange)="filterState = $event ? [$event] : []"
               type="text"
               placeholder="State"
@@ -2570,7 +2570,7 @@
         <div class="mb-3 flex items-center justify-between gap-3">
           <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Remarks</p>
           <span class="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-500">
-            {{ selectedApp.remarks?.length || 0 }}
+            {{ selectedApp.remarks.length || 0 }}
           </span>
         </div>
 
@@ -2588,7 +2588,7 @@
             <p class="whitespace-pre-wrap text-sm leading-5 text-slate-700">{{ remark.remarks }}</p>
           </div>
 
-          <p *ngIf="!selectedApp.remarks?.length" class="py-2 text-sm text-slate-400">
+          <p *ngIf="!selectedApp.remarks.length" class="py-2 text-sm text-slate-400">
             No remarks added yet.
           </p>
         </div>
