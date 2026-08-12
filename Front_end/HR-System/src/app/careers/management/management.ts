@@ -199,6 +199,32 @@ export class Management implements OnInit, OnDestroy {
     this.loadDashboard(true);
   }
 
+userAge(dob?: string | null): number {
+  if (!dob) return 0;
+
+  const birthDate = new Date(dob);
+
+  if (isNaN(birthDate.getTime())) {
+    return 0;
+  }
+
+  const today = new Date();
+
+  let age = today.getFullYear() - birthDate.getFullYear();
+
+  const monthDiff = today.getMonth() - birthDate.getMonth();
+
+  if (
+    monthDiff < 0 ||
+    (monthDiff === 0 && today.getDate() < birthDate.getDate())
+  ) {
+    age--;
+  }
+
+  return age;
+}
+
+
   applyMobileFilters() {
     this.mobileFilterOpen = false;
     this.loadDashboard(true);
@@ -880,6 +906,7 @@ export class Management implements OnInit, OnDestroy {
         this.showFolderForm = false;
         this.loadFolders();
         this.showToast(this.editingFolder ? 'Folder updated.' : 'Folder created.');
+        this.cdr.detectChanges();
       },
       error: () => { this.savingFolder = false; this.showToast('Failed to save folder.'); }
     });

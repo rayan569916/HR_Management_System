@@ -44,11 +44,11 @@ navItems = [
       route: 'management/applicants',
       icon: 'applicants'
     },
-    {
-      label: 'Folders',
-      route: 'management/folders',
-      icon: 'folders'
-    },
+    // {
+    //   label: 'Folders',
+    //   route: 'management/folders',
+    //   icon: 'folders'
+    // },
     {
       label: 'Lookup',
       route: 'management/lookup',

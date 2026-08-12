@@ -43,6 +43,69 @@
           </div>
         </div>
 
+        <!-- Request Statistics -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Total -->
+          <div
+            class="flex items-center gap-2 rounded-2xl border border-white/40 bg-white/30 px-3 py-2 backdrop-blur-xl shadow-sm"
+          >
+            <div
+              class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-800/10 text-slate-700"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M17 20h5v-2a4 4 0 00-4-4h-1M9 20H4v-2a4 4 0 014-4h1m4-4a4 4 0 100-8 4 4 0 000 8zm6-4a3 3 0 11-6 0"
+                />
+              </svg>
+            </div>
+
+            <div class="leading-tight">
+              <p class="text-[9px] font-semibold uppercase tracking-wide text-slate-400">Total</p>
+
+              <p class="text-sm font-black text-slate-800">
+                {{ dashboard?.totalRequests ?? 0 }}
+              </p>
+            </div>
+          </div>
+
+          <!-- Filtered -->
+          <div
+            class="flex items-center gap-2 rounded-2xl border border-pink-200/50 bg-gradient-to-br from-pink-50/60 to-pink-100/40 px-3 py-2 backdrop-blur-xl shadow-sm"
+          >
+            <div
+              class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#f5a8d0] to-[#e0619f] text-white shadow-sm"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 4h18M6 12h12M10 20h4" />
+              </svg>
+            </div>
+
+            <div class="leading-tight">
+              <p class="text-[9px] font-semibold uppercase tracking-wide text-pink-500">Filtered</p>
+
+              <p class="text-sm font-black text-pink-900">
+                {{ dashboard?.filteredRequests ?? 0 }}
+              </p>
+            </div>
+          </div>
+        </div>
+
         <svg
           xmlns="http://www.w3.org/2000/svg"
           class="h-5 w-5 text-slate-400 transition duration-300"
@@ -166,7 +229,8 @@
                 "
                 class="rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200"
               >
-                <span *ngIf="filterPosition.includes(p.positionName)" class="mr-1">✓</span>{{ p.positionName }}
+                <span *ngIf="filterPosition.includes(p.positionName)" class="mr-1">✓</span
+                >{{ p.positionName }}
               </button>
             </div>
           </div>
@@ -180,14 +244,23 @@
                 class="inline-flex items-center gap-1.5 rounded-full border border-pink-300 bg-gradient-to-r from-[#f5a8d0]/35 to-[#e0619f]/35 px-3 py-1.5 text-xs font-semibold text-pink-900"
               >
                 {{ s }}
-                <button type="button" (click)="removeChip('filterState', s)" class="hover:text-pink-950 leading-none">×</button>
+                <button
+                  type="button"
+                  (click)="removeChip('filterState', s)"
+                  class="hover:text-pink-950 leading-none"
+                >
+                  ×
+                </button>
               </span>
             </div>
             <input
               #desktopStateInput
               type="text"
               placeholder="Type state and press Enter…"
-              (keydown.enter)="desktopStateInput.value.trim() && toggleState(desktopStateInput.value.trim()); desktopStateInput.value = ''"
+              (keydown.enter)="
+                desktopStateInput.value.trim() && toggleState(desktopStateInput.value.trim());
+                desktopStateInput.value = ''
+              "
               class="rounded-2xl border border-white/60 bg-white/55 backdrop-blur-xl py-2 px-4 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:bg-white/85 focus:border-pink-300 focus:ring-4 focus:ring-pink-300/25 outline-none transition-all duration-300 w-56"
             />
           </div>
@@ -236,7 +309,9 @@
 
           <!-- Car Available -->
           <div>
-            <p class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Car Available</p>
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">
+              Car Available
+            </p>
             <div class="flex flex-wrap gap-2">
               <button
                 type="button"
@@ -280,11 +355,12 @@
                 "
                 class="rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200"
               >
-                <span *ngIf="f.id !== undefined && filterFolderId.includes(f.id)" class="mr-1">✓</span>{{ f.isBin ? '🗑️' : '📁' }} {{ f.name }}
+                <span *ngIf="f.id !== undefined && filterFolderId.includes(f.id)" class="mr-1"
+                  >✓</span
+                >{{ f.isBin ? '🗑️' : '📁' }} {{ f.name }}
               </button>
             </div>
           </div>
-
         </div>
 
         <!-- Buttons -->
@@ -311,53 +387,138 @@
 
     <!-- Mobile filter bar -->
     <div class="md:hidden">
-      <div class="flex items-center gap-2 pb-4">
-        <button
-          type="button"
-          (click)="mobileFilterOpen = true"
-          class="relative flex items-center gap-1.5 shrink-0 rounded-2xl border border-white/40 bg-white/45 backdrop-blur-xl px-3.5 py-2.5 shadow-lg shadow-black/5"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="h-4 w-4 text-violet-500"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 4h18M6 12h12M10 20h4" />
-          </svg>
-          <span class="text-xs font-bold text-slate-700">Filters</span>
-          <span
-            *ngIf="activeFilterChips().length"
-            class="flex items-center justify-center h-4 min-w-4 px-1 rounded-full bg-gradient-to-r from-[#f5a8d0] to-[#e0619f] text-[10px] font-bold text-white"
-          >
-            {{ activeFilterChips().length }}
-          </span>
-        </button>
+<!-- Mobile Filter / Search / Statistics -->
+<div class="flex items-center gap-2 pb-4 overflow-x-auto scrollbar-hide">
 
-        <button
-          type="button"
-          (click)="mobileFilterOpen = true; focusMobileSearch = true"
-          class="shrink-0 rounded-2xl border border-white/40 bg-white/45 backdrop-blur-xl p-2.5 shadow-lg shadow-black/5 text-violet-500"
-          aria-label="Search applicants"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="h-4 w-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"
-            />
-          </svg>
-        </button>
-      </div>
+  <!-- Filters -->
+  <button
+    type="button"
+    (click)="mobileFilterOpen = true"
+    class="relative flex h-10 shrink-0 items-center gap-1.5 rounded-2xl border border-white/40 bg-white/45 px-3.5 backdrop-blur-xl shadow-lg shadow-black/5 transition-all active:scale-95"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="h-4 w-4 text-violet-500"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      stroke-width="2"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M3 4h18M6 12h12M10 20h4"
+      />
+    </svg>
+
+    <span class="text-xs font-bold text-slate-700">
+      Filters
+    </span>
+
+    <!-- Active filter count -->
+    <span
+      *ngIf="activeFilterChips().length"
+      class="flex h-4 min-w-4 items-center justify-center rounded-full bg-gradient-to-r from-[#f5a8d0] to-[#e0619f] px-1 text-[10px] font-bold text-white"
+    >
+      {{ activeFilterChips().length }}
+    </span>
+  </button>
+
+
+  <!-- Search -->
+  <button
+    type="button"
+    (click)="mobileFilterOpen = true; focusMobileSearch = true"
+    class="flex h-10 shrink-0 items-center justify-center rounded-2xl border border-white/40 bg-white/45 px-3 text-violet-500 backdrop-blur-xl shadow-lg shadow-black/5 transition-all active:scale-95"
+    aria-label="Search applicants"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="h-4 w-4"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      stroke-width="2"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"
+      />
+    </svg>
+  </button>
+
+
+  <!-- Total Requests -->
+  <div
+    class="flex h-10 shrink-0 items-center gap-2 rounded-2xl border border-white/40 bg-white/35 px-3 backdrop-blur-xl shadow-sm"
+  >
+    <div
+      class="flex h-6 w-6 items-center justify-center rounded-lg bg-slate-800/10 text-slate-700"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-3.5 w-3.5"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M17 20h5v-2a4 4 0 00-4-4h-1M9 20H4v-2a4 4 0 014-4h1m4-4a4 4 0 100-8 4 4 0 000-8z"
+        />
+      </svg>
+    </div>
+
+    <div class="leading-none">
+      <p class="text-[8px] font-semibold uppercase tracking-wide text-slate-400">
+        Total
+      </p>
+
+      <p class="mt-0.5 text-xs font-black text-slate-800">
+        {{ dashboard?.totalRequests ?? 0 }}
+      </p>
+    </div>
+  </div>
+
+
+  <!-- Filtered Requests -->
+  <div
+    class="flex h-10 shrink-0 items-center gap-2 rounded-2xl border border-pink-200/50 bg-gradient-to-br from-pink-50/60 to-pink-100/40 px-3 backdrop-blur-xl shadow-sm"
+  >
+    <div
+      class="flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-[#f5a8d0] to-[#e0619f] text-white shadow-sm"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-3.5 w-3.5"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M3 4h18M6 12h12M10 20h4"
+        />
+      </svg>
+    </div>
+
+    <div class="leading-none">
+      <p class="text-[8px] font-semibold uppercase tracking-wide text-pink-500">
+        Filtered
+      </p>
+
+      <p class="mt-0.5 text-xs font-black text-pink-900">
+        {{ dashboard?.filteredRequests ?? 0 }}
+      </p>
+    </div>
+  </div>
+
+</div>
       <div>
         <div
           *ngFor="let country of filterCountry"
@@ -432,21 +593,24 @@
       </div>
     </div>
     <!-- Quick Folder Select -->
-    <div class="mb-6">
-      <div class="flex w-full gap-2 overflow-x-auto py-1 scrollbar-hide">
-        <!-- All folders -->
+    <div class="mb-4 sm:mb-6">
+      <div
+        class="flex w-full items-center gap-2 overflow-x-auto py-1.5 scrollbar-hide snap-x snap-mandatory"
+      >
+        <!-- All -->
         <button
           type="button"
           (click)="toggleFolder(null)"
           [ngClass]="
             filterFolderId.length === 0
-              ? 'border-pink-300 bg-gradient-to-br from-[#f5a8d0]/35 to-[#e0619f]/35 text-pink-900 shadow-md shadow-pink-300/20'
+              ? 'border-pink-300 bg-gradient-to-br from-[#f5a8d0]/40 to-[#e0619f]/40 text-pink-900 shadow-[0_8px_20px_rgba(224,97,159,.18)]'
               : 'border-white/40 bg-white/40 text-slate-600 hover:bg-white/60'
           "
-          class="flex h-10 shrink-0 items-center gap-1.5 rounded-2xl border px-3 transition-all duration-200"
+          class="group flex h-9 sm:h-10 shrink-0 snap-start items-center gap-1.5 rounded-xl sm:rounded-2xl border px-3 sm:px-4 transition-all duration-200 active:scale-95"
         >
-          <span class="text-base">📂</span>
-          <span class="text-[11px] font-semibold whitespace-nowrap"> All </span>
+          <span class="text-sm sm:text-base">📂</span>
+
+          <span class="text-[10px] sm:text-[11px] font-semibold whitespace-nowrap"> All </span>
         </button>
 
         <!-- Individual folders -->
@@ -456,17 +620,58 @@
           (click)="toggleFolder(f.id)"
           [ngClass]="
             f.id !== undefined && filterFolderId.includes(f.id)
-              ? 'border-pink-300 bg-gradient-to-br from-[#f5a8d0]/35 to-[#e0619f]/35 text-pink-900 shadow-md shadow-pink-300/20'
+              ? 'border-pink-300 bg-gradient-to-br from-[#f5a8d0]/40 to-[#e0619f]/40 text-pink-900 shadow-[0_8px_20px_rgba(224,97,159,.18)]'
               : 'border-white/40 bg-white/40 text-slate-600 hover:bg-white/60'
           "
-          class="flex h-10 shrink-0 items-center gap-1.5 rounded-2xl border px-3 transition-all duration-200"
+          class="group flex h-9 sm:h-10 min-w-[90px] max-w-[145px] shrink-0 snap-start items-center gap-1.5 rounded-xl sm:rounded-2xl border px-2.5 sm:px-3 transition-all duration-200 active:scale-95"
         >
-          <span class="text-base">
+          <!-- Folder icon -->
+          <span class="shrink-0 text-sm sm:text-base">
             {{ f.isBin ? '🗑️' : '📁' }}
           </span>
 
-          <span class="max-w-[120px] truncate whitespace-nowrap text-[11px] font-semibold">
+          <!-- Folder name -->
+          <span
+            class="min-w-0 flex-1 truncate whitespace-nowrap text-left text-[10px] sm:text-[11px] font-semibold"
+            [title]="f.name"
+          >
             {{ f.name }}
+          </span>
+
+          <!-- Selected indicator -->
+          <svg
+            *ngIf="f.id !== undefined && filterFolderId.includes(f.id)"
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-3.5 w-3.5 shrink-0 text-pink-600"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </button>
+
+        <!-- New Folder -->
+        <button
+          *ngIf="userRole === 'SUPER_ADMIN'"
+          type="button"
+          (click)="openNewFolderForm()"
+          class="group flex h-9 sm:h-10 shrink-0 snap-start items-center justify-center gap-1.5 rounded-xl sm:rounded-2xl border border-pink-300/50 bg-gradient-to-r from-[#f5a8d0] via-[#ec7db3] to-[#e0619f] px-3 sm:px-4 text-white shadow-[0_10px_25px_-8px_rgba(224,97,159,.45)] transition-all duration-200 hover:scale-[1.02] active:scale-95"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-4 w-4 sm:h-5 sm:w-5 shrink-0"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+
+          <span class="text-[10px] sm:text-[11px] font-semibold whitespace-nowrap">
+            New Folder
           </span>
         </button>
       </div>
@@ -889,7 +1094,9 @@
       >
         <table class="w-full text-sm">
           <thead class="sticky top-0 z-20 bg-white/25 backdrop-blur-xl">
-            <tr class="border-b border-white/30 text-xs uppercase tracking-wider text-slate-600 bg-gray-50">
+            <tr
+              class="border-b border-white/30 text-xs uppercase tracking-wider text-slate-600 bg-gray-50"
+            >
               <th class="px-5 py-4">Applicant</th>
               <!-- <th class="hidden px-4 py-4 xl:table-cell">Images</th> -->
               <th class="hidden px-4 py-4 md:table-cell">Country / state</th>
@@ -899,7 +1106,7 @@
                 <th class="hidden px-4 py-4 md:table-cell">Zodiac</th>
               }
               <th class="hidden px-4 py-4 md:table-cell">Salary exp.</th>
-              <th class="px-4 py-4">Status</th>
+              <th class="px-4 py-4">Folder</th>
               <th class="px-4 py-4"></th>
             </tr>
           </thead>
@@ -1030,13 +1237,14 @@
                 <span
                   class="rounded-full px-3 py-1 text-xs font-semibold"
                   [ngClass]="{
-                    'bg-yellow-100 text-yellow-700': app.status === 'PENDING',
-                    'bg-emerald-100 text-emerald-700': app.status === 'REVIEWED',
+                    'bg-yellow-100 text-yellow-700': app.folder?.folderName === 'Bin',
+                    'bg-emerald-100 text-emerald-700':
+                      app.folder?.folderName !== 'Bin' && app.folder !== null,
                     'bg-slate-100 text-slate-600':
-                      app.status !== 'PENDING' && app.status !== 'REVIEWED',
+                      app.folder?.folderName !== 'Bin' && app.folder === null,
                   }"
                 >
-                  {{ app.status }}
+                  {{ app.folder?.folderName || 'Not Assigned' }}
                 </span>
               </td>
               <td class="px-4 py-4 flex gap-2">
@@ -1058,7 +1266,25 @@
                     <circle cx="12" cy="12" r="2" />
                   </svg>
                 </button> -->
-                @if (userRole === 'SUPER_ADMIN') {
+                @if (userRole === 'SUPER_ADMIN' && app.folder?.folderName == 'Bin') {
+                  <button
+                    type="button"
+                    (click)="openDeleteModal(app.id)"
+                    class="rounded-lg bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-100"
+                    title="Delete permanently"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-5 w-5"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M9 3a1 1 0 00-1 1v1H5a1 1 0 000 2h1l1 13a2 2 0 002 2h6a2 2 0 002-2l1-13h1a1 1 0 100-2h-3V4a1 1 0 00-1-1H9zm1 2h4v1h-4V5zm1 5a1 1 0 012 0v7a1 1 0 11-2 0v-7zm-3 0a1 1 0 012 0v7a1 1 0 11-2 0v-7zm6 0a1 1 0 012 0v7a1 1 0 11-2 0v-7z"
+                      />
+                    </svg>
+                  </button>
+                } @else if (userRole === 'SUPER_ADMIN' && app.folder?.folderName !== 'Bin') {
                   <button
                     type="button"
                     (click)="doMoveToBin(app)"
@@ -1081,23 +1307,6 @@
                     </svg>
                   </button>
                 }
-                <button
-                  type="button"
-                  (click)="openDeleteModal(app.id)"
-                  class="rounded-lg bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-100"
-                  title="Delete permanently"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="h-5 w-5"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path
-                      d="M9 3a1 1 0 00-1 1v1H5a1 1 0 000 2h1l1 13a2 2 0 002 2h6a2 2 0 002-2l1-13h1a1 1 0 100-2h-3V4a1 1 0 00-1-1H9zm1 2h4v1h-4V5zm1 5a1 1 0 012 0v7a1 1 0 11-2 0v-7zm-3 0a1 1 0 012 0v7a1 1 0 11-2 0v-7zm6 0a1 1 0 012 0v7a1 1 0 11-2 0v-7z"
-                    />
-                  </svg>
-                </button>
               </td>
             </tr>
           </tbody>
@@ -1141,12 +1350,14 @@
           <span
             class="rounded-full px-3 py-1 text-xs font-semibold"
             [ngClass]="{
-              'bg-yellow-100 text-yellow-700': app.status === 'PENDING',
-              'bg-emerald-100 text-emerald-700': app.status === 'REVIEWED',
-              'bg-slate-100 text-slate-600': app.status !== 'PENDING' && app.status !== 'REVIEWED',
+              'bg-yellow-100 text-yellow-700': app.folder?.folderName === 'Bin',
+              'bg-emerald-100 text-emerald-700':
+                app.folder?.folderName !== 'Bin' && app.folder !== null,
+              'bg-slate-100 text-slate-600':
+                app.folder?.folderName !== 'Bin' && app.folder === null,
             }"
           >
-            {{ app.status }}
+            {{ app.folder?.folderName || 'Not Assigned' }}
           </span>
         </div>
 
@@ -1255,7 +1466,24 @@
           >
             View
           </button>
-          @if (userRole === 'SUPER_ADMIN') {
+          @if (userRole === 'SUPER_ADMIN' && app.folder?.folderName == 'Bin') {
+            <button
+              (click)="openDeleteModal(app.id)"
+              class="rounded-xl bg-gradient-to-br from-[#f5a3a3] to-[#e03d3d] px-5 text-white shadow-[0_15px_35px_-8px_rgba(224,61,61,0.5)] transition hover:opacity-90"
+              title="Delete Permanently"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M9 3a1 1 0 00-1 1v1H5a1 1 0 000 2h1l1 13a2 2 0 002 2h6a2 2 0 002-2l1-13h1a1 1 0 100-2h-3V4a1 1 0 00-1-1H9z"
+                />
+              </svg>
+            </button>
+          } @else if (userRole === 'SUPER_ADMIN' && app.folder?.folderName !== 'Bin') {
             <button
               (click)="doMoveToBin(app)"
               class="rounded-xl bg-gradient-to-br from-[#fbb6ce] to-[#f43f5e] px-5 text-white shadow-[0_15px_35px_-8px_rgba(244,63,94,0.4)] transition hover:opacity-90"
@@ -1273,22 +1501,6 @@
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                />
-              </svg>
-            </button>
-            <button
-              (click)="openDeleteModal(app.id)"
-              class="rounded-xl bg-gradient-to-br from-[#f5a3a3] to-[#e03d3d] px-5 text-white shadow-[0_15px_35px_-8px_rgba(224,61,61,0.5)] transition hover:opacity-90"
-              title="Delete Permanently"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="h-5 w-5"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path
-                  d="M9 3a1 1 0 00-1 1v1H5a1 1 0 000 2h1l1 13a2 2 0 002 2h6a2 2 0 002-2l1-13h1a1 1 0 100-2h-3V4a1 1 0 00-1-1H9z"
                 />
               </svg>
             </button>
@@ -1319,96 +1531,31 @@
   </div>
 
   <!-- ══════════════════════════ SCREEN: FOLDERS ══════════════════════════ -->
-  <div *ngIf="activeTab === 'folders'">
-    <!-- Header row -->
-    <div class="mb-6 flex items-center justify-end">
-      <button
-        *ngIf="userRole === 'SUPER_ADMIN'"
-        type="button"
-        (click)="openNewFolderForm()"
-        class="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#f5a8d0] via-[#ec7db3] to-[#e0619f] px-5 py-3 font-semibold text-white shadow-[0_20px_45px_-10px_rgba(224,97,159,.45)] transition-all duration-300 hover:scale-[1.02]"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-5 w-5"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-        </svg>
-        New Folder
-      </button>
-    </div>
+  <!-- <div *ngIf="activeTab === 'folders'"> -->
 
-    <!-- Create / Edit Folder Form -->
-    <div
-      *ngIf="showFolderForm && userRole === 'SUPER_ADMIN'"
-      class="mb-6 rounded-[30px] border border-white/40 bg-white/30 backdrop-blur-xl p-6 shadow-[0_20px_60px_rgba(15,23,42,.08)]"
-    >
-      <h3 class="mb-4 font-semibold text-slate-800">
-        {{ editingFolder ? 'Edit Folder' : 'New Folder' }}
-      </h3>
-      <div class="grid gap-3 sm:grid-cols-3">
-        <input
-          [(ngModel)]="newFolder.name"
-          placeholder="Folder name *"
-          class="rounded-2xl border border-white/40 bg-white/40 backdrop-blur-xl px-4 py-3 text-sm font-medium text-slate-800 placeholder:text-slate-500 shadow-lg shadow-black/5 transition-all focus:border-pink-300 focus:ring-4 focus:ring-pink-300/20 outline-none"
-        />
-        <input
-          [(ngModel)]="newFolder.minimumCount"
-          type="number"
-          placeholder="Minimum count"
-          class="rounded-2xl border border-white/40 bg-white/40 backdrop-blur-xl px-4 py-3 text-sm font-medium text-slate-800 placeholder:text-slate-500 shadow-lg shadow-black/5 transition-all focus:border-pink-300 focus:ring-4 focus:ring-pink-300/20 outline-none"
-        />
-        <input
-          [(ngModel)]="newFolder.priorityOrder"
-          type="number"
-          placeholder="Priority order"
-          class="rounded-2xl border border-white/40 bg-white/40 backdrop-blur-xl px-4 py-3 text-sm font-medium text-slate-800 placeholder:text-slate-500 shadow-lg shadow-black/5 transition-all focus:border-pink-300 focus:ring-4 focus:ring-pink-300/20 outline-none"
-        />
-      </div>
-      <div class="mt-4 flex gap-3">
-        <button
-          type="button"
-          (click)="saveFolder()"
-          [disabled]="savingFolder || !newFolder.name.trim()"
-          class="rounded-2xl bg-gradient-to-r from-[#f5a8d0] via-[#ec7db3] to-[#e0619f] px-6 py-3 font-semibold text-white shadow-[0_20px_45px_-10px_rgba(224,97,159,.45)] transition-all hover:scale-[1.02] disabled:opacity-50"
-        >
-          {{ savingFolder ? 'Saving…' : editingFolder ? 'Update' : 'Create Folder' }}
-        </button>
-        <button
-          type="button"
-          (click)="cancelFolderForm()"
-          class="rounded-2xl border border-white/40 bg-white/30 backdrop-blur-lg px-6 py-3 font-semibold text-slate-700 transition-all hover:bg-white/60"
-        >
-          Cancel
-        </button>
-      </div>
-    </div>
+  <!-- Create / Edit Folder Form -->
 
-    <!-- Loading -->
-    <div *ngIf="folderLoading" class="flex justify-center py-16">
+  <!-- Loading -->
+  <!-- <div *ngIf="folderLoading" class="flex justify-center py-16">
       <span
         class="h-10 w-10 animate-spin rounded-full border-4 border-pink-200 border-t-[#e0619f]"
       ></span>
-    </div>
+    </div> -->
 
-    <!-- Gallery Grid -->
-    <div
+  <!-- Gallery Grid -->
+  <!-- <div
       *ngIf="!folderLoading"
       class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-    >
-      <!-- Regular Folders -->
-      <div
+    > -->
+  <!-- Regular Folders -->
+  <!-- <div
         *ngFor="let f of regularFolders"
         class="group relative flex flex-col overflow-hidden rounded-[30px] border border-white/40 bg-white/25 backdrop-blur-xl shadow-[0_20px_60px_rgba(15,23,42,.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_80px_rgba(139,122,224,.2)] cursor-pointer"
         (click)="filterByFolder(f.id!)"
-      >
-        <div class="absolute top-0 right-0 h-32 w-32 rounded-full bg-violet-300/15 blur-3xl"></div>
-        <!-- Header -->
-        <div class="flex items-start justify-between p-5">
+      > -->
+  <!-- <div class="absolute top-0 right-0 h-32 w-32 rounded-full bg-violet-300/15 blur-3xl"></div> -->
+  <!-- Header -->
+  <!-- <div class="flex items-start justify-between p-5">
           <div
             class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#c9b8f5] to-[#8b7ae0] shadow-[0_10px_30px_rgba(139,122,224,.4)]"
           >
@@ -1449,9 +1596,9 @@
               />
             </svg>
           </button>
-        </div>
-        <!-- Content -->
-        <div class="flex-1 px-5 pb-5">
+        </div> -->
+  <!-- Content -->
+  <!-- <div class="flex-1 px-5 pb-5">
           <h3 class="text-lg font-bold text-slate-800 truncate">{{ f.name }}</h3>
           <div class="mt-4 grid grid-cols-2 gap-2">
             <div class="rounded-xl bg-white/30 px-3 py-2 text-center">
@@ -1484,11 +1631,11 @@
             </svg>
             Priority: {{ f.priorityOrder ?? 'N/A' }}
           </div>
-        </div>
-      </div>
+        </div> -->
+  <!-- </div> -->
 
-      <!-- Bin Folder -->
-      <div
+  <!-- Bin Folder -->
+  <!-- <div
         *ngIf="binFolder"
         class="group relative flex flex-col overflow-hidden rounded-[30px] border border-rose-200/50 bg-rose-50/30 backdrop-blur-xl shadow-[0_20px_60px_rgba(244,63,94,.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_80px_rgba(244,63,94,.2)] cursor-pointer"
         (click)="filterByFolder(binFolder!.id!)"
@@ -1528,10 +1675,10 @@
             </p>
           </div>
         </div>
-      </div>
+      </div> -->
 
-      <!-- Empty state -->
-      <div
+  <!-- Empty state -->
+  <!-- <div
         *ngIf="regularFolders.length === 0 && !binFolder"
         class="col-span-full flex min-h-[40vh] items-center justify-center"
       >
@@ -1544,9 +1691,9 @@
             Create your first folder to start organizing applicants.
           </p>
         </div>
-      </div>
-    </div>
-  </div>
+      </div> -->
+  <!-- </div> -->
+  <!-- </div> -->
 
   <!-- ══════════════════════════ SCREEN: LOOKUP DATA ══════════════════════════ -->
   <div *ngIf="activeTab === 'lookup'">
@@ -1651,32 +1798,40 @@
           </ng-template>
         </div>
 
-        <div class="flex-1 overflow-y-auto px-5 py-4" style="max-height: 280px">
-          <div class="grid grid-cols-3 gap-1">
+        <div class="flex-1 overflow-y-auto px-4 sm:px-5 py-4" style="max-height: 280px">
+          <div class="grid grid-cols-3 md:grid-cols-3 lg:grid-cols-4 gap-2 md:gap-3">
             <button
               *ngFor="let c of countries"
               type="button"
               (click)="startEditCountry(c)"
               title="Click to edit"
-              class="group flex items-center gap-3 rounded-2xl border border-white/40 bg-white/25 backdrop-blur-lg px-4 py-3 transition-all duration-300 hover:border-pink-200 hover:bg-white/45 hover:shadow-[0_15px_35px_rgba(224,97,159,.12)] hover:-translate-y-0.5"
+              class="group flex min-w-0 items-center gap-3 rounded-2xl border border-white/40 bg-white/25 backdrop-blur-lg px-3 sm:px-4 py-3 transition-all duration-300 hover:border-pink-200 hover:bg-white/45 hover:shadow-[0_15px_35px_rgba(224,97,159,.12)] hover:-translate-y-0.5 active:scale-[0.98]"
             >
-              <span *ngIf="c.flag" class="text-sm leading-none">
+              <!-- Flag: mobile & small screens only -->
+              <span *ngIf="c.flag" class="shrink-0 text-sm leading-none md:hidden">
                 {{ c.flag }}
               </span>
 
+              <!-- Country -->
               <div class="min-w-0 flex-1 text-left">
-                <p class="truncate text-sm font-semibold text-slate-800">
+                <!-- Country name -->
+                <p
+                  class="truncate text-sm font-semibold text-slate-800 md:text-[13px] lg:text-sm"
+                  [title]="c.name"
+                >
                   {{ c.name }}
                 </p>
 
-                <p class="text-[10px] text-slate-400">
+                <!-- Country code -->
+                <p class="mt-0.5 text-[10px] font-medium uppercase tracking-wide text-slate-400">
                   {{ c.code }}
                 </p>
               </div>
 
+              <!-- Edit indicator -->
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                class="h-3 w-3 flex-shrink-0 text-violet-500 opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
+                class="h-4 w-4 shrink-0 text-violet-500 opacity-60 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100 md:opacity-80"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -1687,7 +1842,8 @@
             </button>
           </div>
 
-          <p *ngIf="!countries.length" class="py-6 text-center text-sm text-slate-400">
+          <!-- Empty state -->
+          <p *ngIf="!countries.length" class="py-8 text-center text-sm text-slate-400">
             No countries yet
           </p>
         </div>
@@ -1788,11 +1944,11 @@
           </ng-template>
         </div>
 
-        <div class="flex-1 overflow-y-auto px-5 py-4" style="max-height: 280px">
+        <div class="flex-1 overflow-y-auto px-4 sm:px-5 py-4" style="max-height: 280px">
           <!-- Empty State -->
           <p
             *ngIf="!newState.countryId && !editingStateId"
-            class="py-6 text-center text-sm text-slate-400"
+            class="py-8 text-center text-sm text-slate-400"
           >
             Select a country to see its states
           </p>
@@ -1800,22 +1956,27 @@
           <!-- State Grid -->
           <div
             *ngIf="newState.countryId || editingStateId"
-            class="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-5"
+            class="grid grid-cols-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 md:gap-3"
           >
             <button
               *ngFor="let s of allStates"
               type="button"
               (click)="startEditState(s)"
               title="Click to edit"
-              class="group relative flex items-center justify-between rounded-2xl border border-white/40 bg-white/25 backdrop-blur-lg px-4 py-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-pink-200 hover:bg-white/45 hover:shadow-[0_15px_35px_rgba(224,97,159,.12)]"
+              class="group relative flex min-w-0 items-center justify-between gap-2 rounded-2xl border border-white/40 bg-white/25 px-3 sm:px-4 py-3 backdrop-blur-lg transition-all duration-300 hover:-translate-y-0.5 hover:border-pink-200 hover:bg-white/45 hover:shadow-[0_15px_35px_rgba(224,97,159,.12)] active:scale-[0.98]"
             >
-              <span class="min-w-0 flex-1 truncate text-left text-xs font-semibold text-slate-800">
+              <!-- State name -->
+              <span
+                class="min-w-0 flex-1 truncate text-left text-xs sm:text-sm font-semibold text-slate-800"
+                [title]="s.name"
+              >
                 {{ s.name }}
               </span>
 
+              <!-- Edit arrow -->
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                class="h-3 w-3 flex-shrink-0 text-violet-500 opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
+                class="h-4 w-4 shrink-0 text-violet-500 opacity-60 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100 md:opacity-80"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -1829,7 +1990,7 @@
           <!-- No States -->
           <p
             *ngIf="newState.countryId && !allStates.length"
-            class="py-6 text-center text-sm text-slate-400"
+            class="py-8 text-center text-sm text-slate-400"
           >
             No states yet for this country
           </p>
@@ -2031,23 +2192,29 @@
           </ng-template>
         </div>
 
-        <div class="flex-1 overflow-y-auto px-5 py-4" style="max-height: 280px">
-          <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+        <div class="flex-1 overflow-y-auto px-4 sm:px-5 py-4" style="max-height: 280px">
+          <div
+            class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 md:gap-3"
+          >
             <button
               *ngFor="let p of positions"
               type="button"
               (click)="startEditPosition(p)"
               title="Click to edit"
-              class="group relative flex items-center justify-between rounded-2xl border border-white/40 bg-white/25 backdrop-blur-lg p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-pink-200 hover:bg-white/45 hover:shadow-[0_15px_35px_rgba(224,97,159,.12)]"
+              class="group relative flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-white/40 bg-white/25 backdrop-blur-lg p-3 sm:p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-pink-200 hover:bg-white/45 hover:shadow-[0_15px_35px_rgba(224,97,159,.12)] active:scale-[0.98]"
             >
-              <div class="min-w-0">
-                <p class="truncate text-xs font-semibold text-slate-800">
+              <!-- Position information -->
+              <div class="min-w-0 flex-1 text-left">
+                <p
+                  class="truncate text-xs sm:text-sm font-semibold text-slate-800 md:text-sm"
+                  [title]="p.positionName"
+                >
                   {{ p.positionName }}
                 </p>
 
-                <div class="mt-1 flex flex-wrap items-center gap-1">
+                <div class="mt-1 flex items-center gap-1">
                   <span
-                    class="rounded-full px-2 py-0.5 text-[9px] font-semibold"
+                    class="rounded-full px-2 py-0.5 text-[9px] font-semibold whitespace-nowrap"
                     [ngClass]="
                       p.status === 'ACTIVE'
                         ? 'bg-emerald-100 text-emerald-700'
@@ -2056,12 +2223,20 @@
                   >
                     {{ p.status }}
                   </span>
+
+                  <!-- Position type -->
+                  <span
+                    class="hidden lg:inline-flex rounded-full bg-violet-100 px-2 py-0.5 text-[9px] font-semibold text-violet-700 whitespace-nowrap"
+                  >
+                    {{ p.positionType }}
+                  </span>
                 </div>
               </div>
 
+              <!-- Edit arrow -->
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                class="mt-2 h-3 w-3 text-emerald-600 opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
+                class="h-4 w-4 shrink-0 text-emerald-600 opacity-70 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -2072,7 +2247,7 @@
             </button>
           </div>
 
-          <p *ngIf="!positions.length" class="py-6 text-center text-sm text-slate-400">
+          <p *ngIf="!positions.length" class="py-8 text-center text-sm text-slate-400">
             No positions yet
           </p>
         </div>
@@ -2152,7 +2327,9 @@
       <div class="rounded-xl border border-slate-100 bg-slate-50 p-4">
         <div class="flex items-start justify-between gap-3">
           <div>
-            <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Current folder</p>
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">
+              Current folder
+            </p>
             <p class="mt-1 text-sm font-semibold text-slate-800">
               {{ selectedApp.folder?.folderName || 'Not assigned' }}
             </p>
@@ -2162,7 +2339,9 @@
           </div>
           <span
             class="rounded-full px-3 py-1 text-xs font-semibold"
-            [ngClass]="selectedApp.folder ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-500'"
+            [ngClass]="
+              selectedApp.folder ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-500'
+            "
           >
             {{ selectedApp.folder ? 'Assigned' : 'Not assigned' }}
           </span>
@@ -2177,9 +2356,22 @@
             <option [ngValue]="null">Assign to folder...</option>
             <option *ngFor="let f of regularFolders" [ngValue]="f.id">{{ f.name }}</option>
           </select>
-          <div class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-400">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          <div
+            class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-400"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 9l-7 7-7-7"
+              />
             </svg>
           </div>
         </div>
@@ -2207,6 +2399,10 @@
           <div>
             <p class="text-xs text-slate-400">Legal DOB</p>
             <p class="font-medium text-slate-800">{{ selectedApp.legalDob || '—' }}</p>
+          </div>
+          <div>
+            <p class="text-xs text-slate-400">Age</p>
+            <p class="font-medium text-slate-800">{{ userAge(selectedApp.realDob) }}</p>
           </div>
           <div>
             <p class="text-xs text-slate-400">Car</p>
@@ -2366,7 +2562,9 @@
             class="rounded-xl border border-white bg-white p-3 shadow-sm shadow-slate-200/40"
           >
             <div class="mb-1 flex items-center justify-between gap-2">
-              <span class="text-xs font-semibold text-slate-500">{{ remark.userFullName || 'User ' + remark.userId }}</span>
+              <span class="text-xs font-semibold text-slate-500">{{
+                remark.userFullName || 'User ' + remark.userId
+              }}</span>
               <!-- <span class="text-[11px] text-slate-300">#{{ remark.id }}</span> -->
             </div>
             <p class="whitespace-pre-wrap text-sm leading-5 text-slate-700">{{ remark.remarks }}</p>
@@ -2468,3 +2666,231 @@
   (confirm)="onGlassModalConfirm()"
   (cancel)="onGlassModalCancel()"
 ></app-glass-confirm-modal>
+
+<!-- Folder Create / Edit Modal -->
+<div
+  *ngIf="showFolderForm && userRole === 'SUPER_ADMIN'"
+  class="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-md"
+  (click)="cancelFolderForm()"
+>
+  <div
+    class="relative w-full max-w-lg overflow-hidden rounded-[30px] border border-white/40 bg-white/75 shadow-[0_30px_100px_rgba(15,23,42,.25)] backdrop-blur-3xl"
+    (click)="$event.stopPropagation()"
+  >
+    <!-- Ambient glow -->
+    <div
+      class="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-pink-300/20 blur-3xl"
+    ></div>
+
+    <div
+      class="pointer-events-none absolute -bottom-24 -left-24 h-56 w-56 rounded-full bg-purple-300/15 blur-3xl"
+    ></div>
+
+    <!-- Header -->
+    <div class="relative flex items-center justify-between border-b border-white/30 px-6 py-5">
+      <div class="flex items-center gap-3">
+        <!-- Folder icon -->
+        <div
+          class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#f5a8d0] to-[#e0619f] text-white shadow-[0_12px_30px_rgba(224,97,159,.3)]"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"
+            />
+          </svg>
+        </div>
+
+        <div>
+          <h3 class="text-lg font-black text-slate-800">
+            {{ editingFolder ? 'Edit Folder' : 'New Folder' }}
+          </h3>
+
+          <p class="mt-0.5 text-xs text-slate-500">
+            {{ editingFolder ? 'Update folder configuration' : 'Create a new applicant folder' }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Close -->
+      <button
+        type="button"
+        (click)="cancelFolderForm()"
+        [disabled]="savingFolder"
+        class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/40 bg-white/30 text-slate-500 transition-all hover:bg-white/60 hover:text-slate-800 disabled:opacity-50"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div class="relative z-10 space-y-5 p-6">
+      <!-- Folder Name -->
+      <div>
+        <label class="mb-2 block text-xs font-bold uppercase tracking-wide text-slate-500">
+          Folder Name
+        </label>
+
+        <div class="relative">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-pink-400"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"
+            />
+          </svg>
+
+          <input
+            [(ngModel)]="newFolder.name"
+            placeholder="Enter folder name"
+            class="w-full rounded-2xl border border-white/40 bg-white/40 py-3.5 pl-12 pr-4 text-sm font-semibold text-slate-800 placeholder:text-slate-400 shadow-inner outline-none backdrop-blur-xl transition-all focus:border-pink-300 focus:bg-white/60 focus:ring-4 focus:ring-pink-300/20"
+          />
+        </div>
+      </div>
+
+      <!-- Settings -->
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <!-- Minimum Count -->
+        <div>
+          <label class="mb-2 block text-xs font-bold uppercase tracking-wide text-slate-500">
+            Minimum Count
+          </label>
+
+          <input
+            [(ngModel)]="newFolder.minimumCount"
+            type="number"
+            min="0"
+            placeholder="e.g. 10"
+            class="w-full rounded-2xl border border-white/40 bg-white/40 px-4 py-3.5 text-sm font-semibold text-slate-800 placeholder:text-slate-400 shadow-inner outline-none backdrop-blur-xl transition-all focus:border-pink-300 focus:bg-white/60 focus:ring-4 focus:ring-pink-300/20"
+          />
+        </div>
+
+        <!-- Priority -->
+        <div>
+          <label class="mb-2 block text-xs font-bold uppercase tracking-wide text-slate-500">
+            Priority Order
+          </label>
+
+          <input
+            [(ngModel)]="newFolder.priorityOrder"
+            type="number"
+            min="0"
+            placeholder="e.g. 1"
+            class="w-full rounded-2xl border border-white/40 bg-white/40 px-4 py-3.5 text-sm font-semibold text-slate-800 placeholder:text-slate-400 shadow-inner outline-none backdrop-blur-xl transition-all focus:border-pink-300 focus:bg-white/60 focus:ring-4 focus:ring-pink-300/20"
+          />
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="flex items-start gap-3 rounded-2xl border border-pink-200/40 bg-pink-50/40 p-3.5">
+        <div
+          class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-pink-100 text-pink-600"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-4 w-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M13 16h-1v-4h-1m1-4h.01M12 22a10 10 0 100-20 10 10 0 000 20z"
+            />
+          </svg>
+        </div>
+
+        <p class="text-xs leading-5 text-slate-600">
+          Set the minimum applicant count and priority to control how folders are organized in the
+          career management dashboard.
+        </p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div
+      class="relative z-10 flex flex-col-reverse gap-3 border-t border-white/30 bg-white/10 px-6 py-5 sm:flex-row sm:justify-end"
+    >
+      <!-- Cancel -->
+      <button
+        type="button"
+        (click)="cancelFolderForm()"
+        [disabled]="savingFolder"
+        class="flex items-center justify-center gap-2 rounded-2xl border border-white/40 bg-white/30 px-5 py-3 text-sm font-bold text-slate-700 backdrop-blur-xl transition-all hover:bg-white/60 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-4 w-4"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+
+        Cancel
+      </button>
+
+      <!-- Save -->
+      <button
+        type="button"
+        (click)="saveFolder()"
+        [disabled]="savingFolder || !newFolder.name.trim()"
+        class="group relative flex items-center justify-center gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-[#f5a8d0] via-[#ec7db3] to-[#e0619f] px-6 py-3 text-sm font-bold text-white shadow-[0_18px_40px_-10px_rgba(224,97,159,.5)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_22px_50px_-10px_rgba(224,97,159,.6)] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
+      >
+        <!-- Shine -->
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-transparent opacity-70"
+        ></div>
+
+        <span
+          *ngIf="savingFolder"
+          class="relative h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
+        ></span>
+
+        <svg
+          *ngIf="!savingFolder"
+          xmlns="http://www.w3.org/2000/svg"
+          class="relative h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 12l5 5L19 8" />
+        </svg>
+
+        <span class="relative">
+          {{ savingFolder ? 'Saving…' : editingFolder ? 'Update Folder' : 'Create Folder' }}
+        </span>
+      </button>
+    </div>
+  </div>
+</div>
