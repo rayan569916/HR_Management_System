@@ -50,15 +50,16 @@ public class CareersController {
     @PostMapping(value = "/apply", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<CareerApplicationResponse> apply(
             @RequestPart("data") CareerApplicationRequest request,
-            @RequestPart(value = "photo",      required = false) MultipartFile photo,
+            @RequestPart(value = "photo", required = false) MultipartFile photo,
             @RequestPart(value = "iqamaPhoto", required = false) MultipartFile iqamaPhoto,
-            @RequestPart(value = "cv",         required = false) MultipartFile cv,
+            @RequestPart(value = "cv", required = false) MultipartFile cv,
             @RequestPart(value = "humanVerImg", required = false) MultipartFile humanVerImg) {
 
         return ResponseEntity.ok(careerService.submitApplication(request, photo, iqamaPhoto, cv, humanVerImg));
     }
 
-    // ─── Management endpoints (require CAREER_MANAGEMENT permission — enforced via JWT) ──
+    // ─── Management endpoints (require CAREER_MANAGEMENT permission — enforced via
+    // JWT) ──
 
     /**
      * Dashboard: returns stats + filtered applicant list.
@@ -77,11 +78,12 @@ public class CareersController {
             @RequestParam(required = false) String search,
             @RequestParam(required = false) String sortBy,
             @RequestParam(required = false) String sortDir,
-            @RequestParam(defaultValue = "0")  int page,
+            @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
 
         return ResponseEntity.ok(
-                careerService.getManagementDashboard(language, country, state, position, zodiacSign, gender, carAvailable, folderId, search, sortBy, sortDir, page, size));
+                careerService.getManagementDashboard(language, country, state, position, zodiacSign, gender,
+                        carAvailable, folderId, search, sortBy, sortDir, page, size, getCurrentUserId()));
     }
 
     // ─── Lookup create endpoints ──────────────────────────────────────────────
@@ -112,7 +114,8 @@ public class CareersController {
     }
 
     @PutMapping("/management/languages/{id}")
-    public ResponseEntity<LanguageDto> updateLanguage(@PathVariable Long id, @RequestBody LanguageCreateRequest request) {
+    public ResponseEntity<LanguageDto> updateLanguage(@PathVariable Long id,
+            @RequestBody LanguageCreateRequest request) {
         return ResponseEntity.ok(careerService.updateLanguage(id, request));
     }
 
@@ -122,7 +125,8 @@ public class CareersController {
     }
 
     @PutMapping("/management/positions/{id}")
-    public ResponseEntity<CareerPositionsDto> updatePosition(@PathVariable Long id, @RequestBody PositionCreateRequest request) {
+    public ResponseEntity<CareerPositionsDto> updatePosition(@PathVariable Long id,
+            @RequestBody PositionCreateRequest request) {
         return ResponseEntity.ok(careerService.updatePosition(id, request));
     }
 
@@ -168,14 +172,38 @@ public class CareersController {
         return ResponseEntity.noContent().build();
     }
 
+    @GetMapping("/management/users-with-career-access")
+    public ResponseEntity<List<UserWithCareerAccessDto>> getUsersWithCareerAccess() {
+        return ResponseEntity.ok(careerService.getUsersWithCareerAccess());
+    }
+
     private Long getCurrentUserId() {
         Object details = SecurityContextHolder.getContext().getAuthentication().getDetails();
         if (details instanceof Map) {
             Long userId = (Long) ((Map<?, ?>) details).get("userId");
-            if (userId != null) return userId;
+            if (userId != null)
+                return userId;
         }
 
         String username = (String) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         return userService.findByName(username).getId();
+    }
+
+    @PostMapping("/management/folders/{folderId}/assign-users")
+    public ResponseEntity<Void> assignFolderToUsers(
+            @PathVariable Long folderId,
+            @RequestBody FolderAssignmentRequest request) {
+        careerService.assignFolderToUsers(folderId, request.getUserIds());
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/management/folders/{folderId}/users")
+    public ResponseEntity<FolderUsersResponse> getFolderUsers(@PathVariable Long folderId) {
+        return ResponseEntity.ok(careerService.getFolderUsers(folderId));
+    }
+
+    @GetMapping("/management/my-folders")
+    public ResponseEntity<List<CareerFolderDto>> getMyFolders() {
+        return ResponseEntity.ok(careerService.getFoldersForUser(getCurrentUserId()));
     }
 }

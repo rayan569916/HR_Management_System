@@ -21,4 +21,14 @@ public interface UserPermissionRepository extends JpaRepository<UserPermission, 
 
     @Query("select up from UserPermission up join fetch up.user u join fetch up.permission p where lower(u.email) like lower(concat('%', :search, '%')) or lower(u.name) like lower(concat('%', :search, '%')) or lower(u.fullName) like lower(concat('%', :search, '%'))")
     List<UserPermission> searchAssignments(@Param("search") String search);
+
+    /**
+     * Returns only the scalar columns (id, name) for users that hold the given
+     * permission code.  Using a scalar-projection query means Hibernate never
+     * instantiates a User proxy and therefore never touches the @Lob
+     * profilePicture column — avoiding the PostgreSQL
+     * "Large Objects may not be used in auto-commit mode" error.
+     */
+    @Query("select u.id, u.name from UserPermission up join up.user u where up.permission.code = :code")
+    List<Object[]> findUserIdAndNameByPermissionCode(@Param("code") PayrollPermissionCode code);
 }

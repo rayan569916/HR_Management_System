@@ -1,4 +1,5 @@
 package com.captain.requestservice.dto.careers;
+
 import lombok.Data;
 
 import java.util.List;
@@ -23,7 +24,7 @@ public class CareersDto {
         private Long languageId;
         private String name;
     }
-    
+
     @Data
     public static class CareerPositionsDto {
         private Long positionId;
@@ -140,5 +141,24 @@ public class CareersDto {
         private String positionName;
         private String status;
         private String positionType;
+    }
+
+    @Data
+    public static class UserWithCareerAccessDto {
+        private Long id;
+        private String name;
+    }
+
+    @Data
+    public static class FolderAssignmentRequest {
+        private Long folderId;
+        private List<Long> userIds; // replaces existing assignment (full replace)
+    }
+
+    @Data
+    public static class FolderUsersResponse {
+        private Long folderId;
+        private String folderName;
+        private List<UserWithCareerAccessDto> assignedUsers;
     }
 }

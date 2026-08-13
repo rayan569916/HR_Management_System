@@ -99,6 +99,11 @@ export interface CareerFolderDto {
   applicantCount?: number;
 }
 
+export interface UserWithCareerAccessDto {
+  id: number;
+  name: string;
+}
+
 // ─── Service ──────────────────────────────────────────────────────────────────
 
 @Injectable({ providedIn: 'root' })
@@ -283,4 +288,29 @@ export class CareersService {
       { remarks }
     );
   }
+
+
+/** Returns users who have CAREER_MANAGEMENT — for the Assign modal picker */
+getUsersWithAccess(): Observable<UserWithCareerAccessDto[]> {
+  if (!isPlatformBrowser(this.platformId)) return of([]);
+  return this.http.get<UserWithCareerAccessDto[]>(
+    `${this.base}/management/users-with-career-access`
+  );
+}
+/** Pre-populate modal: who is currently assigned to this folder */
+getFolderUsers(folderId: number): Observable<{ folderId: number; folderName: string; assignedUsers: UserWithCareerAccessDto[] }> {
+  return this.http.get<any>(`${this.base}/management/folders/${folderId}/users`);
+}
+/** Save folder→users assignment (replaces entire list) */
+assignFolderToUsers(folderId: number, userIds: number[]): Observable<void> {
+  return this.http.post<void>(
+    `${this.base}/management/folders/${folderId}/assign-users`,
+    { folderId, userIds }
+  );
+}
+/** Folders the logged-in user has access to */
+getMyFolders(): Observable<CareerFolderDto[]> {
+  if (!isPlatformBrowser(this.platformId)) return of([]);
+  return this.http.get<CareerFolderDto[]>(`${this.base}/management/my-folders`);
+}
 }

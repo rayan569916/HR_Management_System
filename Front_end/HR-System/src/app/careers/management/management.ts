@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, inject, OnDestroy, OnInit, ViewChild, ElementRef, AfterViewInit, PLATFORM_ID } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnDestroy, OnInit, ViewChild, ElementRef, AfterViewInit, PLATFORM_ID, HostListener, signal, computed } from '@angular/core';
 import { Subject, debounceTime, distinctUntilChanged, takeUntil } from 'rxjs';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -11,11 +11,13 @@ import {
   LanguageDto,
   CareerPositionsDto,
   CareerFolderDto,
+  UserWithCareerAccessDto,
 } from '../../services/careers.service';
 import { environment } from '../../environment/environment';
 import { AuthService } from '../../services/auth.service';
 import { ActivatedRoute } from '@angular/router';
 import { GlassConfirmModal, GlassModalIcon } from '../../shared/components/glass-confirm-modal/glass-confirm-modal';
+import { PayrollService } from '../../services/payroll.service';
 
 type Tab = 'applicants' | 'folders' | 'lookup';
 
@@ -37,6 +39,7 @@ export class Management implements OnInit, OnDestroy {
   authService = inject(AuthService);
   cdr: ChangeDetectorRef = inject(ChangeDetectorRef);
   platformId = inject(PLATFORM_ID);
+  payrollService = inject(PayrollService);
 
   @ViewChild('scrollTrigger') scrollTrigger!: ElementRef;
 
@@ -110,6 +113,38 @@ export class Management implements OnInit, OnDestroy {
 
   mobileFilterOpen = false;
   focusMobileSearch = false;
+  hasFolderManagement = false;
+  hasFolderEditPermission = false;
+
+
+  // ─── Folder Management ──────────────────────────────────────────────────────
+  folders: CareerFolderDto[] = [];
+  folderLoading = false;
+  showFolderForm = false;
+  editingFolder: CareerFolderDto | null = null;
+  savingFolder = false;
+  newFolder: CareerFolderDto = { name: '', minimumCount: null, priorityOrder: null };
+  openFolderMenuId: number | null = null;
+  openFolderMenuFolder: CareerFolderDto | null = null;
+  // Add alongside your other signal declarations
+  isProfileOpen = signal(false);
+  allFolders: CareerFolderDto[] = [];
+
+
+  // ─── Assign Folder to Users ────────────────────────────────────────────────
+
+  showAssignFolderForm = false;
+  assigningToFolder: CareerFolderDto | null = null;
+  assignFolderSaving = false;
+
+  isFolderUserLookupOpen = signal(false);
+  folderUserSearch = signal('');
+  selectedFolderUserIds = signal<number[]>([]);
+  usersWithAccessLoading = false;
+  usersWithAccess: { id: number; name: string; role: string; }[] = [];
+
+  careerUsers: UserWithCareerAccessDto[] = [];
+  careerUsersLoading = false;
 
   toggleCountry(name: string): void {
     this.filterCountry = this.toggleArrayValue(
@@ -520,11 +555,39 @@ export class Management implements OnInit, OnDestroy {
       distinctUntilChanged(),
       takeUntil(this.destroy$)
     ).subscribe(() => this.loadDashboard(true));
+    this.loadCareerUsers()
+    this.getMyPermissions()
+    this.getFolderManagementPermissions()
   }
 
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+  }
+
+  getMyPermissions() {
+    this.payrollService.getMyPermissions().subscribe({
+      next: (res) => {
+        if (res.permissions && res.permissions.includes('CAREER_MANAGEMENT')) {
+          this.hasFolderManagement = true;
+        } else {
+          console.log('[careerManagementGuard] Access denied.');
+        }
+      }
+    })
+  }
+
+  getFolderManagementPermissions() {
+    this.payrollService.getMyPermissions().subscribe({
+      next: (res) => {
+        if (res.permissions && res.permissions.includes('CAREER_FOLDER_MANAGEMENT')) {
+          this.hasFolderEditPermission = true;
+          this.getAllFolders();
+        } else {
+          console.log('[careerManagementGuard] Access denied.');
+        }
+      }
+    })
   }
 
   private observer!: IntersectionObserver;
@@ -864,6 +927,7 @@ export class Management implements OnInit, OnDestroy {
     this.selectedApp = app;
     this.assigningFolderId = app.folder?.folderId ?? null;
     this.newRemark = '';
+    this.getAllFolders();
   }
 
   closeDetail(): void {
@@ -895,32 +959,55 @@ export class Management implements OnInit, OnDestroy {
     return (first + last).toUpperCase();
   }
 
-private showToast(msg: string): void {
-  this.toast = msg;
+  private showToast(msg: string): void {
+    this.toast = msg;
 
-  if (this.toastTimer) {
-    clearTimeout(this.toastTimer);
+    if (this.toastTimer) {
+      clearTimeout(this.toastTimer);
+    }
+
+    this.toastTimer = setTimeout(() => {
+      this.toast = '';
+      this.toastTimer = null;
+    }, 500);
   }
-
-  this.toastTimer = setTimeout(() => {
-    this.toast = '';
-    this.toastTimer = null;
-  }, 500);
-}
   // ─── Folder Management ──────────────────────────────────────────────────────
 
-  folders: CareerFolderDto[] = [];
-  folderLoading = false;
-  showFolderForm = false;
-  editingFolder: CareerFolderDto | null = null;
-  savingFolder = false;
-  newFolder: CareerFolderDto = { name: '', minimumCount: null, priorityOrder: null };
+
+
+  getAllFolders(): void {
+    this.svc.getFolders().subscribe({
+      next: data => { this.allFolders = data; },
+      error: () => { this.allFolders = []; }
+    });
+  }
+
+  toggleFolderMenu(id: number): void {
+    if (this.openFolderMenuId === id) {
+      this.closeFolderMenu();
+      return;
+    }
+    this.openFolderMenuId = id;
+    this.openFolderMenuFolder = this.hasFolderEditPermission ? this.allFolders.find(f => f.id === id) ?? null : this.folders.find(f => f.id === id) ?? null;
+  }
+  closeFolderMenu(): void {
+    this.openFolderMenuId = null;
+    this.openFolderMenuFolder = null;
+  }
+
+  getOpenFolder(): CareerFolderDto | undefined {
+    return this.folders.find(
+      f => f.id === this.openFolderMenuId
+    );
+  }
+
+
 
   loadFolders(): void {
     this.folderLoading = true;
-    this.svc.getFolders().subscribe({
-      next: d => { this.folders = d; this.folderLoading = false; this.cdr.detectChanges(); },
-      error: () => { this.folderLoading = false; this.showToast('Failed to load folders.'); }
+    this.svc.getMyFolders().subscribe({    // ← was getFolders()
+      next: data => { this.folders = data; this.folderLoading = false; },
+      error: () => { this.folderLoading = false; }
     });
   }
 
@@ -1056,6 +1143,121 @@ private showToast(msg: string): void {
       error: () => {
         this.savingRemark = false;
         this.showToast('Failed to add remark.');
+      }
+    });
+  }
+
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    const target = event.target as HTMLElement;
+
+    // Profile
+    if (
+      this.isProfileOpen() &&
+      !target.closest('.profile-dropdown-container')
+    ) {
+      this.isProfileOpen.set(false);
+    }
+
+    // Folder menu
+    if (
+      this.openFolderMenuId !== null &&
+      !target.closest('.folder-dropdown-container')
+    ) {
+      this.openFolderMenuId = null;
+    }
+  }
+
+
+  loadCareerUsers(): void {
+    this.careerUsersLoading = true;
+    this.svc.getUsersWithAccess().subscribe({
+      next: users => { this.careerUsers = users; this.careerUsersLoading = false; },
+      error: () => { this.careerUsersLoading = false; }
+    });
+  }
+
+
+  selectedFolderUsers = computed(() =>
+    this.careerUsers.filter(u => this.selectedFolderUserIds().includes(u.id))
+  );
+
+  filteredFolderUsers = computed(() => {
+    const q = this.folderUserSearch().trim().toLowerCase();
+    const base = q
+      ? this.careerUsers.filter(u =>
+        u.name.toLowerCase().includes(q)
+      )
+      : this.careerUsers;
+    return base.filter(u => !this.selectedFolderUserIds().includes(u.id));
+  });
+
+  assignFolderToUsers(folder: CareerFolderDto): void {
+    this.openFolderMenuId = null;
+    this.assigningToFolder = folder;
+    this.selectedFolderUserIds.set([]);
+    this.folderUserSearch.set('');
+    this.isFolderUserLookupOpen.set(false);
+    this.showAssignFolderForm = true;
+    // Load existing assignments to pre-select them
+    if (folder.id) {
+      this.svc.getFolderUsers(folder.id).subscribe({
+        next: res => {
+          this.selectedFolderUserIds.set(res.assignedUsers.map(u => u.id));
+        }
+      });
+    }
+  }
+
+  cancelAssignFolderForm(): void {
+    if (this.assignFolderSaving) return;
+    this.showAssignFolderForm = false;
+    this.assigningToFolder = null;
+    this.selectedFolderUserIds.set([]);
+    this.folderUserSearch.set('');
+    this.isFolderUserLookupOpen.set(false);
+  }
+
+  toggleFolderUserLookup(): void {
+    this.isFolderUserLookupOpen.set(!this.isFolderUserLookupOpen());
+  }
+
+  toggleFolderUser(id: number, add?: boolean): void {
+    const current = this.selectedFolderUserIds();
+    const isSelected = current.includes(id);
+    if (add && isSelected) return;
+    this.selectedFolderUserIds.set(
+      isSelected ? current.filter(x => x !== id) : [...current, id]
+    );
+  }
+
+  removeFolderUser(id: number): void {
+    this.selectedFolderUserIds.set(this.selectedFolderUserIds().filter(x => x !== id));
+  }
+
+  getUserInitials(name: string): string {
+    const parts = name.trim().split(' ');
+    return parts.length > 1
+      ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+      : name.substring(0, 2).toUpperCase();
+  }
+
+  submitAssignFolder(): void {
+    const ids = this.selectedFolderUserIds();
+    if (!this.assigningToFolder?.id || ids.length === 0 || this.assignFolderSaving) return;
+    this.assignFolderSaving = true;
+    this.svc.assignFolderToUsers(this.assigningToFolder.id, ids).subscribe({
+      next: () => {
+        this.assignFolderSaving = false;
+        this.showToast(`Folder "${this.assigningToFolder?.name}" assigned to ${ids.length} user(s).`);
+        this.cancelAssignFolderForm();
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        this.assignFolderSaving = false;
+        this.showToast(`Failed to assign folder: ${err?.error?.message ?? 'Unknown error'}`);
+        this.cdr.detectChanges();
       }
     });
   }

@@ -17,3 +17,5 @@ public class CareerFolderDto {
     private Boolean isBin;
     private Long applicantCount;
 }
+
+

@@ -1,11 +1,15 @@
 package com.captain.requestservice.enums;
 
 public enum PayrollPermissionCode {
+    // Payroll Permissions
     PAYROLL_VIEW,
     PAYROLL_MANAGER,
     PAYROLL_REPORT_VIEW,
     PAYROLL_EXPORT,
+
+    // Career Permissions
     CAREER_MANAGEMENT,
+    CAREER_FOLDER_MANAGEMENT,
 
     // Agreement Permissions
     AGREEMENT_CREATE,

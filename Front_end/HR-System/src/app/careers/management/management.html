@@ -574,7 +574,8 @@
       </div>
     </div>
     <!-- Quick Folder Select -->
-    <div class="mb-4 sm:mb-6">
+    <div class="relative mb-4 sm:mb-6">
+      <!-- SCROLL AREA -->
       <div
         class="flex w-full items-center gap-2 overflow-x-auto py-1.5 scrollbar-hide snap-x snap-mandatory"
       >
@@ -637,44 +638,67 @@
           </svg>
         </button>
 
-        <!-- Individual folders -->
-        <button
-          *ngFor="let f of folders"
-          type="button"
-          (click)="toggleFolder(f.id)"
-          [ngClass]="
-            f.id !== undefined && filterFolderId.includes(f.id)
-              ? 'border-pink-300 bg-gradient-to-br from-[#f5a8d0]/40 to-[#e0619f]/40 text-pink-900 shadow-[0_8px_20px_rgba(224,97,159,.18)]'
-              : 'border-white/40 bg-white/40 text-slate-600 hover:bg-white/60'
-          "
-          class="group flex h-9 sm:h-10 min-w-[90px] max-w-[145px] shrink-0 snap-start items-center gap-1.5 rounded-xl sm:rounded-2xl border px-2.5 sm:px-3 transition-all duration-200 active:scale-95"
+        <div
+          *ngFor="let f of (hasFolderEditPermission === true ? allFolders : folders)"
+          class="profile-dropdown-container relative flex h-9 sm:h-10 min-w-[110px] max-w-[160px] shrink-0 snap-start"
         >
-          <!-- Folder icon -->
-          <span class="shrink-0 text-sm sm:text-base">
-            {{ f.isBin ? '🗑️' : '📁' }}
-          </span>
-
-          <!-- Folder name -->
-          <span
-            class="min-w-0 flex-1 truncate whitespace-nowrap text-left text-[10px] sm:text-[11px] font-semibold"
-            [title]="f.name"
+          <!-- Folder -->
+          <button
+            type="button"
+            (click)="toggleFolder(f.id)"
+            [ngClass]="
+              f.id !== undefined && filterFolderId.includes(f.id)
+                ? 'border-pink-300 bg-gradient-to-br from-[#f5a8d0]/40 to-[#e0619f]/40 text-pink-900 shadow-[0_8px_20px_rgba(224,97,159,.18)]'
+                : 'border-white/40 bg-white/40 text-slate-600 hover:bg-white/60'
+            "
+            class="group flex h-full w-full items-center gap-1.5 rounded-xl sm:rounded-2xl border px-2.5 pr-10 transition-all duration-200 active:scale-95"
           >
-            {{ f.name }}
-          </span>
+            <span class="shrink-0 text-sm sm:text-base">
+              {{ f.isBin ? '🗑️' : '📁' }}
+            </span>
 
-          <!-- Selected indicator -->
-          <svg
-            *ngIf="f.id !== undefined && filterFolderId.includes(f.id)"
-            xmlns="http://www.w3.org/2000/svg"
-            class="h-3.5 w-3.5 shrink-0 text-pink-600"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="2.5"
+            <span
+              class="min-w-0 flex-1 truncate whitespace-nowrap text-left text-[10px] sm:text-[11px] font-semibold"
+              [title]="f.name"
+            >
+              {{ f.name }}
+            </span>
+
+            <svg
+              *ngIf="f.id !== undefined && filterFolderId.includes(f.id)"
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-3.5 w-3.5 shrink-0 text-pink-600"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </button>
+
+          <!-- More button -->
+          <button
+            *ngIf="f.id !== undefined && hasFolderManagement"
+            type="button"
+            (click)="toggleFolderMenu(f.id); $event.stopPropagation()"
+            class="absolute right-1 top-1/2 z-30 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg border border-white/40 bg-white/40 text-slate-500 backdrop-blur-2xl transition-all duration-200 hover:bg-white/70 hover:text-slate-800 active:scale-90"
+            aria-label="Folder options"
           >
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
-        </button>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="5" cy="12" r="1.3" fill="currentColor" />
+              <circle cx="12" cy="12" r="1.3" fill="currentColor" />
+              <circle cx="19" cy="12" r="1.3" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
 
         <!-- New Folder -->
         <button
@@ -699,7 +723,112 @@
           </span>
         </button>
       </div>
+
+      <!-- FLOATING FOLDER MENU -->
+      <div
+        *ngIf="openFolderMenuId !== null"
+        class="folder-dropdown-container absolute right-0 top-full z-[9999] mt-2 w-52 overflow-hidden rounded-2xl border border-white/50 bg-white/90 p-1.5 shadow-[0_25px_60px_rgba(15,23,42,.25)] backdrop-blur-2xl"
+        (click)="$event.stopPropagation()"
+      >
+        <!-- Folder Header -->
+<div
+  class="mb-1.5 flex items-center gap-2.5 rounded-xl border border-white/40 bg-white/35 px-3 py-2 backdrop-blur-xl"
+>
+  <!-- Folder Icon -->
+  <div
+    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#f5a8d0]/70 to-[#e0619f]/70 text-white shadow-sm"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="h-4 w-4"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      stroke-width="2"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"
+      />
+    </svg>
+  </div>
+
+  <!-- Folder Name -->
+  <div class="min-w-0 flex-1">
+    <p class="text-[9px] font-semibold uppercase tracking-wider text-slate-400">
+      Folder
+    </p>
+
+    <p
+      class="truncate text-xs font-bold text-slate-800"
+      [title]="openFolderMenuFolder?.name"
+    >
+      {{ openFolderMenuFolder?.name || 'Folder' }}
+    </p>
+  </div>
+</div>
+
+<!-- Divider -->
+<div class="mx-2 mb-1 border-b border-slate-200/50"></div>
+        <!-- Edit -->
+        <button
+          type="button"
+          (click)="openEditFolder(openFolderMenuFolder!); closeFolderMenu()"
+          class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-semibold text-slate-700 transition-all hover:bg-pink-50 hover:text-pink-700"
+        >
+          <span
+            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-pink-100 text-pink-600"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5M18.5 2.5a2.121 2.121 0 013 3L12 15l1-4 9.5-9.5z"
+              />
+            </svg>
+          </span>
+
+          Edit Folder
+        </button>
+
+        <!-- Assign -->
+        <button
+          type="button"
+          (click)="assignFolderToUsers(openFolderMenuFolder!); closeFolderMenu()"
+          class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-semibold text-slate-700 transition-all hover:bg-violet-50 hover:text-violet-700"
+        >
+          <span
+            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-100 text-violet-600"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zm11 2v6m3-3h-6"
+              />
+            </svg>
+          </span>
+
+          Assign to Users
+        </button>
+      </div>
     </div>
+
     <!-- Mobile bottom sheet -->
     <div
       *ngIf="mobileFilterOpen"
@@ -2444,14 +2573,14 @@
           </span>
         </div>
 
-        <div *ngIf="userRole === 'SUPER_ADMIN'" class="mt-4 relative">
+        <div class="mt-4 relative">
           <select
             [(ngModel)]="assigningFolderId"
             (change)="assigningFolderId ? doAssignToFolder(selectedApp, assigningFolderId) : null"
             class="w-full appearance-none rounded-xl border border-slate-200 bg-white py-2.5 pl-4 pr-10 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus:border-violet-500 focus:ring-2 focus:ring-violet-200 outline-none"
           >
             <option [ngValue]="null">Assign to folder...</option>
-            <option *ngFor="let f of regularFolders" [ngValue]="f.id">{{ f.name }}</option>
+            <option *ngFor="let f of allFolders" [ngValue]="f.id">{{ f.name }}</option>
           </select>
           <div
             class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-400"
@@ -2988,6 +3117,183 @@
           {{ savingFolder ? 'Saving…' : editingFolder ? 'Update Folder' : 'Create Folder' }}
         </span>
       </button>
+    </div>
+  </div>
+</div>
+<!-- Assign Folder to Users Modal -->
+<div
+  *ngIf="showAssignFolderForm"
+  class="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-md"
+  (click)="cancelAssignFolderForm()"
+>
+  <div
+    class="relative w-full max-w-lg overflow-hidden rounded-[30px] border border-white/40 bg-white/75 shadow-[0_30px_100px_rgba(15,23,42,.25)] backdrop-blur-3xl flex flex-col max-h-[88vh]"
+    (click)="$event.stopPropagation()"
+  >
+    <!-- Ambient glow -->
+    <div class="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-violet-300/20 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 -left-24 h-56 w-56 rounded-full bg-pink-300/15 blur-3xl"></div>
+
+    <!-- Header -->
+    <div class="relative flex items-center justify-between border-b border-white/30 px-6 py-5 shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <div
+          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-400 to-violet-600 text-white shadow-[0_12px_30px_rgba(139,92,246,.3)]"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zm11 2v6m3-3h-6" />
+          </svg>
+        </div>
+
+        <div class="min-w-0">
+          <h3 class="text-lg font-black text-slate-800">Assign to Users</h3>
+          <p class="mt-0.5 text-xs text-slate-500 truncate">
+            Folder: <span class="font-semibold text-slate-700">{{ assigningToFolder?.name }}</span>
+          </p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        (click)="cancelAssignFolderForm()"
+        [disabled]="assignFolderSaving"
+        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/40 bg-white/30 text-slate-500 transition-all hover:bg-white/60 hover:text-slate-800 disabled:opacity-50"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Body -->
+<!-- Body -->
+<div class="relative z-10 flex flex-col gap-4 p-6 overflow-y-auto flex-1 min-h-0">
+
+  <!-- ══ Selected Users Panel ══ -->
+  @if (selectedFolderUsers().length > 0) {
+    <div class="bg-white/15 border border-violet-500/20 rounded-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-2.5 bg-violet-500/10 border-b border-violet-500/15">
+        <span class="text-[10px] font-extrabold text-violet-700 uppercase tracking-[0.2em]">Selected Users</span>
+        <span class="text-[10px] font-bold text-violet-700 bg-violet-500/15 rounded-lg px-2 py-0.5">
+          {{ selectedFolderUsers().length }}
+          {{ selectedFolderUsers().length === 1 ? 'person' : 'people' }}
+        </span>
+      </div>
+
+      <div class="p-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+        @for (user of selectedFolderUsers(); track user.id) {
+          <div class="flex items-center gap-3 bg-white/20 border border-white/35 rounded-xl px-3 py-2.5 group hover:bg-white/30 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-violet-400 to-purple-500 flex items-center justify-center text-white font-bold text-sm shadow-inner ring-2 ring-violet-500/25 shrink-0">
+              {{ getUserInitials(user.name) }}
+            </div>
+
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-bold text-slate-800 truncate">{{ user.name }}</p>
+            </div>
+
+            <button
+              type="button"
+              (click)="removeFolderUser(user.id)"
+              class="shrink-0 w-7 h-7 rounded-lg bg-white/30 hover:bg-red-500/15 text-slate-400 hover:text-red-600 flex items-center justify-center transition-colors border border-transparent hover:border-red-500/20"
+              aria-label="Remove user"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- ── Add / Collapse toggle ── -->
+  <button
+    type="button"
+    (click)="toggleFolderUserLookup()"
+    class="w-full flex items-center justify-center gap-2 text-sm font-bold text-violet-700 bg-violet-500/10 hover:bg-violet-500/20 border border-violet-500/20 rounded-2xl px-4 py-3 transition-all"
+  >
+    @if (isFolderUserLookupOpen()) {
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+      </svg>
+      Collapse
+    } @else {
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+      </svg>
+      {{ selectedFolderUsers().length > 0 ? 'Add More Users' : 'Select Users' }}
+    }
+  </button>
+
+  <!-- ── Lookup panel ── -->
+  <div *ngIf="isFolderUserLookupOpen()" class="bg-white/20 border border-white/35 rounded-2xl p-3 space-y-3">
+    <div class="relative">
+      <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+      </svg>
+      <input
+        type="text"
+        [value]="folderUserSearch()"
+        (input)="folderUserSearch.set($any($event.target).value)"
+        class="w-full bg-white/30 border border-white/35 rounded-2xl pl-12 pr-4 py-3 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500/50 transition-all font-semibold"
+        placeholder="Search employees…"
+      />
+    </div>
+
+    <div class="grid grid-cols-3 sm:grid-cols-4 gap-3 sm:gap-4 max-h-72 overflow-y-auto pr-1">
+      @for (user of filteredFolderUsers(); track user.id) {
+        <button
+          type="button"
+          (click)="toggleFolderUser(user.id, true)"
+          class="min-h-[130px] bg-white/20 hover:bg-white/40 rounded-2xl flex flex-col items-center justify-center text-center transition-all hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-violet-500/50 border border-white/10 p-1"
+        >
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-violet-400 to-purple-500 flex items-center justify-center text-white font-bold shadow-xl ring-4 ring-white/35">
+            {{ getUserInitials(user.name) }}
+          </div>
+
+          <span class="mt-2.5 w-full text-xs sm:text-sm font-bold text-slate-800 truncate px-1">
+            {{ user.name }}
+          </span>
+        </button>
+      }
+
+      <div *ngIf="filteredFolderUsers().length === 0" class="col-span-full py-10 text-center text-sm font-bold text-slate-400">
+        No matching users.
+      </div>
+    </div>
+  </div>
+</div>
+
+    <!-- Footer -->
+    <div class="relative z-10 flex flex-col-reverse gap-3 border-t border-white/30 bg-white/10 px-6 py-5 sm:flex-row sm:justify-end shrink-0">
+      <button
+        type="button"
+        (click)="cancelAssignFolderForm()"
+        [disabled]="assignFolderSaving"
+        class="flex items-center justify-center gap-2 rounded-2xl border border-white/40 bg-white/30 px-5 py-3 text-sm font-bold text-slate-700 backdrop-blur-xl transition-all hover:bg-white/60 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+        Cancel
+      </button>
+
+<button
+  type="button"
+  (click)="submitAssignFolder()"
+  [disabled]="assignFolderSaving || selectedFolderUserIds().length === 0"
+  class="group relative flex items-center justify-center gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-violet-400 via-violet-500 to-purple-600 px-6 py-3 text-sm font-bold text-white shadow-[0_18px_40px_-10px_rgba(139,92,246,.5)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_22px_50px_-10px_rgba(139,92,246,.6)] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
+>
+  <div class="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-transparent opacity-70"></div>
+  <span *ngIf="assignFolderSaving" class="relative h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"></span>
+  <svg *ngIf="!assignFolderSaving" xmlns="http://www.w3.org/2000/svg" class="relative h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zm11 2v6m3-3h-6" />
+  </svg>
+  <span class="relative">
+    {{ assignFolderSaving ? 'Assigning…' : 'Assign to ' + selectedFolderUserIds().length + ' user' + (selectedFolderUserIds().length === 1 ? '' : 's') }}
+  </span>
+</button>
     </div>
   </div>
 </div>

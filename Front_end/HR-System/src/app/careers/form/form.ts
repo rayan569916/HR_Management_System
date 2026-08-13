@@ -528,7 +528,9 @@ export class Form implements OnInit, OnDestroy {
       this.stopCamera();
       this.humanVerificationOpen = false;
       this.showToast('Human verification completed.', 'success');
+      
       this.cdr.detectChanges();
+      this.submitForm();
     }, 'image/jpeg', 0.92);
   }
 

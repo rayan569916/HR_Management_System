@@ -8,15 +8,24 @@ import com.captain.requestservice.entity.careers.CareerPositions;
 import com.captain.requestservice.entity.careers.Country;
 import com.captain.requestservice.entity.careers.Language;
 import com.captain.requestservice.entity.careers.State;
+import com.captain.requestservice.entity.careers.UserCareerFolderAccess;
+import com.captain.requestservice.enums.PayrollPermissionCode;
 import com.captain.requestservice.repository.careers.CareerApplicationRepository;
 import com.captain.requestservice.repository.careers.CareerFolderRepository;
 import com.captain.requestservice.repository.careers.CareerPositionsRepository;
 import com.captain.requestservice.repository.careers.CountryRepository;
 import com.captain.requestservice.repository.careers.LanguageRepository;
 import com.captain.requestservice.repository.careers.StateRepository;
+import com.captain.requestservice.repository.careers.UserCareerFolderAccessRepository;
+
+import jakarta.transaction.Transactional;
+
+import com.captain.requestservice.repository.UserPermissionRepository;
 import com.captain.requestservice.repository.UserRepository;
 import com.captain.requestservice.entity.User;
 
+
+import java.util.Set;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.data.domain.Page;
@@ -53,6 +62,8 @@ public class CareerServiceImpl implements CareerService {
     private final CareerApplicationRepository careerApplicationRepository;
     private final CareerFolderRepository careerFolderRepository;
     private final UserRepository userRepository;
+    private final UserCareerFolderAccessRepository folderAccessRepository;
+    private final UserPermissionRepository userPermissionRepository;
 
     private static final String UPLOAD_DIR = "uploads/careers/";
 
@@ -93,10 +104,66 @@ public class CareerServiceImpl implements CareerService {
             String sortBy,
             String sortDir,
             int page,
-            int size) {
+            int size,
+            Long callerUserId) {
+        // ── Tier 1: Full access ──────────────────────────────────────────────────
+        // Users with CAREER_FOLDER_MANAGEMENT see every applicant, including
+        // unassigned ones.  We never touch UserCareerFolderAccess for them.
+        boolean hasFolderManagementPerm = userPermissionRepository
+                .existsByUserIdAndPermissionCode(callerUserId, PayrollPermissionCode.CAREER_FOLDER_MANAGEMENT);
+
+        if (hasFolderManagementPerm) {
+            // folderId passes through unchanged:
+            //   null/empty  → no folder filter → all applicants (incl. unassigned)
+            //   specific ID → only those folders
+        } else {
+            // ── Tier 2: Folder-scoped access ─────────────────────────────────────
+            // User has no CAREER_FOLDER_MANAGEMENT permission.
+            // Check whether they have any explicit folder assignments.
+            List<Long> assignedFolderIds = folderAccessRepository.findByUserId(callerUserId)
+                    .stream()
+                    .map(UserCareerFolderAccess::getFolderId)
+                    .collect(Collectors.toList());
+
+            if (assignedFolderIds.isEmpty()) {
+                // ── Tier 3: No access ────────────────────────────────────────────
+                CareerManagementDashboard empty = new CareerManagementDashboard();
+                empty.setTotalRequests(0L);
+                empty.setFilteredRequests(0L);
+                empty.setTotalElements(0L);
+                empty.setTotalPages(0);
+                empty.setApplications(Collections.emptyList());
+                return empty;
+            }
+
+            // Scope: intersect caller's explicit folder filter (if any) with their
+            // allowed set.  If the caller sent no filter, default to their full list.
+            if (folderId == null || folderId.isEmpty()) {
+                folderId = assignedFolderIds.stream()
+                        .map(String::valueOf)
+                        .collect(Collectors.toList());
+            } else {
+                Set<String> allowedStr = assignedFolderIds.stream()
+                        .map(String::valueOf)
+                        .collect(Collectors.toSet());
+                folderId = folderId.stream()
+                        .filter(allowedStr::contains)
+                        .collect(Collectors.toList());
+                if (folderId.isEmpty()) {
+                    CareerManagementDashboard empty = new CareerManagementDashboard();
+                    empty.setTotalRequests(0L);
+                    empty.setFilteredRequests(0L);
+                    empty.setTotalElements(0L);
+                    empty.setTotalPages(0);
+                    empty.setApplications(Collections.emptyList());
+                    return empty;
+                }
+            }
+        }
 
         Specification<CareerApplication> spec = buildApplicationFilter(language, country, state, position, gender,
                 carAvailable, folderId, search);
+
 
         // Zodiac sign is a computed field (not a DB column), so if it is requested
         // we cannot filter it at the DB level. We fall back to fetching all matched
@@ -405,8 +472,7 @@ public class CareerServiceImpl implements CareerService {
                 if (includeUnassigned && !ids.isEmpty()) {
                     predicates.add(cb.or(
                             root.get("folderId").isNull(),
-                            root.get("folderId").in(ids)
-                    ));
+                            root.get("folderId").in(ids)));
                 } else if (includeUnassigned) {
                     predicates.add(root.get("folderId").isNull());
                 } else if (!ids.isEmpty()) {
@@ -744,4 +810,93 @@ public class CareerServiceImpl implements CareerService {
                 .applicantCount(count)
                 .build();
     }
+
+    @Override
+    public List<UserWithCareerAccessDto> getUsersWithCareerAccess() {
+        // Uses a scalar-projection query (u.id, u.name) so Hibernate never loads
+        // the User entity proxy — avoiding the @Lob profilePicture auto-commit error.
+        return userPermissionRepository
+                .findUserIdAndNameByPermissionCode(PayrollPermissionCode.CAREER_MANAGEMENT)
+                .stream()
+                .map(row -> {
+                    UserWithCareerAccessDto dto = new UserWithCareerAccessDto();
+                    dto.setId((Long) row[0]);
+                    dto.setName((String) row[1]);
+                    return dto;
+                })
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    @Transactional
+    public void assignFolderToUsers(Long folderId, List<Long> userIds) {
+        // Validate folder exists
+        careerFolderRepository.findById(folderId)
+                .orElseThrow(() -> new RuntimeException("Folder not found: " + folderId));
+
+        // Collect user IDs already assigned to this folder
+        Set<Long> alreadyAssigned = folderAccessRepository.findByFolderId(folderId)
+                .stream()
+                .map(UserCareerFolderAccess::getUserId)
+                .collect(Collectors.toSet());
+
+        Set<Long> incomingIds = new java.util.HashSet<>(userIds);
+
+        // Remove users that are no longer in the incoming list
+        for (Long uid : alreadyAssigned) {
+            if (!incomingIds.contains(uid)) {
+                folderAccessRepository.deleteByUserIdAndFolderId(uid, folderId);
+            }
+        }
+
+        // Build insert list — only users who do NOT yet have an entry
+        List<UserCareerFolderAccess> newAccess = userIds.stream()
+                .filter(uid -> !alreadyAssigned.contains(uid))
+                .map(uid -> UserCareerFolderAccess.builder()
+                        .userId(uid)
+                        .folderId(folderId)
+                        .build())
+                .collect(Collectors.toList());
+
+        if (!newAccess.isEmpty()) {
+            folderAccessRepository.saveAll(newAccess);
+        }
+    }
+
+    @Override
+    public FolderUsersResponse getFolderUsers(Long folderId) {
+        CareerFolder folder = careerFolderRepository.findById(folderId)
+                .orElseThrow(() -> new RuntimeException("Folder not found: " + folderId));
+
+        List<UserWithCareerAccessDto> users = folderAccessRepository.findByFolderId(folderId)
+                .stream()
+                .map(ufa -> {
+                    User u = userRepository.findById(ufa.getUserId()).orElse(null);
+                    if (u == null)
+                        return null;
+                    UserWithCareerAccessDto dto = new UserWithCareerAccessDto();
+                    dto.setId(u.getId());
+                    dto.setName(u.getName());
+                    return dto;
+                })
+                .filter(Objects::nonNull)
+                .collect(Collectors.toList());
+
+        FolderUsersResponse res = new FolderUsersResponse();
+        res.setFolderId(folderId);
+        res.setFolderName(folder.getName());
+        res.setAssignedUsers(users);
+        return res;
+    }
+
+    @Override
+    public List<CareerFolderDto> getFoldersForUser(Long userId) {
+        List<Long> folderIds = folderAccessRepository.findByUserId(userId)
+                .stream().map(UserCareerFolderAccess::getFolderId).collect(Collectors.toList());
+        if (folderIds.isEmpty())
+            return Collections.emptyList();
+        return careerFolderRepository.findAllById(folderIds).stream()
+                .map(this::mapToFolderDto).collect(Collectors.toList());
+    }
+
 }
