@@ -1,0 +1,271 @@
+/* =========================================================
+   MOBILE BOTTOM NAVIGATION
+   ========================================================= */
+
+.bottom-nav-container {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+
+  height: 70px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+
+  padding: 0 10px;
+
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+
+  border: 1px solid rgba(99, 102, 241, 0.15);
+  border-radius: 35px;
+
+  box-shadow:
+    0 15px 40px rgba(15, 23, 42, 0.10),
+    0 8px 25px rgba(79, 70, 229, 0.10);
+
+  z-index: 1000;
+}
+
+/* Hide on desktop */
+@media (min-width: 768px) {
+  .bottom-nav-container {
+    display: none !important;
+  }
+}
+
+
+/* =========================================================
+   NAV ITEM
+   ========================================================= */
+
+.nav-item {
+  position: relative;
+
+  flex: 1;
+
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  border: 0;
+  background: transparent;
+
+  cursor: pointer;
+
+  text-decoration: none;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =========================================================
+   ICON WRAPPER
+   ========================================================= */
+
+.nav-item .icon-wrapper {
+  position: relative;
+  z-index: 10;
+
+  width: 24px;
+  height: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #94a3b8;
+
+  transition:
+    width 0.45s cubic-bezier(.175, .885, .32, 1.275),
+    height 0.45s cubic-bezier(.175, .885, .32, 1.275),
+    transform 0.45s cubic-bezier(.175, .885, .32, 1.275);
+}
+
+
+/* =========================================================
+   ACTIVE OUTER CIRCLE
+   ========================================================= */
+
+.nav-item.active .icon-wrapper {
+  width: 58px;
+  height: 58px;
+
+  transform: translateY(-24px);
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  color: #ffffff;
+
+  box-shadow:
+    0 12px 35px rgba(79, 70, 229, 0.35),
+    0 4px 15px rgba(59, 130, 246, 0.25);
+}
+
+
+/* =========================================================
+   ACTIVE BLUE / INDIGO INNER CIRCLE
+   ========================================================= */
+
+.nav-item .icon-wrapper::before {
+  position: absolute;
+
+  inset: 7px;
+
+  z-index: -1;
+
+  content: '';
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      135deg,
+      #6366f1 0%,
+      #4f46e5 50%,
+      #3730a3 100%
+    );
+
+  box-shadow:
+    0 10px 25px rgba(79, 70, 229, 0.45),
+    0 4px 10px rgba(59, 130, 246, 0.25);
+
+  opacity: 0;
+
+  transform: scale(0.75);
+
+  transition:
+    opacity 0.4s cubic-bezier(.175, .885, .32, 1.275),
+    transform 0.4s cubic-bezier(.175, .885, .32, 1.275);
+}
+
+
+.nav-item.active .icon-wrapper::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+
+/* =========================================================
+   SVG
+   ========================================================= */
+
+.nav-item .icon-wrapper svg {
+  position: relative;
+  z-index: 10;
+
+  width: 24px;
+  height: 24px;
+
+  transition:
+    width 0.35s ease,
+    height 0.35s ease;
+}
+
+
+.nav-item.active .icon-wrapper svg {
+  width: 20px;
+  height: 20px;
+}
+
+
+/* =========================================================
+   LABEL
+   ========================================================= */
+
+.nav-item .nav-text {
+  position: absolute;
+
+  bottom: 11px;
+
+  width: 100%;
+
+  text-align: center;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  letter-spacing: 0.02em;
+
+  color: #94a3b8;
+
+  pointer-events: none;
+
+  transition:
+    color 0.35s ease,
+    transform 0.35s ease;
+}
+
+
+.nav-item.active .nav-text {
+  color: #4f46e5;
+
+  font-weight: 700;
+
+  transform: translateY(4px);
+}
+
+
+/* =========================================================
+   ACTIVE INDICATOR
+   ========================================================= */
+
+.nav-item::after {
+  position: absolute;
+
+  bottom: 5px;
+  left: 50%;
+
+  width: 18px;
+  height: 3px;
+
+  content: '';
+
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #6366f1,
+      #4f46e5,
+      #3730a3
+    );
+
+  opacity: 0;
+
+  transform:
+    translateX(-50%)
+    translateY(10px);
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+
+.nav-item.active::after {
+  opacity: 1;
+
+  transform:
+    translateX(-50%)
+    translateY(0);
+}
+
+
+/* =========================================================
+   SAFE AREA — iOS
+   ========================================================= */
+
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .bottom-nav-container {
+    bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+}

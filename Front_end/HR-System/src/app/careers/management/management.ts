@@ -980,6 +980,7 @@ export class Management implements OnInit, OnDestroy {
       next: data => { this.allFolders = data; },
       error: () => { this.allFolders = []; }
     });
+    this.cdr.detectChanges();
   }
 
   toggleFolderMenu(id: number): void {
@@ -1009,6 +1010,7 @@ export class Management implements OnInit, OnDestroy {
       next: data => { this.folders = data; this.folderLoading = false; },
       error: () => { this.folderLoading = false; }
     });
+    this.cdr.detectChanges();
   }
 
   openNewFolderForm(): void {

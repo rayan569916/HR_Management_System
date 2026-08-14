@@ -5,7 +5,7 @@ import { AuthService } from '../services/auth.service';
 import { PayrollService } from '../services/payroll.service';
 import { environment } from '../environment/environment';
 import { GlassCardComponent } from '../shared/components/glass-card/glass-card.component';
-  import { isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 import { Inject, PLATFORM_ID } from '@angular/core';
 
 interface NavEntry { route: string; label: string; icon: string; managerOnly: boolean; reportOnly?: boolean }

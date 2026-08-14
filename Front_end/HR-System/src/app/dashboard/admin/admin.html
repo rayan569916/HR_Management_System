@@ -1,118 +1,309 @@
-<div
-  class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-8 h-[calc(100vh-4rem)]"
->
-  <!-- Page Header -->
-  <div class="flex flex-col items-center justify-center gap-6">
-    <div class="text-center">
-      <h1 class="text-4xl font-bold text-[#111827] tracking-tight">
-        {{
-          activeTab() === 'users' ? 'User' : activeTab() === 'departments' ? 'Department' : 'Banner'
-        }}
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#7C3AED] to-[#EC4899]"
-          >Management</span
-        >
-      </h1>
-    </div>
-
-    <!-- Premium Tab Navigation -->
-    <div class="w-full overflow-x-auto scrollbar-hide flex justify-center">
-      <div
-        class="inline-flex p-1 bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl backdrop-blur-xl shadow-2xl min-w-max"
-      >
+<div class="min-h-screen w-full flex relative overflow-hidden font-sans bg-black">
+  <!-- Background -->
+  <div class="absolute inset-0 z-0">
+    <img src="/user-man-bg.jpg" alt="Background" class="w-full h-full object-cover md:hidden" />
+    <img
+      src="/user-man-bg-md.png"
+      alt="Background"
+      class="w-full h-full object-cover md:block hidden"
+    />
+  </div>
+  <!-- Main -->
+  <main class="flex-1 flex flex-col h-screen overflow-hidden relative z-10 w-full pb-20 md:pb-0">
+    <!-- Header -->
+    <header
+      class="h-16 sm:h-20 bg-white/15 backdrop-blur-md border-b border-[rgba(255,255,255,0.35)] flex items-center justify-between px-4 sm:px-6 z-20 shadow-sm"
+    >
+      <div class="flex items-center gap-4 min-w-0">
         <button
-          (click)="activeTab.set('users')"
-          [class.bg-gradient-to-r]="activeTab() === 'users'"
-          [class.from-[#7C3AED]]="activeTab() === 'users'"
-          [class.to-[#EC4899]]="activeTab() === 'users'"
-          [class.text-white]="activeTab() === 'users'"
-          [class.shadow-lg]="activeTab() === 'users'"
-          class="px-3 sm:px-6 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 flex items-center gap-1.5 sm:gap-2 whitespace-nowrap"
-          [class.text-[#6B7280]]="activeTab() !== 'users'"
-          [class.hover:text-[#111827]]="activeTab() !== 'users'"
+          type="button"
+          routerLink="/portal"
+          class="text-[#111827] hover:text-[#7C3AED] transition-colors shrink-0"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
-            ></path>
-          </svg>
-
-          Users
+          <img src="/icons/logo-no_bg.png" alt="" class="w-12 h-12" />
         </button>
 
-        <button
-          (click)="activeTab.set('departments')"
-          [class.bg-gradient-to-r]="activeTab() === 'departments'"
-          [class.from-[#7C3AED]]="activeTab() === 'departments'"
-          [class.to-[#EC4899]]="activeTab() === 'departments'"
-          [class.text-white]="activeTab() === 'departments'"
-          [class.shadow-lg]="activeTab() === 'departments'"
-          class="px-3 sm:px-6 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 flex items-center gap-1.5 sm:gap-2 whitespace-nowrap"
-          [class.text-[#6B7280]]="activeTab() !== 'departments'"
-          [class.hover:text-[#111827]]="activeTab() !== 'departments'"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-            ></path>
-          </svg>
+        <div class="flex flex-col leading-none min-w-0">
+          <span
+            class="text-xl text-purple-600 tracking-widest"
+            style="font-family: Broadway, 'Limelight', serif; font-weight: normal"
+          >
+            CAPTAIN
+          </span>
+          <span class="font-medium text-gray-500 tracking-[0.3em] uppercase">STAFFS</span>
+        </div>
+      </div>
+      <div class="hidden md:block w-full">
+        <div class="w-full flex justify-end pe-10">
+          <div class="grid grid-cols-4 gap-2">
+            @for (item of allNavItems; track item.route) {
+              <button
+                (click)="navigate(item.route)"
+                class="group relative flex w-full items-center gap-3 overflow-hidden rounded-2xl p-2 transition-all duration-300 active:scale-[0.98]"
+                [ngClass]="
+                  activeRoute === item.route
+                    ? 'bg-gradient-to-br from-[#6366F1] via-[#4F46E5] to-[#3730A3] text-white shadow-[0_20px_50px_-12px_rgba(79,70,229,0.55)]'
+                    : 'bg-white/20 text-[#6B7280] hover:bg-indigo-50/60 hover:text-[#3730A3] hover:shadow-lg'
+                "
+              >
+                <!-- Soft glow -->
+                <div
+                  *ngIf="activeRoute === item.route"
+                  class="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-transparent opacity-70"
+                ></div>
 
-          Departments
-        </button>
-@if(userRole()=="SUPER_ADMIN"){
-        <button
-          (click)="activeTab.set('banners')"
-          [class.bg-gradient-to-r]="activeTab() === 'banners'"
-          [class.from-[#7C3AED]]="activeTab() === 'banners'"
-          [class.to-[#EC4899]]="activeTab() === 'banners'"
-          [class.text-white]="activeTab() === 'banners'"
-          [class.shadow-lg]="activeTab() === 'banners'"
-          class="px-3 sm:px-6 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 flex items-center gap-1.5 sm:gap-2 whitespace-nowrap"
-          [class.text-[#6B7280]]="activeTab() !== 'banners'"
-          [class.hover:text-[#111827]]="activeTab() !== 'banners'"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"
-            ></path>
-          </svg>
+                <!-- Icon -->
+                <div
+                  class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all duration-300"
+                  [ngClass]="
+                    activeRoute === item.route
+                      ? 'bg-white/20 ring-1 ring-white/30'
+                      : 'bg-slate-100 group-hover:bg-indigo-100'
+                  "
+                >
+                  <!-- users -->
+                  <ng-container *ngIf="item.icon === 'users'">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2"
+                      />
+                      <circle cx="9" cy="7" r="4" stroke-linecap="round" stroke-linejoin="round" />
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"
+                      />
+                    </svg>
+                  </ng-container>
 
-          Banners
-        </button>
-      }
-       </div>
-    </div>
+                  <!-- departments -->
+                  <ng-container *ngIf="item.icon === 'departments'">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M3 21h18"
+                      />
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M5 21V7l7-4 7 4v14"
+                      />
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M9 21v-5h6v5M9 9h.01M15 9h.01M9 12h.01M15 12h.01"
+                      />
+                    </svg>
+                  </ng-container>
+                  <!-- banner icon -->
+                  <ng-container *ngIf="item.icon === 'banners'">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 6h16"
+                      />
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 6v12"
+                      />
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 18h16"
+                      />
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M8 10h8M8 14h5"
+                      />
+                    </svg>
+                  </ng-container>
+                </div>
+                <!-- Label -->
+                <div class="relative flex flex-1 items-center justify-between">
+                  <span class="text-sm font-semibold tracking-wide">
+                    {{ item.label }}
+                  </span>
+
+                  <svg
+                    *ngIf="activeRoute === item.route"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-4 w-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </div>
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 sm:gap-6 relative">
+        <div class="profile-dropdown-container">
+          <div
+            (click)="toggleProfile()"
+            class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-[rgba(255,255,255,0.35)] cursor-pointer shadow-lg overflow-hidden relative flex items-center justify-center bg-gradient-to-tr from-[#7C3AED] to-[#EC4899] text-white font-bold text-xs sm:text-sm"
+          >
+            <img
+              *ngIf="userProfile?.id"
+              [src]="getAvatarUrl(userProfile?.id)"
+              (error)="
+                $any($event.target).style.display = 'none'; desktopFallback.style.display = 'block'
+              "
+              class="w-full h-full object-cover absolute inset-0"
+              alt="Avatar"
+            />
+            <span #desktopFallback [style.display]="userProfile?.id ? 'none' : 'block'">{{
+              getInitials()
+            }}</span>
+          </div>
+
+          <div
+            *ngIf="isProfileOpen()"
+            class="absolute top-12 right-0 w-56 bg-white/40 backdrop-blur-3xl border border-[rgba(255,255,255,0.35)] rounded-xl shadow-2xl py-2 z-50"
+          >
+            <div class="px-4 py-2 border-b border-white/25">
+              <p class="text-xs font-bold text-[#111827] truncate">{{ userProfile?.fullName }}</p>
+              <p class="text-[10px] text-[#6B7280] truncate">{{ userEmail }}</p>
+            </div>
+            <button
+              type="button"
+              routerLink="/portal"
+              class="w-full text-left px-4 py-2 text-[#111827] hover:bg-white/20 hover:text-[#DC2626] transition-colors flex items-center gap-2 text-sm font-semibold mt-1"
+            >
+              <span aria-hidden="true">&larr;</span> Portal
+            </button>
+            <button
+              type="button"
+              (click)="logout()"
+              class="w-full text-left px-4 py-2 text-[#111827] hover:bg-white/20 hover:text-[#DC2626] transition-colors flex items-center gap-2 text-sm font-semibold mt-1"
+            >
+              Sign Out
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
 
     <!-- Content Area -->
-    <div class="relative flex-1 overflow-y-auto pr-2 pb-4">
-      <div
-        *ngIf="activeTab() === 'users'"
-        class="animate-in fade-in slide-in-from-bottom-8 duration-700 h-full"
-      >
-        <app-user-management></app-user-management>
-      </div>
-
-      <div
-        *ngIf="activeTab() === 'departments'"
-        class="animate-in fade-in slide-in-from-bottom-8 duration-700 h-full"
-      >
-        <app-department-management></app-department-management>
-      </div>
-
-      <div
-        *ngIf="activeTab() === 'banners'"
-        class="animate-in fade-in slide-in-from-bottom-8 duration-700 h-full"
-      >
-        <app-banners></app-banners>
-      </div>
+    <div class="flex-1 overflow-y-auto p-4 sm:p-8 relative text-[#111827]">
+      <router-outlet *ngIf="!isLoading()"></router-outlet>
     </div>
-  </div>
+  </main>
+  <!-- Mobile Bottom Navigation -->
+<nav class="bottom-nav-container">
+  <button
+    *ngFor="let item of allNavItems"
+    type="button"
+    (click)="navigate(item.route)"
+    class="nav-item"
+    [class.active]="activeRoute === item.route"
+  >
+    <!-- Active floating icon -->
+    <div class="icon-wrapper">
+      <!-- Users -->
+      <ng-container *ngIf="item.icon === 'users'">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2"
+          />
+          <circle
+            cx="9"
+            cy="7"
+            r="4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"
+          />
+        </svg>
+      </ng-container>
+
+      <!-- Departments -->
+      <ng-container *ngIf="item.icon === 'departments'">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M3 21h18"
+          />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M5 21V7l7-4 7 4v14"
+          />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 21v-5h6v5M9 9h.01M15 9h.01M9 12h.01M15 12h.01"
+          />
+        </svg>
+      </ng-container>
+
+      <!-- Banners -->
+      <ng-container *ngIf="item.icon === 'banners'">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16"
+          />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6v12"
+          />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 18h16"
+          />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M8 10h8M8 14h5"
+          />
+        </svg>
+      </ng-container>
+    </div>
+
+    <!-- Label -->
+    <span class="nav-text">
+      {{ item.label }}
+    </span>
+  </button>
+</nav>
 </div>

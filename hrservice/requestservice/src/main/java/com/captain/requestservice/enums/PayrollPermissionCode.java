@@ -24,5 +24,8 @@ public enum PayrollPermissionCode {
     AGREEMENT_SECTION_MANAGE,
     AGREEMENT_WORKFLOW_MANAGE,
     AGREEMENT_APPROVE,
-    AGREEMENT_DELETE
+    AGREEMENT_DELETE,
+
+    // user management permissions
+    USER_MANAGEMENT
 }

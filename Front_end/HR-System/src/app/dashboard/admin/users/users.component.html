@@ -2,7 +2,6 @@
   <!-- Header Actions (Only shown in list view) -->
   <div *ngIf="view() === 'list'" class="flex justify-end gap-3">
     <button
-      *ngIf="isSuperAdmin()"
       (click)="openBin()"
       class="w-full sm:w-auto bg-white/20 hover:bg-white/35 text-[#111827] px-6 py-3 rounded-xl font-bold shadow-lg hover:scale-105 transition-transform flex items-center justify-center gap-2 border border-[rgba(255,255,255,0.35)]"
     >
@@ -16,7 +15,6 @@
       </svg>
       Bin
     </button>
-    @if(isSuperAdmin()){
     <button
       (click)="openAddForm()"
       class="w-full sm:w-auto bg-white/20 hover:bg-white/35 text-[#111827] px-6 py-3 rounded-xl font-bold shadow-lg hover:scale-105 transition-transform flex items-center justify-center gap-2 border border-[rgba(255,255,255,0.35)]"
@@ -31,13 +29,12 @@
       </svg>
       Create
     </button>
-  }
   </div>
 
   <!-- Filters Bar (list view only) -->
   <div *ngIf="view() === 'list'" class="flex flex-wrap gap-4 items-end bg-white/20 p-4 rounded-2xl border border-[rgba(255,255,255,0.35)] backdrop-blur-md">
     <div class="flex-1 min-w-[150px]">
-      <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1">Role</label>
+      <label class="block text-xs font-bold text-black/60 uppercase tracking-wider mb-1">Role</label>
       <select [ngModel]="roleFilter()" (ngModelChange)="roleFilter.set($event); onFilterChange()"
               class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all">
         <option value="">All Roles</option>
@@ -49,7 +46,7 @@
       </select>
     </div>
     <div class="flex-1 min-w-[150px]">
-      <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1">Department</label>
+      <label class="block text-xs font-bold text-black/60 uppercase tracking-wider mb-1">Department</label>
       <select [ngModel]="departmentFilter()" (ngModelChange)="departmentFilter.set($event); onFilterChange()"
               class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all">
         <option value="">All Departments</option>
@@ -57,7 +54,7 @@
       </select>
     </div>
     <div class="flex items-center gap-3">
-      <span class="text-xs text-[#6B7280] font-medium">{{ totalElements() }} users</span>
+      <span class="text-xs text-black/60 font-medium">{{ totalElements() }} users</span>
       <button (click)="clearFilters()" class="px-4 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-xl text-sm font-bold transition-colors">Clear</button>
     </div>
   </div>
@@ -65,7 +62,7 @@
   <!-- Loading State -->
   <div *ngIf="view() === 'list' && isLoading()" class="py-12 text-center w-full">
     <div class="inline-block animate-spin w-8 h-8 border-4 border-[#7C3AED]/30 border-t-[#7C3AED] rounded-full"></div>
-    <p class="mt-2 text-[#9CA3AF] text-xs font-medium">Loading users...</p>
+    <p class="mt-2 text-black/60 text-xs font-medium">Loading users...</p>
   </div>
 
   <!-- User Grid -->
@@ -93,7 +90,7 @@
 
   <!-- Pagination Controls (list view only) -->
   <div *ngIf="view() === 'list' && totalPages() > 1" class="flex items-center justify-between bg-white/20 p-4 rounded-2xl border border-[rgba(255,255,255,0.35)] backdrop-blur-md">
-    <div class="text-sm text-[#6B7280] font-medium">
+    <div class="text-sm text-black/60 font-medium">
       Page <span class="font-bold text-[#111827]">{{ currentPage() + 1 }}</span> of
       <span class="font-bold text-[#111827]">{{ totalPages() }}</span>
       &nbsp;·&nbsp; {{ totalElements() }} total users
@@ -114,7 +111,7 @@
     <div class="mb-4 sm:mb-8 flex items-center gap-3 sm:gap-4">
       <button
         (click)="view.set('list')"
-        class="p-2 bg-white/20 hover:bg-white/35 rounded-xl text-[#6B7280] hover:text-[#111827] transition-all border border-[rgba(255,255,255,0.35)]"
+        class="p-2 bg-white/20 hover:bg-white/35 rounded-xl text-black/60 hover:text-[#111827] transition-all border border-[rgba(255,255,255,0.35)]"
       >
         <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
@@ -128,7 +125,7 @@
 
       <div>
         <h2 class="text-lg sm:text-2xl font-bold text-[#111827]">User Profile</h2>
-        <p class="text-xs sm:text-sm text-[#6B7280]">
+        <p class="text-xs sm:text-sm text-black/60">
           View employee information and manage access.
         </p>
       </div>
@@ -151,7 +148,7 @@
             {{ selectedUser()?.fullName || selectedUser()?.email?.split('@')[0] }}
           </h3>
 
-          <p class="mt-1 text-xs sm:text-sm text-[#6B7280] break-all">
+          <p class="mt-1 text-xs sm:text-sm text-black/60 break-all">
             {{ selectedUser()?.email }}
           </p>
         </div>
@@ -163,7 +160,7 @@
               class="bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-xl sm:rounded-2xl p-3 sm:p-4"
             >
               <p
-                class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[#9CA3AF] mb-1 sm:mb-2"
+                class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-black/60 mb-1 sm:mb-2"
               >
                 Role
               </p>
@@ -176,7 +173,7 @@
               class="bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-xl sm:rounded-2xl p-3 sm:p-4"
             >
               <p
-                class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[#9CA3AF] mb-1 sm:mb-2"
+                class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-black/60 mb-1 sm:mb-2"
               >
                 Department
               </p>
@@ -189,7 +186,7 @@
               class="bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-xl sm:rounded-2xl p-3 sm:p-4 sm:col-span-2"
             >
               <p
-                class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[#9CA3AF] mb-1 sm:mb-2"
+                class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-black/60 mb-1 sm:mb-2"
               >
                 Position
               </p>
@@ -202,7 +199,7 @@
               class="bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-xl sm:rounded-2xl p-3 sm:p-4"
             >
               <p
-                class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[#9CA3AF] mb-1 sm:mb-2"
+                class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-black/60 mb-1 sm:mb-2"
               >
                 Username
               </p>
@@ -216,7 +213,6 @@
           <div class="flex justify-center gap-2 pt-2">
             <!-- Edit -->
             <button
-            *ngIf="isSuperAdmin()"
               (click)="editUser(selectedUser())"
               class="p-3 bg-white/25 hover:bg-white/40 text-[#111827] rounded-xl transition-all border border-[rgba(255,255,255,0.35)] shadow-sm"
             >
@@ -259,7 +255,6 @@
 
             <!-- Delete -->
             <button
-              *ngIf="isSuperAdmin()"
               (click)="moveToBin(selectedUser())"
               class="p-3 bg-[#EF4444]/15 hover:bg-[#EF4444]/25 text-[#B91C1C] rounded-xl transition-all border border-[#EF4444]/25 shadow-sm"
             >
@@ -283,7 +278,7 @@
     <div class="mb-8 flex items-center gap-4">
       <button
         (click)="view.set('list')"
-        class="p-2 bg-white/20 hover:bg-white/35 rounded-xl text-[#6B7280] hover:text-[#111827] transition-all border border-[rgba(255,255,255,0.35)]"
+        class="p-2 bg-white/20 hover:bg-white/35 rounded-xl text-black/60 hover:text-[#111827] transition-all border border-[rgba(255,255,255,0.35)]"
       >
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
@@ -296,7 +291,7 @@
       </button>
       <div>
         <h2 class="text-2xl font-bold text-[#111827]">User Bin</h2>
-        <p class="text-[#6B7280] text-sm">
+        <p class="text-black/60 text-sm">
           Recover disabled user accounts when access should be restored.
         </p>
       </div>
@@ -324,12 +319,12 @@
         </svg>
       </div>
       <h3 class="text-xl font-bold text-[#111827] mb-2">Bin Is Empty</h3>
-      <p class="text-[#6B7280]">Deleted users will appear here for recovery.</p>
+      <p class="text-black/60">Deleted users will appear here for recovery.</p>
     </div>
 
     <div
       *ngIf="isBinLoading()"
-      class="flex items-center justify-center p-12 text-[#6B7280] font-bold"
+      class="flex items-center justify-center p-12 text-black/60 font-bold"
     >
       Loading bin...
     </div>
@@ -352,7 +347,7 @@
           <h3 class="text-lg sm:text-xl font-bold text-[#111827] mb-0.5">
             {{ user.fullName || user.email.split('@')[0] }}
           </h3>
-          <p class="text-[#6B7280] text-xs sm:text-sm mb-4 truncate w-full">{{ user.email }}</p>
+          <p class="text-black/60 text-xs sm:text-sm mb-4 truncate w-full">{{ user.email }}</p>
           <div class="flex items-center gap-2 mb-6">
             <span
               class="px-3 py-1 bg-white/20 rounded-full text-[10px] text-[#111827] font-semibold border border-[rgba(255,255,255,0.35)]"
@@ -397,7 +392,7 @@
     <div class="mb-8 flex items-center gap-4">
       <button
         (click)="view.set('list')"
-        class="p-2 bg-white/20 hover:bg-white/35 rounded-xl text-[#6B7280] hover:text-[#111827] transition-all border border-[rgba(255,255,255,0.35)]"
+        class="p-2 bg-white/20 hover:bg-white/35 rounded-xl text-black/60 hover:text-[#111827] transition-all border border-[rgba(255,255,255,0.35)]"
       >
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
@@ -412,7 +407,7 @@
         <h2 class="text-2xl font-bold text-[#111827]">
           {{ isEditing() ? 'Update' : 'Create' }} User Account
         </h2>
-        <p class="text-[#6B7280] text-sm">Fill in the details below to manage employee access.</p>
+        <p class="text-black/60 text-sm">Fill in the details below to manage employee access.</p>
       </div>
     </div>
 
@@ -458,13 +453,13 @@
               accept="image/*"
             />
           </div>
-          <p class="text-[10px] text-[#6B7280] mt-4 font-bold uppercase tracking-[0.2em]">
+          <p class="text-[10px] text-black/60 mt-4 font-bold uppercase tracking-[0.2em]">
             Click to upload profile photo
           </p>
         </div>
 
         <div class="space-y-2">
-          <label class="text-sm font-bold text-[#6B7280] ml-1">Full Name</label>
+          <label class="text-sm font-bold text-black/60 ml-1">Full Name</label>
           <input
             [(ngModel)]="currentUser.fullName"
             type="text"
@@ -474,7 +469,7 @@
         </div>
 
         <div class="space-y-2">
-          <label class="text-sm font-bold text-[#6B7280] ml-1">Username</label>
+          <label class="text-sm font-bold text-black/60 ml-1">Username</label>
           <input
             [(ngModel)]="currentUser.name"
             type="text"
@@ -484,7 +479,7 @@
         </div>
 
         <div class="space-y-2">
-          <label class="text-sm font-bold text-[#6B7280] ml-1">Email Address</label>
+          <label class="text-sm font-bold text-black/60 ml-1">Email Address</label>
           <input
             [(ngModel)]="currentUser.email"
             type="email"
@@ -494,7 +489,7 @@
         </div>
 
         <div class="space-y-2">
-          <label class="text-sm font-bold text-[#6B7280] ml-1">{{ isEditing() ? 'New Password (leave blank to keep current)' : 'Temporary Password' }}</label>
+          <label class="text-sm font-bold text-black/60 ml-1">{{ isEditing() ? 'New Password (leave blank to keep current)' : 'Temporary Password' }}</label>
           <input
             [(ngModel)]="currentUser.password"
             type="password"
@@ -504,7 +499,7 @@
         </div>
 
         <div class="space-y-2">
-          <label class="text-sm font-bold text-[#6B7280] ml-1">Organizational Role</label>
+          <label class="text-sm font-bold text-black/60 ml-1">Organizational Role</label>
           <select
             [(ngModel)]="currentUser.role"
             class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-6 py-4 text-[#111827] focus:ring-2 focus:ring-[#7C3AED]/50 outline-none transition-all appearance-none font-semibold"
@@ -518,7 +513,7 @@
         </div>
 
         <div class="space-y-2">
-          <label class="text-sm font-bold text-[#6B7280] ml-1">Position Description</label>
+          <label class="text-sm font-bold text-black/60 ml-1">Position Description</label>
           <input
             [(ngModel)]="currentUser.positionDescription"
             type="text"
@@ -528,7 +523,7 @@
         </div>
 
         <div class="space-y-2">
-          <label class="text-sm font-bold text-[#6B7280] ml-1">Primary Department</label>
+          <label class="text-sm font-bold text-black/60 ml-1">Primary Department</label>
           <select
             [(ngModel)]="currentUser.departmentId"
             class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-6 py-4 text-[#111827] focus:ring-2 focus:ring-[#7C3AED]/50 outline-none transition-all appearance-none font-semibold"
@@ -539,7 +534,7 @@
         </div>
 
         <div class="space-y-2">
-          <label class="text-sm font-bold text-[#6B7280] ml-1">Company Number</label>
+          <label class="text-sm font-bold text-black/60 ml-1">Company Number</label>
           <input
             [(ngModel)]="currentUser.primaryNumber"
             type="text"
@@ -549,7 +544,7 @@
         </div>
 
         <div class="space-y-2">
-          <label class="text-sm font-bold text-[#6B7280] ml-1">Alternate Number</label>
+          <label class="text-sm font-bold text-black/60 ml-1">Alternate Number</label>
           <input
             [(ngModel)]="currentUser.secondaryNumber"
             type="text"
@@ -559,7 +554,7 @@
         </div>
 
         <!-- <div class="space-y-2">
-          <label class="text-sm font-bold text-[#6B7280] ml-1">QR Code Data</label>
+          <label class="text-sm font-bold text-black/60 ml-1">QR Code Data</label>
           <input
             [(ngModel)]="currentUser.qrCodeData"
             type="text"
@@ -596,7 +591,7 @@
     <div class="mb-8 flex items-center gap-4">
       <button
         (click)="selectedUser() ? view.set('profile') : view.set('list')"
-        class="p-2 bg-white/20 hover:bg-white/35 rounded-xl text-[#6B7280] hover:text-[#111827] transition-all border border-[rgba(255,255,255,0.35)]"
+        class="p-2 bg-white/20 hover:bg-white/35 rounded-xl text-black/60 hover:text-[#111827] transition-all border border-[rgba(255,255,255,0.35)]"
       >
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
@@ -612,7 +607,7 @@
           Tasks for
           {{ selectedUserForTasks()?.fullName || selectedUserForTasks()?.email?.split('@')[0] }}
         </h2>
-        <p class="text-[#6B7280] text-sm">Viewing assigned tasks and their current progress.</p>
+        <p class="text-black/60 text-sm">Viewing assigned tasks and their current progress.</p>
       </div>
     </div>
 
@@ -638,7 +633,7 @@
         </svg>
       </div>
       <h3 class="text-xl font-bold text-[#111827] mb-2">No Tasks Assigned</h3>
-      <p class="text-[#6B7280]">This user currently has no assigned tasks.</p>
+      <p class="text-black/60">This user currently has no assigned tasks.</p>
     </div>
 
     <div
@@ -655,7 +650,7 @@
         </div>
         <p class="text-sm text-[#4B5563] line-clamp-2 mt-1">{{ task.description }}</p>
 
-        <div class="flex items-center gap-3 text-xs font-bold text-[#6B7280] mt-3">
+        <div class="flex items-center gap-3 text-xs font-bold text-black/60 mt-3">
           <div
             class="flex items-center gap-1.5 bg-white/40 px-2.5 py-1.5 rounded-lg border border-white/50"
           >
@@ -678,10 +673,10 @@
 
         <!-- Progress History -->
         <div class="mt-4 pt-4 border-t border-[rgba(255,255,255,0.2)]">
-          <h4 class="text-[10px] font-extrabold text-[#9CA3AF] mb-2 uppercase tracking-widest">
+          <h4 class="text-[10px] font-extrabold text-black/60 mb-2 uppercase tracking-widest">
             Activity Log
           </h4>
-          <p class="text-xs text-[#6B7280] italic">
+          <p class="text-xs text-black/60 italic">
             Progress updates &amp; comments are visible in the Chat panel on the task detail view.
           </p>
         </div>

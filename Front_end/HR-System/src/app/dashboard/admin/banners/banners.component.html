@@ -21,7 +21,7 @@
 
       <div
         *ngIf="!isLoading() && banners().length === 0"
-        class="py-8 text-center text-[#6B7280] bg-white/20 rounded-2xl border border-[rgba(255,255,255,0.35)] backdrop-blur-md"
+        class="py-8 text-center text-black/60 bg-white/20 rounded-2xl border border-[rgba(255,255,255,0.35)] backdrop-blur-md"
       >
         No banners found. Create one to display on the home screen.
       </div>
@@ -43,7 +43,7 @@
                 ></span>
                 <h3 class="font-bold text-[#111827] truncate">{{ banner.title }}</h3>
               </div>
-              <p class="text-sm text-[#6B7280] line-clamp-2">{{ banner.message }}</p>
+              <p class="text-sm text-black/60 line-clamp-2">{{ banner.message }}</p>
 
               <!-- Audience badge -->
               <div class="flex items-center gap-2 mt-2 flex-wrap">
@@ -124,26 +124,26 @@
           <form [formGroup]="bannerForm" (ngSubmit)="onSubmit()" class="space-y-4">
             <!-- Title -->
             <div class="space-y-1.5">
-              <label class="text-[#6B7280] text-xs font-bold uppercase tracking-wider ml-1"
+              <label class="text-black/75 text-xs font-bold uppercase tracking-wider ml-1"
                 >Title *</label
               >
               <input
                 type="text"
                 formControlName="title"
-                class="w-full bg-white/30 border border-[rgba(255,255,255,0.35)] rounded-xl px-4 py-2 text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50 transition-all font-semibold"
+                class="w-full bg-white/30 border border-[rgba(255,255,255,0.35)] rounded-xl px-4 py-2 text-[#111827] placeholder-black/60 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50 transition-all font-semibold"
                 placeholder="e.g. System Maintenance"
               />
             </div>
 
             <!-- Message -->
             <div class="space-y-1.5">
-              <label class="text-[#6B7280] text-xs font-bold uppercase tracking-wider ml-1"
+              <label class="text-black/75 text-xs font-bold uppercase tracking-wider ml-1"
                 >Message *</label
               >
               <textarea
                 formControlName="message"
                 rows="3"
-                class="w-full bg-white/30 border border-[rgba(255,255,255,0.35)] rounded-xl px-4 py-2 text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50 transition-all font-semibold"
+                class="w-full bg-white/30 border border-[rgba(255,255,255,0.35)] rounded-xl px-4 py-2 text-[#111827] placeholder-black/60 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50 transition-all font-semibold"
                 placeholder="Enter the banner text..."
               ></textarea>
             </div>
@@ -163,7 +163,7 @@
 
             <!-- ══ Audience Targeting ══ -->
             <div class="space-y-3">
-              <label class="text-[#6B7280] text-xs font-bold uppercase tracking-wider ml-1"
+              <label class="text-black/60 text-xs font-bold uppercase tracking-wider ml-1"
                 >Target Audience *</label
               >
 
@@ -176,7 +176,7 @@
                   [ngClass]="
                     targetAudience() === 'ALL'
                       ? 'bg-green-500/15 border-green-500 text-green-700'
-                      : 'bg-white/20 border-[rgba(255,255,255,0.35)] text-[#6B7280] hover:bg-white/30'
+                      : 'bg-white/20 border-[rgba(255,255,255,0.35)] text-black/60 hover:bg-white/30'
                   "
                 >
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -197,7 +197,7 @@
                   [ngClass]="
                     targetAudience() === 'INDIVIDUAL'
                       ? 'bg-[#7C3AED]/15 border-[#7C3AED] text-[#7C3AED]'
-                      : 'bg-white/20 border-[rgba(255,255,255,0.35)] text-[#6B7280] hover:bg-white/30'
+                      : 'bg-white/20 border-[rgba(255,255,255,0.35)] text-black/60 hover:bg-white/30'
                   "
                 >
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -272,7 +272,7 @@
                                 </span>
                                 <span
                                   *ngIf="user.department"
-                                  class="text-[10px] font-semibold text-[#6B7280] truncate"
+                                  class="text-[10px] font-semibold text-black/60 truncate"
                                 >
                                   {{ user.department }}
                                 </span>
@@ -384,7 +384,7 @@
                           </span>
 
                           <!-- Position -->
-                          <span class="mt-1 text-xs text-[#6B7280] truncate w-full px-1">
+                          <span class="mt-1 text-xs text-black/60 truncate w-full px-1">
                             {{ user.positionDescription || user.email || 'No Description' }}
                           </span>
                         </button>
@@ -392,7 +392,7 @@
 
                       <div
                         *ngIf="filteredUsers().length === 0"
-                        class="px-4 py-6 text-center text-sm font-bold text-[#6B7280]"
+                        class="px-4 py-6 text-center text-sm font-bold text-black/60"
                       >
                         No matching users.
                       </div>

@@ -1,6 +1,6 @@
 <div class="w-full flex flex-col gap-3 px-2 sm:px-1">
   <!-- Header Actions (Only shown in list view) -->
-  @if(isSuperAdmin()){
+
   <div class="flex justify-end">
     <button
       (click)="openAddForm()"
@@ -17,7 +17,7 @@
       Add Department
     </button>
   </div>
-}
+
 
   <!-- Department Grid (Card View) -->
   <div
@@ -41,7 +41,7 @@
             ></path>
           </svg>
         </div>
-        @if(isSuperAdmin()){
+
         <button
           (click)="editDepartment(dept)"
           class="p-2 text-[#6B7280] hover:text-[#111827] transition-colors bg-white/20 rounded-lg border border-[rgba(255,255,255,0.35)]"
@@ -55,7 +55,7 @@
             ></path>
           </svg>
         </button>
-      }
+
       </div>
       <div>
         <h3 class="text-lg sm:text-xl font-bold text-[#111827] mb-0.5">{{ dept.name }}</h3>
@@ -93,7 +93,7 @@
         </div>
 
         <!-- Action -->
-        @if(isSuperAdmin()){
+
         <button
           (click)="editDepartment(dept)"
           class="p-2 text-[#6B7280] hover:text-[#111827] transition-colors bg-white/20 rounded-lg border border-[rgba(255,255,255,0.35)]"
@@ -107,7 +107,7 @@
             ></path>
           </svg>
         </button>
-      }
+
       </div>
     </app-glass-card>
   </div>

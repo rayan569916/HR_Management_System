@@ -57,6 +57,7 @@ export class PortalComponent implements OnInit, OnDestroy {
   userRole = '';
   canOpenPayroll = false;
   canOpenCareers = false;
+  canOpenUsers = false;
 
   // Agreements expanded state
   isAgreementsExpanded = false;
@@ -77,6 +78,7 @@ export class PortalComponent implements OnInit, OnDestroy {
         next: (response) => {
           this.canOpenCareers = response.permissions.includes('CAREER_MANAGEMENT') || response.permissions.includes('CAREER_MANAGEMENT');
           this.canOpenPayroll = response.permissions.includes('PAYROLL_VIEW') || response.permissions.includes('PAYROLL_MANAGER');
+          this.canOpenUsers = response.permissions.includes('USER_MANAGEMENT') || response.permissions.includes('USER_MANAGEMENT');
           this.cdr.detectChanges();
         },
         error: () => {
@@ -155,6 +157,10 @@ export class PortalComponent implements OnInit, OnDestroy {
   openWhatsApp() {
     // Optionally implement wa.me link
     console.log('WhatsApp clicked');
+  }
+
+  openUsers() {
+    this.router.navigate(['/user-management/users'])
   }
 
   openPayroll() {

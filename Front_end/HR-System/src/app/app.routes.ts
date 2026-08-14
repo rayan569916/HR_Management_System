@@ -5,6 +5,7 @@ import { VerifyOtp } from './auth/verify-otp/verify-otp';
 import { authGuard, redirectIfLoggedInGuard, roleGuard } from './auth.guard';
 import { payrollManagerGuard, payrollReportGuard } from './payroll/payroll.guard';
 import { careerManagementGuard } from './careers/careers.guard';
+import { userManagementGuard } from './dashboard/admin/user.management.guard';
 
 export const routes: Routes = [
   { path: 'signup', component: SignUp, canActivate: [redirectIfLoggedInGuard] },
@@ -19,14 +20,14 @@ export const routes: Routes = [
     canActivate: [roleGuard],
     data: { expectedRoles: ['SUPER_ADMIN', 'ADMINISTRATOR'] },
     children: [
-      { path: '', redirectTo: 'admin', pathMatch: 'full' },
+      { path: '', redirectTo: 'permissions', pathMatch: 'full' },
       // User management dashboard
-      {
-        path: 'admin',
-        loadComponent: () => import('./dashboard/admin/admin').then(c => c.Admin),
-        canActivate: [roleGuard],
-        data: { expectedRoles: ['SUPER_ADMIN', 'ADMINISTRATOR', 'DEPARTMENT_MANAGER'] }
-      },
+      // {
+      //   path: 'admin',
+      //   loadComponent: () => import('./dashboard/admin/admin').then(c => c.Admin),
+      //   canActivate: [roleGuard],
+      //   data: { expectedRoles: ['SUPER_ADMIN', 'ADMINISTRATOR', 'DEPARTMENT_MANAGER'] }
+      // },
       // Permissions management
       { path: 'permissions', loadComponent: () => import('./payroll/permissions/permissions').then(c => c.Permissions) },
       // Shared sidebar links
@@ -131,6 +132,27 @@ export const routes: Routes = [
         ]
       },
       { path: 'form', loadComponent: () => import('./careers/form/form').then(m => m.Form) },
+    ]
+  },
+  { path: 'user-management', loadComponent: () => import('./dashboard/admin/admin').then(c => c.Admin), 
+    canActivate: [userManagementGuard],
+    children: [
+      {
+        path: 'users',
+        loadComponent: () => import('./dashboard/admin/users/users.component').then(c => c.UserManagementComponent),
+        canActivate: [userManagementGuard]
+      },
+      {
+        path: 'departments',
+        loadComponent: () => import('./dashboard/admin/departments/departments.component').then(c => c.DepartmentManagementComponent),
+        canActivate: [userManagementGuard]
+      },
+      {
+        path: 'banners',
+        loadComponent: () => import('./dashboard/admin/banners/banners.component').then(c => c.BannersAdminComponent),
+        canActivate: [userManagementGuard]
+      },
+      { path: '', redirectTo: 'users', pathMatch: 'full' }
     ]
   },
   { path: '', redirectTo: 'landing', pathMatch: 'full' }

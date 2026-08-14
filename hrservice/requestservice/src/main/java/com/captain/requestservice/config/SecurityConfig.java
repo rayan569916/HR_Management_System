@@ -30,7 +30,7 @@ public class SecurityConfig {
                         .requestMatchers("/requests/approvals/admin/**").hasAnyRole("ADMINISTRATOR", "SUPER_ADMIN")
                         .requestMatchers("/requests/approvals/department/**").hasAnyRole("DEPARTMENT_MANAGER", "SUPER_ADMIN")
                         .requestMatchers("/requests/banners/active").permitAll()
-                        .requestMatchers("/requests/banners/**").hasRole("SUPER_ADMIN")
+                        .requestMatchers("/requests/banners/**").permitAll()
                         // VAPID public key is a public endpoint - no auth required
                         .requestMatchers("/requests/notifications/vapid-public-key").permitAll()
                         .requestMatchers("/requests/api/v1/notifications/vapid-public-key").permitAll()
