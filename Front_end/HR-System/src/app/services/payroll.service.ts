@@ -153,6 +153,11 @@ export class PayrollService {
     return this.http.get<PayrollTransactionResponse[]>(`${this.apiUrl}/transactions/me`);
   }
 
+  getUserTransactions(userId: number): Observable<PayrollTransactionResponse[]> {
+    if (!isPlatformBrowser(this.platformId)) return of([]);
+    return this.http.get<PayrollTransactionResponse[]>(`${this.apiUrl}/transactions/user/${userId}`);
+  }
+
   getSalaryConfigurations(): Observable<SalaryConfigurationResponse[]> {
     if (!isPlatformBrowser(this.platformId)) return of([]);
     return this.http.get<SalaryConfigurationResponse[]>(`${this.apiUrl}/configurations`);

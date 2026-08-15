@@ -702,7 +702,7 @@
 
         <!-- New Folder -->
         <button
-          *ngIf="userRole === 'SUPER_ADMIN'"
+          *ngIf="hasFolderManagement"
           type="button"
           (click)="openNewFolderForm()"
           class="group flex h-9 sm:h-10 shrink-0 snap-start items-center justify-center gap-1.5 rounded-xl sm:rounded-2xl border border-pink-300/50 bg-gradient-to-r from-[#f5a8d0] via-[#ec7db3] to-[#e0619f] px-3 sm:px-4 text-white shadow-[0_10px_25px_-8px_rgba(224,97,159,.45)] transition-all duration-200 hover:scale-[1.02] active:scale-95"
@@ -2895,7 +2895,7 @@
 
 <!-- Folder Create / Edit Modal -->
 <div
-  *ngIf="showFolderForm && userRole === 'SUPER_ADMIN'"
+  *ngIf="showFolderForm && hasFolderManagement"
   class="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-md"
   (click)="cancelFolderForm()"
 >

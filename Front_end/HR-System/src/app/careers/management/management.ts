@@ -1039,6 +1039,8 @@ export class Management implements OnInit, OnDestroy {
         this.savingFolder = false;
         this.showFolderForm = false;
         this.loadFolders();
+        this.getAllFolders();
+
         this.showToast(this.editingFolder ? 'Folder updated.' : 'Folder created.');
         this.cdr.detectChanges();
       },

@@ -530,7 +530,6 @@
 
 <!-- Daily Entry -->
 <div *ngIf="operationTab() === 'daily'">
-  <div *ngIf="operationTab() === 'daily'" class="grid gap-6">
     <div class="flex justify-center">
       <app-glass-card customClass="w-full max-w-3xl p-6">
         <h2 class="text-xl font-black text-[#111827] mb-1">Daily Salary Entry</h2>
@@ -920,12 +919,10 @@
         </form>
       </app-glass-card>
     </div>
-  </div>
 </div>
 
 <div *ngIf="operationTab() === 'transaction'">
-  <div class="flex justify-center">
-    <app-glass-card customClass="w-full max-w-3xl p-6">
+    <app-glass-card customClass="w-full max-w-4xl mx-auto p-4 sm:p-6">
       <h2 class="text-xl font-black text-[#111827] mb-1">Add Transaction</h2>
       <p class="text-sm text-[#6B7280] mb-5">Standalone bonus, commission, or deduction.</p>
       <form [formGroup]="transactionFormGroup" (ngSubmit)="addTransaction()" class="space-y-4">
@@ -1174,7 +1171,6 @@
         </div>
       </form>
     </app-glass-card>
-  </div>
 </div>
 
 <!-- Bulk Entry -->

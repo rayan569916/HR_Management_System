@@ -192,15 +192,15 @@
   </div>
 <!-- Mobile: auto-looping marquee -->
 <div class="md:hidden overflow-hidden marquee-track">
-  <div class="flex gap-3 py-2 w-max animate-wallet-marquee">
-    <!-- Original Set -->
-    <div class="flex gap-3">
+  <div class="flex w-max py-2 animate-wallet-marquee">
+    <!-- Set 1 — trailing mr-3 makes this set's width = 5 cards + 5 gaps -->
+    <div class="flex gap-3 mr-3">
       @for (stat of walletStats(); track stat.label) {
         <ng-container *ngTemplateOutlet="statCard; context: { $implicit: stat }"></ng-container>
       }
     </div>
-    <!-- Duplicate Set for seamless loop -->
-    <div class="flex gap-3" aria-hidden="true">
+    <!-- Set 2 — identical width so -50% lands exactly on the start of set 1 -->
+    <div class="flex gap-3 mr-3" aria-hidden="true">
       @for (stat of walletStats(); track stat.label) {
         <ng-container *ngTemplateOutlet="statCard; context: { $implicit: stat }"></ng-container>
       }
@@ -209,7 +209,7 @@
 </div>
 
 <!-- Desktop: unchanged static grid -->
-<div class="hidden md:grid md:grid-cols-5 md:gap-4">
+<div class="hidden md:grid md:grid-cols-5 md:gap-4 my-2">
   @for (stat of walletStats(); track stat.label) {
     <ng-container *ngTemplateOutlet="statCard; context: { $implicit: stat }"></ng-container>
   }
