@@ -62,13 +62,22 @@ public class DailyReportController {
         return ResponseEntity.ok(Map.of("submitted", submitted));
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<DailyReportResponseDto> updateReport(
+            @PathVariable Long id,
+            @RequestBody DailyReportRequestDto dto) {
+        return ResponseEntity.ok(
+                dailyReportService.updateReport(getCurrentUserId(), id, dto));
+    }
+
     private Long getCurrentUserId() {
         Object details = SecurityContextHolder.getContext().getAuthentication().getDetails();
         if (details instanceof Map) {
             Long userId = (Long) ((Map<?, ?>) details).get("userId");
-            if (userId != null) return userId;
+            if (userId != null)
+                return userId;
         }
-        
+
         String username = (String) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         return userService.findByName(username).getId();
     }

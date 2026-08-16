@@ -44,8 +44,7 @@ public class DailyReportService {
 
         // Fetch active requests (IN_PROGRESS, APPROVED) for the user
         List<ServiceRequest> activeRequests = serviceRequestRepository.findByAssigneeIdAndStatusIn(
-                userId, List.of(RequestStatus.IN_PROGRESS, RequestStatus.APPROVED)
-        );
+                userId, List.of(RequestStatus.IN_PROGRESS, RequestStatus.APPROVED));
 
         // Create a snapshot
         List<Map<String, Object>> snapshotData = activeRequests.stream().map(req -> {
@@ -75,6 +74,31 @@ public class DailyReportService {
 
         report = dailyReportRepository.save(report);
         return mapToDto(report);
+    }
+
+    @Transactional
+    public DailyReportResponseDto updateReport(Long userId, Long reportId, DailyReportRequestDto dto) {
+        // 1. Load the report
+        DailyReport report = dailyReportRepository.findById(reportId)
+                .orElseThrow(() -> new RuntimeException("Report not found"));
+
+        // 2. Ownership check — only the author can edit
+        if (!report.getUser().getId().equals(userId)) {
+            throw new RuntimeException("You are not allowed to edit this report");
+        }
+
+        // 3. Date check — only today's report is editable
+        if (!report.getReportDate().equals(LocalDate.now())) {
+            throw new RuntimeException("Only today's report can be edited");
+        }
+
+        // 4. Apply updates
+        report.setTasksDoneToday(dto.getTasksDoneToday());
+        report.setJustification(dto.getJustification());
+        report.setPlanForTomorrow(dto.getPlanForTomorrow());
+        report.setHelpNeeded(dto.getHelpNeeded());
+
+        return mapToDto(dailyReportRepository.save(report));
     }
 
     public Page<DailyReportResponseDto> getMyReports(Long userId, String date, Pageable pageable) {
@@ -108,7 +132,7 @@ public class DailyReportService {
         return dailyReportRepository.findAllByOrderByReportDateDesc(pageable)
                 .map(this::mapToDto);
     }
-    
+
     public boolean hasSubmittedToday(Long userId) {
         User user = userService.findById(userId);
         return dailyReportRepository.findByUserAndReportDate(user, LocalDate.now()).isPresent();

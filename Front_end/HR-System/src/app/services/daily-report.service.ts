@@ -45,14 +45,14 @@ export class DailyReportService {
   }
 
   getMyReports(page: number = 0, size: number = 10, date: string = ''): Observable<PageResponse<DailyReportResponseDto>> {
-    if (!isPlatformBrowser(this.platformId)) return of({content: [], totalElements: 0, totalPages: 0, size, number: 0});
+    if (!isPlatformBrowser(this.platformId)) return of({ content: [], totalElements: 0, totalPages: 0, size, number: 0 });
     let params = new HttpParams().set('page', page.toString()).set('size', size.toString());
     if (date) params = params.set('date', date);
     return this.http.get<PageResponse<DailyReportResponseDto>>(`${this.apiUrl}/my-reports`, { params });
   }
 
   getUserReports(userId: number, page: number = 0, size: number = 10, date: string = ''): Observable<PageResponse<DailyReportResponseDto>> {
-    if (!isPlatformBrowser(this.platformId)) return of({content: [], totalElements: 0, totalPages: 0, size, number: 0});
+    if (!isPlatformBrowser(this.platformId)) return of({ content: [], totalElements: 0, totalPages: 0, size, number: 0 });
     let params = new HttpParams().set('page', page.toString()).set('size', size.toString());
     if (date) params = params.set('date', date);
     return this.http.get<PageResponse<DailyReportResponseDto>>(`${this.apiUrl}/user/${userId}`, { params });
@@ -61,5 +61,9 @@ export class DailyReportService {
   checkToday(): Observable<{ submitted: boolean }> {
     if (!isPlatformBrowser(this.platformId)) return of({ submitted: true });
     return this.http.get<{ submitted: boolean }>(`${this.apiUrl}/check-today`);
+  }
+
+  updateReport(id: number, dto: DailyReportRequestDto): Observable<DailyReportResponseDto> {
+    return this.http.put<DailyReportResponseDto>(`${this.apiUrl}/${id}`, dto);
   }
 }

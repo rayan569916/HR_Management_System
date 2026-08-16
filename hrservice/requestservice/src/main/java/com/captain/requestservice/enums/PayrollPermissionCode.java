@@ -27,5 +27,8 @@ public enum PayrollPermissionCode {
     AGREEMENT_DELETE,
 
     // user management permissions
-    USER_MANAGEMENT
+    USER_MANAGEMENT,
+
+    // daily reports permissions
+    DAILY_REPORTS_MANAGEMENT,
 }

@@ -3,6 +3,8 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { DailyReportService, DailyReportResponseDto } from '../../../services/daily-report.service';
 import { FormsModule } from '@angular/forms';
+import { PayrollService } from '../../../services/payroll.service';
+import { ServiceRequestService } from '../../../services/service-request.service';
 
 @Component({
   selector: 'app-list-reports',
@@ -15,11 +17,30 @@ export class ListReportsComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private platformId = inject(PLATFORM_ID);
   private cdr = inject(ChangeDetectorRef);
+  private payrollService = inject(PayrollService);
+  private userService = inject(ServiceRequestService);
+
+  hasDailyReportsManagement = false;
+  employees: { userId: number; employeeName: string }[] = [];
+  selectedUserId: number | null = null;   // null = show all (admin) or own (user)
+  // Replace single selectedDateFilter with a range:
+  dateFrom = '';   // existing date input repurposed as "from"
+  dateTo = '';   // new "to" date input
+
+  currentUserId: number | null = null;   // loaded once in ngOnInit
+  isEditMode = false;                    // whether the modal is showing the edit form
+  editSaving = false;                    // spinner guard
+  editForm = {                           // bound to the edit form fields
+    tasksDoneToday: '',
+    justification: '',
+    planForTomorrow: '',
+    helpNeeded: '',
+  };
 
   reports: DailyReportResponseDto[] = [];
   filteredReports: DailyReportResponseDto[] = [];
   userId: number | null = null;
-  
+
   currentPage = 0;
   pageSize = 10;
   totalElements = 0;
@@ -32,48 +53,116 @@ export class ListReportsComponent implements OnInit {
   activeRequestsSnapshotParsed: any[] = [];
 
   ngOnInit(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      this.route.paramMap.subscribe(params => {
-        const idParam = params.get('userId');
-        if (idParam && idParam !== 'my') {
-          this.userId = +idParam;
-          this.cdr.detectChanges();
-        } 
-        else {
-          this.userId = null;
+    if (!isPlatformBrowser(this.platformId)) return;
+    // 1. Resolve route userId (existing logic – keep as-is)
+    this.route.paramMap.subscribe(params => {
+      const idParam = params.get('userId');
+      this.userId = (idParam && idParam !== 'my') ? +idParam : null;
+      // 2. Fetch permissions, then conditionally load employee list
+      this.payrollService.getMyPermissions().subscribe(perms => {
+        this.hasDailyReportsManagement =
+          perms.permissions.includes('DAILY_REPORTS_MANAGEMENT');
+        this.currentUserId = perms.userId;
+        if (this.hasDailyReportsManagement) {
+          // Load the wallet list to populate employee dropdown
+          this.userService.getAllUsers().subscribe((users: any) => {
+            this.employees = users.map((w: any) => ({
+              userId: w.id ?? 0,
+              employeeName: w.name ?? '',
+            }));
+            this.cdr.detectChanges();
+          });
         }
         this.loadReports();
       });
-    }
+    });
   }
 
   loadReports() {
     this.isLoading = true;
-    const req = this.userId 
-      ? this.dailyReportService.getUserReports(this.userId, this.currentPage, this.pageSize, this.selectedDateFilter)
-      : this.dailyReportService.getMyReports(this.currentPage, this.pageSize, this.selectedDateFilter);
-
+    // Effective userId for the API call
+    const targetUserId = this.hasDailyReportsManagement
+      ? (this.selectedUserId ?? null)   // null = all reports (no user filter)
+      : this.userId;                     // regular user always uses route param
+    // The date we pass to the existing single-date API param
+    // For range filtering, use dateFrom as the primary "date" param.
+    // (See Step 3 for backend note.)
+    const req = targetUserId
+      ? this.dailyReportService.getUserReports(targetUserId, this.currentPage, this.pageSize, this.dateFrom)
+      : this.dailyReportService.getMyReports(this.currentPage, this.pageSize, this.dateFrom);
     req.subscribe({
-      next: (res) => {
+      next: res => {
         this.reports = res.content;
-        this.filteredReports = this.reports;
+        this.filteredReports = this.applyClientSideRangeFilter(res.content);
         this.totalElements = res.totalElements;
         this.totalPages = res.totalPages;
         this.isLoading = false;
         this.cdr.detectChanges();
       },
-      error: () => {
-        this.isLoading = false;
-        this.cdr.detectChanges();
-      }
+      error: () => { this.isLoading = false; this.cdr.detectChanges(); }
     });
-    this.cdr.detectChanges();
+  }
+
+  canEditSelectedReport(): boolean {
+    if (!this.selectedReport) return false;
+    // Must be own report
+    if (this.selectedReport.userId !== this.currentUserId) return false;
+    // Must be today's date
+    const today = new Date().toISOString().split('T')[0];
+    return this.selectedReport.reportDate === today;
+  }
+
+enterEditMode(): void {
+  if (!this.selectedReport) return;
+  this.editForm = {
+    tasksDoneToday: this.selectedReport.tasksDoneToday,
+    justification:  this.selectedReport.justification  ?? '',
+    planForTomorrow: this.selectedReport.planForTomorrow ?? '',
+    helpNeeded:     this.selectedReport.helpNeeded     ?? '',
+  };
+  this.isEditMode = true;
+}
+
+saveEdit(): void {
+  if (!this.selectedReport || this.editSaving) return;
+  this.editSaving = true;
+  this.dailyReportService.updateReport(this.selectedReport.id, this.editForm).subscribe({
+    next: updated => {
+      // Replace the report in the grid and in the modal
+      this.filteredReports = this.filteredReports.map(r =>
+        r.id === updated.id ? updated : r
+      );
+      this.selectedReport = updated;
+      this.isEditMode = false;
+      this.editSaving = false;
+      this.cdr.detectChanges();
+    },
+    error: () => {
+      this.editSaving = false;
+      this.cdr.detectChanges();
+    }
+  });
+}
+
+cancelEdit(): void {
+  this.isEditMode = false;
+}
+
+  applyClientSideRangeFilter(reports: DailyReportResponseDto[]): DailyReportResponseDto[] {
+    if (!this.dateTo) return reports;
+    return reports.filter(r => r.reportDate <= this.dateTo);
   }
 
   applyFilter() {
     this.currentPage = 0;
     this.loadReports();
-    this.cdr.detectChanges();
+  }
+
+  clearFilters() {
+    this.dateFrom = '';
+    this.dateTo = '';
+    this.selectedUserId = null;
+    this.applyFilter();
   }
 
   onPageChange(newPage: number) {
@@ -82,6 +171,12 @@ export class ListReportsComponent implements OnInit {
       this.loadReports();
     }
   }
+
+  getEmployeeName(userId: number | null): string {
+    if (userId === null) return '';
+    return this.employees.find(e => e.userId === userId)?.employeeName ?? '';
+  }
+
 
   viewDetails(report: DailyReportResponseDto) {
     this.selectedReport = report;
@@ -92,8 +187,10 @@ export class ListReportsComponent implements OnInit {
     }
   }
 
-  closeModal() {
-    this.selectedReport = null;
-    this.activeRequestsSnapshotParsed = [];
-  }
+closeModal(): void {
+  this.selectedReport = null;
+  this.activeRequestsSnapshotParsed = [];
+  this.isEditMode = false;   // ← add this
+  this.editSaving = false;
+}
 }

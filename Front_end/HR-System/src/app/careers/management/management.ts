@@ -40,6 +40,7 @@ export class Management implements OnInit, OnDestroy {
   cdr: ChangeDetectorRef = inject(ChangeDetectorRef);
   platformId = inject(PLATFORM_ID);
   payrollService = inject(PayrollService);
+  openFolderEditAppId: number | null = null;
 
   @ViewChild('scrollTrigger') scrollTrigger!: ElementRef;
 
@@ -1151,7 +1152,6 @@ export class Management implements OnInit, OnDestroy {
     });
   }
 
-
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
     const target = event.target as HTMLElement;
@@ -1164,12 +1164,14 @@ export class Management implements OnInit, OnDestroy {
       this.isProfileOpen.set(false);
     }
 
-    // Folder menu
+
+
+    // Folder cell popover (table row folder editor)
     if (
-      this.openFolderMenuId !== null &&
-      !target.closest('.folder-dropdown-container')
+      this.openFolderEditAppId !== null &&
+      !target.closest('.folder-cell-dropdown-container')
     ) {
-      this.openFolderMenuId = null;
+      this.openFolderEditAppId = null;
     }
   }
 
@@ -1264,5 +1266,19 @@ export class Management implements OnInit, OnDestroy {
         this.cdr.detectChanges();
       }
     });
+  }
+
+
+  toggleFolderEdit(app: CareerApplicationManagementDto): void {
+    if (this.openFolderEditAppId === app.id) {
+      this.openFolderEditAppId = null;
+      return;
+    }
+    this.openFolderEditAppId = app.id;
+    this.assigningFolderId = app.folder?.folderId ?? null;
+  }
+
+  closeFolderEdit(): void {
+    this.openFolderEditAppId = null;
   }
 }
