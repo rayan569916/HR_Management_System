@@ -1,10 +1,11 @@
 import { Component, OnInit, inject, PLATFORM_ID, ChangeDetectorRef } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
-import { DailyReportService, DailyReportResponseDto } from '../../../services/daily-report.service';
+import { DailyReportService, DailyReportResponseDto, PageResponse } from '../../../services/daily-report.service';
 import { FormsModule } from '@angular/forms';
 import { PayrollService } from '../../../services/payroll.service';
 import { ServiceRequestService } from '../../../services/service-request.service';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-list-reports',
@@ -78,30 +79,39 @@ export class ListReportsComponent implements OnInit {
     });
   }
 
-  loadReports() {
-    this.isLoading = true;
-    // Effective userId for the API call
-    const targetUserId = this.hasDailyReportsManagement
-      ? (this.selectedUserId ?? null)   // null = all reports (no user filter)
-      : this.userId;                     // regular user always uses route param
-    // The date we pass to the existing single-date API param
-    // For range filtering, use dateFrom as the primary "date" param.
-    // (See Step 3 for backend note.)
-    const req = targetUserId
-      ? this.dailyReportService.getUserReports(targetUserId, this.currentPage, this.pageSize, this.dateFrom)
+loadReports() {
+  this.isLoading = true;
+
+  let req: Observable<PageResponse<DailyReportResponseDto>>;
+
+  if (this.hasDailyReportsManagement) {
+    // If admin and a specific user is selected, get that user's reports.
+    // If no user is selected ("All employees"), get all reports in the system.
+    if (this.selectedUserId) {
+      req = this.dailyReportService.getUserReports(this.selectedUserId, this.currentPage, this.pageSize, this.dateFrom);
+    } else {
+      req = this.dailyReportService.getAllReports(this.currentPage, this.pageSize, this.dateFrom);
+    }
+  } else {
+    // Standard user behavior
+    req = this.userId
+      ? this.dailyReportService.getUserReports(this.userId, this.currentPage, this.pageSize, this.dateFrom)
       : this.dailyReportService.getMyReports(this.currentPage, this.pageSize, this.dateFrom);
-    req.subscribe({
-      next: res => {
-        this.reports = res.content;
-        this.filteredReports = this.applyClientSideRangeFilter(res.content);
-        this.totalElements = res.totalElements;
-        this.totalPages = res.totalPages;
-        this.isLoading = false;
-        this.cdr.detectChanges();
-      },
-      error: () => { this.isLoading = false; this.cdr.detectChanges(); }
-    });
   }
+
+  req.subscribe({
+    next: res => {
+      this.reports = res.content;
+      this.filteredReports = this.applyClientSideRangeFilter(res.content);
+      this.totalElements = res.totalElements;
+      this.totalPages = res.totalPages;
+      this.isLoading = false;
+      this.cdr.detectChanges();
+    },
+    error: () => { this.isLoading = false; this.cdr.detectChanges(); }
+  });
+}
+
 
   canEditSelectedReport(): boolean {
     if (!this.selectedReport) return false;

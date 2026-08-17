@@ -123,6 +123,7 @@ public class DailyReportService {
                 .map(this::mapToDto);
     }
 
+    @Transactional
     public Page<DailyReportResponseDto> getAllReports(String date, Pageable pageable) {
         if (date != null && !date.trim().isEmpty()) {
             LocalDate parsedDate = LocalDate.parse(date);
