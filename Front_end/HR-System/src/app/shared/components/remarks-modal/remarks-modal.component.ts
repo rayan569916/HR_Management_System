@@ -8,7 +8,7 @@ import { GlassCardComponent } from '../glass-card/glass-card.component';
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, GlassCardComponent],
   template: `
-    <div *ngIf="isOpen" class="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div *ngIf="isOpen" class="fixed inset-0 z-10001 flex items-center justify-center p-4">
       <!-- Backdrop -->
       <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" (click)="close()"></div>
       

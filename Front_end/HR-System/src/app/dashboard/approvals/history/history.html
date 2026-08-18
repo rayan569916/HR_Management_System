@@ -1,84 +1,253 @@
 <div class="max-w-7xl mx-auto h-full flex flex-col relative">
-  <!-- Header -->
-  <!-- <div class="mb-6 sm:mb-8">
-        <h2 class="text-2xl sm:text-3xl font-bold text-[#111827] tracking-tight">Approval History</h2>
-        <p class="text-[#6B7280] text-xs sm:text-sm mt-1">Review previously processed requests within your scope.</p>
-      </div> -->
-
   <!-- Filters -->
+  <!-- ================================================= -->
+  <!-- AMPHION FILTER BAR -->
+  <!-- ================================================= -->
+
   <div
-    class="mb-6 flex flex-wrap gap-4 items-end bg-white/20 p-4 rounded-2xl border border-[rgba(255,255,255,0.35)] backdrop-blur-md"
+    class="group relative mb-6 overflow-hidden rounded-[22px] border border-violet-300/20 bg-[rgba(139,92,246,0.10)] p-3 sm:p-4 backdrop-blur-2xl shadow-[inset_0_1px_2px_rgba(255,255,255,0.10),0_8px_30px_rgba(0,0,0,0.28),0_0_18px_rgba(139,92,246,0.10)] transition-all duration-300"
   >
-    <div class="flex-1 min-w-[150px]">
-      <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1"
-        >Status</label
-      >
-      <select
-        [ngModel]="statusFilter()"
-        (ngModelChange)="statusFilter.set($event); onFilterChange()"
-        class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all"
-      >
-        <option value="">All Statuses</option>
-        <option value="IN_PROGRESS">In Progress</option>
-        <option value="APPROVED">Approved</option>
-        <option value="REJECTED_BY_SUPER_ADMIN">Rejected by Super Admin</option>
-        <option value="REJECTED_BY_MANAGER">Rejected by Department Manager</option>
-        <option value="REJECTED_BY_ADMIN">Rejected by Adminstrator</option>
-        <option value="CLOSED">Closed</option>
-        <option value="USER_COMPLETED_WAITING_REQUESTER_APPROVAL">Waiting Review</option>
-      </select>
-    </div>
+    <!-- ================================================= -->
+    <!-- AMBIENT GLOWS -->
+    <!-- ================================================= -->
 
-    <div class="flex-1 min-w-[150px]">
-      <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1"
-        >Department</label
-      >
-      <select
-        [ngModel]="departmentFilter()"
-        (ngModelChange)="departmentFilter.set($event); onFilterChange()"
-        class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all"
-      >
-        <option value="">All Departments</option>
-        <option *ngFor="let dep of departments()" [value]="dep.name">{{ dep.name }}</option>
-      </select>
-    </div>
+    <div
+      class="pointer-events-none absolute -right-16 -top-16 h-36 w-36 rounded-full bg-violet-500/15 blur-[60px] transition-all duration-500 group-hover:bg-violet-500/20"
+    ></div>
 
-    <div class="flex-1 min-w-[150px]">
-      <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1"
-        >User Involvement</label
-      >
-      <select
-        [ngModel]="userFilter()"
-        (ngModelChange)="userFilter.set($event); onFilterChange()"
-        class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all"
-      >
-        <option value="">All Users</option>
-        <option *ngFor="let u of users()" [value]="u.name">{{ u.name }}</option>
-      </select>
-    </div>
+    <div
+      class="pointer-events-none absolute -bottom-16 left-1/3 h-28 w-28 rounded-full bg-fuchsia-500/10 blur-[55px]"
+    ></div>
 
-    <div class="flex-1 min-w-[150px]">
-      <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1"
-        >My Role</label
-      >
-      <select
-        [ngModel]="myRoleFilter()"
-        (ngModelChange)="myRoleFilter.set($event); onFilterChange()"
-        class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all"
-      >
-        <option value="">Any</option>
-        <option value="requester">Requested By Me</option>
-        <option value="assignee">Assigned To Me</option>
-      </select>
-    </div>
+    <!-- Top reflection -->
 
-    <div>
-      <button
-        (click)="clearFilters()"
-        class="px-4 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-xl text-sm font-bold transition-colors"
-      >
-        Clear
-      </button>
+    <div
+      class="pointer-events-none absolute left-8 right-8 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
+    ></div>
+
+    <!-- ================================================= -->
+    <!-- FILTER GRID -->
+    <!-- ================================================= -->
+
+    <div class="relative z-10 grid grid-cols-2 gap-3 lg:grid-cols-5">
+      <!-- ================================================= -->
+      <!-- STATUS -->
+      <!-- ================================================= -->
+
+      <div class="min-w-0">
+        <label
+          class="mb-1.5 ml-1 block text-[9px] font-bold uppercase tracking-[0.16em] text-white/45"
+        >
+          Status
+        </label>
+
+        <div class="relative">
+          <!-- Select glow -->
+
+          <div
+            class="pointer-events-none absolute inset-0 rounded-xl bg-violet-500/[0.05] blur-lg"
+          ></div>
+
+          <select
+            [ngModel]="statusFilter()"
+            (ngModelChange)="statusFilter.set($event); onFilterChange()"
+            class="relative h-11 w-full appearance-none rounded-xl border border-violet-300/15 bg-white/[0.055] px-3 pr-9 text-xs font-semibold text-white/80 outline-none backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)] transition-all duration-300 hover:border-violet-300/30 hover:bg-violet-500/[0.07] focus:border-violet-400/50 focus:bg-violet-500/[0.09] focus:ring-2 focus:ring-violet-500/15 [&>option]:bg-[#17112d] [&>option]:text-white"
+          >
+            <option value="">All Statuses</option>
+            <option value="IN_PROGRESS">In Progress</option>
+            <option value="APPROVED">Approved</option>
+            <option value="REJECTED_BY_SUPER_ADMIN">Rejected by Super Admin</option>
+            <option value="REJECTED_BY_MANAGER">Rejected by Department Manager</option>
+            <option value="REJECTED_BY_ADMIN">Rejected by Adminstrator</option>
+            <option value="CLOSED">Closed</option>
+            <option value="USER_COMPLETED_WAITING_REQUESTER_APPROVAL">Waiting Review</option>
+          </select>
+
+          <!-- Chevron -->
+
+          <div
+            class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-violet-300/60"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 9l6 6 6-6"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================= -->
+      <!-- DEPARTMENT -->
+      <!-- ================================================= -->
+
+      <div class="min-w-0">
+        <label
+          class="mb-1.5 ml-1 block text-[9px] font-bold uppercase tracking-[0.16em] text-white/45"
+        >
+          Department
+        </label>
+
+        <div class="relative">
+          <div
+            class="pointer-events-none absolute inset-0 rounded-xl bg-violet-500/[0.05] blur-lg"
+          ></div>
+
+          <select
+            [ngModel]="departmentFilter()"
+            (ngModelChange)="departmentFilter.set($event); onFilterChange()"
+            class="relative h-11 w-full appearance-none rounded-xl border border-violet-300/15 bg-white/[0.055] px-3 pr-9 text-xs font-semibold text-white/80 outline-none backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)] transition-all duration-300 hover:border-violet-300/30 hover:bg-violet-500/[0.07] focus:border-violet-400/50 focus:bg-violet-500/[0.09] focus:ring-2 focus:ring-violet-500/15 [&>option]:bg-[#17112d] [&>option]:text-white"
+          >
+            <option value="">All Departments</option>
+
+            <option *ngFor="let dep of departments()" [value]="dep.name">
+              {{ dep.name }}
+            </option>
+          </select>
+
+          <div
+            class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-violet-300/60"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 9l6 6 6-6"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================= -->
+      <!-- USER INVOLVEMENT -->
+      <!-- ================================================= -->
+
+      <div class="min-w-0">
+        <label
+          class="mb-1.5 ml-1 block text-[9px] font-bold uppercase tracking-[0.16em] text-white/45"
+        >
+          User Involvement
+        </label>
+
+        <div class="relative">
+          <div
+            class="pointer-events-none absolute inset-0 rounded-xl bg-violet-500/[0.05] blur-lg"
+          ></div>
+
+          <select
+            [ngModel]="userFilter()"
+            (ngModelChange)="userFilter.set($event); onFilterChange()"
+            class="relative h-11 w-full appearance-none rounded-xl border border-violet-300/15 bg-white/[0.055] px-3 pr-9 text-xs font-semibold text-white/80 outline-none backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)] transition-all duration-300 hover:border-violet-300/30 hover:bg-violet-500/[0.07] focus:border-violet-400/50 focus:bg-violet-500/[0.09] focus:ring-2 focus:ring-violet-500/15 [&>option]:bg-[#17112d] [&>option]:text-white"
+          >
+            <option value="">All Users</option>
+
+            <option *ngFor="let u of users()" [value]="u.name">
+              {{ u.name }}
+            </option>
+          </select>
+
+          <div
+            class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-violet-300/60"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 9l6 6 6-6"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================= -->
+      <!-- MY ROLE -->
+      <!-- ================================================= -->
+
+      <div class="min-w-0">
+        <label
+          class="mb-1.5 ml-1 block text-[9px] font-bold uppercase tracking-[0.16em] text-white/45"
+        >
+          My Role
+        </label>
+
+        <div class="relative">
+          <div
+            class="pointer-events-none absolute inset-0 rounded-xl bg-violet-500/[0.05] blur-lg"
+          ></div>
+
+          <select
+            [ngModel]="myRoleFilter()"
+            (ngModelChange)="myRoleFilter.set($event); onFilterChange()"
+            class="relative h-11 w-full appearance-none rounded-xl border border-violet-300/15 bg-white/[0.055] px-3 pr-9 text-xs font-semibold text-white/80 outline-none backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)] transition-all duration-300 hover:border-violet-300/30 hover:bg-violet-500/[0.07] focus:border-violet-400/50 focus:bg-violet-500/[0.09] focus:ring-2 focus:ring-violet-500/15 [&>option]:bg-[#17112d] [&>option]:text-white"
+          >
+            <option value="">Any</option>
+            <option value="requester">Requested By Me</option>
+            <option value="assignee">Assigned To Me</option>
+          </select>
+
+          <div
+            class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-violet-300/60"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 9l6 6 6-6"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================= -->
+      <!-- CLEAR -->
+      <!-- ================================================= -->
+
+      <div class="flex items-end">
+        <button
+          type="button"
+          (click)="clearFilters()"
+          class="group relative h-11 w-full overflow-hidden rounded-xl border border-violet-300/25 bg-violet-500/[0.09] px-4 text-xs font-bold text-violet-200 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.08),0_0_12px_rgba(139,92,246,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:border-violet-200/55 hover:bg-violet-500/[0.15] hover:text-white hover:shadow-[0_0_22px_rgba(139,92,246,0.22)] active:scale-[0.98]"
+        >
+          <!-- Glow -->
+
+          <span
+            class="pointer-events-none absolute -right-5 -top-5 h-12 w-12 rounded-full bg-violet-500/20 blur-xl transition-transform duration-500 group-hover:scale-150"
+          ></span>
+
+          <!-- Reflection -->
+
+          <span
+            class="pointer-events-none absolute left-[15%] right-[15%] top-0 h-px bg-gradient-to-r from-transparent via-violet-200/30 to-transparent"
+          ></span>
+
+          <span class="relative z-10 flex items-center justify-center gap-2">
+            <svg
+              class="h-4 w-4 transition-transform duration-300 group-hover:rotate-90"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 6l12 12M18 6L6 18"
+              />
+            </svg>
+
+            Clear
+          </span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -110,41 +279,96 @@
     </svg>
     <p>No processed requests found in history.</p>
   </div>
+  <!-- mobile card -->
+  <div
+    *ngFor="let req of requests()"
+    (click)="openDetails(req)"
+    class="md:hidden group/card relative mb-3 overflow-visible rounded-[24px] p-[1px] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.985]"
+  >
+    <!-- ===================================================== -->
+    <!-- PURPLE / FUCHSIA AMBIENT GLOW -->
+    <!-- ===================================================== -->
 
-  <!-- Mobile Cards (Hidden on Desktop) -->
-  <div *ngIf="requests().length > 0" class="flex flex-col gap-4 md:hidden">
-    <app-glass-card
-      *ngFor="let req of requests()"
-      customClass="p-4 flex flex-col gap-3 hover:bg-white/40 transition-colors cursor-pointer"
-      (click)="openDetails(req)"
+    <div
+      class="pointer-events-none absolute -inset-2 rounded-[28px] bg-gradient-to-r from-violet-600/35 via-purple-500/25 to-fuchsia-500/30 blur-[16px] opacity-60 transition-all duration-300 group-hover/card:opacity-90 group-hover/card:blur-[20px]"
+    ></div>
+
+    <!-- ===================================================== -->
+    <!-- CARD -->
+    <!-- ===================================================== -->
+
+    <div
+      class="relative overflow-hidden rounded-[23px] border border-violet-300/30 bg-[rgba(139,92,246,0.12)] backdrop-blur-2xl shadow-[inset_0_1px_2px_rgba(255,255,255,0.14),0_8px_30px_rgba(0,0,0,0.32),0_0_16px_rgba(139,92,246,0.16)] transition-all duration-300 group-hover/card:border-violet-300/55 group-hover/card:bg-[rgba(139,92,246,0.16)] group-hover/card:shadow-[inset_0_1px_2px_rgba(255,255,255,0.18),0_12px_35px_rgba(0,0,0,0.38),0_0_25px_rgba(139,92,246,0.28)]"
     >
-      <div class="flex justify-between items-start">
-        <div>
-          <div class="text-[#9CA3AF] text-xs font-mono mb-0.5">REQ-{{ req.id }}</div>
-          <h3 class="font-bold text-[#111827] leading-tight">{{ req.title }}</h3>
-        </div>
-        <span
-          class="flex items-center gap-1.5 text-[10px] font-bold px-2 py-1 rounded-md"
-          [ngClass]="{
-            'bg-green-500/10 text-[#16A34A] border border-[#16A34A]/20':
-              req.status === 'APPROVED' || req.status === 'CLOSED',
-            'bg-amber-500/10 text-amber-700 border border-amber-500/20':
-              req.status === 'USER_COMPLETED_WAITING_REQUESTER_APPROVAL',
-            'bg-red-500/10 text-[#DC2626] border border-[#DC2626]/20':
-              req.status.includes('REJECTED'),
-            'bg-blue-500/10 text-blue-600 border border-blue-500/20':
-              req.status === 'IN_PROGRESS' || req.status === 'REOPENED',
-            'bg-orange-500/10 text-orange-600 border border-orange-500/20':
-              req.status.includes('PENDING'),
-          }"
-        >
-          {{ req.status.replaceAll('_', ' ') }}
-        </span>
-      </div>
+      <!-- ================================================= -->
+      <!-- INTERNAL AMBIENT LIGHT -->
+      <!-- ================================================= -->
 
-      <div class="flex flex-col gap-2">
-        <div class="flex justify-evenly">
-          <div class="flex flex-col items-center gap-3 text-sm">
+      <div
+        class="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-violet-500/20 blur-[55px] transition-all duration-500 group-hover/card:bg-violet-400/30"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute -bottom-20 -left-10 h-36 w-36 rounded-full bg-fuchsia-500/10 blur-[55px]"
+      ></div>
+
+      <!-- ================================================= -->
+      <!-- TOP GLASS REFLECTION -->
+      <!-- ================================================= -->
+
+      <div
+        class="pointer-events-none absolute left-6 right-6 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
+      ></div>
+
+      <!-- ================================================= -->
+      <!-- LEFT PURPLE LIGHT ACCENT -->
+      <!-- ================================================= -->
+      <!-- 
+    <div
+      class="pointer-events-none absolute left-0 top-5 bottom-5 w-[2px]
+             rounded-full
+             bg-gradient-to-b
+             from-violet-300/80
+             via-fuchsia-400/70
+             to-violet-500/30
+             shadow-[0_0_8px_rgba(167,139,250,0.65),0_0_18px_rgba(139,92,246,0.35)]"
+    ></div> -->
+
+      <!-- ================================================= -->
+      <!-- CONTENT -->
+      <!-- ================================================= -->
+
+      <div class="relative z-10 p-4">
+        <!-- Header -->
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <div class="mb-1 font-mono text-[9px] font-bold tracking-[0.12em] text-violet-200/70">
+              REQ-{{ req.id }}
+            </div>
+
+            <h3
+              class="line-clamp-2 text-sm font-bold leading-snug text-white transition-colors duration-300"
+            >
+              {{ req.title }}
+            </h3>
+          </div>
+
+          <!-- Status -->
+          <div class="shrink-0">
+            <app-status-badge [statusValue]="req.status"></app-status-badge>
+          </div>
+        </div>
+
+        <!-- ================================================= -->
+        <!-- REQUESTER + ASSIGNEE -->
+        <!-- ================================================= -->
+
+        <div class="mt-3.5 grid grid-cols-2 gap-2">
+          <!-- Requester -->
+
+          <div
+            class="group/person flex min-w-0 items-center gap-2.5 rounded-xl bg-white/[0.055] px-2.5 py-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] transition-all duration-300 hover:border-violet-300/30 hover:bg-violet-500/[0.08]"
+          >
             <img
               [src]="
                 req.requesterId
@@ -159,20 +383,26 @@
                   (req.requesterName || 'U') +
                   '&background=6366f1&color=fff&size=64'
               "
-              class="w-8 h-8 rounded-full object-cover border border-[rgba(255,255,255,0.35)]"
-              alt="Profile"
+              class="h-8 w-8 shrink-0 rounded-full border border-white/30 object-cover shadow-[0_0_10px_rgba(139,92,246,0.30)]"
+              alt="Requester"
             />
-            <div class="flex flex-col">
-              <span class="text-[#6B7280] text-[10px] uppercase tracking-wider font-semibold"
-                >Requester</span
-              >
-              <span class="text-[#111827] font-semibold truncate">{{
-                req.requesterName || 'Unassigned'
-              }}</span>
+
+            <div class="min-w-0">
+              <span class="block text-[8px] font-bold uppercase tracking-[0.12em] text-white/50">
+                Requester
+              </span>
+
+              <span class="block truncate text-[11px] font-semibold text-white/95">
+                {{ req.requesterName || 'Unassigned' }}
+              </span>
             </div>
           </div>
 
-          <div class="flex flex-col items-center gap-3 text-sm">
+          <!-- Assignee -->
+
+          <div
+            class="group/person flex min-w-0 items-center gap-2.5 rounded-xl bg-white/[0.055] px-2.5 py-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] transition-all duration-300 hover:border-violet-300/30 hover:bg-violet-500/[0.08]"
+          >
             <img
               [src]="
                 req.assigneeId
@@ -187,168 +417,367 @@
                   (req.assignee || 'U') +
                   '&background=0ea5e9&color=fff&size=64'
               "
-              class="w-8 h-8 rounded-full object-cover border border-[rgba(255,255,255,0.35)]"
-              alt="Profile"
+              class="h-8 w-8 shrink-0 rounded-full border border-white/30 object-cover shadow-[0_0_10px_rgba(139,92,246,0.25)]"
+              alt="Assignee"
             />
-            <div class="flex flex-col">
-              <span class="text-[#6B7280] text-[10px] uppercase tracking-wider font-semibold"
-                >Assignee</span
-              >
-              <span class="text-[#111827] font-semibold truncate">{{
-                req.assignee || 'Unassigned'
-              }}</span>
+
+            <div class="min-w-0">
+              <span class="block text-[8px] font-bold uppercase tracking-[0.12em] text-white/50">
+                Assignee
+              </span>
+
+              <span class="block truncate text-[11px] font-semibold text-white/95">
+                {{ req.assignee || 'Unassigned' }}
+              </span>
             </div>
           </div>
         </div>
 
-        <!--             
-            <div class="bg-white/20 rounded-xl p-3 border border-[rgba(255,255,255,0.2)] flex items-center justify-between mt-2">
-               <div class="flex flex-col">
-                 <span class="text-[#6B7280] text-[10px] uppercase tracking-wider font-semibold mb-0.5">Target Dept</span>
-                 <span class="text-[#111827] text-sm font-semibold flex items-center gap-2">
-                   <svg class="w-4 h-4 text-[#7C3AED]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
-                   {{ req.department || 'Unassigned' }}
-                 </span>
-               </div>
-            </div> -->
-      </div>
-      <!-- Mobile Actions -->
-      <div
-        class="mt-2 pt-3 border-t border-[rgba(255,255,255,0.2)] flex gap-2"
-        (click)="$event.stopPropagation()"
-      >
-        <button
-          *ngIf="req.rejectable"
-          (click)="openRejectModal(req)"
-          class="w-full py-3 bg-yellow-500/10 hover:bg-yellow-500/20 text-yellow-900 border border-[#DC2626]/20 text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-sm"
+        <!-- ================================================= -->
+        <!-- ACTIONS -->
+        <!-- ================================================= -->
+        <!-- Actions -->
+        <div
+          class="mt-3.5 flex gap-2 border-t border-white/10 pt-3"
+          (click)="$event.stopPropagation()"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M6 18L18 6M6 6l12 12"
-            ></path>
-          </svg>
-          Reject Request
-        </button>
-        <button
-          *ngIf="authService.getUserRole() == 'SUPER_ADMIN'"
-          (click)="openDeleteModal(req)"
-          class="w-full py-3 bg-red-500/10 hover:bg-red-500/20 text-[#DC2626] border border-[#DC2626]/20 text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-sm"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16"
-            ></path>
-          </svg>
-          Delete Request
-        </button>
+          <!-- ================================================= -->
+          <!-- REJECT -->
+          <!-- ================================================= -->
+
+          <button
+            *ngIf="req.rejectable"
+            type="button"
+            (click)="openRejectModal(req)"
+            class="group/reject relative flex min-h-[42px] flex-1 items-center justify-center gap-2 overflow-hidden rounded-xl border border-amber-400/50 bg-gradient-to-r from-amber-500/[0.16] to-orange-500/[0.10] px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-amber-200 shadow-[inset_0_1px_1px_rgba(255,255,255,0.12),0_0_12px_rgba(245,158,11,0.10)] transition-all duration-300 hover:-translate-y-[2px] hover:border-amber-300/90 hover:bg-gradient-to-r hover:from-amber-500/[0.25] hover:to-orange-500/[0.18] hover:text-amber-100 hover:shadow-[inset_0_1px_2px_rgba(255,255,255,0.18),0_0_18px_rgba(245,158,11,0.30),0_6px_18px_rgba(0,0,0,0.20)] active:translate-y-0 active:scale-[0.97]"
+          >
+            <!-- Hover light sweep -->
+            <span
+              class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover/reject:translate-x-full"
+            ></span>
+
+            <!-- Icon glow -->
+            <span
+              class="relative flex h-6 w-6 items-center justify-center rounded-lg border border-amber-300/25 bg-amber-400/[0.10] transition-all duration-300 group-hover/reject:border-amber-200/50 group-hover/reject:bg-amber-400/[0.18] group-hover/reject:shadow-[0_0_12px_rgba(245,158,11,0.35)]"
+            >
+              <svg
+                class="h-3.5 w-3.5 transition-transform duration-300 group-hover/reject:rotate-90"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.5"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </span>
+
+            <span class="relative z-10"> Reject Request </span>
+          </button>
+
+          <!-- ================================================= -->
+          <!-- DELETE -->
+          <!-- ================================================= -->
+
+          <button
+            *ngIf="authService.getUserRole() == 'SUPER_ADMIN'"
+            type="button"
+            (click)="openDeleteModal(req)"
+            class="group/delete relative flex min-h-[42px] flex-1 items-center justify-center gap-2 overflow-hidden rounded-xl border border-fuchsia-400/50 bg-gradient-to-r from-fuchsia-500/[0.16] to-pink-500/[0.10] px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-fuchsia-200 shadow-[inset_0_1px_1px_rgba(255,255,255,0.12),0_0_12px_rgba(217,70,239,0.10)] transition-all duration-300 hover:-translate-y-[2px] hover:border-fuchsia-300/90 hover:bg-gradient-to-r hover:from-fuchsia-500/[0.25] hover:to-pink-500/[0.18] hover:text-white hover:shadow-[inset_0_1px_2px_rgba(255,255,255,0.18),0_0_20px_rgba(217,70,239,0.32),0_6px_18px_rgba(0,0,0,0.20)] active:translate-y-0 active:scale-[0.97]"
+          >
+            <!-- Hover light sweep -->
+            <span
+              class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover/delete:translate-x-full"
+            ></span>
+
+            <!-- Icon glow -->
+            <span
+              class="relative flex h-6 w-6 items-center justify-center rounded-lg border border-fuchsia-300/25 bg-fuchsia-400/[0.10] transition-all duration-300 group-hover/delete:border-fuchsia-200/50 group-hover/delete:bg-fuchsia-400/[0.18] group-hover/delete:shadow-[0_0_14px_rgba(217,70,239,0.40)]"
+            >
+              <svg
+                class="h-3.5 w-3.5 transition-transform duration-300 group-hover/delete:scale-110"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6V7M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16"
+                />
+              </svg>
+            </span>
+
+            <span class="relative z-10"> Delete Request </span>
+          </button>
+        </div>
       </div>
-    </app-glass-card>
+    </div>
   </div>
 
-  <!-- Desktop Table (Hidden on Mobile) -->
-  <app-glass-card
+  <!-- DESKTOP TABLE — AMPHION STYLE -->
+
+  <div
     *ngIf="requests().length > 0"
-    customClass="p-0 overflow-hidden hidden md:block flex-1"
+    class="group/table relative hidden overflow-visible rounded-[24px] p-[1px] md:block md:flex-1"
   >
-    <div class="overflow-x-auto w-full">
-      <table class="w-full text-left border-collapse min-w-full">
-        <thead>
-          <tr class="border-b border-[rgba(255,255,255,0.35)] bg-white/20">
-            <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">ID</th>
-            <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">
-              Title
-            </th>
-            <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">
-              Department
-            </th>
-            <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">
-              Assignee
-            </th>
-            <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">
-              Status
-            </th>
-            <th class="py-4 px-6 text-[#6B7280] text-xs font-bold uppercase tracking-wider">
-              Actions
-            </th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-[rgba(255,255,255,0.2)] text-sm text-[#111827]">
-          <tr
-            *ngFor="let req of requests()"
-            class="hover:bg-white/40 transition-colors duration-200 cursor-pointer"
-            (click)="openDetails(req)"
-          >
-            <td class="py-4 px-6 font-mono text-[#6B7280]">REQ-{{ req.id }}</td>
-            <td class="py-4 px-6 font-bold text-[#111827]">{{ req.title }}</td>
-            <td class="py-4 px-6 font-bold text-[#7C3AED]">{{ req.department }}</td>
-            <td class="py-4 px-6 text-[#6B7280] font-semibold">
-              {{ req.assignee || 'Unassigned' }}
-            </td>
-            <td class="py-4 px-6">
-              <span
-                class="px-2 py-1 rounded-md text-xs font-bold"
-                [ngClass]="{
-                  'bg-green-500/10 text-[#16A34A] border border-[#16A34A]/20':
-                    req.status === 'APPROVED' || req.status === 'CLOSED',
-                  'bg-amber-500/10 text-amber-700 border border-amber-500/20':
-                    req.status === 'USER_COMPLETED_WAITING_REQUESTER_APPROVAL',
-                  'bg-red-500/10 text-[#DC2626] border border-[#DC2626]/20':
-                    req.status.includes('REJECTED'),
-                  'bg-blue-500/10 text-blue-600 border border-blue-500/20':
-                    req.status === 'IN_PROGRESS' || req.status === 'REOPENED',
-                  'bg-orange-500/10 text-orange-600 border border-orange-500/20':
-                    req.status.includes('PENDING'),
-                }"
+    <!-- ================================================= -->
+    <!-- OUTER PURPLE / FUCHSIA GLOW -->
+    <!-- ================================================= -->
+
+    <div
+      class="pointer-events-none absolute -inset-2 rounded-[28px] bg-gradient-to-r from-violet-600/25 via-purple-500/15 to-fuchsia-500/20 blur-[16px] opacity-60 transition-all duration-300 group-hover/table:opacity-85 group-hover/table:blur-[19px]"
+    ></div>
+
+    <!-- ================================================= -->
+    <!-- MAIN TABLE -->
+    <!-- ================================================= -->
+
+    <div
+      class="relative h-full overflow-hidden rounded-[23px] border border-violet-300/30 bg-[rgba(139,92,246,0.12)] backdrop-blur-2xl shadow-[inset_0_1px_2px_rgba(255,255,255,0.14),0_10px_35px_rgba(0,0,0,0.30),0_0_16px_rgba(139,92,246,0.16)] transition-all duration-300 group-hover/table:border-violet-300/45 group-hover/table:bg-[rgba(139,92,246,0.14)] group-hover/table:shadow-[inset_0_1px_2px_rgba(255,255,255,0.18),0_14px_40px_rgba(0,0,0,0.36),0_0_24px_rgba(139,92,246,0.24)]"
+    >
+      <!-- ================================================= -->
+      <!-- INTERNAL AMBIENT LIGHT -->
+      <!-- ================================================= -->
+
+      <div
+        class="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-violet-500/15 blur-[80px] transition-all duration-500 group-hover/table:bg-violet-400/22"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute -bottom-28 left-[18%] h-60 w-60 rounded-full bg-fuchsia-500/10 blur-[80px]"
+      ></div>
+
+      <!-- ================================================= -->
+      <!-- TOP GLASS REFLECTION -->
+      <!-- ================================================= -->
+
+      <div
+        class="pointer-events-none absolute left-[5%] right-[5%] top-0 z-20 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"
+      ></div>
+
+      <!-- ================================================= -->
+      <!-- TABLE SCROLL -->
+      <!-- ================================================= -->
+
+      <div
+        class="relative z-10 w-full overflow-x-auto [scrollbar-color:rgba(139,92,246,0.35)_transparent] [scrollbar-width:thin]"
+      >
+        <table class="w-full min-w-[900px] border-collapse text-left">
+          <!-- ================================================= -->
+          <!-- HEADER -->
+          <!-- ================================================= -->
+
+          <thead>
+            <tr class="border-b border-violet-300/20 bg-violet-500/[0.075]">
+              <th
+                class="whitespace-nowrap px-5 py-4 text-[10px] font-bold uppercase tracking-[0.14em] text-violet-200/60"
               >
-                {{ req.status.replace(/_/g, ' ') }}
-              </span>
-            </td>
-            <td class="py-4 px-6" (click)="$event.stopPropagation()">
-              <button
-                *ngIf="req.rejectable"
-                (click)="openRejectModal(req)"
-                class="px-3 py-1.5 bg-yellow-500/10 hover:bg-yellow-500/20 text-yellow-900 border border-yellow-500/20 text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center gap-1.5 shadow-sm"
+                ID
+              </th>
+
+              <th
+                class="whitespace-nowrap px-5 py-4 text-[10px] font-bold uppercase tracking-[0.14em] text-violet-200/60"
               >
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M6 18L18 6M6 6l12 12"
-                  ></path>
-                </svg>
-                Reject
-              </button>
-              <button
-                *ngIf="isSuperAdmin()"
-                (click)="openDeleteModal(req)"
-                class="ml-2 px-3 py-1.5 bg-red-500/10 hover:bg-red-500/20 text-[#DC2626] border border-[#DC2626]/20 text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center gap-1.5 shadow-sm"
+                Title
+              </th>
+
+              <th
+                class="whitespace-nowrap px-5 py-4 text-[10px] font-bold uppercase tracking-[0.14em] text-violet-200/60"
               >
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16"
-                  ></path>
-                </svg>
-                Delete
-              </button>
-              <span *ngIf="!req.rejectable && !isSuperAdmin()" class="text-xs text-[#9CA3AF] italic"
-                >None</span
+                Department
+              </th>
+
+              <th
+                class="whitespace-nowrap px-5 py-4 text-[10px] font-bold uppercase tracking-[0.14em] text-violet-200/60"
               >
-            </td>
-          </tr>
-        </tbody>
-      </table>
+                Assignee
+              </th>
+
+              <th
+                class="whitespace-nowrap px-5 py-4 text-[10px] font-bold uppercase tracking-[0.14em] text-violet-200/60"
+              >
+                Status
+              </th>
+
+              <th
+                class="whitespace-nowrap px-5 py-4 text-right text-[10px] font-bold uppercase tracking-[0.14em] text-violet-200/60"
+              >
+                Actions
+              </th>
+            </tr>
+          </thead>
+
+          <!-- ================================================= -->
+          <!-- BODY -->
+          <!-- ================================================= -->
+
+          <tbody>
+            <tr
+              *ngFor="let req of requests()"
+              (click)="openDetails(req)"
+              class="group/row cursor-pointer border-b border-white/[0.075] bg-transparent transition-all duration-300 odd:bg-white/[0.012] hover:bg-violet-500/[0.075]"
+            >
+              <!-- ================================================= -->
+              <!-- ID -->
+              <!-- ================================================= -->
+
+              <td class="px-5 py-5">
+                <span
+                  class="inline-flex rounded-lg border border-violet-300/[0.14] bg-violet-500/[0.055] px-2 py-1 font-mono text-[10px] font-semibold tracking-wide text-violet-200/65 transition-all duration-300 group-hover/row:border-violet-300/30 group-hover/row:bg-violet-500/[0.10] group-hover/row:text-violet-100 group-hover/row:shadow-[0_0_12px_rgba(139,92,246,0.10)]"
+                >
+                  REQ-{{ req.id }}
+                </span>
+              </td>
+
+              <!-- ================================================= -->
+              <!-- TITLE -->
+              <!-- ================================================= -->
+
+              <td class="max-w-[280px] px-5 py-5">
+                <div
+                  class="truncate text-sm font-bold text-white/90 transition-colors duration-300 group-hover/row:text-white"
+                >
+                  {{ req.title }}
+                </div>
+              </td>
+
+              <!-- ================================================= -->
+              <!-- DEPARTMENT -->
+              <!-- ================================================= -->
+
+              <td class="px-5 py-5">
+                <span
+                  class="whitespace-nowrap text-xs font-semibold text-violet-200/70 transition-colors duration-300 group-hover/row:text-violet-100"
+                >
+                  {{ req.department || 'Unassigned' }}
+                </span>
+              </td>
+
+              <!-- ================================================= -->
+              <!-- ASSIGNEE -->
+              <!-- ================================================= -->
+
+              <td class="px-5 py-5">
+                <div
+                  class="flex items-center gap-2 text-xs font-semibold text-white/60 transition-all duration-300 group-hover/row:text-white/85"
+                >
+                  <!-- Avatar -->
+
+                  <div
+                    class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-violet-200/20 bg-violet-500/[0.08] text-[10px] font-bold text-violet-200/70 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] transition-all duration-300 group-hover/row:border-violet-200/35 group-hover/row:bg-violet-500/[0.14] group-hover/row:shadow-[0_0_10px_rgba(139,92,246,0.15)]"
+                  >
+                    {{ req.assignee ? req.assignee.charAt(0).toUpperCase() : '?' }}
+                  </div>
+
+                  <span class="max-w-[140px] truncate">
+                    {{ req.assignee || 'Unassigned' }}
+                  </span>
+                </div>
+              </td>
+
+              <!-- ================================================= -->
+              <!-- STATUS -->
+              <!-- ================================================= -->
+
+              <td class="px-5 py-5">
+                <app-status-badge [statusValue]="req.status"></app-status-badge>
+              </td>
+
+              <!-- ================================================= -->
+              <!-- ACTIONS -->
+              <!-- ================================================= -->
+
+              <td class="px-5 py-5 text-right" (click)="$event.stopPropagation()">
+                <div class="flex items-center justify-end gap-2">
+                  <!-- ================================================= -->
+                  <!-- REJECT -->
+                  <!-- ================================================= -->
+
+                  <button
+                    *ngIf="req.rejectable"
+                    type="button"
+                    (click)="openRejectModal(req)"
+                    class="group/reject relative inline-flex items-center gap-1.5 overflow-hidden rounded-xl border border-amber-300/30 bg-amber-500/[0.07] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-amber-200/80 transition-all duration-300 hover:-translate-y-[1px] hover:border-amber-200/70 hover:bg-amber-500/[0.14] hover:text-amber-100 hover:shadow-[0_0_20px_rgba(245,158,11,0.18)] active:translate-y-0 active:scale-[0.97]"
+                  >
+                    <!-- Shine -->
+
+                    <span
+                      class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/[0.08] to-transparent transition-transform duration-700 group-hover/reject:translate-x-full"
+                    ></span>
+
+                    <svg
+                      class="relative z-10 h-3.5 w-3.5 transition-transform duration-300 group-hover/reject:rotate-90"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M6 18L18 6M6 6l12 12"
+                      />
+                    </svg>
+
+                    <span class="relative z-10"> Reject </span>
+                  </button>
+
+                  <!-- ================================================= -->
+                  <!-- DELETE -->
+                  <!-- ================================================= -->
+
+                  <button
+                    *ngIf="isSuperAdmin()"
+                    type="button"
+                    (click)="openDeleteModal(req)"
+                    class="group/delete relative inline-flex items-center gap-1.5 overflow-hidden rounded-xl border border-fuchsia-300/30 bg-fuchsia-500/[0.07] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-fuchsia-200/80 transition-all duration-300 hover:-translate-y-[1px] hover:border-fuchsia-200/70 hover:bg-fuchsia-500/[0.14] hover:text-fuchsia-100 hover:shadow-[0_0_22px_rgba(217,70,239,0.20)] active:translate-y-0 active:scale-[0.97]"
+                  >
+                    <!-- Shine -->
+
+                    <span
+                      class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/[0.08] to-transparent transition-transform duration-700 group-hover/delete:translate-x-full"
+                    ></span>
+
+                    <svg
+                      class="relative z-10 h-3.5 w-3.5 transition-transform duration-300 group-hover/delete:scale-110"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6V7M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16"
+                      />
+                    </svg>
+
+                    <span class="relative z-10"> Delete </span>
+                  </button>
+
+                  <!-- ================================================= -->
+                  <!-- NONE -->
+                  <!-- ================================================= -->
+
+                  <span
+                    *ngIf="!req.rejectable && !isSuperAdmin()"
+                    class="text-[10px] italic text-white/25"
+                  >
+                    None
+                  </span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-  </app-glass-card>
+  </div>
 
   <div #scrollTrigger class="h-20 flex items-center justify-center">
     <div *ngIf="isLoading()" class="flex items-center gap-2">
@@ -380,200 +809,376 @@
     </div>
   </div>
 
-  <!-- Details Modal -->
+  <!-- ===================================================== -->
+  <!-- DETAILS MODAL -->
+  <!-- ===================================================== -->
+
   <div
     *ngIf="showDetailsModal() && selectedRequest()"
-    class="fixed inset-0 z-50 flex items-start justify-center px-4 pt-16 pb-28 sm:flex sm:items-center sm:pt-6 sm:pb-6 sm:px-6 backdrop-blur-sm bg-black/40 overflow-y-auto"
+    class="fixed inset-0 z-[10000] flex items-center justify-center bg-[#08051a]/75 p-2 backdrop-blur-md sm:p-5"
   >
-    <app-glass-card
-      customClass="w-full max-w-2xl max-h-full flex flex-col overflow-hidden shadow-2xl relative border-[rgba(255,255,255,0.5)]"
+    <!-- ===================================================== -->
+    <!-- MODAL OUTER GLOW -->
+    <!-- ===================================================== -->
+
+    <div
+      class="group/modal relative w-full max-w-2xl overflow-visible rounded-[28px] p-[1px] transition-all duration-300"
     >
-      <!-- Top-right icon action bar -->
-      <div class="absolute top-3 right-3 flex items-center gap-1.5 z-10">
-        <!-- Reject (icon-only) -->
-        <button
-          *ngIf="selectedRequest()?.rejectable"
-          (click)="openRejectModal(selectedRequest()!)"
-          [disabled]="requesterActionLoading()"
-          title="Reject Request"
-          class="w-9 h-9 flex items-center justify-center rounded-xl bg-yellow-500 hover:bg-yellow-600 text-white shadow-md transition-all disabled:opacity-60"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2.5"
-              d="M6 18L18 6M6 6l12 12"
-            ></path>
-          </svg>
-        </button>
+      <!-- Purple / Fuchsia ambient glow -->
 
-        <!-- Delete (icon-only) -->
-        <button
-          *ngIf="isSuperAdmin()"
-          (click)="openDeleteModal(selectedRequest()!)"
-          [disabled]="requesterActionLoading()"
-          title="Delete Request"
-          class="w-9 h-9 flex items-center justify-center rounded-xl bg-red-500 hover:bg-red-600 text-white shadow-md transition-all disabled:opacity-60"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2.5"
-              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16"
-            ></path>
-          </svg>
-        </button>
+      <div
+        class="pointer-events-none absolute -inset-3 rounded-[32px] bg-gradient-to-r from-violet-600/35 via-purple-500/25 to-fuchsia-500/30 blur-[18px] opacity-70"
+      ></div>
 
-        <!-- Reopen (icon-only) -->
-        <button
-          *ngIf="
-            isSuperAdmin() &&
-            selectedRequest()?.status === 'USER_COMPLETED_WAITING_REQUESTER_APPROVAL'
-          "
-          (click)="openReopenModal(selectedRequest()!)"
-          title="Reopen Request"
-          class="w-9 h-9 flex items-center justify-center rounded-xl bg-blue-500/20 hover:bg-blue-500/40 text-blue-700 border border-blue-400/40 transition-all"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M1 4v6h6M23 20v-6h-6M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"
-            ></path>
-          </svg>
-        </button>
+      <!-- ===================================================== -->
+      <!-- MODAL -->
+      <!-- ===================================================== -->
 
-        <!-- Close (icon-only) -->
-        <button
-          *ngIf="
-            isSuperAdmin() &&
-            selectedRequest()?.status === 'USER_COMPLETED_WAITING_REQUESTER_APPROVAL'
-          "
-          (click)="openCloseModal(selectedRequest()!)"
-          title="Close Request"
-          class="w-9 h-9 flex items-center justify-center rounded-xl bg-green-500/20 hover:bg-green-500/40 text-green-700 border border-green-400/40 transition-all"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2.5"
-              d="M5 13l4 4L19 7"
-            ></path>
-          </svg>
-        </button>
+      <div
+        class="relative max-h-[calc(100dvh-1rem)] overflow-y-auto overscroll-contain rounded-[27px] border border-violet-300/30 bg-[rgba(139,92,246,0.12)] backdrop-blur-2xl shadow-[inset_0_1px_2px_rgba(255,255,255,0.14),0_15px_55px_rgba(0,0,0,0.38),0_0_25px_rgba(139,92,246,0.18)] transition-all duration-300 sm:max-h-[94dvh] [scrollbar-width:thin] [scrollbar-color:rgba(139,92,246,0.35)_transparent]"
+      >
+        <!-- ================================================= -->
+        <!-- INTERNAL AMBIENT LIGHT -->
+        <!-- ================================================= -->
 
-        <!-- Dismiss modal -->
-        <button
-          (click)="closeDetails()"
-          title="Dismiss"
-          class="w-9 h-9 flex items-center justify-center rounded-xl text-gray-400 hover:text-gray-700 hover:bg-black/5 transition-all"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M6 18L18 6M6 6l12 12"
-            ></path>
-          </svg>
-        </button>
-      </div>
+        <div
+          class="pointer-events-none absolute -right-20 -top-20 h-52 w-52 rounded-full bg-violet-500/20 blur-[70px]"
+        ></div>
 
-      <div class="p-6 pr-44 border-b border-[rgba(255,255,255,0.3)] bg-white/30 backdrop-blur-md">
-        <div class="text-[#6B7280] font-mono text-xs mb-1">REQ-{{ selectedRequest()?.id }}</div>
-        <h3 class="text-xl font-bold text-[#111827]">{{ selectedRequest()?.title }}</h3>
-        <div class="mt-4 flex flex-wrap gap-4 text-sm text-[#4B5563]">
-          <div class="flex items-center gap-2">
-            <span class="font-semibold">Requester:</span>
-            <img
-              [src]="
-                selectedRequest()?.requesterId
-                  ? apiUrl + '/users/' + selectedRequest()?.requesterId + '/avatar'
-                  : 'https://ui-avatars.com/api/?name=' +
-                    (selectedRequest()?.requesterName || 'U') +
-                    '&background=6366f1&color=fff&size=64'
-              "
-              (error)="
-                $any($event.target).src =
-                  'https://ui-avatars.com/api/?name=' +
-                  (selectedRequest()?.requesterName || 'U') +
-                  '&background=6366f1&color=fff&size=64'
-              "
-              class="w-6 h-6 rounded-full object-cover border border-white/50"
-              alt="Profile"
-            />
-            {{ selectedRequest()?.requesterName || 'N/A' }}
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="font-semibold">Assignee:</span>
-            <img
-              [src]="
-                selectedRequest()?.assigneeId
-                  ? apiUrl + '/users/' + selectedRequest()?.assigneeId + '/avatar'
-                  : 'https://ui-avatars.com/api/?name=' +
-                    (selectedRequest()?.assignee || 'U') +
-                    '&background=0ea5e9&color=fff&size=64'
-              "
-              (error)="
-                $any($event.target).src =
-                  'https://ui-avatars.com/api/?name=' +
-                  (selectedRequest()?.assignee || 'U') +
-                  '&background=0ea5e9&color=fff&size=64'
-              "
-              class="w-6 h-6 rounded-full object-cover border border-white/50"
-              alt="Profile"
-            />
-            {{ selectedRequest()?.assignee || 'Unassigned' }}
-          </div>
-          <div>
-            <span class="font-semibold">Department:</span>
-            {{ selectedRequest()?.department || 'N/A' }}
-          </div>
-          <div>
-            <span class="font-semibold">Status:</span>
-            {{ selectedRequest()?.status?.replaceAll('_', ' ') }}
-          </div>
-        </div>
-        <div class="mt-4 pt-4 border-t border-[rgba(255,255,255,0.3)]">
-          <h4 class="font-semibold text-[#111827] text-sm mb-2">Description</h4>
-          <p class="text-sm text-[#4B5563] whitespace-pre-wrap">
-            {{ selectedRequest()?.description }}
-          </p>
-        </div>
-      </div>
+        <div
+          class="pointer-events-none absolute -bottom-24 -left-16 h-48 w-48 rounded-full bg-fuchsia-500/10 blur-[65px]"
+        ></div>
 
-      <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-white/10">
+        <!-- ================================================= -->
+        <!-- TOP GLASS REFLECTION -->
+        <!-- ================================================= -->
 
-        <!-- Live Chat (role-gated) -->
-        <div>
-          <h4 class="font-bold text-[#111827] mb-3 flex items-center gap-2 text-sm">
-            <svg
-              class="w-4 h-4 text-[#7C3AED]"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+        <div
+          class="pointer-events-none absolute left-8 right-8 top-0 z-50 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
+        ></div>
+
+        <!-- ================================================= -->
+        <!-- CONTENT -->
+        <!-- ================================================= -->
+
+        <div class="relative z-10">
+          <!-- ================================================= -->
+          <!-- ACTION BAR -->
+          <!-- ================================================= -->
+
+          <div class="absolute right-3 top-3 z-50 flex items-center gap-1.5 sm:right-4 sm:top-4">
+            <!-- REJECT -->
+
+            <button
+              *ngIf="selectedRequest()?.rejectable"
+              type="button"
+              (click)="openRejectModal(selectedRequest()!)"
+              [disabled]="requesterActionLoading()"
+              title="Reject Request"
+              class="group/reject flex h-9 w-9 items-center justify-center rounded-xl border border-amber-400/50 bg-gradient-to-br from-amber-500/[0.16] to-orange-500/[0.08] text-amber-200 shadow-[inset_0_1px_1px_rgba(255,255,255,0.12),0_0_12px_rgba(245,158,11,0.10)] transition-all duration-300 hover:-translate-y-[2px] hover:border-amber-300/90 hover:bg-amber-500/[0.22] hover:text-amber-100 hover:shadow-[0_0_20px_rgba(245,158,11,0.30)] active:translate-y-0 active:scale-[0.95] disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-              />
-            </svg>
-            Chat
-          </h4>
-          <app-chat-panel
-            [requestId]="selectedRequest()!.id"
-            [canComment]="canCommentOnRequest(selectedRequest())"
+              <svg
+                class="h-4 w-4 transition-transform duration-300 group-hover/reject:rotate-90"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.5"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+
+            <!-- DELETE -->
+
+            <button
+              *ngIf="isSuperAdmin()"
+              type="button"
+              (click)="openDeleteModal(selectedRequest()!)"
+              [disabled]="requesterActionLoading()"
+              title="Delete Request"
+              class="group/delete flex h-9 w-9 items-center justify-center rounded-xl border border-fuchsia-400/50 bg-gradient-to-br from-fuchsia-500/[0.16] to-pink-500/[0.08] text-fuchsia-200 shadow-[inset_0_1px_1px_rgba(255,255,255,0.12),0_0_12px_rgba(217,70,239,0.10)] transition-all duration-300 hover:-translate-y-[2px] hover:border-fuchsia-300/90 hover:bg-fuchsia-500/[0.22] hover:text-white hover:shadow-[0_0_22px_rgba(217,70,239,0.32)] active:translate-y-0 active:scale-[0.95] disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <svg
+                class="h-4 w-4 transition-transform duration-300 group-hover/delete:scale-110"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.5"
+                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6V7M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16"
+                />
+              </svg>
+            </button>
+
+            <!-- REOPEN -->
+
+            <button
+              *ngIf="
+                isSuperAdmin() &&
+                selectedRequest()?.status === 'USER_COMPLETED_WAITING_REQUESTER_APPROVAL'
+              "
+              type="button"
+              (click)="openReopenModal(selectedRequest()!)"
+              title="Reopen Request"
+              class="group/reopen flex h-9 w-9 items-center justify-center rounded-xl border border-blue-400/45 bg-blue-500/[0.12] text-blue-200 transition-all duration-300 hover:-translate-y-[2px] hover:border-blue-300/80 hover:bg-blue-500/[0.20] hover:text-white hover:shadow-[0_0_20px_rgba(59,130,246,0.28)] active:scale-[0.95]"
+            >
+              <svg
+                class="h-4 w-4 transition-transform duration-300 group-hover/reopen:-rotate-12"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M1 4v6h6M23 20v-6h-6M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"
+                />
+              </svg>
+            </button>
+
+            <!-- CLOSE -->
+
+            <button
+              *ngIf="
+                isSuperAdmin() &&
+                selectedRequest()?.status === 'USER_COMPLETED_WAITING_REQUESTER_APPROVAL'
+              "
+              type="button"
+              (click)="openCloseModal(selectedRequest()!)"
+              title="Close Request"
+              class="group/close flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-400/45 bg-emerald-500/[0.12] text-emerald-200 transition-all duration-300 hover:-translate-y-[2px] hover:border-emerald-300/80 hover:bg-emerald-500/[0.20] hover:text-white hover:shadow-[0_0_20px_rgba(16,185,129,0.28)] active:scale-[0.95]"
+            >
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.5"
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+            </button>
+
+            <!-- DISMISS -->
+
+            <button
+              type="button"
+              (click)="closeDetails()"
+              title="Dismiss"
+              class="group/close flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 bg-white/[0.055] text-white/50 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] transition-all duration-300 hover:-translate-y-[2px] hover:border-violet-300/45 hover:bg-violet-500/[0.12] hover:text-white hover:shadow-[0_0_18px_rgba(139,92,246,0.20)] active:scale-[0.95]"
+            >
+              <svg
+                class="h-5 w-5 transition-transform duration-300 group-hover/close:rotate-90"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.5"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <!-- ================================================= -->
+          <!-- REQUEST HEADER -->
+          <!-- ================================================= -->
+
+          <div
+            class="relative border-b border-white/10 bg-white/[0.035] px-4 pb-5 pt-5 sm:px-6 sm:pb-6 sm:pt-6"
           >
-          </app-chat-panel>
+            <div class="mb-1 font-mono text-[10px] font-bold tracking-[0.12em] text-violet-200/70">
+              REQ-{{ selectedRequest()?.id }}
+            </div>
+
+            <h3 class="max-w-[65%] text-lg font-bold leading-tight text-white sm:text-xl">
+              {{ selectedRequest()?.title }}
+            </h3>
+
+            <!-- META -->
+
+            <div class="mt-4 grid grid-cols-2 gap-2">
+              <!-- Requester -->
+
+              <div
+                class="rounded-xl border border-white/[0.10] bg-white/[0.055] px-3 py-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] transition-all duration-300 hover:border-violet-300/30 hover:bg-violet-500/[0.08]"
+              >
+                <p class="text-[9px] font-bold uppercase tracking-[0.12em] text-white/50">
+                  Requester
+                </p>
+
+                <div class="mt-1 flex min-w-0 items-center gap-2">
+                  <img
+                    [src]="
+                      selectedRequest()?.requesterId
+                        ? apiUrl + '/users/' + selectedRequest()?.requesterId + '/avatar'
+                        : 'https://ui-avatars.com/api/?name=' +
+                          (selectedRequest()?.requesterName || 'U') +
+                          '&background=6366f1&color=fff&size=64'
+                    "
+                    (error)="
+                      $any($event.target).src =
+                        'https://ui-avatars.com/api/?name=' +
+                        (selectedRequest()?.requesterName || 'U') +
+                        '&background=6366f1&color=fff&size=64'
+                    "
+                    class="h-8 w-8 shrink-0 rounded-full border border-white/30 object-cover shadow-[0_0_10px_rgba(139,92,246,0.30)]"
+                    alt="Requester"
+                  />
+
+                  <span class="min-w-0 truncate text-xs font-semibold text-white/95">
+                    {{ selectedRequest()?.requesterName || 'N/A' }}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Assignee -->
+
+              <div
+                class="rounded-xl border border-white/[0.10] bg-white/[0.055] px-3 py-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] transition-all duration-300 hover:border-violet-300/30 hover:bg-violet-500/[0.08]"
+              >
+                <p class="text-[9px] font-bold uppercase tracking-[0.12em] text-white/50">
+                  Assignee
+                </p>
+
+                <div class="mt-1 flex min-w-0 items-center gap-2">
+                  <img
+                    [src]="
+                      selectedRequest()?.assigneeId
+                        ? apiUrl + '/users/' + selectedRequest()?.assigneeId + '/avatar'
+                        : 'https://ui-avatars.com/api/?name=' +
+                          (selectedRequest()?.assignee || 'U') +
+                          '&background=0ea5e9&color=fff&size=64'
+                    "
+                    (error)="
+                      $any($event.target).src =
+                        'https://ui-avatars.com/api/?name=' +
+                        (selectedRequest()?.assignee || 'U') +
+                        '&background=0ea5e9&color=fff&size=64'
+                    "
+                    class="h-8 w-8 shrink-0 rounded-full border border-white/30 object-cover shadow-[0_0_10px_rgba(139,92,246,0.25)]"
+                    alt="Assignee"
+                  />
+
+                  <span class="min-w-0 truncate text-xs font-semibold text-white/95">
+                    {{ selectedRequest()?.assignee || 'Unassigned' }}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Department -->
+
+              <div
+                class="rounded-xl border border-white/[0.10] bg-white/[0.055] px-3 py-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]"
+              >
+                <p class="text-[9px] font-bold uppercase tracking-[0.12em] text-white/50">
+                  Department
+                </p>
+
+                <p class="mt-0.5 truncate text-xs font-semibold text-white/85">
+                  {{ selectedRequest()?.department || 'N/A' }}
+                </p>
+              </div>
+
+              <!-- Status -->
+
+              <div
+                class="rounded-xl border border-violet-300/30 bg-violet-500/[0.08] px-3 py-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08),0_0_16px_rgba(139,92,246,0.10)]"
+              >
+                <p class="text-[9px] font-bold uppercase tracking-[0.12em] text-violet-200/65">
+                  Status
+                </p>
+
+                <p class="mt-0.5 truncate text-xs font-bold text-violet-200">
+                  {{ selectedRequest()?.status?.replaceAll('_', ' ') }}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================================================= -->
+          <!-- DESCRIPTION + CHAT -->
+          <!-- ================================================= -->
+
+          <div class="relative p-4 sm:p-6">
+            <!-- DESCRIPTION -->
+
+            <div
+              class="relative mb-5 overflow-hidden rounded-2xl border border-white/[0.10] bg-white/[0.055] p-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] transition-all duration-300 hover:border-violet-300/25 hover:bg-violet-500/[0.06]"
+            >
+              <div
+                class="pointer-events-none absolute -right-10 -top-10 h-24 w-24 rounded-full bg-violet-500/[0.12] blur-3xl"
+              ></div>
+
+              <div class="relative z-10 mb-3 flex items-center gap-2">
+                <div
+                  class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-violet-300/20 bg-violet-500/[0.10] text-violet-200 shadow-[0_0_15px_rgba(139,92,246,0.10)]"
+                >
+                  <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.8"
+                      d="M4 6h16M4 10h16M4 14h10M4 18h7"
+                    />
+                  </svg>
+                </div>
+
+                <h4 class="text-xs font-bold uppercase tracking-[0.12em] text-white/70">
+                  Description
+                </h4>
+              </div>
+
+              <p
+                class="relative z-10 whitespace-pre-wrap break-words text-sm leading-relaxed text-white/70"
+              >
+                {{ selectedRequest()?.description }}
+              </p>
+            </div>
+
+            <!-- CHAT -->
+
+            <div>
+              <h4 class="mb-3 flex items-center gap-2 text-sm font-bold text-white/85">
+                <span
+                  class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-violet-300/20 bg-violet-500/[0.10] text-violet-200 shadow-[0_0_15px_rgba(139,92,246,0.10)]"
+                >
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                    />
+                  </svg>
+                </span>
+
+                Chat
+              </h4>
+
+              <div
+                class="overflow-hidden rounded-2xl border border-white/[0.10] bg-white/[0.055] shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] transition-all duration-300 hover:border-violet-300/25"
+              >
+                <app-chat-panel
+                  [requestId]="selectedRequest()!.id"
+                  [canComment]="canCommentOnRequest(selectedRequest())"
+                ></app-chat-panel>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </app-glass-card>
+    </div>
   </div>
 
   <!-- Remarks Modal -->

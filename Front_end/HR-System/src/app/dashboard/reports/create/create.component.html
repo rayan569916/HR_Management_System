@@ -1,48 +1,178 @@
-<div class="p-6 max-w-4xl mx-auto pb-24 h-full overflow-y-auto w-full">
-  <div class="mb-8">
-    <h1 class="text-3xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#7C3AED] to-[#EC4899]">Daily Report</h1>
-  </div>
+<div
+  class="relative h-full w-full overflow-y-auto
+         bg-transparent
+         px-3 pb-24 pt-4
+         sm:px-5 sm:pt-6
+         lg:px-6"
 
-  <div *ngIf="checkingStatus" class="flex justify-center p-12">
-    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
-  </div>
+>
+  <!-- ===================================================== -->
+  <!-- AMBIENT PAGE GLOW -->
+  <!-- ===================================================== -->
 
   <div
-    *ngIf="!checkingStatus && hasSubmittedToday"
-    class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl p-6 text-center"
-  >
-    <svg
-      class="w-12 h-12 text-green-500 mx-auto mb-4"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-    >
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M5 13l4 4L19 7"
-      ></path>
-    </svg>
-    <h3 class="text-lg font-medium text-green-800 dark:text-green-300">Report Already Submitted</h3>
-    <p class="text-green-600 dark:text-green-400 mt-2">
-      You have already submitted your daily report for today. Great job!
-    </p>
-    <button
-      routerLink="/dashboard/home"
-      class="mt-4 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
-    >
-      Return to Home
-    </button>
-  </div>
+    class="pointer-events-none fixed
+           -right-40 -top-40
+           h-96 w-96
+           rounded-full
+           bg-violet-600/[0.08]
+           blur-[120px]"
+  ></div>
 
-  <div *ngIf="!checkingStatus && !hasSubmittedToday">
-    <!-- Active Tasks Summary -->
-    <app-glass-card customClass="overflow-hidden mb-6">
-      <div class="px-6 py-4">
-        <h3 class="text-lg font-medium flex items-center">
+  <div
+    class="pointer-events-none fixed
+           -bottom-40 left-[20%]
+           h-96 w-96
+           rounded-full
+           bg-fuchsia-600/[0.05]
+           blur-[120px]"
+  ></div>
+
+  <!-- ===================================================== -->
+  <!-- CONTENT -->
+  <!-- ===================================================== -->
+
+  <div class="relative z-10 mx-auto w-full max-w-4xl">
+
+    <!-- ================================================= -->
+    <!-- PAGE HEADER -->
+    <!-- ================================================= -->
+
+    <div class="mb-6 sm:mb-8">
+
+      <div
+        class="mb-2 flex items-center gap-2
+               text-[9px] font-bold uppercase
+               tracking-[0.16em] text-violet-300/50"
+      >
+        <span
+          class="h-1.5 w-1.5 rounded-full
+                 bg-violet-400
+                 shadow-[0_0_9px_currentColor]"
+        ></span>
+
+        Daily Progress
+      </div>
+
+      <h1
+        class="text-2xl font-black tracking-tight
+               text-transparent
+               bg-clip-text
+               bg-gradient-to-r
+               from-violet-300
+               via-purple-300
+               to-fuchsia-300
+               drop-shadow-[0_0_18px_rgba(139,92,246,0.18)]
+               sm:text-3xl"
+      >
+        Daily Report
+      </h1>
+
+      <p class="mt-1.5 text-xs text-white/35 sm:text-sm">
+        Record your completed work and any blockers from today.
+      </p>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- LOADING -->
+    <!-- ================================================= -->
+
+    <div
+      *ngIf="checkingStatus"
+      class="relative overflow-hidden
+             rounded-[24px]
+             border border-violet-300/[0.14]
+             bg-[#100b35]/80
+             p-12
+             text-center
+             backdrop-blur-2xl
+             shadow-[0_20px_70px_rgba(0,0,0,0.22),inset_0_1px_1px_rgba(255,255,255,0.06)]"
+    >
+
+      <div
+        class="pointer-events-none absolute
+               -right-20 -top-20
+               h-40 w-40
+               rounded-full
+               bg-violet-600/[0.10]
+               blur-[70px]"
+      ></div>
+
+      <div class="relative z-10 flex justify-center">
+
+        <div
+          class="h-9 w-9
+                 animate-spin
+                 rounded-full
+                 border-2
+                 border-violet-300/20
+                 border-t-violet-300
+                 shadow-[0_0_18px_rgba(139,92,246,0.20)]"
+        ></div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- ALREADY SUBMITTED -->
+    <!-- ================================================= -->
+
+    <div
+      *ngIf="!checkingStatus && hasSubmittedToday"
+      class="group relative overflow-hidden
+             rounded-[24px]
+             border border-emerald-300/[0.18]
+             bg-[rgba(16,185,129,0.07)]
+             p-6
+             text-center
+             backdrop-blur-2xl
+             shadow-[inset_0_1px_1px_rgba(255,255,255,0.07),0_20px_60px_rgba(0,0,0,0.25),0_0_20px_rgba(16,185,129,0.08)]
+             sm:p-8"
+    >
+
+      <!-- Glow -->
+
+      <div
+        class="pointer-events-none absolute
+               -right-20 -top-20
+               h-48 w-48
+               rounded-full
+               bg-emerald-500/[0.10]
+               blur-[70px]"
+      ></div>
+
+      <!-- Reflection -->
+
+      <div
+        class="pointer-events-none absolute
+               left-8 right-8 top-0
+               h-px
+               bg-gradient-to-r
+               from-transparent
+               via-white/20
+               to-transparent"
+      ></div>
+
+      <div class="relative z-10">
+
+        <!-- Icon -->
+
+        <div
+          class="mx-auto mb-4
+                 flex h-14 w-14
+                 items-center justify-center
+                 rounded-2xl
+                 border border-emerald-300/20
+                 bg-emerald-500/[0.10]
+                 text-emerald-300
+                 shadow-[0_0_22px_rgba(16,185,129,0.15)]"
+        >
           <svg
-            class="w-5 h-5 mr-2 text-black"
+            class="h-7 w-7"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -51,135 +181,490 @@
               stroke-linecap="round"
               stroke-linejoin="round"
               stroke-width="2"
-              d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+              d="M5 13l4 4L19 7"
             ></path>
           </svg>
+        </div>
+
+        <h3
+          class="text-lg font-black text-white/90"
+        >
+          Report Already Submitted
+        </h3>
+
+        <p
+          class="mx-auto mt-2 max-w-md
+                 text-xs leading-relaxed
+                 text-white/45 sm:text-sm"
+        >
+          You have already submitted your daily report for today.
+          Great job!
+        </p>
+
+        <!-- Return -->
+
+        <button
+          routerLink="/dashboard/home"
+          class="group/home relative mt-5
+                 inline-flex min-h-[42px]
+                 items-center justify-center
+                 gap-2
+                 overflow-hidden
+                 rounded-xl
+                 border border-emerald-300/30
+                 bg-emerald-500/[0.10]
+                 px-5 py-2.5
+                 text-xs font-bold
+                 text-emerald-200
+                 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08),0_0_15px_rgba(16,185,129,0.08)]
+                 transition-all duration-300
+                 hover:-translate-y-0.5
+                 hover:border-emerald-200/70
+                 hover:bg-emerald-500/[0.16]
+                 hover:text-white
+                 hover:shadow-[0_0_22px_rgba(16,185,129,0.20)]
+                 active:translate-y-0"
+        >
+
+          <span
+            class="pointer-events-none absolute inset-0
+                   -translate-x-full
+                   bg-gradient-to-r
+                   from-transparent via-white/10 to-transparent
+                   transition-transform duration-700
+                   group-hover/home:translate-x-full"
+          ></span>
+
+          <svg
+            class="relative h-4 w-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M10 19l-7-7m0 0l7-7m-7 7h18"
+            />
+          </svg>
+
+          <span class="relative">
+            Return to Home
+          </span>
+
+        </button>
+
+      </div>
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- REPORT -->
+    <!-- ================================================= -->
+
+    <div *ngIf="!checkingStatus && !hasSubmittedToday">
+
+<!-- ===================================================== -->
+<!-- ACTIVE TASKS -->
+<!-- ===================================================== -->
+
+<div
+  class="group relative mb-5 overflow-hidden rounded-[24px] border border-violet-300/30 bg-[rgba(139,92,246,0.12)] backdrop-blur-2xl shadow-[inset_0_1px_2px_rgba(255,255,255,0.14),0_20px_60px_rgba(0,0,0,0.32),0_0_22px_rgba(139,92,246,0.16)]"
+>
+  <!-- Outer glow -->
+
+  <div
+    class="pointer-events-none absolute -inset-2 rounded-[28px] bg-gradient-to-r from-violet-600/20 via-purple-500/15 to-fuchsia-500/20 blur-[18px]"
+  ></div>
+
+  <!-- Internal glow -->
+
+  <div
+    class="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-violet-500/20 blur-[60px]"
+  ></div>
+
+  <div
+    class="pointer-events-none absolute -bottom-20 -left-10 h-40 w-40 rounded-full bg-fuchsia-500/10 blur-[55px]"
+  ></div>
+
+  <!-- Top reflection -->
+
+  <div
+    class="pointer-events-none absolute left-8 right-8 top-0 z-20 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
+  ></div>
+
+
+  <!-- ================================================= -->
+  <!-- HEADER -->
+  <!-- ================================================= -->
+
+  <div
+    class="relative z-10 border-b border-white/[0.08] bg-white/[0.025] px-4 py-4 sm:px-5"
+  >
+    <div class="flex items-center gap-2.5">
+
+      <div
+        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-violet-300/20 bg-violet-500/[0.10] text-violet-300 shadow-[0_0_15px_rgba(139,92,246,0.12)]"
+      >
+        <svg
+          class="h-4 w-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a3 3 0 006 0M12 12h4m-4 4h3"
+          />
+        </svg>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-black text-white/95 sm:text-base">
           Your Active Tasks Today
         </h3>
-      </div>
-      <div class="p-6">
-        <p *ngIf="activeTasks.length === 0" class="text-black italic">
-          No active tasks found for today.
+
+        <p class="mt-0.5 text-[10px] text-white/40 sm:text-xs">
+          Overview of your current work
         </p>
-        <ul *ngIf="activeTasks.length > 0" class="space-y-3">
-          <li *ngFor="let task of activeTasks" class="flex items-start">
-            <span
-              class="inline-flex items-center justify-center h-6 w-6 rounded-full text-xs font-medium mr-3 mt-0.5"
-              [ngClass]="{
-                'bg-blue-500/10 text-blue-600 border border-blue-500/20':
-                  task.status === 'IN_PROGRESS' || task.status === 'REOPENED',
-                'bg-green-500/10 text-green-600 border border-green-500/20':
-                  task.status === 'APPROVED' || task.status === 'CLOSED',
-                'bg-red-500/10 text-red-600 border border-red-500/20':
-                  task.status === 'REJECTED_BY_SUPER_ADMIN' ||
-                  task.status === 'REJECTED_BY_MANAGER' ||
-                  task.status === 'REJECTED_BY_ADMIN',
-                'bg-amber-500/10 text-amber-700 border border-amber-500/20':
-                  task.status === 'USER_COMPLETED_WAITING_REQUESTER_APPROVAL',
-              }"
-              >•</span
-            >
-            <!-- bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 -->
-            <div>
-              <p class="text-sm font-medium text-black">{{ task.title }}</p>
-              <p class="text-xs text-slate-500">Status: {{ task.status }}</p>
-            </div>
-          </li>
-        </ul>
       </div>
-    </app-glass-card>
 
-    <!-- Report Form -->
-    <app-glass-card>
-      <form
-        [formGroup]="reportForm"
-        (ngSubmit)="onSubmit()"
+    </div>
+  </div>
+
+
+  <!-- ================================================= -->
+  <!-- TASK LIST -->
+  <!-- ================================================= -->
+
+  <div class="relative z-10 p-4 sm:p-5">
+
+    <!-- Empty -->
+
+    <div
+      *ngIf="activeTasks.length === 0"
+      class="rounded-2xl border border-white/[0.08] bg-white/[0.055] px-4 py-4 text-xs italic text-white/35"
+    >
+      No active tasks found for today.
+    </div>
+
+
+    <!-- Tasks -->
+
+    <div
+      *ngIf="activeTasks.length > 0"
+      class="space-y-2"
+    >
+
+      <div
+        *ngFor="let task of activeTasks"
+        class="group/task flex items-start gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.055] px-3.5 py-3 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)] transition-all duration-300 hover:border-violet-300/25 hover:bg-violet-500/[0.07]"
       >
-        <div class="space-y-6">
-          <div>
-            <label class="text-[#6B7280] text-xs font-bold uppercase tracking-wider ml-1"
-              >Tasks Done Today <span class="text-red-500">*</span></label
-            >
-            <textarea
-              formControlName="tasksDoneToday"
-              rows="4"
-              class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-5 py-3 text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50 transition-all font-semibold"
-              placeholder="List the tasks you completed today..."
-            ></textarea>
-            <p
-              *ngIf="
-                reportForm.get('tasksDoneToday')?.touched &&
-                reportForm.get('tasksDoneToday')?.invalid
-              "
-              class="text-red-500 text-xs mt-1"
-            >
-              This field is required.
-            </p>
-          </div>
 
-          <div>
-            <label class="text-[#6B7280] text-xs font-bold uppercase tracking-wider ml-1"
-              >Justification</label
-            >
-            <textarea
-              formControlName="justification"
-              rows="3"
-              class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-5 py-3 text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50 transition-all font-semibold"
-              placeholder="Why were some tasks not completed?"
-            ></textarea>
-          </div>
+        <!-- Status -->
 
-          <!-- <div>
-          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Plan for Tomorrow <span class="text-red-500">*</span></label>
-          <textarea formControlName="planForTomorrow" rows="4" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-4 py-3 text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors" placeholder="What are your goals for tomorrow?"></textarea>
-          <p *ngIf="reportForm.get('planForTomorrow')?.touched && reportForm.get('planForTomorrow')?.invalid" class="text-red-500 text-xs mt-1">This field is required.</p>
-        </div> -->
+        <span
+          class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold"
+          [ngClass]="{
+            'border border-blue-400/25 bg-blue-500/10 text-blue-300':
+              task.status === 'IN_PROGRESS' ||
+              task.status === 'REOPENED',
 
-          <div>
-            <label class="text-[#6B7280] text-xs font-bold uppercase tracking-wider ml-1"
-              >Help Needed?</label
-            >
-            <textarea
-              formControlName="helpNeeded"
-              rows="2"
-              class="w-full bg-white/20 border border-[rgba(255,255,255,0.35)] rounded-2xl px-5 py-3 text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50 transition-all font-semibold"
-              placeholder="Any blockers or help required?"
-            ></textarea>
-          </div>
-        </div>
+            'border border-emerald-400/25 bg-emerald-500/10 text-emerald-300':
+              task.status === 'APPROVED' ||
+              task.status === 'CLOSED',
 
-        <div
-          class="flex items-center justify-end gap-4 pt-4 border-t border-[rgba(255,255,255,0.2)]"
+            'border border-red-400/25 bg-red-500/10 text-red-300':
+              task.status === 'REJECTED_BY_SUPER_ADMIN' ||
+              task.status === 'REJECTED_BY_MANAGER' ||
+              task.status === 'REJECTED_BY_ADMIN',
+
+            'border border-amber-400/25 bg-amber-500/10 text-amber-300':
+              task.status ===
+              'USER_COMPLETED_WAITING_REQUESTER_APPROVAL'
+          }"
         >
-          <button
-            type="submit"
-            [disabled]="isLoading"
-            class="bg-[#7C3AED] hover:bg-[#7C3AED]/90 text-white font-bold px-8 py-3 rounded-2xl shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+          <span
+            class="h-1.5 w-1.5 rounded-full bg-current shadow-[0_0_8px_currentColor]"
+          ></span>
+        </span>
+
+
+        <!-- Content -->
+
+        <div class="min-w-0 flex-1">
+
+          <p
+            class="truncate text-xs font-bold text-white/90 transition-colors group-hover/task:text-white"
+            [title]="task.title"
           >
-            <svg
-              *ngIf="isLoading"
-              class="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
-              fill="none"
-              viewBox="0 0 24 24"
+            {{ task.title }}
+          </p>
+
+          <div class="mt-1 flex items-center gap-1.5">
+
+            <span
+              class="text-[9px] uppercase tracking-wider text-white/30"
             >
-              <circle
-                class="opacity-25"
-                cx="12"
-                cy="12"
-                r="10"
-                stroke="currentColor"
-                stroke-width="4"
-              ></circle>
-              <path
-                class="opacity-75"
-                fill="currentColor"
-                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-              ></path>
-            </svg>
-            Submit
-          </button>
+              Status
+            </span>
+
+            <span
+              class="truncate text-[10px] font-semibold text-violet-300/75"
+            >
+              {{ task.status }}
+            </span>
+
+          </div>
+
         </div>
-      </form>
-    </app-glass-card>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- REPORT FORM -->
+<!-- ===================================================== -->
+
+<div
+  class="group relative overflow-hidden rounded-[24px] border border-violet-300/30 bg-[rgba(139,92,246,0.12)] backdrop-blur-2xl shadow-[inset_0_1px_2px_rgba(255,255,255,0.14),0_20px_60px_rgba(0,0,0,0.32),0_0_22px_rgba(139,92,246,0.16)]"
+>
+
+  <!-- Ambient glow -->
+
+  <div
+    class="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-violet-500/20 blur-[60px]"
+  ></div>
+
+  <div
+    class="pointer-events-none absolute -bottom-20 -left-10 h-40 w-40 rounded-full bg-fuchsia-500/10 blur-[55px]"
+  ></div>
+
+  <!-- Top reflection -->
+
+  <div
+    class="pointer-events-none absolute left-8 right-8 top-0 z-20 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
+  ></div>
+
+
+  <form
+    [formGroup]="reportForm"
+    (ngSubmit)="onSubmit()"
+    class="relative z-10"
+  >
+
+    <div class="space-y-5 p-4 sm:p-5 md:p-6">
+
+            <!-- ================================================= -->
+            <!-- TASKS DONE -->
+            <!-- ================================================= -->
+
+<div>
+
+  <label
+    class="mb-2 ml-1 flex items-center gap-1.5 text-[9px] font-black uppercase tracking-[0.14em] text-violet-200/60"
+  >
+    Tasks Done Today
+
+    <span class="text-red-400">*</span>
+  </label>
+
+  <div class="relative">
+
+    <!-- Field glow -->
+
+    <div
+      class="pointer-events-none absolute -inset-1 rounded-2xl bg-violet-500/10 opacity-0 blur-xl transition-opacity duration-300 focus-within:opacity-100"
+    ></div>
+
+    <textarea
+      formControlName="tasksDoneToday"
+      rows="5"
+      class="relative block min-h-[130px] max-h-72 w-full resize-y overflow-y-auto rounded-2xl border border-white/[0.10] bg-white/[0.055] px-4 py-3 text-sm font-medium leading-6 text-white/85 shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)] outline-none transition-all duration-300 placeholder:text-white/25 focus:border-violet-300/45 focus:bg-violet-500/[0.06] focus:ring-4 focus:ring-violet-500/[0.08]"
+      placeholder="List the tasks you completed today..."
+    ></textarea>
+
+  </div>
+
+  <p
+    *ngIf="
+      reportForm.get('tasksDoneToday')?.touched &&
+      reportForm.get('tasksDoneToday')?.invalid
+    "
+    class="mt-1.5 text-[10px] font-medium text-red-300"
+  >
+    This field is required.
+  </p>
+
+</div>
+
+
+            <!-- ================================================= -->
+            <!-- JUSTIFICATION -->
+            <!-- ================================================= -->
+
+<div>
+
+  <label
+    class="mb-2 ml-1 flex items-center text-[9px] font-black uppercase tracking-[0.14em] text-violet-200/60"
+  >
+    Justification
+  </label>
+
+  <div class="relative">
+
+    <div
+      class="pointer-events-none absolute -inset-1 rounded-2xl bg-violet-500/10 opacity-0 blur-xl transition-opacity duration-300 focus-within:opacity-100"
+    ></div>
+
+    <textarea
+      formControlName="justification"
+      rows="4"
+      class="relative block min-h-[105px] max-h-64 w-full resize-y overflow-y-auto rounded-2xl border border-white/[0.10] bg-white/[0.055] px-4 py-3 text-sm font-medium leading-6 text-white/85 shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)] outline-none transition-all duration-300 placeholder:text-white/25 focus:border-violet-300/45 focus:bg-violet-500/[0.06] focus:ring-4 focus:ring-violet-500/[0.08]"
+      placeholder="Why were some tasks not completed?"
+    ></textarea>
+
+  </div>
+
+</div>
+
+
+            <!-- ================================================= -->
+            <!-- HELP NEEDED -->
+            <!-- ================================================= -->
+
+<div>
+
+  <label
+    class="mb-2 ml-1 flex items-center text-[9px] font-black uppercase tracking-[0.14em] text-violet-200/60"
+  >
+    Help Needed?
+  </label>
+
+  <div class="relative">
+
+    <div
+      class="pointer-events-none absolute -inset-1 rounded-2xl bg-fuchsia-500/10 opacity-0 blur-xl transition-opacity duration-300 focus-within:opacity-100"
+    ></div>
+
+    <textarea
+      formControlName="helpNeeded"
+      rows="3"
+      class="relative block min-h-[85px] max-h-56 w-full resize-y overflow-y-auto rounded-2xl border border-white/[0.10] bg-white/[0.055] px-4 py-3 text-sm font-medium leading-6 text-white/85 shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)] outline-none transition-all duration-300 placeholder:text-white/25 focus:border-violet-300/45 focus:bg-violet-500/[0.06] focus:ring-4 focus:ring-violet-500/[0.08]"
+      placeholder="Any blockers or help required?"
+    ></textarea>
+
+  </div>
+
+</div>
+
+          </div>
+
+
+          <!-- ================================================= -->
+          <!-- FORM FOOTER -->
+          <!-- ================================================= -->
+
+<div
+  class="relative border-t border-white/[0.08] bg-white/[0.025] px-4 py-4 sm:px-5"
+>
+
+  <div
+    class="flex flex-col-reverse gap-2.5 sm:flex-row sm:items-center sm:justify-between"
+  >
+
+    <!-- Small label -->
+
+    <div class="hidden items-center gap-2 sm:flex">
+
+      <span
+        class="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-violet-400 to-fuchsia-400 shadow-[0_0_8px_rgba(139,92,246,0.60)]"
+      ></span>
+
+      <span class="text-[10px] font-medium text-white/30">
+        Daily Progress Report
+      </span>
+
+    </div>
+
+
+    <!-- Submit -->
+
+    <button
+      type="submit"
+      [disabled]="isLoading"
+      class="group/submit relative flex min-h-[42px] w-full items-center justify-center gap-2 overflow-hidden rounded-xl border border-violet-300/40 bg-gradient-to-r from-violet-500/[0.20] via-purple-500/[0.16] to-fuchsia-500/[0.14] px-6 py-2.5 text-xs font-black text-violet-100 shadow-[inset_0_1px_1px_rgba(255,255,255,0.12),0_0_18px_rgba(139,92,246,0.14)] transition-all duration-300 hover:-translate-y-0.5 hover:border-violet-200/80 hover:from-violet-500/[0.28] hover:via-purple-500/[0.22] hover:to-fuchsia-500/[0.20] hover:text-white hover:shadow-[inset_0_1px_2px_rgba(255,255,255,0.18),0_0_25px_rgba(139,92,246,0.28),0_8px_20px_rgba(0,0,0,0.20)] active:translate-y-0 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40 disabled:shadow-none sm:w-auto"
+    >
+
+      <!-- Shine -->
+
+      <span
+        class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover/submit:translate-x-full"
+      ></span>
+
+      <!-- Loading -->
+
+      <svg
+        *ngIf="isLoading"
+        class="relative h-4 w-4 animate-spin text-white"
+        fill="none"
+        viewBox="0 0 24 24"
+      >
+        <circle
+          class="opacity-25"
+          cx="12"
+          cy="12"
+          r="10"
+          stroke="currentColor"
+          stroke-width="4"
+        ></circle>
+
+        <path
+          class="opacity-75"
+          fill="currentColor"
+          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+        ></path>
+      </svg>
+
+      <!-- Arrow -->
+
+      <svg
+        *ngIf="!isLoading"
+        class="relative h-4 w-4 transition-transform duration-300 group-hover/submit:translate-x-0.5"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M5 12h14M13 6l6 6-6 6"
+        />
+      </svg>
+
+      <span class="relative">
+        {{ isLoading ? 'Submitting...' : 'Submit Report' }}
+      </span>
+
+    </button>
+
+  </div>
+
+</div>
+
+        </form>
+      </div>
+
+    </div>
+
   </div>
 </div>

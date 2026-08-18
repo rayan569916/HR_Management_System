@@ -1,43 +1,107 @@
 <div class="max-w-7xl mx-auto h-full flex flex-col relative">
-  <!-- Header -->
-  <div class="mb-8">
-    <h2 class="text-3xl font-bold text-[#111827] tracking-tight">My Tasks</h2>
-    <!-- <p class="text-[#6B7280] text-sm mt-1">Execute and log progress on tasks assigned to you.</p> -->
-  </div>
+  <!-- ===================================================== -->
+  <!-- FILTER -->
+  <!-- ===================================================== -->
 
-  <!-- Filter -->
   <div
-    class="mb-6 flex flex-wrap gap-4 items-end bg-white/20 p-4 rounded-2xl border border-[rgba(255,255,255,0.35)] backdrop-blur-md"
+    class="relative rounded-[21px] mb-4 border border-violet-300/20 bg-[rgba(139,92,246,0.10)] backdrop-blur-2xl shadow-[inset_0_1px_2px_rgba(255,255,255,0.10),0_8px_30px_rgba(0,0,0,0.28),0_0_18px_rgba(139,92,246,0.10)] px-3 py-3 sm:px-4 sm:py-4"
   >
-    <div class="flex-1 min-w-[150px]">
-      <label class="block text-xs font-bold text-[#6B7280] uppercase tracking-wider mb-1"
-        >Status</label
-      >
-      <select
-        [ngModel]="statusFilter()"
-        (ngModelChange)="statusFilter.set($event); onFilterChange()"
-        class="w-full bg-white/50 border border-gray-200 text-gray-700 text-sm rounded-xl focus:ring-[#7C3AED] focus:border-[#7C3AED] block p-2.5 outline-none transition-all"
-        >
-        <option value="">All Statuses</option>
-        <option value="IN_PROGRESS">In Progress</option>
-        <option value="APPROVED">Approved</option>
-        <option value="REJECTED_BY_SUPER_ADMIN">Rejected by Super Admin</option>
-        <option value="REJECTED_BY_MANAGER">Rejected by Department Manager</option>
-        <option value="REJECTED_BY_ADMIN">Rejected by Adminstrator</option>
-        <option value="CLOSED">Closed</option>
-        <option value="USER_COMPLETED_WAITING_REQUESTER_APPROVAL">Waiting Review</option>
-      </select>
-    </div>
-        <div>
+    <!-- Ambient glow -->
+
+    <div
+      class="pointer-events-none absolute -right-16 -top-16 h-36 w-36 rounded-full bg-violet-500/15 blur-[60px]"
+    ></div>
+
+    <div
+      class="pointer-events-none absolute -bottom-16 left-1/3 h-28 w-28 rounded-full bg-fuchsia-500/10 blur-[55px]"
+    ></div>
+
+    <!-- Top reflection -->
+
+    <div
+      class="pointer-events-none absolute left-6 right-6 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"
+    ></div>
+
+    <!-- Content -->
+
+    <div class="relative z-10 flex flex-col gap-3 sm:flex-row sm:items-end">
+      <!-- Status -->
+
+      <div class="w-full sm:max-w-[280px]">
+        <label class="mb-1.5 block text-[9px] font-bold uppercase tracking-[0.15em] text-white/35">
+          Status
+        </label>
+
+        <div class="relative">
+          <!-- Glow behind select -->
+
+          <div
+            class="pointer-events-none absolute inset-0 rounded-xl bg-violet-500/[0.05] blur-lg"
+          ></div>
+
+          <select
+            [ngModel]="statusFilter()"
+            (ngModelChange)="statusFilter.set($event); onFilterChange()"
+            class="relative block w-full appearance-none rounded-xl border border-white/[0.09] bg-white/[0.045] px-3 py-2.5 pr-9 text-xs font-semibold text-white/75 outline-none backdrop-blur-xl transition-all duration-300 focus:border-violet-400/40 focus:bg-violet-500/[0.07] focus:shadow-[0_0_22px_rgba(124,58,237,0.12)] hover:border-white/[0.15] [&>option]:bg-[#100b35] [&>option]:text-white"
+          >
+            <option value="">All Statuses</option>
+            <option value="IN_PROGRESS">In Progress</option>
+            <option value="APPROVED">Approved</option>
+            <option value="REJECTED_BY_SUPER_ADMIN">Rejected by Super Admin</option>
+            <option value="REJECTED_BY_MANAGER">Rejected by Department Manager</option>
+            <option value="REJECTED_BY_ADMIN">Rejected by Adminstrator</option>
+            <option value="CLOSED">Closed</option>
+            <option value="USER_COMPLETED_WAITING_REQUESTER_APPROVAL">Waiting Review</option>
+          </select>
+
+          <!-- Select arrow -->
+
+          <div
+            class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-violet-300/60"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 9l-7 7-7-7"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clear -->
+
       <button
+        type="button"
         (click)="clearFilters()"
-        class="px-4 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-xl text-sm font-bold transition-colors"
+        class="group relative flex min-h-[40px] w-full sm:w-auto items-center justify-center gap-2 overflow-hidden rounded-xl border border-white/[0.09] bg-white/[0.035] px-5 py-2.5 text-xs font-bold text-white/50 transition-all duration-300 hover:border-violet-400/25 hover:bg-violet-500/[0.07] hover:text-violet-200 active:scale-[0.97] hover:shadow-[0_0_22px_rgba(124,58,237,0.10)]"
       >
-        Clear
+        <!-- Shine -->
+
+        <span
+          class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/[0.07] to-transparent transition-transform duration-700 group-hover:translate-x-full"
+        ></span>
+
+        <svg
+          class="relative z-10 h-3.5 w-3.5 text-violet-300/70 transition-transform duration-300 group-hover:rotate-[-45deg]"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18L18 6M6 6l12 12"
+          />
+        </svg>
+
+        <span class="relative z-10"> Clear </span>
       </button>
     </div>
   </div>
-
   <!-- Task Grid -->
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pb-8">
     <!-- Loading State -->
@@ -69,171 +133,494 @@
       <p>No active tasks assigned to you.</p>
     </div>
 
-    <!-- Task Cards -->
-    <app-glass-card
+    <!-- ===================================================== -->
+    <!-- TASK CARD — AMPHION STYLE -->
+    <!-- ===================================================== -->
+
+    <div
       *ngFor="let task of tasks()"
-      customClass="p-6 flex flex-col justify-between group hover:bg-white/40 transition-all duration-300 cursor-pointer border-[rgba(255,255,255,0.35)] hover:shadow-lg"
       (click)="openDetails(task)"
-     >
-      <div>
-        <div class="flex justify-between items-start mb-4">
-          <div>
-            <div class="text-[#9CA3AF] text-xs font-mono mb-1">REQ-{{ task.id }}</div>
-            <h3 class="text-lg font-bold text-[#111827]">{{ task.title }}</h3>
-          </div>
-          <app-status-badge [statusValue]="task.status"></app-status-badge>
-        </div>
+      class="group/card relative mb-3 overflow-visible rounded-[24px] p-[1px] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.985]"
+    >
+      <!-- ================================================= -->
+      <!-- PURPLE / FUCHSIA AMBIENT GLOW -->
+      <!-- ================================================= -->
 
-        <div class="text-[#6B7280] text-sm mb-6 line-clamp-2">
-          {{ task.description }}
-        </div>
-
-        <div class="flex flex-wrap gap-4 text-xs">
-          <div class="flex items-center gap-1.5 text-[#6B7280] font-semibold">
-            <svg
-              class="w-4 h-4 text-[#7C3AED]"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-              ></path>
-            </svg>
-            Due: {{ task.dueDate | date: 'MMM d' }}
-          </div>
-          <div class="flex items-center gap-1.5 text-[#6B7280] font-semibold">
-            <span
-              class="w-2 h-2 rounded-full"
-              [ngClass]="{
-                'bg-[#DC2626]': task.priority === 'URGENT',
-                'bg-orange-500': task.priority === 'HIGH',
-                'bg-yellow-500': task.priority === 'MEDIUM',
-                'bg-blue-500': task.priority === 'LOW',
-              }"
-            ></span>
-            {{ task.priority }} Priority
-          </div>
-        </div>
-
-        <!-- Requester & Assignee -->
-        <div class="flex flex-col gap-2 mt-6">
-          <div class="flex justify-evenly">
-            <div class="flex flex-col items-center gap-2 text-center">
-              <img
-                [src]="task.requesterId ? apiUrl + '/users/' + task.requesterId + '/avatar' : 'https://ui-avatars.com/api/?name=' + (task.requesterName || 'U') + '&background=6366f1&color=fff&size=64'"
-                (error)="$any($event.target).src='https://ui-avatars.com/api/?name=' + (task.requesterName || 'U') + '&background=6366f1&color=fff&size=64'"
-                class="w-8 h-8 rounded-full object-cover border border-[rgba(255,255,255,0.35)]"
-                alt="Profile"
-              />
-              <div class="flex flex-col">
-                <span class="text-[#6B7280] text-[10px] uppercase tracking-wider font-semibold">Requester</span>
-                <span class="text-[#111827] text-xs font-semibold truncate max-w-[100px]">{{ task.requesterName || 'Unassigned' }}</span>
-              </div>
-            </div>
-
-            <div class="flex flex-col items-center gap-2 text-center">
-              <img
-                [src]="task.assigneeId ? apiUrl + '/users/' + task.assigneeId + '/avatar' : 'https://ui-avatars.com/api/?name=' + (task.assignee || 'U') + '&background=0ea5e9&color=fff&size=64'"
-                (error)="$any($event.target).src='https://ui-avatars.com/api/?name=' + (task.assignee || 'U') + '&background=0ea5e9&color=fff&size=64'"
-                class="w-8 h-8 rounded-full object-cover border border-[rgba(255,255,255,0.35)]"
-                alt="Profile"
-              />
-              <div class="flex flex-col">
-                <span class="text-[#6B7280] text-[10px] uppercase tracking-wider font-semibold">Assignee</span>
-                <span class="text-[#111827] text-xs font-semibold truncate max-w-[100px]">{{ task.assignee || 'Unassigned' }}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Actions -->
       <div
-        *ngIf="task.status == 'APPROVED' || task.status == 'IN_PROGRESS'"
-        class="mt-6 pt-4 border-t border-[rgba(255,255,255,0.2)] flex justify-end gap-3"
-        (click)="$event.stopPropagation()"
-      >
-        <button
-          *ngIf="task.status === 'APPROVED'"
-          (click)="startTask(task.id)"
-          [disabled]="actionLoading[task.id]"
-          class="bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 border border-blue-500/20 font-bold px-4 py-2 rounded-xl text-sm transition-all flex items-center gap-2"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"
-            ></path>
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-            ></path>
-          </svg>
-          {{ actionLoading[task.id] ? 'Starting...' : 'Start Work' }}
-        </button>
+        class="pointer-events-none absolute -inset-2 rounded-[28px] bg-gradient-to-r from-violet-600/35 via-purple-500/25 to-fuchsia-500/30 blur-[16px] opacity-60 transition-all duration-300 group-hover/card:opacity-90 group-hover/card:blur-[20px]"
+      ></div>
 
-        <ng-container *ngIf="task.status === 'IN_PROGRESS'">
-          <button
-            (click)="openTaskActionModal(task.id, 'PROGRESS')"
-            class="bg-white/20 hover:bg-white/35 text-[#111827] border border-[rgba(255,255,255,0.35)] font-bold px-4 py-2 rounded-xl text-sm transition-all flex items-center gap-2"
+      <!-- ================================================= -->
+      <!-- CARD -->
+      <!-- ================================================= -->
+
+      <div
+        class="relative overflow-hidden rounded-[23px] border border-violet-300/30 bg-[rgba(139,92,246,0.12)] backdrop-blur-2xl shadow-[inset_0_1px_2px_rgba(255,255,255,0.14),0_8px_30px_rgba(0,0,0,0.32),0_0_16px_rgba(139,92,246,0.16)] transition-all duration-300 group-hover/card:border-violet-300/55 group-hover/card:bg-[rgba(139,92,246,0.16)] group-hover/card:shadow-[inset_0_1px_2px_rgba(255,255,255,0.18),0_12px_35px_rgba(0,0,0,0.38),0_0_25px_rgba(139,92,246,0.28)]"
+      >
+        <!-- ================================================= -->
+        <!-- INTERNAL AMBIENT LIGHT -->
+        <!-- ================================================= -->
+
+        <div
+          class="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-violet-500/20 blur-[55px] transition-all duration-500 group-hover/card:bg-violet-400/30"
+        ></div>
+
+        <div
+          class="pointer-events-none absolute -bottom-20 -left-10 h-36 w-36 rounded-full bg-fuchsia-500/10 blur-[55px]"
+        ></div>
+
+        <!-- ================================================= -->
+        <!-- TOP GLASS REFLECTION -->
+        <!-- ================================================= -->
+
+        <div
+          class="pointer-events-none absolute left-6 right-6 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
+        ></div>
+
+        <!-- ================================================= -->
+        <!-- CONTENT -->
+        <!-- ================================================= -->
+
+        <div class="relative z-10 p-4 sm:p-5">
+          <!-- ================================================= -->
+          <!-- HEADER -->
+          <!-- ================================================= -->
+
+          <div class="flex items-start justify-between gap-3">
+            <!-- Request -->
+            <div class="min-w-0 flex-1">
+              <div class="mb-1 font-mono text-[9px] font-bold tracking-[0.12em] text-violet-200/70">
+                REQ-{{ task.id }}
+              </div>
+
+              <h3
+                class="line-clamp-2 text-sm sm:text-base font-bold leading-snug text-white transition-colors duration-300 group-hover/card:text-white"
+              >
+                {{ task.title }}
+              </h3>
+            </div>
+
+            <!-- Status -->
+            <div class="shrink-0">
+              <app-status-badge [statusValue]="task.status"></app-status-badge>
+            </div>
+          </div>
+
+          <!-- ================================================= -->
+          <!-- DESCRIPTION -->
+          <!-- ================================================= -->
+
+          <div
+            class="mt-3.5 rounded-xl border border-white/[0.08] bg-white/[0.055] px-3 py-2.5 text-xs sm:text-sm leading-relaxed text-white/65 line-clamp-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)] transition-all duration-300 group-hover/card:border-violet-300/20 group-hover/card:bg-violet-500/[0.06]"
           >
-            <svg
-              class="w-4 h-4 text-[#7C3AED]"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+            {{ task.description }}
+          </div>
+
+          <!-- ================================================= -->
+          <!-- TASK META -->
+          <!-- ================================================= -->
+
+          <div class="mt-3.5 flex flex-wrap items-center gap-2">
+            <!-- Due Date -->
+            <div
+              class="flex items-center gap-2 rounded-xl border border-white/[0.10] bg-white/[0.055] px-3 py-2 text-[10px] sm:text-xs font-semibold text-white/70 shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)] transition-all duration-300 hover:border-violet-300/30 hover:bg-violet-500/[0.08]"
             >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-              ></path>
-            </svg>
-            Log Progress
-          </button>
+              <svg
+                class="h-4 w-4 text-violet-300 drop-shadow-[0_0_7px_rgba(139,92,246,0.55)]"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+
+              <span class="text-white/45"> Due </span>
+
+              <span class="text-white/90">
+                {{ task.dueDate | date: 'MMM d' }}
+              </span>
+            </div>
+
+            <!-- Priority -->
+            <div
+              class="flex items-center gap-2 rounded-xl border border-white/[0.10] bg-white/[0.055] px-3 py-2 text-[10px] sm:text-xs font-semibold text-white/70 shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)] transition-all duration-300 hover:border-violet-300/30 hover:bg-violet-500/[0.08]"
+            >
+              <span
+                class="h-2 w-2 shrink-0 rounded-full shadow-[0_0_9px_currentColor]"
+                [ngClass]="{
+                  'bg-red-500 text-red-500': task.priority === 'URGENT',
+                  'bg-orange-500 text-orange-500': task.priority === 'HIGH',
+                  'bg-yellow-400 text-yellow-400': task.priority === 'MEDIUM',
+                  'bg-blue-400 text-blue-400': task.priority === 'LOW',
+                }"
+              ></span>
+
+              <span class="text-white/90">
+                {{ task.priority }}
+              </span>
+
+              <span class="text-white/45"> Priority </span>
+            </div>
+          </div>
+
+          <!-- ================================================= -->
+          <!-- REQUESTER + ASSIGNEE -->
+          <!-- ================================================= -->
+
+          <div class="mt-3.5 grid grid-cols-2 gap-2">
+            <!-- Requester -->
+            <div
+              class="group/person flex min-w-0 items-center gap-2.5 rounded-xl border border-white/[0.10] bg-white/[0.055] px-2.5 py-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] transition-all duration-300 hover:border-violet-300/30 hover:bg-violet-500/[0.08]"
+            >
+              <img
+                [src]="
+                  task.requesterId
+                    ? apiUrl + '/users/' + task.requesterId + '/avatar'
+                    : 'https://ui-avatars.com/api/?name=' +
+                      (task.requesterName || 'U') +
+                      '&background=6366f1&color=fff&size=64'
+                "
+                (error)="
+                  $any($event.target).src =
+                    'https://ui-avatars.com/api/?name=' +
+                    (task.requesterName || 'U') +
+                    '&background=6366f1&color=fff&size=64'
+                "
+                class="h-8 w-8 shrink-0 rounded-full border border-white/30 object-cover shadow-[0_0_10px_rgba(139,92,246,0.30)]"
+                alt="Requester"
+              />
+
+              <div class="min-w-0">
+                <span class="block text-[8px] font-bold uppercase tracking-[0.12em] text-white/50">
+                  Requester
+                </span>
+
+                <span class="block truncate text-[11px] font-semibold text-white/95">
+                  {{ task.requesterName || 'Unassigned' }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Assignee -->
+            <div
+              class="group/person flex min-w-0 items-center gap-2.5 rounded-xl border border-white/[0.10] bg-white/[0.055] px-2.5 py-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] transition-all duration-300 hover:border-violet-300/30 hover:bg-violet-500/[0.08]"
+            >
+              <img
+                [src]="
+                  task.assigneeId
+                    ? apiUrl + '/users/' + task.assigneeId + '/avatar'
+                    : 'https://ui-avatars.com/api/?name=' +
+                      (task.assignee || 'U') +
+                      '&background=0ea5e9&color=fff&size=64'
+                "
+                (error)="
+                  $any($event.target).src =
+                    'https://ui-avatars.com/api/?name=' +
+                    (task.assignee || 'U') +
+                    '&background=0ea5e9&color=fff&size=64'
+                "
+                class="h-8 w-8 shrink-0 rounded-full border border-white/30 object-cover shadow-[0_0_10px_rgba(139,92,246,0.25)]"
+                alt="Assignee"
+              />
+
+              <div class="min-w-0">
+                <span class="block text-[8px] font-bold uppercase tracking-[0.12em] text-white/50">
+                  Assignee
+                </span>
+
+                <span class="block truncate text-[11px] font-semibold text-white/95">
+                  {{ task.assignee || 'Unassigned' }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================= -->
+        <!-- ACTIONS -->
+        <!-- ================================================= -->
+
+        <div
+          *ngIf="task.status == 'APPROVED' || task.status == 'IN_PROGRESS'"
+          class="relative z-10 mx-4 sm:mx-5 mb-4 sm:mb-5 mt-0 flex flex-wrap justify-end gap-2 border-t border-white/10 pt-3"
+          (click)="$event.stopPropagation()"
+        >
+          <!-- ================================================= -->
+          <!-- START WORK -->
+          <!-- ================================================= -->
+
           <button
-            (click)="openTaskActionModal(task.id, 'COMPLETE')"
-            class="bg-green-500/10 hover:bg-green-500/20 text-[#16A34A] border border-[#16A34A]/20 font-bold px-4 py-2 rounded-xl text-sm transition-all flex items-center gap-2"
+            *ngIf="task.status === 'APPROVED'"
+            type="button"
+            (click)="startTask(task.id)"
+            [disabled]="actionLoading[task.id]"
+            class="group/start relative flex min-h-[42px] flex-1 items-center justify-center gap-2 overflow-hidden rounded-xl border border-sky-300/40 bg-gradient-to-r from-sky-500/[0.16] to-violet-500/[0.10] px-4 py-2 text-xs font-bold text-sky-200 shadow-[inset_0_1px_1px_rgba(255,255,255,0.10),0_0_12px_rgba(14,165,233,0.10)] transition-all duration-300 hover:-translate-y-[2px] hover:border-sky-200/80 hover:from-sky-500/[0.24] hover:to-violet-500/[0.18] hover:text-white hover:shadow-[inset_0_1px_2px_rgba(255,255,255,0.18),0_0_20px_rgba(14,165,233,0.28),0_6px_18px_rgba(0,0,0,0.20)] active:translate-y-0 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40"
           >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M5 13l4 4L19 7"
-              ></path>
-            </svg>
-            Mark Complete
+            <!-- Light sweep -->
+            <span
+              class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover/start:translate-x-full"
+            ></span>
+
+            <span
+              class="relative flex h-6 w-6 items-center justify-center rounded-lg border border-sky-200/25 bg-sky-400/[0.10] group-hover/start:bg-sky-400/[0.18] group-hover/start:shadow-[0_0_12px_rgba(14,165,233,0.35)]"
+            >
+              <svg
+                class="h-3.5 w-3.5 transition-transform duration-300 group-hover/start:scale-110"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+            </span>
+
+            <span class="relative z-10">
+              {{ actionLoading[task.id] ? 'Starting...' : 'Start Work' }}
+            </span>
           </button>
-        </ng-container>
-      </div>
-    </app-glass-card>
-          <!-- Pagination Controls -->
-      <div *ngIf="!isLoading() && totalPages() > 0" class="mt-6 flex items-center justify-between bg-white/20 p-4 rounded-2xl border border-[rgba(255,255,255,0.35)] backdrop-blur-md">
-        <div class="text-sm text-[#6B7280] font-medium">
-          Showing page <span class="font-bold text-[#111827]">{{ currentPage() + 1 }}</span> of <span class="font-bold text-[#111827]">{{ totalPages() }}</span> 
-          ({{ totalElements() }} total requests)
+
+          <!-- ================================================= -->
+          <!-- LOG PROGRESS -->
+          <!-- ================================================= -->
+
+          <button
+            *ngIf="task.status === 'IN_PROGRESS'"
+            type="button"
+            (click)="openTaskActionModal(task.id, 'PROGRESS')"
+            class="group/progress relative flex min-h-[42px] flex-1 items-center justify-center gap-2 overflow-hidden rounded-xl border border-violet-300/45 bg-gradient-to-r from-violet-500/[0.16] to-fuchsia-500/[0.10] px-4 py-2 text-xs font-bold text-violet-200 shadow-[inset_0_1px_1px_rgba(255,255,255,0.10),0_0_12px_rgba(139,92,246,0.10)] transition-all duration-300 hover:-translate-y-[2px] hover:border-violet-200/85 hover:from-violet-500/[0.25] hover:to-fuchsia-500/[0.18] hover:text-white hover:shadow-[inset_0_1px_2px_rgba(255,255,255,0.18),0_0_22px_rgba(139,92,246,0.30),0_6px_18px_rgba(0,0,0,0.20)] active:translate-y-0 active:scale-[0.97]"
+          >
+            <span
+              class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover/progress:translate-x-full"
+            ></span>
+
+            <span
+              class="relative flex h-6 w-6 items-center justify-center rounded-lg border border-violet-200/25 bg-violet-400/[0.10] group-hover/progress:bg-violet-400/[0.18] group-hover/progress:shadow-[0_0_12px_rgba(139,92,246,0.40)]"
+            >
+              <svg
+                class="h-3.5 w-3.5 transition-transform duration-300 group-hover/progress:-translate-y-0.5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                />
+              </svg>
+            </span>
+
+            <span class="relative z-10"> Log Progress </span>
+          </button>
+
+          <!-- ================================================= -->
+          <!-- MARK COMPLETE -->
+          <!-- ================================================= -->
+
+          <button
+            *ngIf="task.status === 'IN_PROGRESS'"
+            type="button"
+            (click)="openTaskActionModal(task.id, 'COMPLETE')"
+            class="group/complete relative flex min-h-[42px] flex-1 items-center justify-center gap-2 overflow-hidden rounded-xl border border-emerald-300/45 bg-gradient-to-r from-emerald-500/[0.16] to-teal-500/[0.10] px-4 py-2 text-xs font-bold text-emerald-200 shadow-[inset_0_1px_1px_rgba(255,255,255,0.10),0_0_12px_rgba(16,185,129,0.10)] transition-all duration-300 hover:-translate-y-[2px] hover:border-emerald-200/85 hover:from-emerald-500/[0.25] hover:to-teal-500/[0.18] hover:text-white hover:shadow-[inset_0_1px_2px_rgba(255,255,255,0.18),0_0_22px_rgba(16,185,129,0.30),0_6px_18px_rgba(0,0,0,0.20)] active:translate-y-0 active:scale-[0.97]"
+          >
+            <span
+              class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover/complete:translate-x-full"
+            ></span>
+
+            <span
+              class="relative flex h-6 w-6 items-center justify-center rounded-lg border border-emerald-200/25 bg-emerald-400/[0.10] group-hover/complete:bg-emerald-400/[0.18] group-hover/complete:shadow-[0_0_12px_rgba(16,185,129,0.40)]"
+            >
+              <svg
+                class="h-3.5 w-3.5 transition-transform duration-300 group-hover/complete:scale-110"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+            </span>
+
+            <span class="relative z-10"> Mark Complete </span>
+          </button>
         </div>
-        <div class="flex gap-2">
-          <button (click)="previousPage()" [disabled]="currentPage() === 0" 
-                  class="px-4 py-2 bg-white/50 hover:bg-white/80 disabled:opacity-50 disabled:cursor-not-allowed text-[#111827] rounded-xl text-sm font-bold transition-colors">
-            Previous
-          </button>
-          <button (click)="nextPage()" [disabled]="currentPage() >= totalPages() - 1" 
-                  class="px-4 py-2 bg-white/50 hover:bg-white/80 disabled:opacity-50 disabled:cursor-not-allowed text-[#111827] rounded-xl text-sm font-bold transition-colors">
-            Next
-          </button>
+      </div>
+    </div>
+    <!-- ===================================================== -->
+    <!-- PAGINATION — AMPHION STYLE -->
+    <!-- ===================================================== -->
+
+    <div
+      *ngIf="!isLoading() && totalPages() > 0"
+      class="group/pagination relative mt-4 overflow-visible rounded-[24px] p-[1px]"
+    >
+      <!-- ================================================= -->
+      <!-- OUTER PURPLE / FUCHSIA GLOW -->
+      <!-- ================================================= -->
+
+      <div
+        class="pointer-events-none absolute -inset-2 rounded-[28px] bg-gradient-to-r from-violet-600/20 via-purple-500/15 to-fuchsia-500/20 blur-[14px] opacity-70 transition-all duration-300 group-hover/pagination:opacity-90"
+      ></div>
+
+      <!-- ================================================= -->
+      <!-- MAIN GLASS CONTAINER -->
+      <!-- ================================================= -->
+
+      <div
+        class="relative overflow-hidden rounded-[23px] border border-violet-300/25 bg-[rgba(139,92,246,0.12)] px-3 py-3 backdrop-blur-2xl shadow-[inset_0_1px_2px_rgba(255,255,255,0.12),0_10px_35px_rgba(0,0,0,0.30),0_0_18px_rgba(139,92,246,0.12)] transition-all duration-300 group-hover/pagination:border-violet-300/40 group-hover/pagination:bg-[rgba(139,92,246,0.14)] group-hover/pagination:shadow-[inset_0_1px_2px_rgba(255,255,255,0.16),0_12px_40px_rgba(0,0,0,0.35),0_0_25px_rgba(139,92,246,0.18)] sm:px-4 sm:py-3.5"
+      >
+        <!-- ================================================= -->
+        <!-- AMBIENT GLOW -->
+        <!-- ================================================= -->
+
+        <div
+          class="pointer-events-none absolute -right-20 -top-20 h-40 w-40 rounded-full bg-violet-500/15 blur-[60px]"
+        ></div>
+
+        <div
+          class="pointer-events-none absolute -bottom-20 left-1/3 h-32 w-32 rounded-full bg-fuchsia-500/10 blur-[55px]"
+        ></div>
+
+        <!-- ================================================= -->
+        <!-- TOP GLASS REFLECTION -->
+        <!-- ================================================= -->
+
+        <div
+          class="pointer-events-none absolute left-6 right-6 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"
+        ></div>
+
+        <!-- ================================================= -->
+        <!-- CONTENT -->
+        <!-- ================================================= -->
+
+        <div
+          class="relative z-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <!-- ================================================= -->
+          <!-- PAGE INFORMATION -->
+          <!-- ================================================= -->
+
+          <div class="text-[10px] font-medium leading-relaxed text-white/45 sm:text-xs">
+            Showing page
+
+            <span
+              class="mx-0.5 font-bold text-violet-200/90 drop-shadow-[0_0_8px_rgba(167,139,250,0.30)]"
+            >
+              {{ currentPage() + 1 }}
+            </span>
+
+            of
+
+            <span class="font-bold text-violet-200/90 drop-shadow-[0_0_8px_rgba(167,139,250,0.30)]">
+              {{ totalPages() }}
+            </span>
+
+            <span class="mx-1 text-white/20">•</span>
+
+            <span class="text-white/35"> {{ totalElements() }} total requests </span>
+          </div>
+
+          <!-- ================================================= -->
+          <!-- NAVIGATION -->
+          <!-- ================================================= -->
+
+          <div class="grid grid-cols-2 gap-2 sm:flex sm:gap-2">
+            <!-- ================================================= -->
+            <!-- PREVIOUS -->
+            <!-- ================================================= -->
+
+            <button
+              type="button"
+              (click)="previousPage()"
+              [disabled]="currentPage() === 0"
+              class="group/prev relative flex min-h-[38px] items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-white/[0.09] bg-white/[0.035] px-3 sm:px-4 text-[10px] font-bold uppercase tracking-wider text-white/55 transition-all duration-300 hover:-translate-y-[1px] hover:border-violet-300/30 hover:bg-violet-500/[0.08] hover:text-violet-200 hover:shadow-[0_0_18px_rgba(139,92,246,0.14)] active:translate-y-0 active:scale-[0.97] disabled:cursor-not-allowed disabled:border-white/[0.04] disabled:bg-white/[0.015] disabled:text-white/15 disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:border-white/[0.04] disabled:hover:bg-white/[0.015] disabled:hover:text-white/15 disabled:hover:shadow-none"
+            >
+              <!-- Shine -->
+
+              <span
+                class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/[0.07] to-transparent transition-transform duration-700 group-hover/prev:translate-x-full"
+              ></span>
+
+              <svg
+                class="relative z-10 h-3.5 w-3.5 transition-transform duration-300 group-hover/prev:-translate-x-0.5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 19l-7-7 7-7"
+                />
+              </svg>
+
+              <span class="relative z-10"> Previous </span>
+            </button>
+
+            <!-- ================================================= -->
+            <!-- NEXT -->
+            <!-- ================================================= -->
+
+            <button
+              type="button"
+              (click)="nextPage()"
+              [disabled]="currentPage() >= totalPages() - 1"
+              class="group/next relative flex min-h-[38px] items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-violet-300/25 bg-violet-500/[0.07] px-3 sm:px-4 text-[10px] font-bold uppercase tracking-wider text-violet-200/75 transition-all duration-300 hover:-translate-y-[1px] hover:border-violet-200/60 hover:bg-violet-500/[0.13] hover:text-violet-100 hover:shadow-[0_0_22px_rgba(139,92,246,0.20)] active:translate-y-0 active:scale-[0.97] disabled:cursor-not-allowed disabled:border-white/[0.04] disabled:bg-white/[0.015] disabled:text-white/15 disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:border-white/[0.04] disabled:hover:bg-white/[0.015] disabled:hover:text-white/15 disabled:hover:shadow-none"
+            >
+              <!-- Button glow -->
+
+              <span
+                class="pointer-events-none absolute -right-5 -top-5 h-12 w-12 rounded-full bg-violet-500/15 blur-xl transition-transform duration-500 group-hover/next:scale-150"
+              ></span>
+
+              <!-- Shine -->
+
+              <span
+                class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/[0.08] to-transparent transition-transform duration-700 group-hover/next:translate-x-full"
+              ></span>
+
+              <span class="relative z-10"> Next </span>
+
+              <svg
+                class="relative z-10 h-3.5 w-3.5 transition-transform duration-300 group-hover/next:translate-x-0.5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 5l7 7-7 7"
+                />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
+    </div>
   </div>
 
   <!-- Progress Modal -->
@@ -246,74 +633,518 @@
   >
   </app-progress-modal>
 
-  <!-- Details Modal -->
+  <!-- ===================================================== -->
+  <!-- DETAILS MODAL -->
+  <!-- ===================================================== -->
+
+<!-- ===================================================== -->
+<!-- REQUEST DETAILS MODAL — AMPHION PURPLE GLASS STYLE -->
+<!-- ===================================================== -->
+
+<div
+  *ngIf="showDetailsModal() && selectedRequest()"
+  class="fixed inset-0 z-[10000] flex items-center justify-center bg-[#08051a]/80 p-2 backdrop-blur-md sm:p-5"
+>
+  <!-- ================================================= -->
+  <!-- MODAL GLOW WRAPPER -->
+  <!-- ================================================= -->
+
   <div
-    *ngIf="showDetailsModal() && selectedRequest()"
-    class="fixed inset-0 z-50 flex items-start justify-center px-4 pt-16 pb-28 sm:flex sm:items-center sm:pt-6 sm:pb-6 sm:px-6 backdrop-blur-sm bg-black/40 overflow-y-auto"
+    class="relative w-full max-w-3xl overflow-visible rounded-[30px] p-[1px]"
   >
-    <app-glass-card
-      customClass="w-full max-w-3xl max-h-full flex flex-col overflow-hidden shadow-2xl relative border-[rgba(255,255,255,0.5)]"
+    <!-- ================================================= -->
+    <!-- PURPLE / FUCHSIA OUTER GLOW -->
+    <!-- ================================================= -->
+
+    <div
+      class="pointer-events-none absolute -inset-3
+             rounded-[34px]
+             bg-gradient-to-r
+             from-violet-600/35
+             via-purple-500/25
+             to-fuchsia-500/30
+             blur-[18px]
+             opacity-70
+             transition-all duration-300"
+    ></div>
+
+    <!-- ================================================= -->
+    <!-- MODAL -->
+    <!-- ================================================= -->
+
+    <div
+      class="relative w-full
+             max-h-[calc(100dvh-1rem)]
+             overflow-y-auto
+             overscroll-contain
+             rounded-[28px]
+             border border-violet-300/30
+             bg-[rgba(139,92,246,0.12)]
+             backdrop-blur-2xl
+             shadow-[inset_0_1px_2px_rgba(255,255,255,0.14),0_25px_80px_rgba(0,0,0,0.55),0_0_35px_rgba(139,92,246,0.18)]
+             transition-all duration-300
+             sm:max-h-[94dvh]
+             [scrollbar-color:rgba(139,92,246,0.45)_transparent]
+             [scrollbar-width:thin]"
     >
+      <!-- ================================================= -->
+      <!-- INTERNAL AMBIENT LIGHT -->
+      <!-- ================================================= -->
+
+      <div
+        class="pointer-events-none absolute
+               -left-32 -top-32
+               h-72 w-72
+               rounded-full
+               bg-violet-500/20
+               blur-[100px]"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute
+               -right-32 top-[25%]
+               h-72 w-72
+               rounded-full
+               bg-fuchsia-500/15
+               blur-[100px]"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute
+               -bottom-32 left-[25%]
+               h-72 w-72
+               rounded-full
+               bg-purple-600/10
+               blur-[100px]"
+      ></div>
+
+      <!-- ================================================= -->
+      <!-- TOP GLASS REFLECTION -->
+      <!-- ================================================= -->
+
+      <div
+        class="pointer-events-none absolute
+               left-[7%] right-[7%] top-0
+               z-50 h-px
+               bg-gradient-to-r
+               from-transparent
+               via-white/35
+               to-transparent"
+      ></div>
+
+      <!-- ================================================= -->
+      <!-- CLOSE BUTTON -->
+      <!-- ================================================= -->
+
       <button
+        type="button"
         (click)="closeDetails()"
-        class="absolute top-4 right-4 text-gray-400 hover:text-gray-800 transition-colors z-10"
+        class="group/close
+               absolute right-3 top-3 z-50
+               flex h-9 w-9
+               items-center justify-center
+               rounded-xl
+               border border-white/[0.10]
+               bg-white/[0.045]
+               text-white/45
+               backdrop-blur-xl
+               shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]
+               transition-all duration-300
+               hover:-translate-y-[1px]
+               hover:border-violet-300/35
+               hover:bg-violet-500/[0.10]
+               hover:text-white
+               hover:shadow-[0_0_22px_rgba(139,92,246,0.18)]
+               active:scale-[0.95]
+               sm:right-4 sm:top-4"
       >
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg
+          class="h-5 w-5
+                 transition-transform duration-300
+                 group-hover/close:rotate-90"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
           <path
             stroke-linecap="round"
             stroke-linejoin="round"
             stroke-width="2"
             d="M6 18L18 6M6 6l12 12"
-          ></path>
+          />
         </svg>
       </button>
 
-      <div class="p-6 border-b border-[rgba(255,255,255,0.3)] bg-white/30 backdrop-blur-md">
-        <div class="text-[#6B7280] font-mono text-xs mb-1">REQ-{{ selectedRequest()?.id }}</div>
-        <h3 class="text-xl font-bold text-[#111827]">{{ selectedRequest()?.title }}</h3>
-        <div class="mt-4 flex flex-wrap gap-4 text-sm text-[#4B5563]">
-          <div>
-            <span class="font-semibold">Requester:</span>
-            {{ selectedRequest()?.requesterName || 'N/A' }}
+      <!-- ================================================= -->
+      <!-- HEADER -->
+      <!-- ================================================= -->
+
+      <div
+        class="relative z-10
+               border-b border-white/[0.08]
+               bg-white/[0.025]
+               px-4 pb-5 pt-5
+               sm:px-6 sm:pb-6 sm:pt-6"
+      >
+        <!-- ================================================= -->
+        <!-- REQUEST ID -->
+        <!-- ================================================= -->
+
+        <div
+          class="mb-1
+                 font-mono
+                 text-[10px]
+                 font-bold
+                 tracking-[0.12em]
+                 text-violet-200/70"
+        >
+          REQ-{{ selectedRequest()?.id }}
+        </div>
+
+        <!-- ================================================= -->
+        <!-- TITLE -->
+        <!-- ================================================= -->
+
+        <h3
+          class="max-w-[78%]
+                 text-lg
+                 font-bold
+                 leading-tight
+                 text-white
+                 sm:text-xl"
+        >
+          {{ selectedRequest()?.title }}
+        </h3>
+
+        <!-- ================================================= -->
+        <!-- REQUEST META -->
+        <!-- ================================================= -->
+
+        <div
+          class="mt-4
+                 grid
+                 grid-cols-2
+                 gap-2
+                 sm:grid-cols-2
+                 lg:grid-cols-4"
+        >
+          <!-- ================================================= -->
+          <!-- REQUESTER -->
+          <!-- ================================================= -->
+
+          <div
+            class="group/meta
+                   rounded-xl
+                   border border-white/[0.10]
+                   bg-white/[0.055]
+                   px-3 py-2
+                   shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)]
+                   transition-all duration-300
+                   hover:border-violet-300/25
+                   hover:bg-violet-500/[0.07]
+                   hover:shadow-[0_0_16px_rgba(139,92,246,0.08)]"
+          >
+            <p
+              class="text-[9px]
+                     font-bold
+                     uppercase
+                     tracking-[0.12em]
+                     text-white/45"
+            >
+              Requester
+            </p>
+
+            <p
+              class="mt-0.5
+                     truncate
+                     text-xs
+                     font-semibold
+                     text-white/90"
+            >
+              {{ selectedRequest()?.requesterName || 'N/A' }}
+            </p>
           </div>
-          <div>
-            <span class="font-semibold">Assignee:</span>
-            {{ selectedRequest()?.assignee || 'Unassigned' }}
+
+          <!-- ================================================= -->
+          <!-- ASSIGNEE -->
+          <!-- ================================================= -->
+
+          <div
+            class="group/meta
+                   rounded-xl
+                   border border-white/[0.10]
+                   bg-white/[0.055]
+                   px-3 py-2
+                   shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)]
+                   transition-all duration-300
+                   hover:border-violet-300/25
+                   hover:bg-violet-500/[0.07]
+                   hover:shadow-[0_0_16px_rgba(139,92,246,0.08)]"
+          >
+            <p
+              class="text-[9px]
+                     font-bold
+                     uppercase
+                     tracking-[0.12em]
+                     text-white/45"
+            >
+              Assignee
+            </p>
+
+            <p
+              class="mt-0.5
+                     truncate
+                     text-xs
+                     font-semibold
+                     text-white/90"
+            >
+              {{ selectedRequest()?.assignee || 'Unassigned' }}
+            </p>
           </div>
-          <div>
-            <span class="font-semibold">Department:</span>
-            {{ selectedRequest()?.department || 'N/A' }}
+
+          <!-- ================================================= -->
+          <!-- DEPARTMENT -->
+          <!-- ================================================= -->
+
+          <div
+            class="group/meta
+                   rounded-xl
+                   border border-white/[0.10]
+                   bg-white/[0.055]
+                   px-3 py-2
+                   shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)]
+                   transition-all duration-300
+                   hover:border-violet-300/25
+                   hover:bg-violet-500/[0.07]
+                   hover:shadow-[0_0_16px_rgba(139,92,246,0.08)]"
+          >
+            <p
+              class="text-[9px]
+                     font-bold
+                     uppercase
+                     tracking-[0.12em]
+                     text-white/45"
+            >
+              Department
+            </p>
+
+            <p
+              class="mt-0.5
+                     truncate
+                     text-xs
+                     font-semibold
+                     text-white/90"
+            >
+              {{ selectedRequest()?.department || 'N/A' }}
+            </p>
           </div>
-          <div>
-            <span class="font-semibold">Status:</span>
-            {{ selectedRequest()?.status?.replace('_', ' ') }}
+
+          <!-- ================================================= -->
+          <!-- STATUS -->
+          <!-- ================================================= -->
+
+          <div
+            class="group/status
+                   rounded-xl
+                   border border-violet-300/25
+                   bg-violet-500/[0.08]
+                   px-3 py-2
+                   shadow-[inset_0_1px_1px_rgba(255,255,255,0.08),0_0_15px_rgba(139,92,246,0.06)]
+                   transition-all duration-300
+                   hover:border-violet-300/45
+                   hover:bg-violet-500/[0.12]
+                   hover:shadow-[0_0_20px_rgba(139,92,246,0.12)]"
+          >
+            <p
+              class="text-[9px]
+                     font-bold
+                     uppercase
+                     tracking-[0.12em]
+                     text-violet-200/60"
+            >
+              Status
+            </p>
+
+            <p
+              class="mt-0.5
+                     truncate
+                     text-xs
+                     font-bold
+                     text-violet-200
+                     drop-shadow-[0_0_7px_rgba(139,92,246,0.25)]"
+            >
+              {{ selectedRequest()?.status?.replace('_', ' ') }}
+            </p>
           </div>
         </div>
-        <div class="mt-4 pt-4 border-t border-[rgba(255,255,255,0.3)]">
-          <h4 class="font-semibold text-[#111827] text-sm mb-2">Description</h4>
-          <p class="text-sm text-[#4B5563] whitespace-pre-wrap">
+      </div>
+
+      <!-- ================================================= -->
+      <!-- DESCRIPTION + CHAT -->
+      <!-- ================================================= -->
+
+      <div
+        class="relative z-10
+               bg-black/[0.08]
+               p-4
+               sm:p-6"
+      >
+        <!-- ================================================= -->
+        <!-- DESCRIPTION -->
+        <!-- ================================================= -->
+
+        <div
+          class="group/description
+                 relative
+                 mb-5
+                 overflow-hidden
+                 rounded-2xl
+                 border border-white/[0.10]
+                 bg-white/[0.055]
+                 p-4
+                 shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)]
+                 transition-all duration-300
+                 hover:border-violet-300/25
+                 hover:bg-violet-500/[0.06]
+                 hover:shadow-[0_0_20px_rgba(139,92,246,0.07)]"
+        >
+          <!-- Description glow -->
+
+          <div
+            class="pointer-events-none
+                   absolute
+                   -right-10 -top-10
+                   h-28 w-28
+                   rounded-full
+                   bg-violet-500/15
+                   blur-[45px]
+                   transition-all duration-500
+                   group-hover/description:bg-fuchsia-500/15"
+          ></div>
+
+          <!-- Description Header -->
+
+          <div
+            class="relative z-10
+                   mb-3
+                   flex items-center gap-2"
+          >
+            <div
+              class="flex h-7 w-7 shrink-0
+                     items-center justify-center
+                     rounded-lg
+                     border border-violet-300/20
+                     bg-violet-500/[0.10]
+                     text-violet-300
+                     shadow-[0_0_14px_rgba(139,92,246,0.12)]
+                     transition-all duration-300
+                     group-hover/description:border-violet-200/35
+                     group-hover/description:bg-violet-500/[0.15]"
+            >
+              <svg
+                class="h-3.5 w-3.5
+                       drop-shadow-[0_0_6px_rgba(139,92,246,0.45)]"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  d="M4 6h16M4 10h16M4 14h10M4 18h7"
+                />
+              </svg>
+            </div>
+
+            <h4
+              class="text-xs
+                     font-bold
+                     uppercase
+                     tracking-[0.12em]
+                     text-white/65"
+            >
+              Description
+            </h4>
+          </div>
+
+          <!-- Description -->
+
+          <p
+            class="relative z-10
+                   whitespace-pre-wrap
+                   break-words
+                   text-sm
+                   leading-relaxed
+                   text-white/65"
+          >
             {{ selectedRequest()?.description }}
           </p>
         </div>
-      </div>
 
-      <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-white/10">
+        <!-- ================================================= -->
+        <!-- CHAT -->
+        <!-- ================================================= -->
 
-        <!-- Live Chat -->
-        <div>
-          <h4 class="font-bold text-[#111827] mb-3 flex items-center gap-2 text-sm">
-            <svg class="w-4 h-4 text-[#7C3AED]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
-            </svg>
+        <div class="relative">
+          <!-- Chat heading -->
+
+          <h4
+            class="mb-3
+                   flex items-center gap-2
+                   text-sm
+                   font-bold
+                   text-white/85"
+          >
+            <span
+              class="flex h-7 w-7 shrink-0
+                     items-center justify-center
+                     rounded-lg
+                     border border-violet-300/20
+                     bg-violet-500/[0.10]
+                     text-violet-300
+                     shadow-[0_0_15px_rgba(139,92,246,0.10)]"
+            >
+              <svg
+                class="h-4 w-4
+                       drop-shadow-[0_0_5px_rgba(139,92,246,0.35)]"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 3.03-8 9-8s9 3.582 9 8z"
+                />
+              </svg>
+            </span>
+
             Chat
           </h4>
-          <app-chat-panel
-            [requestId]="selectedRequest()!.id"
-            [canComment]="true">
-          </app-chat-panel>
+
+          <!-- ================================================= -->
+          <!-- CHAT GLASS -->
+          <!-- ================================================= -->
+
+<div
+  class="overflow-hidden
+         rounded-[20px]
+         border border-violet-300/[0.18]
+         bg-[#171334]/60
+         shadow-[inset_0_1px_1px_rgba(255,255,255,0.06),
+                 0_8px_30px_rgba(0,0,0,0.18)]"
+>
+  <app-chat-panel
+    [requestId]="selectedRequest()!.id"
+    [canComment]="true"
+  >
+  </app-chat-panel>
+</div>
         </div>
       </div>
-    </app-glass-card>
+    </div>
   </div>
+</div>
 </div>

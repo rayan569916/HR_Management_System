@@ -4,25 +4,48 @@
          PAGE HEADER
          ===================================================== -->
     <div
-      class="relative mb-3 overflow-hidden rounded-[28px] border border-white/40 bg-white/35 p-5 shadow-[0_20px_60px_rgba(15,23,42,.08)] backdrop-blur-2xl sm:mb-8 sm:p-6"
+      class="relative mb-4 overflow-hidden rounded-[21px] border border-violet-300/20 bg-[rgba(139,92,246,0.10)] backdrop-blur-2xl shadow-[inset_0_1px_2px_rgba(255,255,255,0.10),0_8px_30px_rgba(0,0,0,0.28),0_0_18px_rgba(139,92,246,0.10)] px-4 py-4 sm:px-5 sm:py-5"
     >
-      <!-- Ambient glows -->
-      <div
-        class="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-violet-400/15 blur-3xl"
-      ></div>
+      <!-- Ambient violet glow -->
 
       <div
-        class="pointer-events-none absolute -bottom-24 -left-20 h-52 w-52 rounded-full bg-fuchsia-400/10 blur-3xl"
+        class="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-violet-500/15 blur-[65px]"
       ></div>
 
-      <div class="relative z-10 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-        <!-- Title -->
+      <!-- Ambient fuchsia glow -->
+
+      <div
+        class="pointer-events-none absolute -bottom-20 -left-20 h-44 w-44 rounded-full bg-fuchsia-500/10 blur-[60px]"
+      ></div>
+
+      <!-- Top glass reflection -->
+
+      <div
+        class="pointer-events-none absolute left-6 right-6 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"
+      ></div>
+
+      <!-- CONTENT -->
+
+      <div class="relative z-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <!-- TITLE -->
+
         <div class="min-w-0">
-          <div class="mb-2 flex items-center gap-3">
+          <div class="flex items-center gap-3">
+            <!-- Icon -->
+
             <div
-              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 via-indigo-600 to-fuchsia-600 text-white shadow-[0_12px_30px_rgba(99,102,241,.3)]"
+              class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-violet-300/20 bg-violet-500/15 text-violet-200 shadow-[inset_0_1px_2px_rgba(255,255,255,0.10),0_0_18px_rgba(139,92,246,0.14)]"
             >
-              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div
+                class="pointer-events-none absolute -inset-2 rounded-2xl bg-violet-500/10 blur-[12px]"
+              ></div>
+
+              <svg
+                class="relative z-10 h-5 w-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
                 <path
                   stroke-linecap="round"
                   stroke-linejoin="round"
@@ -33,37 +56,47 @@
             </div>
 
             <div>
-              <h1 class="text-xl font-black tracking-tight text-slate-900 sm:text-2xl lg:text-3xl">
+              <h1 class="text-xl font-black tracking-tight text-white/90 sm:text-2xl lg:text-3xl">
                 Daily Reports
               </h1>
 
-              <p class="text-xs font-medium text-slate-500 sm:text-sm">
+              <p class="mt-0.5 text-xs font-medium text-white/45 sm:text-sm">
                 Review submitted employee progress reports
               </p>
             </div>
           </div>
 
-          <div class="flex items-center gap-2 text-[11px] text-slate-400">
-            <span class="h-1.5 w-1.5 rounded-full bg-violet-500"></span>
+          <!-- Count -->
+
+          <div class="mt-3 flex items-center gap-2 text-[10px] text-white/40">
+            <span
+              class="h-1.5 w-1.5 rounded-full bg-violet-400 shadow-[0_0_8px_rgba(139,92,246,0.75)]"
+            ></span>
 
             <span>
-              {{ filteredReports.length }} report{{ filteredReports.length !== 1 ? 's' : '' }}
+              {{ filteredReports.length }}
+              report{{ filteredReports.length !== 1 ? 's' : '' }}
+
               @if (selectedUserId && hasDailyReportsManagement) {
                 for {{ getEmployeeName(selectedUserId) }}
               }
+
               available
             </span>
           </div>
         </div>
-        <!-- ── ADMIN FILTER BAR (DAILY_REPORTS_MANAGEMENT) ── -->
+
+        <!-- FILTERS -->
+
         @if (hasDailyReportsManagement) {
           <div
             class="flex w-full items-center gap-2 overflow-x-auto py-1 scrollbar-hide md:w-auto md:overflow-visible"
           >
             <!-- Employee -->
+
             <div class="relative w-[155px] shrink-0 sm:w-[180px]">
               <svg
-                class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-violet-500"
+                class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-violet-300/60"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -79,7 +112,7 @@
               <select
                 [(ngModel)]="selectedUserId"
                 (change)="applyFilter()"
-                class="h-10 w-full appearance-none rounded-xl border border-white/50 bg-white/50 pl-9 pr-7 text-[11px] font-semibold text-slate-700 shadow-md shadow-black/5 outline-none backdrop-blur-xl transition-all focus:border-violet-300 focus:bg-white/70 focus:ring-2 focus:ring-violet-300/20"
+                class="h-10 w-full appearance-none rounded-xl border border-white/[0.09] bg-white/[0.045] pl-9 pr-7 text-[11px] font-semibold text-white/75 outline-none backdrop-blur-xl transition-all duration-300 hover:border-white/[0.15] hover:bg-white/[0.06] focus:border-violet-400/40 focus:bg-violet-500/[0.07] focus:shadow-[0_0_22px_rgba(124,58,237,0.12)] [&>option]:bg-[#100b35] [&>option]:text-white"
               >
                 <option [ngValue]="null">All employees</option>
 
@@ -89,7 +122,7 @@
               </select>
 
               <svg
-                class="pointer-events-none absolute right-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-slate-400"
+                class="pointer-events-none absolute right-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-violet-300/60"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -104,9 +137,10 @@
             </div>
 
             <!-- From -->
+
             <div class="relative w-[135px] shrink-0 sm:w-[145px]">
               <svg
-                class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-violet-500"
+                class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-violet-300/60"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -123,14 +157,15 @@
                 type="date"
                 [(ngModel)]="dateFrom"
                 (change)="applyFilter()"
-                class="h-10 w-full rounded-xl border border-white/50 bg-white/50 pl-9 pr-2 text-[11px] font-semibold text-slate-700 shadow-md shadow-black/5 outline-none backdrop-blur-xl transition-all focus:border-violet-300 focus:bg-white/70 focus:ring-2 focus:ring-violet-300/20"
+                class="h-10 w-full rounded-xl border border-white/[0.09] bg-white/[0.045] pl-9 pr-2 text-[11px] font-semibold text-white/75 outline-none backdrop-blur-xl transition-all duration-300 hover:border-white/[0.15] hover:bg-white/[0.06] focus:border-violet-400/40 focus:bg-violet-500/[0.07] focus:shadow-[0_0_22px_rgba(124,58,237,0.12)]"
               />
             </div>
 
             <!-- To -->
+
             <div class="relative w-[135px] shrink-0 sm:w-[145px]">
               <svg
-                class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-fuchsia-500"
+                class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-fuchsia-300/60"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -147,20 +182,24 @@
                 type="date"
                 [(ngModel)]="dateTo"
                 (change)="applyFilter()"
-                class="h-10 w-full rounded-xl border border-white/50 bg-white/50 pl-9 pr-2 text-[11px] font-semibold text-slate-700 shadow-md shadow-black/5 outline-none backdrop-blur-xl transition-all focus:border-fuchsia-300 focus:bg-white/70 focus:ring-2 focus:ring-fuchsia-300/20"
+                class="h-10 w-full rounded-xl border border-white/[0.09] bg-white/[0.045] pl-9 pr-2 text-[11px] font-semibold text-white/75 outline-none backdrop-blur-xl transition-all duration-300 hover:border-white/[0.15] hover:bg-white/[0.06] focus:border-fuchsia-400/40 focus:bg-fuchsia-500/[0.07] focus:shadow-[0_0_22px_rgba(217,70,239,0.10)]"
               />
             </div>
 
             <!-- Clear -->
+
             <button
               *ngIf="dateFrom || dateTo || selectedUserId !== null"
               type="button"
               (click)="clearFilters()"
-              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-rose-200/50 bg-rose-50/60 text-rose-500 shadow-md shadow-black/5 transition-all hover:bg-rose-100 active:scale-95"
-              aria-label="Clear filters"
-              title="Clear filters"
+              class="group flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-violet-300/20 bg-violet-500/[0.07] text-violet-300/70 transition-all duration-300 hover:border-violet-300/40 hover:bg-violet-500/[0.13] hover:text-violet-100 hover:shadow-[0_0_20px_rgba(139,92,246,0.18)] active:scale-95"
             >
-              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg
+                class="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-90"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
                 <path
                   stroke-linecap="round"
                   stroke-linejoin="round"
@@ -170,14 +209,13 @@
               </svg>
             </button>
           </div>
-        }
+        } @else {
+          <!-- Regular user date filter -->
 
-        <!-- ── REGULAR USER: existing single date filter (unchanged) ── -->
-        @else {
           <div class="flex w-full items-center gap-2 md:w-auto">
             <div class="relative flex-1 md:w-48">
               <svg
-                class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-violet-500"
+                class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-violet-300/60"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -194,19 +232,22 @@
                 type="date"
                 [(ngModel)]="selectedDateFilter"
                 (change)="applyFilter()"
-                class="h-11 w-full rounded-2xl border border-white/50 bg-white/50 pl-10 pr-3 text-xs font-semibold text-slate-700 shadow-lg shadow-black/5 outline-none backdrop-blur-xl transition-all focus:border-violet-300 focus:bg-white/70 focus:ring-4 focus:ring-violet-300/20"
+                class="h-11 w-full rounded-2xl border border-white/[0.09] bg-white/[0.045] pl-10 pr-3 text-xs font-semibold text-white/75 outline-none backdrop-blur-xl transition-all duration-300 hover:border-white/[0.15] hover:bg-white/[0.06] focus:border-violet-400/40 focus:bg-violet-500/[0.07] focus:shadow-[0_0_22px_rgba(124,58,237,0.12)]"
               />
             </div>
 
-            <!-- Clear -->
             <button
               *ngIf="selectedDateFilter"
               type="button"
               (click)="selectedDateFilter = ''; applyFilter()"
-              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-rose-200/50 bg-rose-50/60 text-rose-500 shadow-lg shadow-black/5 transition-all hover:bg-rose-100 active:scale-95"
-              aria-label="Clear date filter"
+              class="group flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-violet-300/20 bg-violet-500/[0.07] text-violet-300/70 transition-all duration-300 hover:border-violet-300/40 hover:bg-violet-500/[0.13] hover:text-violet-100 hover:shadow-[0_0_20px_rgba(139,92,246,0.18)] active:scale-95"
             >
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg
+                class="h-4 w-4 transition-transform duration-300 group-hover:rotate-90"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
                 <path
                   stroke-linecap="round"
                   stroke-linejoin="round"
@@ -286,146 +327,294 @@
         </button>
       </div>
     </div>
-
+<div
+  *ngIf="!isLoading && filteredReports.length > 0"
+  class="grid grid-cols-2 gap-3"
+> 
     <!-- =====================================================
          REPORT GRID
          ===================================================== -->
+
     <div
-      *ngIf="!isLoading && filteredReports.length > 0"
-      class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-    >
+      *ngFor="let report of filteredReports"
+      (click)="viewDetails(report)"
+      class="group/card relative mb-3 overflow-visible rounded-[24px] p-[1px] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.985]"
+     >
+      <!-- ================================================= -->
+      <!-- PURPLE / FUCHSIA AMBIENT GLOW -->
+      <!-- ================================================= -->
+
       <div
-        *ngFor="let report of filteredReports"
-        (click)="viewDetails(report)"
-        class="group relative flex min-h-[190px] cursor-pointer flex-col overflow-hidden rounded-[22px] border border-white/40 bg-white/35 p-3.5 shadow-[0_10px_35px_rgba(15,23,42,.06)] backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 hover:border-violet-200/60 hover:bg-white/50 hover:shadow-[0_20px_45px_rgba(99,102,241,.13)] sm:min-h-[200px] sm:p-4"
+        class="pointer-events-none absolute -inset-2 rounded-[28px] bg-gradient-to-r from-violet-600/35 via-purple-500/25 to-fuchsia-500/30 blur-[16px] opacity-60 transition-all duration-300 group-hover/card:opacity-90 group-hover/card:blur-[20px]"
+      ></div>
+
+      <!-- ================================================= -->
+      <!-- CARD -->
+      <!-- ================================================= -->
+
+      <div
+        class="relative flex min-h-[190px] flex-col overflow-hidden rounded-[23px] border border-violet-300/30 bg-[rgba(139,92,246,0.12)] backdrop-blur-2xl shadow-[inset_0_1px_2px_rgba(255,255,255,0.14),0_8px_30px_rgba(0,0,0,0.32),0_0_16px_rgba(139,92,246,0.16)] transition-all duration-300 group-hover/card:border-violet-300/55 group-hover/card:bg-[rgba(139,92,246,0.16)] group-hover/card:shadow-[inset_0_1px_2px_rgba(255,255,255,0.18),0_12px_35px_rgba(0,0,0,0.38),0_0_25px_rgba(139,92,246,0.28)] sm:min-h-[200px]"
       >
-        <!-- Card glow -->
+        <!-- ================================================= -->
+        <!-- INTERNAL AMBIENT LIGHT -->
+        <!-- ================================================= -->
+
         <div
-          class="pointer-events-none absolute -right-12 -top-12 h-28 w-28 rounded-full bg-violet-400/10 blur-3xl transition-all duration-500 group-hover:bg-fuchsia-400/15"
+          class="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-violet-500/20 blur-[55px] transition-all duration-500 group-hover/card:bg-violet-400/30"
         ></div>
 
-        <!-- Top -->
-        <div class="relative z-10 flex items-center justify-between gap-2">
-          <div class="flex min-w-0 items-center gap-2.5">
-            <!-- Compact Avatar -->
-            <div
-              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 text-[11px] font-black text-white shadow-[0_8px_18px_rgba(124,58,237,.22)]"
-            >
-              {{ report.userName.charAt(0).toUpperCase() }}
+        <div
+          class="pointer-events-none absolute -bottom-20 -left-10 h-36 w-36 rounded-full bg-fuchsia-500/10 blur-[55px]"
+        ></div>
+
+        <!-- ================================================= -->
+        <!-- TOP GLASS REFLECTION -->
+        <!-- ================================================= -->
+
+        <div
+          class="pointer-events-none absolute left-6 right-6 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
+        ></div>
+
+        <!-- ================================================= -->
+        <!-- CONTENT -->
+        <!-- ================================================= -->
+
+        <div class="relative z-10 flex flex-1 flex-col p-4 sm:p-5">
+          <!-- ================================================= -->
+          <!-- HEADER -->
+          <!-- ================================================= -->
+
+          <div class="flex items-center justify-between gap-3">
+            <!-- Employee -->
+            <div class="flex min-w-0 items-center gap-2.5">
+              <!-- Avatar -->
+
+              <div class="relative shrink-0">
+                <!-- Avatar glow -->
+
+                <div
+                  class="pointer-events-none absolute -inset-1.5 rounded-xl bg-violet-500/20 blur-[8px] transition-all duration-300 group-hover/card:bg-fuchsia-500/25"
+                ></div>
+
+                <div
+                  class="relative flex h-9 w-9 items-center justify-center rounded-xl border border-violet-200/20 bg-gradient-to-br from-violet-600 via-purple-600 to-fuchsia-600 text-[11px] font-black text-white shadow-[inset_0_1px_2px_rgba(255,255,255,0.20),0_0_14px_rgba(139,92,246,0.25)]"
+                >
+                  {{ report.userName.charAt(0).toUpperCase() }}
+                </div>
+              </div>
+
+              <!-- Employee Details -->
+
+              <div class="min-w-0">
+                <h3
+                  class="truncate text-xs font-black leading-4 text-white/95"
+                  [title]="report.userName"
+                >
+                  {{ report.userName }}
+                </h3>
+
+                <p class="truncate text-[9px] font-medium leading-4 text-white/40">
+                  {{ report.reportDate | date: 'dd MMM yyyy' }}
+                </p>
+              </div>
             </div>
 
-            <div class="min-w-0">
-              <h3
-                class="truncate text-xs font-black leading-4 text-slate-800"
-                [title]="report.userName"
-              >
-                {{ report.userName }}
-              </h3>
+            <!-- REPORT BADGE -->
 
-              <p class="truncate text-[9px] font-medium leading-4 text-slate-400">
-                {{ report.reportDate | date: 'dd MMM yyyy' }}
-              </p>
+            <span
+              class="shrink-0 rounded-lg border border-violet-300/25 bg-violet-500/[0.10] px-2 py-1 text-[8px] font-black uppercase tracking-[0.08em] text-violet-200/80 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]"
+            >
+              Report
+            </span>
+          </div>
+
+          <!-- ================================================= -->
+          <!-- DIVIDER -->
+          <!-- ================================================= -->
+
+          <div
+            class="my-3 h-px bg-gradient-to-r from-transparent via-violet-300/20 to-transparent"
+          ></div>
+
+          <!-- ================================================= -->
+          <!-- TASKS DONE -->
+          <!-- ================================================= -->
+
+          <div class="relative z-10 min-h-0 flex-1">
+            <!-- Label -->
+
+            <div class="mb-2 flex items-center gap-2">
+              <div
+                class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-violet-300/15 bg-violet-500/[0.10] text-violet-300 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]"
+              >
+                <svg
+                  class="h-3.5 w-3.5 drop-shadow-[0_0_6px_rgba(139,92,246,0.45)]"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                  />
+                </svg>
+              </div>
+
+              <h4 class="text-[9px] font-black uppercase tracking-[0.1em] text-white/45">
+                Tasks Done
+              </h4>
+            </div>
+
+            <!-- Task Content -->
+
+            <div
+              class="rounded-xl border border-white/[0.08] bg-white/[0.055] px-3 py-2.5 text-[11px] leading-5 text-white/65 line-clamp-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)] transition-all duration-300 group-hover/card:border-violet-300/20 group-hover/card:bg-violet-500/[0.06] group-hover/card:text-white/75"
+            >
+              {{ report.tasksDoneToday || 'No tasks recorded' }}
             </div>
           </div>
 
-          <!-- Compact Badge -->
-          <span
-            class="shrink-0 rounded-lg border border-violet-200/40 bg-violet-50/70 px-2 py-1 text-[8px] font-black uppercase tracking-wide text-violet-600"
-          >
-            Report
-          </span>
-        </div>
+          <!-- ================================================= -->
+          <!-- VIEW DETAILS -->
+          <!-- ================================================= -->
 
-        <!-- Compact Divider -->
-        <div
-          class="my-3 h-px bg-gradient-to-r from-transparent via-slate-200/70 to-transparent"
-        ></div>
-
-        <!-- Tasks -->
-        <div class="relative z-10 min-h-0 flex-1">
-          <div class="mb-1.5 flex items-center gap-1.5">
-            <div
-              class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-indigo-50/80 text-indigo-500"
+          <div class="mt-3 border-t border-white/10 pt-3">
+            <button
+              type="button"
+              (click)="viewDetails(report); $event.stopPropagation()"
+              class="group/details relative flex min-h-[38px] w-full items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-violet-300/20 bg-violet-500/[0.07] text-[9px] font-bold uppercase tracking-[0.12em] text-violet-200/70 transition-all duration-300 hover:-translate-y-[1px] hover:border-violet-200/60 hover:bg-violet-500/[0.13] hover:text-white hover:shadow-[0_0_20px_rgba(139,92,246,0.20)] active:translate-y-0 active:scale-[0.98]"
             >
-              <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <!-- Light sweep -->
+
+              <span
+                class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/[0.08] to-transparent transition-transform duration-700 group-hover/details:translate-x-full"
+              ></span>
+
+              <span class="relative z-10"> View Details </span>
+
+              <svg
+                class="relative z-10 h-3 w-3 transition-transform duration-300 group-hover/details:translate-x-0.5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
                 <path
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   stroke-width="2"
-                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                  d="M9 5l7 7-7 7"
                 />
               </svg>
-            </div>
-
-            <h4 class="text-[9px] font-black uppercase tracking-[0.1em] text-slate-400">
-              Tasks Done
-            </h4>
+            </button>
           </div>
-
-          <p
-            title="{{ report.tasksDoneToday }}"
-            class="truncate text-[11px] leading-5 text-slate-600 sm:text-xs"
-            [title]="report.tasksDoneToday"
-          >
-            {{ report.tasksDoneToday || 'No tasks recorded' }}
-          </p>
         </div>
       </div>
+    </div>
     </div>
 
     <!-- =====================================================
          PAGINATION
          ===================================================== -->
+
     <div *ngIf="totalPages > 1" class="mt-6 flex items-center justify-center">
-      <div
-        class="flex items-center gap-2 rounded-2xl border border-white/40 bg-white/35 p-1.5 shadow-lg shadow-black/5 backdrop-blur-xl"
-      >
-        <!-- Previous -->
-        <button
-          type="button"
-          [disabled]="currentPage === 0"
-          (click)="onPageChange(currentPage - 1)"
-          class="flex h-9 items-center gap-1.5 rounded-xl px-3 text-xs font-bold text-slate-600 transition-all hover:bg-white/60 hover:text-violet-600 disabled:pointer-events-none disabled:opacity-30"
-        >
-          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M15 19l-7-7 7-7"
-            />
-          </svg>
+      <div class="group/pagination relative overflow-visible rounded-[18px] p-[1px]">
+        <!-- Outer purple glow -->
 
-          <span class="hidden sm:inline">Previous</span>
-        </button>
-
-        <!-- Page -->
         <div
-          class="flex h-9 min-w-20 items-center justify-center rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-3 text-xs font-black text-white shadow-md shadow-violet-500/20"
+          class="pointer-events-none absolute -inset-2 rounded-[22px] bg-gradient-to-r from-violet-600/20 via-purple-500/15 to-fuchsia-500/20 blur-[12px] opacity-70"
+        ></div>
+
+        <!-- Pagination container -->
+
+        <div
+          class="relative flex items-center gap-1 overflow-hidden rounded-[17px] border border-violet-300/20 bg-[rgba(139,92,246,0.10)] p-1.5 backdrop-blur-2xl shadow-[inset_0_1px_2px_rgba(255,255,255,0.10),0_8px_25px_rgba(0,0,0,0.25),0_0_16px_rgba(139,92,246,0.10)]"
         >
-          {{ currentPage + 1 }}
-          <span class="mx-1 text-white/50">/</span>
-          {{ totalPages }}
+          <!-- Top reflection -->
+
+          <div
+            class="pointer-events-none absolute left-5 right-5 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
+          ></div>
+
+          <!-- ================================================= -->
+          <!-- PREVIOUS -->
+          <!-- ================================================= -->
+
+          <button
+            type="button"
+            [disabled]="currentPage === 0"
+            (click)="onPageChange(currentPage - 1)"
+            class="group/prev relative flex h-9 items-center gap-1.5 rounded-xl border border-white/[0.07] bg-white/[0.035] px-3 text-xs font-bold text-white/55 transition-all duration-300 hover:border-violet-300/25 hover:bg-violet-500/[0.08] hover:text-violet-200 hover:shadow-[0_0_16px_rgba(139,92,246,0.12)] active:scale-[0.96] disabled:pointer-events-none disabled:opacity-25"
+          >
+            <svg
+              class="h-3.5 w-3.5 transition-transform duration-300 group-hover/prev:-translate-x-0.5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 19l-7-7 7-7"
+              />
+            </svg>
+
+            <span class="hidden sm:inline"> Previous </span>
+          </button>
+
+          <!-- ================================================= -->
+          <!-- CURRENT PAGE -->
+          <!-- ================================================= -->
+
+          <div
+            class="relative flex h-9 min-w-[58px] items-center justify-center overflow-hidden rounded-xl border border-violet-300/40 bg-gradient-to-r from-violet-600/[0.22] via-purple-500/[0.18] to-fuchsia-500/[0.18] px-3 text-xs font-black text-violet-100 shadow-[inset_0_1px_2px_rgba(255,255,255,0.12),0_0_16px_rgba(139,92,246,0.16)]"
+          >
+            <!-- Page glow -->
+
+            <div
+              class="pointer-events-none absolute -right-4 -top-4 h-10 w-10 rounded-full bg-violet-400/20 blur-xl"
+            ></div>
+
+            <span class="relative z-10">
+              {{ currentPage + 1 }}
+            </span>
+
+            <span class="relative z-10 mx-1 text-violet-200/40"> / </span>
+
+            <span class="relative z-10 text-white/60">
+              {{ totalPages }}
+            </span>
+          </div>
+
+          <!-- ================================================= -->
+          <!-- NEXT -->
+          <!-- ================================================= -->
+
+          <button
+            type="button"
+            [disabled]="currentPage === totalPages - 1"
+            (click)="onPageChange(currentPage + 1)"
+            class="group/next relative flex h-9 items-center gap-1.5 rounded-xl border border-white/[0.07] bg-white/[0.035] px-3 text-xs font-bold text-white/55 transition-all duration-300 hover:border-violet-300/25 hover:bg-violet-500/[0.08] hover:text-violet-200 hover:shadow-[0_0_16px_rgba(139,92,246,0.12)] active:scale-[0.96] disabled:pointer-events-none disabled:opacity-25"
+          >
+            <span class="hidden sm:inline"> Next </span>
+
+            <svg
+              class="h-3.5 w-3.5 transition-transform duration-300 group-hover/next:translate-x-0.5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 5l7 7-7 7"
+              />
+            </svg>
+          </button>
         </div>
-
-        <!-- Next -->
-        <button
-          type="button"
-          [disabled]="currentPage === totalPages - 1"
-          (click)="onPageChange(currentPage + 1)"
-          class="flex h-9 items-center gap-1.5 rounded-xl px-3 text-xs font-bold text-slate-600 transition-all hover:bg-white/60 hover:text-violet-600 disabled:pointer-events-none disabled:opacity-30"
-        >
-          <span class="hidden sm:inline">Next</span>
-
-          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M9 5l7 7-7 7"
-            />
-          </svg>
-        </button>
       </div>
     </div>
   </div>
@@ -436,524 +625,166 @@
      ========================================================= -->
 <div
   *ngIf="selectedReport"
-  class="relative z-[100]"
+  class="relative z-[10000]"
   aria-labelledby="modal-title"
   role="dialog"
   aria-modal="true"
 >
-  <!-- Overlay -->
+  <!-- ===================================================== -->
+  <!-- OVERLAY -->
+  <!-- ===================================================== -->
+
   <div
-    class="fixed inset-0 bg-slate-950/55 backdrop-blur-md"
+    class="fixed inset-0 bg-[#08051a]/75 backdrop-blur-md"
     aria-hidden="true"
     (click)="closeModal()"
   ></div>
 
-  <!-- Modal viewport -->
-  <div class="fixed inset-0 z-10 overflow-y-auto">
-    <div class="flex min-h-full items-center justify-center p-3 sm:p-5">
-      <!-- =====================================================
-           MODAL PANEL
-           ===================================================== -->
+  <!-- ===================================================== -->
+  <!-- MODAL VIEWPORT -->
+  <!-- ===================================================== -->
+
+  <div class="fixed inset-0 z-10 flex items-center justify-center p-2 sm:p-5">
+    <!-- ===================================================== -->
+    <!-- OUTER GLOW WRAPPER -->
+    <!-- ===================================================== -->
+
+    <div class="group/modal relative w-full max-w-2xl overflow-visible rounded-[28px] p-[1px]">
+      <!-- ================================================= -->
+      <!-- PURPLE / FUCHSIA OUTER GLOW -->
+      <!-- ================================================= -->
+
       <div
-        class="relative flex w-full max-w-2xl flex-col overflow-hidden rounded-[28px] border border-white/40 bg-white/75 shadow-[0_30px_100px_rgba(15,23,42,.28)] backdrop-blur-3xl"
+        class="pointer-events-none absolute -inset-3 rounded-[32px] bg-gradient-to-r from-violet-600/35 via-purple-500/25 to-fuchsia-500/30 blur-[18px] opacity-70 transition-all duration-300 group-hover/modal:opacity-90"
+      ></div>
+
+      <!-- ================================================= -->
+      <!-- MODAL -->
+      <!-- ================================================= -->
+
+      <div
+        class="relative max-h-[calc(100dvh-1rem)] overflow-y-auto overscroll-contain rounded-[27px] border border-violet-300/30 bg-[rgba(139,92,246,0.12)] backdrop-blur-2xl shadow-[inset_0_1px_2px_rgba(255,255,255,0.14),0_15px_55px_rgba(0,0,0,0.38),0_0_25px_rgba(139,92,246,0.18)] transition-all duration-300 sm:max-h-[94dvh] [scrollbar-width:thin] [scrollbar-color:rgba(139,92,246,0.35)_transparent]"
       >
-        <!-- Ambient glow -->
+        <!-- ================================================= -->
+        <!-- INTERNAL AMBIENT LIGHT -->
+        <!-- ================================================= -->
+
         <div
-          class="pointer-events-none absolute -right-28 -top-28 h-72 w-72 rounded-full bg-violet-400/15 blur-3xl"
+          class="pointer-events-none absolute -right-20 -top-20 h-52 w-52 rounded-full bg-violet-500/20 blur-[70px]"
         ></div>
 
         <div
-          class="pointer-events-none absolute -bottom-28 -left-28 h-64 w-64 rounded-full bg-fuchsia-400/10 blur-3xl"
+          class="pointer-events-none absolute -bottom-24 -left-16 h-48 w-48 rounded-full bg-fuchsia-500/10 blur-[65px]"
         ></div>
 
-<!-- ===================================================
-     HEADER
-     =================================================== -->
-<div
-  class="relative z-10 flex items-center justify-between gap-3
-         border-b border-white/40
-         bg-white/20
-         px-4 py-3.5
-         sm:px-6 sm:py-5"
->
-  <!-- Left: User information -->
-  <div class="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
-    <!-- Avatar -->
-    <div
-      class="flex h-10 w-10 shrink-0 items-center justify-center
-             rounded-xl
-             bg-gradient-to-br from-violet-600 via-indigo-600 to-fuchsia-600
-             text-sm font-black text-white
-             shadow-[0_10px_25px_rgba(124,58,237,.25)]
-             sm:h-11 sm:w-11 sm:rounded-2xl"
-    >
-      {{ selectedReport.userName.charAt(0).toUpperCase() }}
-    </div>
+        <!-- ================================================= -->
+        <!-- TOP GLASS REFLECTION -->
+        <!-- ================================================= -->
 
-    <!-- User / Date -->
-    <div class="min-w-0 flex-1">
-      <h3
-        id="modal-title"
-        class="truncate text-sm font-black text-slate-800 sm:text-lg"
-      >
-        {{ selectedReport.userName }}'s Report
-      </h3>
-
-      <div class="mt-0.5 flex min-w-0 items-center gap-1.5 sm:gap-2">
-        <svg
-          class="h-3 w-3 shrink-0 text-violet-500 sm:h-3.5 sm:w-3.5"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-          />
-        </svg>
-
-        <p
-          class="truncate text-[10px] font-semibold text-slate-400 sm:text-[11px]"
-          [title]="selectedReport.reportDate | date: 'fullDate'"
-        >
-          {{ selectedReport.reportDate | date: 'fullDate' }}
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Right: Actions -->
-  <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
-
-    <!-- Edit -->
-    <button
-      *ngIf="canEditSelectedReport() && !isEditMode"
-      type="button"
-      (click)="enterEditMode()"
-      class="group flex h-9 w-9 shrink-0 items-center justify-center
-             rounded-xl
-             border border-violet-200/60
-             bg-violet-50/60
-             text-violet-600
-             shadow-sm
-             backdrop-blur-xl
-             transition-all duration-200
-             hover:border-violet-300
-             hover:bg-violet-100
-             hover:shadow-md
-             active:scale-90
-             sm:h-10 sm:w-10"
-      title="Edit report"
-      aria-label="Edit report"
-    >
-      <svg
-        class="h-4 w-4 transition-transform duration-200 group-hover:scale-110 sm:h-[18px] sm:w-[18px]"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-        />
-      </svg>
-    </button>
-
-    <!-- Close -->
-    <button
-      type="button"
-      (click)="closeModal()"
-      class="group flex h-9 w-9 shrink-0 items-center justify-center
-             rounded-xl
-             border border-white/50
-             bg-white/45
-             text-slate-400
-             shadow-sm
-             backdrop-blur-xl
-             transition-all duration-200
-             hover:border-slate-200
-             hover:bg-white/70
-             hover:text-slate-700
-             hover:shadow-md
-             active:scale-90
-             sm:h-10 sm:w-10"
-      aria-label="Close report"
-    >
-      <svg
-        class="h-4 w-4 transition-transform duration-200 group-hover:rotate-90 sm:h-[18px] sm:w-[18px]"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M6 18L18 6M6 6l12 12"
-        />
-      </svg>
-    </button>
-
-  </div>
-</div>
-
-        <!-- ===================================================
-             CONTENT
-             =================================================== -->
-        @if (!isEditMode) {
-          <div class="relative z-10 max-h-[72vh] overflow-y-auto px-4 py-5 sm:px-6 sm:py-6">
-            <div class="space-y-4">
-              <!-- =================================================
-                 TASKS DONE
-                 ================================================= -->
-              <div class="group">
-                <div class="mb-2 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div
-                      class="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100/70 text-emerald-600"
-                    >
-                      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          d="M5 13l4 4L19 7"
-                        />
-                      </svg>
-                    </div>
-
-                    <div>
-                      <h4 class="text-xs font-black uppercase tracking-[0.1em] text-slate-700">
-                        Tasks Done Today
-                      </h4>
-
-                      <p class="text-[10px] font-medium text-slate-400">Completed work</p>
-                    </div>
-                  </div>
-
-                  <span
-                    class="rounded-lg bg-emerald-50 px-2 py-1 text-[9px] font-black uppercase text-emerald-600"
-                  >
-                    Completed
-                  </span>
-                </div>
-
-                <div
-                  class="max-h-64 overflow-y-auto rounded-2xl border border-emerald-100/60 bg-gradient-to-br from-emerald-50/70 to-teal-50/40 p-4 text-sm leading-6 text-slate-600 shadow-sm whitespace-pre-wrap break-words"
-                >
-                  {{ selectedReport.tasksDoneToday || 'No tasks recorded' }}
-                </div>
-              </div>
-
-              <!-- =================================================
-                 JUSTIFICATION
-                 ================================================= -->
-              <div *ngIf="selectedReport.justification">
-                <div class="mb-2 flex items-center gap-2">
-                  <div
-                    class="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100/70 text-amber-600"
-                  >
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M13 16h-1v-4h-1m1-4h.01M12 22a10 10 0 100-20 10 10 0 000 20z"
-                      />
-                    </svg>
-                  </div>
-
-                  <div>
-                    <h4 class="text-xs font-black uppercase tracking-[0.1em] text-slate-700">
-                      Justification
-                    </h4>
-
-                    <p class="text-[10px] font-medium text-slate-400">Additional context</p>
-                  </div>
-                </div>
-
-                <div
-                  class="max-h-64 overflow-y-auto rounded-2xl border border-amber-100/70 bg-gradient-to-br from-amber-50/70 to-orange-50/40 p-4 text-sm leading-6 text-slate-600 shadow-sm whitespace-pre-wrap break-words"
-                >
-                  {{ selectedReport.justification }}
-                </div>
-              </div>
-
-              <!-- =================================================
-                 HELP NEEDED
-                 ================================================= -->
-              <div *ngIf="selectedReport.helpNeeded">
-                <div class="mb-2 flex items-center gap-2">
-                  <div
-                    class="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-100/70 text-rose-600"
-                  >
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M12 9v2m0 4h.01M5.07 19h13.86a2 2 0 001.73-3L13.73 4a2 2 0 00-3.46 0L3.34 16a2 2 0 001.73 3z"
-                      />
-                    </svg>
-                  </div>
-
-                  <div>
-                    <h4 class="text-xs font-black uppercase tracking-[0.1em] text-slate-700">
-                      Help Needed
-                    </h4>
-
-                    <p class="text-[10px] font-medium text-slate-400">Requires attention</p>
-                  </div>
-                </div>
-
-                <div
-                  class="max-h-64 overflow-y-auto rounded-2xl border border-rose-100/70 bg-gradient-to-br from-rose-50/70 to-pink-50/40 p-4 text-sm leading-6 text-slate-600 shadow-sm whitespace-pre-wrap break-words"
-                >
-                  {{ selectedReport.helpNeeded }}
-                </div>
-              </div>
-
-              <!-- =================================================
-                 ACTIVE REQUESTS
-                 ================================================= -->
-              <div *ngIf="activeRequestsSnapshotParsed.length > 0">
-                <!-- Section divider -->
-                <div
-                  class="my-5 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent"
-                ></div>
-
-                <div class="mb-3 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div
-                      class="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-100/70 text-indigo-600"
-                    >
-                      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a3 3 0 006 0M12 12h4m-4 4h3"
-                        />
-                      </svg>
-                    </div>
-
-                    <div>
-                      <h4 class="text-xs font-black uppercase tracking-[0.1em] text-slate-700">
-                        Active Requests
-                      </h4>
-
-                      <p class="text-[10px] font-medium text-slate-400">
-                        Requests at time of report
-                      </p>
-                    </div>
-                  </div>
-
-                  <span
-                    class="rounded-lg bg-indigo-50 px-2 py-1 text-[9px] font-black text-indigo-600"
-                  >
-                    {{ activeRequestsSnapshotParsed.length }}
-                  </span>
-                </div>
-
-                <!-- Requests -->
-                <div class="space-y-2">
-                  <div
-                    *ngFor="let req of activeRequestsSnapshotParsed"
-                    class="group flex items-center justify-between gap-3 rounded-2xl border border-white/50 bg-white/45 px-3.5 py-3 shadow-sm backdrop-blur-xl transition-all hover:bg-white/65"
-                  >
-                    <div class="flex min-w-0 items-center gap-3">
-                      <div
-                        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-100/80 text-slate-500"
-                      >
-                        <svg
-                          class="h-3.5 w-3.5"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                          />
-                        </svg>
-                      </div>
-
-                      <span
-                        class="min-w-0 truncate text-xs font-bold text-slate-700"
-                        [title]="req.title"
-                      >
-                        {{ req.title }}
-                      </span>
-                    </div>
-
-                    <span
-                      class="shrink-0 rounded-lg border border-indigo-100 bg-indigo-50/80 px-2 py-1 text-[9px] font-black uppercase tracking-wide text-indigo-600"
-                    >
-                      {{ req.status }}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        } @else {
-          <div class="relative z-10 max-h-[72vh] overflow-y-auto px-4 py-5 sm:px-6 sm:py-6">
-            <div class="space-y-4">
-              <!-- =================================================
-         TASKS DONE TODAY
-         ================================================= -->
-              <div class="group">
-                <div class="mb-2 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <!-- Icon -->
-                    <div
-                      class="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100/70 text-emerald-600"
-                    >
-                      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          d="M5 13l4 4L19 7"
-                        />
-                      </svg>
-                    </div>
-
-                    <div>
-                      <h4 class="text-xs font-black uppercase tracking-[0.1em] text-slate-700">
-                        Tasks Done Today
-                      </h4>
-
-                      <p class="text-[10px] font-medium text-slate-400">Completed work</p>
-                    </div>
-                  </div>
-
-                  <span
-                    class="rounded-lg bg-emerald-50 px-2 py-1 text-[9px] font-black uppercase text-emerald-600"
-                  >
-                    Editing
-                  </span>
-                </div>
-
-                <!-- Editable content -->
-                <textarea
-                  [(ngModel)]="editForm.tasksDoneToday"
-                  rows="5"
-                  placeholder="What did you accomplish today?"
-                  class="block max-h-64 min-h-[120px] w-full resize-y overflow-y-auto rounded-2xl border border-emerald-100/60 bg-gradient-to-br from-emerald-50/70 to-teal-50/40 p-4 text-sm leading-6 text-slate-600 shadow-sm outline-none transition-all placeholder:text-slate-400 focus:border-emerald-300 focus:bg-emerald-50/80 focus:ring-4 focus:ring-emerald-200/40"
-                ></textarea>
-              </div>
-
-              <!-- =================================================
-         JUSTIFICATION
-         ================================================= -->
-              <div>
-                <div class="mb-2 flex items-center gap-2">
-                  <!-- Icon -->
-                  <div
-                    class="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100/70 text-amber-600"
-                  >
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M13 16h-1v-4h-1m1-4h.01M12 22a10 10 0 100-20 10 10 0 000 20z"
-                      />
-                    </svg>
-                  </div>
-
-                  <div>
-                    <h4 class="text-xs font-black uppercase tracking-[0.1em] text-slate-700">
-                      Justification
-                    </h4>
-
-                    <p class="text-[10px] font-medium text-slate-400">Additional context</p>
-                  </div>
-                </div>
-
-                <!-- Editable content -->
-                <textarea
-                  [(ngModel)]="editForm.justification"
-                  rows="4"
-                  placeholder="Any context or reasoning..."
-                  class="block max-h-64 min-h-[100px] w-full resize-y overflow-y-auto rounded-2xl border border-amber-100/70 bg-gradient-to-br from-amber-50/70 to-orange-50/40 p-4 text-sm leading-6 text-slate-600 shadow-sm outline-none transition-all placeholder:text-slate-400 focus:border-amber-300 focus:bg-amber-50/80 focus:ring-4 focus:ring-amber-200/40"
-                ></textarea>
-              </div>
-
-              <!-- =================================================
-         HELP NEEDED
-         ================================================= -->
-              <div>
-                <div class="mb-2 flex items-center gap-2">
-                  <!-- Icon -->
-                  <div
-                    class="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-100/70 text-rose-600"
-                  >
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M12 9v2m0 4h.01M5.07 19h13.86a2 2 0 001.73-3L13.73 4a2 2 0 00-3.46 0L3.34 16a2 2 0 001.73 3z"
-                      />
-                    </svg>
-                  </div>
-
-                  <div>
-                    <h4 class="text-xs font-black uppercase tracking-[0.1em] text-slate-700">
-                      Help Needed
-                    </h4>
-
-                    <p class="text-[10px] font-medium text-slate-400">Requires attention</p>
-                  </div>
-                </div>
-
-                <!-- Editable content -->
-                <textarea
-                  [(ngModel)]="editForm.helpNeeded"
-                  rows="3"
-                  placeholder="Do you need help with anything?"
-                  class="block max-h-64 min-h-[80px] w-full resize-y overflow-y-auto rounded-2xl border border-rose-100/70 bg-gradient-to-br from-rose-50/70 to-pink-50/40 p-4 text-sm leading-6 text-slate-600 shadow-sm outline-none transition-all placeholder:text-slate-400 focus:border-rose-300 focus:bg-rose-50/80 focus:ring-4 focus:ring-rose-200/40"
-                ></textarea>
-              </div>
-            </div>
-          </div>
-        }
-        <!-- ===================================================
-             FOOTER
-             =================================================== -->
         <div
-          class="relative z-10 flex items-center justify-between gap-3 border-t border-white/40 bg-white/20 px-5 py-4 sm:px-6"
-        >
-          <div class="hidden items-center gap-2 sm:flex">
-            <div class="h-2 w-2 rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500"></div>
+          class="pointer-events-none absolute left-8 right-8 top-0 z-50 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
+        ></div>
 
-            <span class="text-[10px] font-semibold text-slate-400"> Daily Progress Report </span>
-          </div>
+        <!-- ================================================= -->
+        <!-- CONTENT -->
+        <!-- ================================================= -->
 
-          <!-- Footer Actions -->
+        <div class="relative z-10">
+          <!-- ================================================= -->
+          <!-- HEADER -->
+          <!-- ================================================= -->
+
           <div
-            class="relative z-20 flex flex-col-reverse gap-2.5 border-t border-white/40 px-4 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-6"
+            class="relative flex items-center justify-between gap-3 border-b border-white/10 bg-white/[0.035] px-4 py-4 sm:px-6 sm:py-5"
           >
-            @if (!isEditMode) {
+            <!-- ================================================= -->
+            <!-- USER -->
+            <!-- ================================================= -->
+
+            <div class="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
+              <!-- Avatar -->
+
+              <div
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 via-purple-600 to-fuchsia-600 text-sm font-black text-white shadow-[0_0_18px_rgba(139,92,246,0.30)] sm:h-11 sm:w-11 sm:rounded-2xl"
+              >
+                {{ selectedReport.userName.charAt(0).toUpperCase() }}
+              </div>
+
+              <!-- User / Date -->
+
+              <div class="min-w-0 flex-1">
+                <h3 id="modal-title" class="truncate text-sm font-black text-white sm:text-lg">
+                  {{ selectedReport.userName }}'s Report
+                </h3>
+
+                <div class="mt-0.5 flex min-w-0 items-center gap-1.5 sm:gap-2">
+                  <svg
+                    class="h-3 w-3 shrink-0 text-violet-300 sm:h-3.5 sm:w-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                    />
+                  </svg>
+
+                  <p
+                    class="truncate text-[10px] font-semibold text-white/40 sm:text-[11px]"
+                    [title]="selectedReport.reportDate | date: 'fullDate'"
+                  >
+                    {{ selectedReport.reportDate | date: 'fullDate' }}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- ================================================= -->
+            <!-- ACTIONS -->
+            <!-- ================================================= -->
+
+            <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
+              <!-- Edit -->
+
+              <button
+                *ngIf="canEditSelectedReport() && !isEditMode"
+                type="button"
+                (click)="enterEditMode()"
+                title="Edit report"
+                aria-label="Edit report"
+                class="group flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-violet-300/30 bg-violet-500/[0.08] text-violet-200 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-[2px] hover:border-violet-200/70 hover:bg-violet-500/[0.16] hover:text-white hover:shadow-[0_0_20px_rgba(139,92,246,0.25)] active:scale-90 sm:h-10 sm:w-10"
+              >
+                <svg
+                  class="h-4 w-4 transition-transform duration-300 group-hover:scale-110 sm:h-[18px] sm:w-[18px]"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                  />
+                </svg>
+              </button>
+
               <!-- Close -->
+
               <button
                 type="button"
                 (click)="closeModal()"
-                class="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-2xl border border-indigo-200/60 px-5 py-3 text-xs font-black text-indigo-700 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-indigo-300 hover:bg-white/80 hover:shadow-[0_10px_30px_rgba(99,102,241,.15)] active:translate-y-0 sm:w-auto"
+                aria-label="Close report"
+                class="group flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.10] bg-white/[0.055] text-white/45 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-[2px] hover:border-violet-300/40 hover:bg-violet-500/[0.10] hover:text-white hover:shadow-[0_0_18px_rgba(139,92,246,0.20)] active:scale-90 sm:h-10 sm:w-10"
               >
                 <svg
-                  class="h-4 w-4 transition-transform duration-300 group-hover:rotate-90"
+                  class="h-4 w-4 transition-transform duration-300 group-hover:rotate-90 sm:h-[18px] sm:w-[18px]"
                   fill="none"
-                  stroke="currentColor"
                   viewBox="0 0 24 24"
+                  stroke="currentColor"
                 >
                   <path
                     stroke-linecap="round"
@@ -962,73 +793,444 @@
                     d="M6 18L18 6M6 6l12 12"
                   />
                 </svg>
-
-                <span>Close Report</span>
               </button>
-            } @else {
-              <!-- Cancel -->
-              <button
-                type="button"
-                (click)="cancelEdit()"
-                [disabled]="editSaving"
-                class="group flex w-full items-center justify-center gap-2 rounded-2xl border border-slate-200/70 px-5 py-3 text-xs font-bold text-slate-600 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-white/80 hover:text-slate-800 hover:shadow-md active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
-              >
-                <svg
-                  class="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+            </div>
+          </div>
+
+          <!-- ================================================= -->
+          <!-- VIEW MODE -->
+          <!-- ================================================= -->
+
+          @if (!isEditMode) {
+            <div
+              class="relative z-10 max-h-[70dvh] overflow-y-auto px-4 py-5 sm:max-h-[72dvh] sm:px-6 sm:py-6 [scrollbar-width:thin] [scrollbar-color:rgba(139,92,246,0.25)_transparent]"
+            >
+              <div class="space-y-4">
+                <!-- ================================================= -->
+                <!-- TASKS DONE -->
+                <!-- ================================================= -->
+
+                <div class="group">
+                  <div class="mb-2 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <div
+                        class="flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-300/20 bg-emerald-500/[0.10] text-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.08)]"
+                      >
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M5 13l4 4L19 7"
+                          />
+                        </svg>
+                      </div>
+
+                      <div>
+                        <h4 class="text-xs font-black uppercase tracking-[0.1em] text-white/80">
+                          Tasks Done Today
+                        </h4>
+
+                        <p class="text-[10px] font-medium text-white/40">Completed work</p>
+                      </div>
+                    </div>
+
+                    <span
+                      class="rounded-lg border border-emerald-300/20 bg-emerald-500/[0.08] px-2 py-1 text-[9px] font-black uppercase text-emerald-300"
+                    >
+                      Completed
+                    </span>
+                  </div>
+
+                  <div
+                    class="max-h-64 overflow-y-auto rounded-2xl border border-white/[0.10] bg-white/[0.055] p-4 text-sm leading-6 text-white/65 shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)] whitespace-pre-wrap break-words transition-all duration-300 hover:border-violet-300/25 hover:bg-violet-500/[0.06] [scrollbar-width:thin] [scrollbar-color:rgba(139,92,246,0.25)_transparent]"
+                  >
+                    {{ selectedReport.tasksDoneToday || 'No tasks recorded' }}
+                  </div>
+                </div>
+
+                <!-- ================================================= -->
+                <!-- JUSTIFICATION -->
+                <!-- ================================================= -->
+
+                <div *ngIf="selectedReport.justification">
+                  <div class="mb-2 flex items-center gap-2">
+                    <div
+                      class="flex h-8 w-8 items-center justify-center rounded-xl border border-amber-300/20 bg-amber-500/[0.10] text-amber-300"
+                    >
+                      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M13 16h-1v-4h-1m1-4h.01M12 22a10 10 0 100-20 10 10 0 000 20z"
+                        />
+                      </svg>
+                    </div>
+
+                    <div>
+                      <h4 class="text-xs font-black uppercase tracking-[0.1em] text-white/80">
+                        Justification
+                      </h4>
+
+                      <p class="text-[10px] font-medium text-white/40">Additional context</p>
+                    </div>
+                  </div>
+
+                  <div
+                    class="max-h-64 overflow-y-auto rounded-2xl border border-white/[0.10] bg-white/[0.055] p-4 text-sm leading-6 text-white/65 shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)] whitespace-pre-wrap break-words transition-all duration-300 hover:border-violet-300/25 hover:bg-violet-500/[0.06]"
+                  >
+                    {{ selectedReport.justification }}
+                  </div>
+                </div>
+
+                <!-- ================================================= -->
+                <!-- HELP NEEDED -->
+                <!-- ================================================= -->
+
+                <div *ngIf="selectedReport.helpNeeded">
+                  <div class="mb-2 flex items-center gap-2">
+                    <div
+                      class="flex h-8 w-8 items-center justify-center rounded-xl border border-rose-300/20 bg-rose-500/[0.10] text-rose-300"
+                    >
+                      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M12 9v2m0 4h.01M5.07 19h13.86a2 2 0 001.73-3L13.73 4a2 2 0 00-3.46 0L3.34 16a2 2 0 001.73 3z"
+                        />
+                      </svg>
+                    </div>
+
+                    <div>
+                      <h4 class="text-xs font-black uppercase tracking-[0.1em] text-white/80">
+                        Help Needed
+                      </h4>
+
+                      <p class="text-[10px] font-medium text-white/40">Requires attention</p>
+                    </div>
+                  </div>
+
+                  <div
+                    class="max-h-64 overflow-y-auto rounded-2xl border border-white/[0.10] bg-white/[0.055] p-4 text-sm leading-6 text-white/65 shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)] whitespace-pre-wrap break-words transition-all duration-300 hover:border-violet-300/25 hover:bg-violet-500/[0.06]"
+                  >
+                    {{ selectedReport.helpNeeded }}
+                  </div>
+                </div>
+
+                <!-- ================================================= -->
+                <!-- ACTIVE REQUESTS -->
+                <!-- ================================================= -->
+
+                <div *ngIf="activeRequestsSnapshotParsed.length > 0">
+                  <div
+                    class="my-5 h-px bg-gradient-to-r from-transparent via-violet-300/20 to-transparent"
+                  ></div>
+
+                  <div class="mb-3 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <div
+                        class="flex h-8 w-8 items-center justify-center rounded-xl border border-indigo-300/20 bg-indigo-500/[0.10] text-indigo-300"
+                      >
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a3 3 0 006 0M12 12h4m-4 4h3"
+                          />
+                        </svg>
+                      </div>
+
+                      <div>
+                        <h4 class="text-xs font-black uppercase tracking-[0.1em] text-white/80">
+                          Active Requests
+                        </h4>
+
+                        <p class="text-[10px] font-medium text-white/40">
+                          Requests at time of report
+                        </p>
+                      </div>
+                    </div>
+
+                    <span
+                      class="rounded-lg border border-indigo-300/20 bg-indigo-500/[0.08] px-2 py-1 text-[9px] font-black text-indigo-300"
+                    >
+                      {{ activeRequestsSnapshotParsed.length }}
+                    </span>
+                  </div>
+
+                  <div class="space-y-2">
+                    <div
+                      *ngFor="let req of activeRequestsSnapshotParsed"
+                      class="group flex items-center justify-between gap-3 rounded-2xl border border-white/[0.10] bg-white/[0.055] px-3.5 py-3 shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)] backdrop-blur-xl transition-all duration-300 hover:border-violet-300/25 hover:bg-violet-500/[0.07]"
+                    >
+                      <div class="flex min-w-0 items-center gap-3">
+                        <div
+                          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.045] text-white/40"
+                        >
+                          <svg
+                            class="h-3.5 w-3.5"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                            />
+                          </svg>
+                        </div>
+
+                        <span
+                          class="min-w-0 truncate text-xs font-bold text-white/75"
+                          [title]="req.title"
+                        >
+                          {{ req.title }}
+                        </span>
+                      </div>
+
+                      <span
+                        class="shrink-0 rounded-lg border border-indigo-300/20 bg-indigo-500/[0.08] px-2 py-1 text-[9px] font-black uppercase tracking-wide text-indigo-300"
+                      >
+                        {{ req.status }}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          } @else {
+            <!-- ================================================= -->
+            <!-- EDIT MODE -->
+            <!-- ================================================= -->
+
+            <div
+              class="relative z-10 max-h-[70dvh] overflow-y-auto px-4 py-5 sm:max-h-[72dvh] sm:px-6 sm:py-6 [scrollbar-width:thin] [scrollbar-color:rgba(139,92,246,0.25)_transparent]"
+            >
+              <div class="space-y-4">
+                <!-- ================================================= -->
+                <!-- TASKS DONE -->
+                <!-- ================================================= -->
+
+                <div>
+                  <div class="mb-2 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <div
+                        class="flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-300/20 bg-emerald-500/[0.10] text-emerald-300"
+                      >
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M5 13l4 4L19 7"
+                          />
+                        </svg>
+                      </div>
+
+                      <div>
+                        <h4 class="text-xs font-black uppercase tracking-[0.1em] text-white/80">
+                          Tasks Done Today
+                        </h4>
+
+                        <p class="text-[10px] font-medium text-white/40">Completed work</p>
+                      </div>
+                    </div>
+
+                    <span
+                      class="rounded-lg border border-emerald-300/20 bg-emerald-500/[0.08] px-2 py-1 text-[9px] font-black uppercase text-emerald-300"
+                    >
+                      Editing
+                    </span>
+                  </div>
+
+                  <textarea
+                    [(ngModel)]="editForm.tasksDoneToday"
+                    rows="5"
+                    placeholder="What did you accomplish today?"
+                    class="block max-h-64 min-h-[120px] w-full resize-y overflow-y-auto rounded-2xl border border-white/[0.10] bg-white/[0.055] p-4 text-sm leading-6 text-white/75 shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)] outline-none transition-all duration-300 placeholder:text-white/25 focus:border-emerald-300/40 focus:bg-emerald-500/[0.06] focus:ring-4 focus:ring-emerald-500/[0.08]"
+                  ></textarea>
+                </div>
+
+                <!-- ================================================= -->
+                <!-- JUSTIFICATION -->
+                <!-- ================================================= -->
+
+                <div>
+                  <div class="mb-2 flex items-center gap-2">
+                    <div
+                      class="flex h-8 w-8 items-center justify-center rounded-xl border border-amber-300/20 bg-amber-500/[0.10] text-amber-300"
+                    >
+                      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M13 16h-1v-4h-1m1-4h.01M12 22a10 10 0 100-20 10 10 0 000 20z"
+                        />
+                      </svg>
+                    </div>
+
+                    <div>
+                      <h4 class="text-xs font-black uppercase tracking-[0.1em] text-white/80">
+                        Justification
+                      </h4>
+
+                      <p class="text-[10px] font-medium text-white/40">Additional context</p>
+                    </div>
+                  </div>
+
+                  <textarea
+                    [(ngModel)]="editForm.justification"
+                    rows="4"
+                    placeholder="Any context or reasoning..."
+                    class="block max-h-64 min-h-[100px] w-full resize-y overflow-y-auto rounded-2xl border border-white/[0.10] bg-white/[0.055] p-4 text-sm leading-6 text-white/75 shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)] outline-none transition-all duration-300 placeholder:text-white/25 focus:border-amber-300/40 focus:bg-amber-500/[0.06] focus:ring-4 focus:ring-amber-500/[0.08]"
+                  ></textarea>
+                </div>
+
+                <!-- ================================================= -->
+                <!-- HELP NEEDED -->
+                <!-- ================================================= -->
+
+                <div>
+                  <div class="mb-2 flex items-center gap-2">
+                    <div
+                      class="flex h-8 w-8 items-center justify-center rounded-xl border border-rose-300/20 bg-rose-500/[0.10] text-rose-300"
+                    >
+                      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M12 9v2m0 4h.01M5.07 19h13.86a2 2 0 001.73-3L13.73 4a2 2 0 00-3.46 0L3.34 16a2 2 0 001.73 3z"
+                        />
+                      </svg>
+                    </div>
+
+                    <div>
+                      <h4 class="text-xs font-black uppercase tracking-[0.1em] text-white/80">
+                        Help Needed
+                      </h4>
+
+                      <p class="text-[10px] font-medium text-white/40">Requires attention</p>
+                    </div>
+                  </div>
+
+                  <textarea
+                    [(ngModel)]="editForm.helpNeeded"
+                    rows="3"
+                    placeholder="Do you need help with anything?"
+                    class="block max-h-64 min-h-[80px] w-full resize-y overflow-y-auto rounded-2xl border border-white/[0.10] bg-white/[0.055] p-4 text-sm leading-6 text-white/75 shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)] outline-none transition-all duration-300 placeholder:text-white/25 focus:border-rose-300/40 focus:bg-rose-500/[0.06] focus:ring-4 focus:ring-rose-500/[0.08]"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+          }
+
+          <!-- ================================================= -->
+          <!-- FOOTER -->
+          <!-- ================================================= -->
+
+          <div class="relative z-10 border-t border-white/10 bg-white/[0.035] px-4 py-4 sm:px-6">
+            <div class="flex flex-col-reverse gap-2.5 sm:flex-row sm:items-center sm:justify-end">
+              @if (!isEditMode) {
+                <!-- Close -->
+
+                <button
+                  type="button"
+                  (click)="closeModal()"
+                  class="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl border border-white/[0.10] bg-white/[0.055] px-5 py-3 text-xs font-black text-white/60 shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)] transition-all duration-300 hover:-translate-y-0.5 hover:border-violet-300/40 hover:bg-violet-500/[0.10] hover:text-white hover:shadow-[0_0_22px_rgba(139,92,246,0.15)] active:translate-y-0 sm:w-auto"
                 >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M6 18L18 6M6 6l12-12"
-                  />
-                </svg>
+                  <svg
+                    class="h-4 w-4 transition-transform duration-300 group-hover:rotate-90"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  </svg>
 
-                <span>Cancel</span>
-              </button>
+                  <span>Close Report</span>
+                </button>
+              } @else {
+                <!-- Cancel -->
 
-              <!-- Save Changes -->
-              <button
-                type="button"
-                (click)="saveEdit()"
-                [disabled]="editSaving || !editForm.tasksDoneToday.trim()"
-                class="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-r from-violet-600 via-indigo-600 to-fuchsia-600 px-6 py-3 text-xs font-black text-white shadow-[0_12px_30px_rgba(99,102,241,.30)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(99,102,241,.40)] active:translate-y-0 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none sm:w-auto"
-              >
-                <!-- Shine -->
-                <span
-                  class="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-transparent opacity-70 transition-opacity group-hover:opacity-100"
-                ></span>
-
-                <!-- Saving -->
-                <span
-                  *ngIf="editSaving"
-                  class="relative h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
-                ></span>
-
-                <!-- Save icon -->
-                <svg
-                  *ngIf="!editSaving"
-                  class="relative h-4 w-4 transition-transform duration-300 group-hover:scale-110"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+                <button
+                  type="button"
+                  (click)="cancelEdit()"
+                  [disabled]="editSaving"
+                  class="group flex w-full items-center justify-center gap-2 rounded-xl border border-white/[0.10] bg-white/[0.055] px-5 py-3 text-xs font-bold text-white/55 shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)] transition-all duration-300 hover:-translate-y-0.5 hover:border-white/[0.20] hover:bg-white/[0.09] hover:text-white hover:shadow-md active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                 >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2.5"
-                    d="M5 12l4 4L19 8"
-                  />
-                </svg>
+                  <svg
+                    class="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  </svg>
 
-                <span class="relative">
-                  {{ editSaving ? 'Saving…' : 'Save Changes' }}
-                </span>
-              </button>
-            }
+                  <span>Cancel</span>
+                </button>
+
+                <!-- Save Changes -->
+
+                <button
+                  type="button"
+                  (click)="saveEdit()"
+                  [disabled]="editSaving || !editForm.tasksDoneToday.trim()"
+                  class="group/save relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl border border-violet-300/40 bg-gradient-to-r from-violet-500/[0.20] via-purple-500/[0.16] to-fuchsia-500/[0.14] px-6 py-3 text-xs font-black text-violet-100 shadow-[inset_0_1px_1px_rgba(255,255,255,0.12),0_0_18px_rgba(139,92,246,0.14)] transition-all duration-300 hover:-translate-y-0.5 hover:border-violet-200/80 hover:from-violet-500/[0.28] hover:via-purple-500/[0.22] hover:to-fuchsia-500/[0.20] hover:text-white hover:shadow-[inset_0_1px_2px_rgba(255,255,255,0.18),0_0_25px_rgba(139,92,246,0.28),0_8px_20px_rgba(0,0,0,0.20)] active:translate-y-0 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none sm:w-auto"
+                >
+                  <!-- Shine -->
+
+                  <span
+                    class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover/save:translate-x-full"
+                  ></span>
+
+                  <!-- Saving -->
+
+                  <span
+                    *ngIf="editSaving"
+                    class="relative h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
+                  ></span>
+
+                  <!-- Save icon -->
+
+                  <svg
+                    *ngIf="!editSaving"
+                    class="relative h-4 w-4 transition-transform duration-300 group-hover/save:scale-110"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2.5"
+                      d="M5 12l4 4L19 8"
+                    />
+                  </svg>
+
+                  <span class="relative">
+                    {{ editSaving ? 'Saving…' : 'Save Changes' }}
+                  </span>
+                </button>
+              }
+            </div>
           </div>
         </div>
       </div>

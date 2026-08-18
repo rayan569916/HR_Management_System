@@ -9,11 +9,12 @@ import { environment } from '../../../environment/environment';
 import { RemarksModalComponent } from '../../../shared/components/remarks-modal/remarks-modal.component';
 import { ChatPanelComponent } from '../../../shared/components/chat-panel/chat-panel.component';
 import { AfterViewInit, ElementRef, ViewChild } from '@angular/core';
+import { StatusBadgeComponent } from '../../../shared/components/status-badge/status-badge.component';
 
 @Component({
   selector: 'app-approval-history',
   standalone: true,
-  imports: [CommonModule, FormsModule, GlassCardComponent, RemarksModalComponent, ChatPanelComponent],
+  imports: [CommonModule, FormsModule, GlassCardComponent, RemarksModalComponent, ChatPanelComponent,StatusBadgeComponent ],
   templateUrl: './history.html',
 })
 export class HistoryComponent implements OnInit, OnChanges, AfterViewInit {
