@@ -1,6 +1,5 @@
 import { Component, OnInit, inject, signal, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { GlassCardComponent } from '../../../shared/components/glass-card/glass-card.component';
 import { StatusBadgeComponent } from '../../../shared/components/status-badge/status-badge.component';
 import { ServiceRequestService, HistoryRequest } from '../../../services/service-request.service';
 import { ProgressModalComponent } from '../../../shared/components/progress-modal/progress-modal.component';
@@ -12,7 +11,7 @@ import { ActivatedRoute } from '@angular/router';
 @Component({
   selector: 'app-my-tasks',
   standalone: true,
-  imports: [CommonModule, FormsModule, GlassCardComponent, StatusBadgeComponent, ProgressModalComponent, ChatPanelComponent],
+  imports: [CommonModule, FormsModule, StatusBadgeComponent, ProgressModalComponent, ChatPanelComponent],
   templateUrl: './my-tasks.component.html',
 })
 export class MyTasksComponent implements OnInit {

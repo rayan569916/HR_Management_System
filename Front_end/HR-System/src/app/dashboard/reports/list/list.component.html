@@ -327,128 +327,175 @@
         </button>
       </div>
     </div>
-<div
-  *ngIf="!isLoading && filteredReports.length > 0"
-  class="grid grid-cols-2 gap-3"
-> 
-    <!-- =====================================================
+    <div
+      *ngIf="!isLoading && filteredReports.length > 0"
+      class="grid grid-cols-1 md:grid-cols-2 gap-3"
+    >
+      <!-- =====================================================
          REPORT GRID
          ===================================================== -->
 
-    <div
-      *ngFor="let report of filteredReports"
-      (click)="viewDetails(report)"
-      class="group/card relative mb-3 overflow-visible rounded-[24px] p-[1px] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.985]"
-     >
-      <!-- ================================================= -->
-      <!-- PURPLE / FUCHSIA AMBIENT GLOW -->
-      <!-- ================================================= -->
-
       <div
-        class="pointer-events-none absolute -inset-2 rounded-[28px] bg-gradient-to-r from-violet-600/35 via-purple-500/25 to-fuchsia-500/30 blur-[16px] opacity-60 transition-all duration-300 group-hover/card:opacity-90 group-hover/card:blur-[20px]"
-      ></div>
-
-      <!-- ================================================= -->
-      <!-- CARD -->
-      <!-- ================================================= -->
-
-      <div
-        class="relative flex min-h-[190px] flex-col overflow-hidden rounded-[23px] border border-violet-300/30 bg-[rgba(139,92,246,0.12)] backdrop-blur-2xl shadow-[inset_0_1px_2px_rgba(255,255,255,0.14),0_8px_30px_rgba(0,0,0,0.32),0_0_16px_rgba(139,92,246,0.16)] transition-all duration-300 group-hover/card:border-violet-300/55 group-hover/card:bg-[rgba(139,92,246,0.16)] group-hover/card:shadow-[inset_0_1px_2px_rgba(255,255,255,0.18),0_12px_35px_rgba(0,0,0,0.38),0_0_25px_rgba(139,92,246,0.28)] sm:min-h-[200px]"
+        *ngFor="let report of filteredReports"
+        (click)="viewDetails(report)"
+        class="group/card relative mb-3 overflow-visible rounded-[24px] p-[1px] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.985]"
       >
         <!-- ================================================= -->
-        <!-- INTERNAL AMBIENT LIGHT -->
+        <!-- PURPLE / FUCHSIA AMBIENT GLOW -->
         <!-- ================================================= -->
 
         <div
-          class="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-violet-500/20 blur-[55px] transition-all duration-500 group-hover/card:bg-violet-400/30"
-        ></div>
-
-        <div
-          class="pointer-events-none absolute -bottom-20 -left-10 h-36 w-36 rounded-full bg-fuchsia-500/10 blur-[55px]"
+          class="pointer-events-none absolute -inset-2 rounded-[28px] bg-gradient-to-r from-violet-600/35 via-purple-500/25 to-fuchsia-500/30 blur-[16px] opacity-60 transition-all duration-300 group-hover/card:opacity-90 group-hover/card:blur-[20px]"
         ></div>
 
         <!-- ================================================= -->
-        <!-- TOP GLASS REFLECTION -->
+        <!-- CARD -->
         <!-- ================================================= -->
 
         <div
-          class="pointer-events-none absolute left-6 right-6 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
-        ></div>
-
-        <!-- ================================================= -->
-        <!-- CONTENT -->
-        <!-- ================================================= -->
-
-        <div class="relative z-10 flex flex-1 flex-col p-4 sm:p-5">
+          class="relative flex min-h-[190px] flex-col overflow-hidden rounded-[23px] border border-violet-300/30 bg-[rgba(139,92,246,0.12)] backdrop-blur-2xl shadow-[inset_0_1px_2px_rgba(255,255,255,0.14),0_8px_30px_rgba(0,0,0,0.32),0_0_16px_rgba(139,92,246,0.16)] transition-all duration-300 group-hover/card:border-violet-300/55 group-hover/card:bg-[rgba(139,92,246,0.16)] group-hover/card:shadow-[inset_0_1px_2px_rgba(255,255,255,0.18),0_12px_35px_rgba(0,0,0,0.38),0_0_25px_rgba(139,92,246,0.28)] sm:min-h-[200px]"
+        >
           <!-- ================================================= -->
-          <!-- HEADER -->
-          <!-- ================================================= -->
-
-          <div class="flex items-center justify-between gap-3">
-            <!-- Employee -->
-            <div class="flex min-w-0 items-center gap-2.5">
-              <!-- Avatar -->
-
-              <div class="relative shrink-0">
-                <!-- Avatar glow -->
-
-                <div
-                  class="pointer-events-none absolute -inset-1.5 rounded-xl bg-violet-500/20 blur-[8px] transition-all duration-300 group-hover/card:bg-fuchsia-500/25"
-                ></div>
-
-                <div
-                  class="relative flex h-9 w-9 items-center justify-center rounded-xl border border-violet-200/20 bg-gradient-to-br from-violet-600 via-purple-600 to-fuchsia-600 text-[11px] font-black text-white shadow-[inset_0_1px_2px_rgba(255,255,255,0.20),0_0_14px_rgba(139,92,246,0.25)]"
-                >
-                  {{ report.userName.charAt(0).toUpperCase() }}
-                </div>
-              </div>
-
-              <!-- Employee Details -->
-
-              <div class="min-w-0">
-                <h3
-                  class="truncate text-xs font-black leading-4 text-white/95"
-                  [title]="report.userName"
-                >
-                  {{ report.userName }}
-                </h3>
-
-                <p class="truncate text-[9px] font-medium leading-4 text-white/40">
-                  {{ report.reportDate | date: 'dd MMM yyyy' }}
-                </p>
-              </div>
-            </div>
-
-            <!-- REPORT BADGE -->
-
-            <span
-              class="shrink-0 rounded-lg border border-violet-300/25 bg-violet-500/[0.10] px-2 py-1 text-[8px] font-black uppercase tracking-[0.08em] text-violet-200/80 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]"
-            >
-              Report
-            </span>
-          </div>
-
-          <!-- ================================================= -->
-          <!-- DIVIDER -->
+          <!-- INTERNAL AMBIENT LIGHT -->
           <!-- ================================================= -->
 
           <div
-            class="my-3 h-px bg-gradient-to-r from-transparent via-violet-300/20 to-transparent"
+            class="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-violet-500/20 blur-[55px] transition-all duration-500 group-hover/card:bg-violet-400/30"
+          ></div>
+
+          <div
+            class="pointer-events-none absolute -bottom-20 -left-10 h-36 w-36 rounded-full bg-fuchsia-500/10 blur-[55px]"
           ></div>
 
           <!-- ================================================= -->
-          <!-- TASKS DONE -->
+          <!-- TOP GLASS REFLECTION -->
           <!-- ================================================= -->
 
-          <div class="relative z-10 min-h-0 flex-1">
-            <!-- Label -->
+          <div
+            class="pointer-events-none absolute left-6 right-6 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
+          ></div>
 
-            <div class="mb-2 flex items-center gap-2">
-              <div
-                class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-violet-300/15 bg-violet-500/[0.10] text-violet-300 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]"
+          <!-- ================================================= -->
+          <!-- CONTENT -->
+          <!-- ================================================= -->
+
+          <div class="relative z-10 flex flex-1 flex-col p-4 sm:p-5">
+            <!-- ================================================= -->
+            <!-- HEADER -->
+            <!-- ================================================= -->
+
+            <div class="flex items-center justify-between gap-3">
+              <!-- Employee -->
+              <div class="flex min-w-0 items-center gap-2.5">
+                <!-- Avatar -->
+
+                <div class="relative shrink-0">
+                  <!-- Avatar glow -->
+
+                  <div
+                    class="pointer-events-none absolute -inset-1.5 rounded-xl bg-violet-500/20 blur-[8px] transition-all duration-300 group-hover/card:bg-fuchsia-500/25"
+                  ></div>
+
+                  <div
+                    class="relative flex h-9 w-9 items-center justify-center rounded-xl border border-violet-200/20 bg-gradient-to-br from-violet-600 via-purple-600 to-fuchsia-600 text-[11px] font-black text-white shadow-[inset_0_1px_2px_rgba(255,255,255,0.20),0_0_14px_rgba(139,92,246,0.25)]"
+                  >
+                    {{ report.userName.charAt(0).toUpperCase() }}
+                  </div>
+                </div>
+
+                <!-- Employee Details -->
+
+                <div class="min-w-0">
+                  <h3
+                    class="truncate text-xs font-black leading-4 text-white/95"
+                    [title]="report.userName"
+                  >
+                    {{ report.userName }}
+                  </h3>
+
+                  <p class="truncate text-[9px] font-medium leading-4 text-white/40">
+                    {{ report.reportDate | date: 'dd MMM yyyy' }}
+                  </p>
+                </div>
+              </div>
+
+              <!-- REPORT BADGE -->
+
+              <span
+                class="shrink-0 rounded-lg border border-violet-300/25 bg-violet-500/[0.10] px-2 py-1 text-[8px] font-black uppercase tracking-[0.08em] text-violet-200/80 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]"
               >
+                Report
+              </span>
+            </div>
+
+            <!-- ================================================= -->
+            <!-- DIVIDER -->
+            <!-- ================================================= -->
+
+            <div
+              class="my-3 h-px bg-gradient-to-r from-transparent via-violet-300/20 to-transparent"
+            ></div>
+
+            <!-- ================================================= -->
+            <!-- TASKS DONE -->
+            <!-- ================================================= -->
+
+            <div class="relative z-10 min-h-0 flex-1">
+              <!-- Label -->
+
+              <div class="mb-2 flex items-center gap-2">
+                <div
+                  class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-violet-300/15 bg-violet-500/[0.10] text-violet-300 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]"
+                >
+                  <svg
+                    class="h-3.5 w-3.5 drop-shadow-[0_0_6px_rgba(139,92,246,0.45)]"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                    />
+                  </svg>
+                </div>
+
+                <h4 class="text-[9px] font-black uppercase tracking-[0.1em] text-white/45">
+                  Tasks Done
+                </h4>
+              </div>
+
+              <!-- Task Content -->
+
+              <div
+                class="rounded-xl border border-white/[0.08] bg-white/[0.055] px-3 py-2.5 text-[11px] leading-5 text-white/65 line-clamp-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)] transition-all duration-300 group-hover/card:border-violet-300/20 group-hover/card:bg-violet-500/[0.06] group-hover/card:text-white/75"
+              >
+                {{ report.tasksDoneToday || 'No tasks recorded' }}
+              </div>
+            </div>
+
+            <!-- ================================================= -->
+            <!-- VIEW DETAILS -->
+            <!-- ================================================= -->
+
+            <div class="mt-3 border-t border-white/10 pt-3">
+              <button
+                type="button"
+                (click)="viewDetails(report); $event.stopPropagation()"
+                class="group/details relative flex min-h-[38px] w-full items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-violet-300/20 bg-violet-500/[0.07] text-[9px] font-bold uppercase tracking-[0.12em] text-violet-200/70 transition-all duration-300 hover:-translate-y-[1px] hover:border-violet-200/60 hover:bg-violet-500/[0.13] hover:text-white hover:shadow-[0_0_20px_rgba(139,92,246,0.20)] active:translate-y-0 active:scale-[0.98]"
+              >
+                <!-- Light sweep -->
+
+                <span
+                  class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/[0.08] to-transparent transition-transform duration-700 group-hover/details:translate-x-full"
+                ></span>
+
+                <span class="relative z-10"> View Details </span>
+
                 <svg
-                  class="h-3.5 w-3.5 drop-shadow-[0_0_6px_rgba(139,92,246,0.45)]"
+                  class="relative z-10 h-3 w-3 transition-transform duration-300 group-hover/details:translate-x-0.5"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -457,61 +504,14 @@
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     stroke-width="2"
-                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                    d="M9 5l7 7-7 7"
                   />
                 </svg>
-              </div>
-
-              <h4 class="text-[9px] font-black uppercase tracking-[0.1em] text-white/45">
-                Tasks Done
-              </h4>
+              </button>
             </div>
-
-            <!-- Task Content -->
-
-            <div
-              class="rounded-xl border border-white/[0.08] bg-white/[0.055] px-3 py-2.5 text-[11px] leading-5 text-white/65 line-clamp-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)] transition-all duration-300 group-hover/card:border-violet-300/20 group-hover/card:bg-violet-500/[0.06] group-hover/card:text-white/75"
-            >
-              {{ report.tasksDoneToday || 'No tasks recorded' }}
-            </div>
-          </div>
-
-          <!-- ================================================= -->
-          <!-- VIEW DETAILS -->
-          <!-- ================================================= -->
-
-          <div class="mt-3 border-t border-white/10 pt-3">
-            <button
-              type="button"
-              (click)="viewDetails(report); $event.stopPropagation()"
-              class="group/details relative flex min-h-[38px] w-full items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-violet-300/20 bg-violet-500/[0.07] text-[9px] font-bold uppercase tracking-[0.12em] text-violet-200/70 transition-all duration-300 hover:-translate-y-[1px] hover:border-violet-200/60 hover:bg-violet-500/[0.13] hover:text-white hover:shadow-[0_0_20px_rgba(139,92,246,0.20)] active:translate-y-0 active:scale-[0.98]"
-            >
-              <!-- Light sweep -->
-
-              <span
-                class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/[0.08] to-transparent transition-transform duration-700 group-hover/details:translate-x-full"
-              ></span>
-
-              <span class="relative z-10"> View Details </span>
-
-              <svg
-                class="relative z-10 h-3 w-3 transition-transform duration-300 group-hover/details:translate-x-0.5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
-            </button>
           </div>
         </div>
       </div>
-    </div>
     </div>
 
     <!-- =====================================================

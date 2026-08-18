@@ -429,67 +429,62 @@
           <!-- TOP ROW -->
           <!-- ================================================= -->
 
-          <div class="flex items-start justify-between gap-2">
-            <!-- LEFT -->
-            <div class="min-w-0 flex-1">
-              <!-- ID + TITLE -->
+<div class="flex min-w-0 items-start justify-between gap-2">
+  <!-- LEFT -->
+  <div class="min-w-0 flex-1">
+    <!-- ID + TITLE -->
+    <div class="flex min-w-0 items-center gap-2">
+      <span
+        class="shrink-0 font-mono text-[9px] font-bold tracking-[0.12em] text-violet-200/70"
+      >
+        REQ-{{ req.id }}
+      </span>
 
-              <div class="flex min-w-0 items-center gap-2">
-                <span
-                  class="shrink-0 font-mono text-[9px] font-bold tracking-[0.12em] text-violet-200/70"
-                >
-                  REQ-{{ req.id }}
-                </span>
+      <h3
+        class="min-w-0 truncate text-[13px] font-bold leading-snug text-white/90 transition-colors duration-300 group-hover/card:text-white"
+        [title]="req.title"
+      >
+        {{ req.title }}
+      </h3>
+    </div>
 
-                <h3
-                  class="min-w-0 truncate text-[13px] font-bold leading-snug text-white/90 transition-colors duration-300 group-hover/card:text-white"
-                >
-                  {{ req.title }}
-                </h3>
-              </div>
+    <!-- META -->
+    <div class="mt-2 flex items-center justify-between text-[9px]">
+      <!-- Priority -->
+      <span
+        class="flex min-w-0 items-center gap-1.5 truncate font-bold uppercase tracking-wider text-white/65"
+      >
+        <span
+          class="h-1.5 w-1.5 shrink-0 rounded-full shadow-[0_0_8px_currentColor]"
+          [ngClass]="{
+            'bg-red-500 text-red-500': req.priority === 'URGENT',
+            'bg-orange-500 text-orange-500': req.priority === 'HIGH',
+            'bg-yellow-400 text-yellow-400': req.priority === 'MEDIUM',
+            'bg-blue-400 text-blue-400': req.priority === 'LOW'
+          }"
+        ></span>
 
-              <!-- ================================================= -->
-              <!-- META -->
-              <!-- ================================================= -->
+        <span class="truncate">
+          {{ req.priority }}
+        </span>
+      </span>
 
-              <div class="mt-2 flex items-center justify-between text-[9px]">
-                <!-- Priority -->
+      <!-- Date -->
+      <span class="ml-2 shrink-0 font-medium text-white/45">
+        {{ req.createdAt | date: 'MMM d' }}
+      </span>
+    </div>
+  </div>
 
-                <span
-                  class="flex items-center gap-1.5 font-bold uppercase tracking-wider text-white/65"
-                >
-                  <span
-                    class="h-1.5 w-1.5 shrink-0 rounded-full shadow-[0_0_8px_currentColor]"
-                    [ngClass]="{
-                      'bg-red-500 text-red-500': req.priority === 'URGENT',
-
-                      'bg-orange-500 text-orange-500': req.priority === 'HIGH',
-
-                      'bg-yellow-400 text-yellow-400': req.priority === 'MEDIUM',
-
-                      'bg-blue-400 text-blue-400': req.priority === 'LOW',
-                    }"
-                  ></span>
-
-                  {{ req.priority }}
-                </span>
-
-                <!-- Date -->
-
-                <span class="font-medium text-white/45">
-                  {{ req.createdAt | date: 'MMM d' }}
-                </span>
-              </div>
-            </div>
-
-            <!-- ================================================= -->
-            <!-- STATUS -->
-            <!-- ================================================= -->
-
-            <div class="relative z-10 shrink-0">
-              <app-status-badge [statusValue]="req.status"></app-status-badge>
-            </div>
-          </div>
+  <!-- STATUS -->
+  <div
+    class="relative z-10 min-w-0 max-w-[125px] shrink-0 overflow-hidden sm:max-w-[160px]"
+  >
+    <app-status-badge
+      [statusValue]="req.status"
+    ></app-status-badge>
+  </div>
+</div>
 
           <!-- ================================================= -->
           <!-- ASSIGNEE / DEPARTMENT -->

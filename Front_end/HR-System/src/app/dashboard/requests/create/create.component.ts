@@ -1,7 +1,6 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
-import { GlassCardComponent } from '../../../shared/components/glass-card/glass-card.component';
 import { ServiceRequestService, User } from '../../../services/service-request.service';
 import { Router } from '@angular/router';
 import { environment } from '../../../environment/environment';
@@ -9,7 +8,7 @@ import { environment } from '../../../environment/environment';
 @Component({
   selector: 'app-create-request',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, GlassCardComponent],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './create.component.html',
 })
 export class CreateRequestComponent implements OnInit {

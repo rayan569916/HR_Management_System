@@ -1,7 +1,6 @@
 import { Component, OnInit, inject, signal, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { GlassCardComponent } from '../../../shared/components/glass-card/glass-card.component';
 import { StatusBadgeComponent } from '../../../shared/components/status-badge/status-badge.component';
 import { ServiceRequestService, MyRequest, HistoryRequest } from '../../../services/service-request.service';
 import { ActivatedRoute, RouterModule } from '@angular/router';
@@ -13,7 +12,7 @@ import { ChatPanelComponent } from '../../../shared/components/chat-panel/chat-p
 @Component({
   selector: 'app-list-requests',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, GlassCardComponent, StatusBadgeComponent, RemarksModalComponent, ChatPanelComponent],
+  imports: [CommonModule, FormsModule, RouterModule, StatusBadgeComponent, RemarksModalComponent, ChatPanelComponent],
   templateUrl: './list.component.html'
 })
 export class ListRequestsComponent implements OnInit {

@@ -2,7 +2,6 @@ import { Component, OnInit, OnChanges, SimpleChanges, inject, signal, PLATFORM_I
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { GlassCardComponent } from '../../../shared/components/glass-card/glass-card.component';
 import { ServiceRequestService, HistoryRequest } from '../../../services/service-request.service';
 import { AuthService } from '../../../services/auth.service';
 import { environment } from '../../../environment/environment';
@@ -14,7 +13,7 @@ import { StatusBadgeComponent } from '../../../shared/components/status-badge/st
 @Component({
   selector: 'app-approval-history',
   standalone: true,
-  imports: [CommonModule, FormsModule, GlassCardComponent, RemarksModalComponent, ChatPanelComponent,StatusBadgeComponent ],
+  imports: [CommonModule, FormsModule, RemarksModalComponent, ChatPanelComponent,StatusBadgeComponent ],
   templateUrl: './history.html',
 })
 export class HistoryComponent implements OnInit, OnChanges, AfterViewInit {
