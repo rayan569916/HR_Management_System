@@ -1,22 +1,90 @@
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
+/* ================================================= */
+/* WALLET MARQUEE */
+/* ================================================= */
+
+.wallet-marquee {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+
+  width: max-content !important;
+  max-width: none !important;
+
+  align-items: stretch;
+
+  transform: translate3d(0, 0, 0);
+
+  will-change: transform;
 }
 
-.scrollbar-hide {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+
+/* ================================================= */
+/* EACH SET */
+/* ================================================= */
+
+.wallet-marquee-group {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+
+  width: max-content !important;
+  min-width: max-content !important;
+
+  flex: 0 0 auto !important;
+
+  align-items: stretch;
+
+  gap: 12px;
+
+  padding-right: 12px;
 }
 
-@keyframes wallet-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+
+/* ================================================= */
+/* EACH CARD WRAPPER */
+/* ================================================= */
+
+.wallet-marquee-item {
+  display: block !important;
+
+  width: 200px !important;
+  min-width: 200px !important;
+  max-width: 200px !important;
+
+  flex: 0 0 200px !important;
+
+  position: relative;
 }
 
-.animate-wallet-marquee {
-  animation: wallet-marquee 22s linear infinite;
+
+/* ================================================= */
+/* ANIMATION */
+/* ================================================= */
+
+.wallet-marquee-running {
+  animation: wallet-marquee-slide 20s linear infinite;
 }
 
-.marquee-track:hover .animate-wallet-marquee {
+
+/* ================================================= */
+/* MOVE ONE COMPLETE GROUP */
+/* ================================================= */
+
+@keyframes wallet-marquee-slide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-1485px, 0, 0);
+  }
+}
+
+
+/* ================================================= */
+/* PAUSE ON HOVER */
+/* ================================================= */
+
+.wallet-marquee-running:hover {
   animation-play-state: paused;
 }
-

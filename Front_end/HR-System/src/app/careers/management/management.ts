@@ -1281,4 +1281,20 @@ export class Management implements OnInit, OnDestroy {
   closeFolderEdit(): void {
     this.openFolderEditAppId = null;
   }
+
+
+  getAge(realDob: string | null | undefined): number | null {
+  if (!realDob) return null;
+  const dob = new Date(realDob);
+  if (isNaN(dob.getTime())) return null;
+  const diff = Date.now() - dob.getTime();
+  return Math.floor(diff / (1000 * 60 * 60 * 24 * 365.25));
+}
+
+carAvailableLabel(app: any): string {
+  if (!app.carAvailable) return '—';
+  const yes = app.carAvailable.toLowerCase() === 'yes';
+  if (!yes) return 'No';
+  return app.carType ? `Yes • ${app.carType}` : 'Yes';
+}
 }

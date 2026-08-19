@@ -9,6 +9,7 @@ import { AuthService } from '../../services/auth.service';
   standalone: true,
   imports: [CommonModule, GlassCardComponent],
   templateUrl: './overview.html',
+  styleUrl: './overview.css'
 })
 export class Overview implements OnInit {
 
@@ -68,17 +69,17 @@ export class Overview implements OnInit {
 
 
 
-toggleBalance(userId: number): void {
-  if (this.hiddenBalances.has(userId)) {
-    this.hiddenBalances.delete(userId);
-  } else {
-    this.hiddenBalances.add(userId);
+  toggleBalance(userId: number): void {
+    if (this.hiddenBalances.has(userId)) {
+      this.hiddenBalances.delete(userId);
+    } else {
+      this.hiddenBalances.add(userId);
+    }
   }
-}
 
-isBalanceHidden(userId: number): boolean {
-  return this.hiddenBalances.has(userId);
-}
+  isBalanceHidden(userId: number): boolean {
+    return this.hiddenBalances.has(userId);
+  }
 
   ngOnInit() {
     this.payrollService.getMyWallet().subscribe(w => this.wallet.set(w));

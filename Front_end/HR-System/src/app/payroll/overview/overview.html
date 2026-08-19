@@ -190,88 +190,168 @@
       </div>
     </div>
   </div>
-<!-- Mobile: auto-looping marquee -->
-<div class="md:hidden overflow-hidden marquee-track">
-  <div class="flex w-max py-2 animate-wallet-marquee">
-    <!-- Set 1 — trailing mr-3 makes this set's width = 5 cards + 5 gaps -->
-    <div class="flex gap-3 mr-3">
-      @for (stat of walletStats(); track stat.label) {
-        <ng-container *ngTemplateOutlet="statCard; context: { $implicit: stat }"></ng-container>
-      }
-    </div>
-    <!-- Set 2 — identical width so -50% lands exactly on the start of set 1 -->
-    <div class="flex gap-3 mr-3" aria-hidden="true">
-      @for (stat of walletStats(); track stat.label) {
-        <ng-container *ngTemplateOutlet="statCard; context: { $implicit: stat }"></ng-container>
+  <!-- ================================================= -->
+  <!-- MOBILE WALLET MARQUEE -->
+  <!-- ================================================= -->
+
+  <div class="md:hidden w-full overflow-hidden my-2">
+    <div class="wallet-marquee" [class.wallet-marquee-running]="walletStats().length > 1">
+      <!-- ================= SET 1 ================= -->
+
+      <div class="wallet-marquee-group">
+        @for (stat of walletStats(); track stat.label) {
+          <div class="wallet-marquee-item">
+            <ng-container *ngTemplateOutlet="statCard; context: { $implicit: stat }"></ng-container>
+          </div>
+        }
+      </div>
+
+      <!-- ================= SET 2 ================= -->
+
+      @if (walletStats().length > 1) {
+        <div class="wallet-marquee-group" aria-hidden="true">
+          @for (stat of walletStats(); track stat.label) {
+            <div class="wallet-marquee-item">
+              <ng-container
+                *ngTemplateOutlet="statCard; context: { $implicit: stat }"
+              ></ng-container>
+            </div>
+          }
+        </div>
       }
     </div>
   </div>
-</div>
 
-<!-- Desktop: unchanged static grid -->
-<div class="hidden md:grid md:grid-cols-5 md:gap-4 my-2">
-  @for (stat of walletStats(); track stat.label) {
-    <ng-container *ngTemplateOutlet="statCard; context: { $implicit: stat }"></ng-container>
-  }
-</div>
+  <!-- Desktop: unchanged static grid -->
+  <div class="hidden md:grid md:grid-cols-5 md:gap-4 my-2">
+    @for (stat of walletStats(); track stat.label) {
+      <ng-container *ngTemplateOutlet="statCard; context: { $implicit: stat }"></ng-container>
+    }
+  </div>
 
-<ng-template #statCard let-stat>
-  <div
-    class="relative min-w-[170px] overflow-hidden rounded-[24px] border border-white/10 bg-gradient-to-br from-[#14752a] via-[#1b9a34] to-[#36d43c] shadow-[0_15px_35px_rgba(63,201,138,.18)] transition-all duration-300 hover:-translate-y-1"
-  >
-    <div class="absolute inset-0 bg-gradient-to-br from-white/15 via-white/5 to-transparent"></div>
-    <div class="absolute left-3 right-3 top-0 h-10 rounded-full bg-white/15 blur-xl"></div>
-    <div class="absolute -right-10 -top-10 h-24 w-24 rounded-full bg-white/10 blur-3xl"></div>
-    <div class="absolute inset-[1px] rounded-[24px] border border-white/10"></div>
+  <ng-template #statCard let-stat>
+    <div
+      class="relative min-w-[170px] overflow-hidden rounded-[24px] border border-white/10 bg-gradient-to-br from-[#14752a] via-[#1b9a34] to-[#36d43c] shadow-[0_15px_35px_rgba(63,201,138,.18)] transition-all duration-300 hover:-translate-y-1"
+    >
+      <div
+        class="absolute inset-0 bg-gradient-to-br from-white/15 via-white/5 to-transparent"
+      ></div>
+      <div class="absolute left-3 right-3 top-0 h-10 rounded-full bg-white/15 blur-xl"></div>
+      <div class="absolute -right-10 -top-10 h-24 w-24 rounded-full bg-white/10 blur-3xl"></div>
+      <div class="absolute inset-[1px] rounded-[24px] border border-white/10"></div>
 
-    <div class="relative z-10 p-4">
-      <div class="flex items-center justify-between">
-        <div class="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/10 backdrop-blur-xl">
-          <svg *ngIf="stat.icon === 'pending'" class="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3M12 3a9 9 0 100 18 9 9 0 000-18" />
-          </svg>
-          <svg *ngIf="stat.icon === 'salary'" class="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 8c-2 0-4 1-4 3s2 3 4 3 4 1 4 3-2 3-4 3m0-12V5m0 14v-2" />
-          </svg>
-          <svg *ngIf="stat.icon === 'bonus'" class="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 17l-5 3 1.5-6L4 9l6-.5L12 3l2 5.5L20 9l-4.5 5 1.5 6z" />
-          </svg>
-          <svg *ngIf="stat.icon === 'commission'" class="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 17l5-5 4 4 5-8" />
-          </svg>
-          <svg *ngIf="stat.icon === 'deduction'" class="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 12H4" />
-          </svg>
+      <div class="relative z-10 p-4">
+        <div class="flex items-center justify-between">
+          <div
+            class="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/10 backdrop-blur-xl"
+          >
+            <svg
+              *ngIf="stat.icon === 'pending'"
+              class="h-5 w-5 text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 8v4l3 3M12 3a9 9 0 100 18 9 9 0 000-18"
+              />
+            </svg>
+            <svg
+              *ngIf="stat.icon === 'salary'"
+              class="h-5 w-5 text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 8c-2 0-4 1-4 3s2 3 4 3 4 1 4 3-2 3-4 3m0-12V5m0 14v-2"
+              />
+            </svg>
+            <svg
+              *ngIf="stat.icon === 'bonus'"
+              class="h-5 w-5 text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 17l-5 3 1.5-6L4 9l6-.5L12 3l2 5.5L20 9l-4.5 5 1.5 6z"
+              />
+            </svg>
+            <svg
+              *ngIf="stat.icon === 'commission'"
+              class="h-5 w-5 text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 17l5-5 4 4 5-8"
+              />
+            </svg>
+            <svg
+              *ngIf="stat.icon === 'deduction'"
+              class="h-5 w-5 text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 12H4" />
+            </svg>
+          </div>
+
+          <span
+            class="h-2.5 w-2.5 rounded-full"
+            [ngClass]="{
+              'bg-yellow-300 shadow-[0_0_10px_rgba(253,224,71,.8)]': stat.accent === 'yellow',
+              'bg-emerald-300 shadow-[0_0_10px_rgba(52,211,153,.8)]': stat.accent === 'green',
+              'bg-lime-300 shadow-[0_0_10px_rgba(163,230,53,.8)]': stat.accent === 'lime',
+              'bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,.8)]': stat.accent === 'cyan',
+              'bg-red-300 shadow-[0_0_10px_rgba(252,165,165,.8)]': stat.accent === 'red',
+            }"
+          ></span>
         </div>
 
-        <span
-          class="h-2.5 w-2.5 rounded-full"
-          [ngClass]="{
-            'bg-yellow-300 shadow-[0_0_10px_rgba(253,224,71,.8)]': stat.accent === 'yellow',
-            'bg-emerald-300 shadow-[0_0_10px_rgba(52,211,153,.8)]': stat.accent === 'green',
-            'bg-lime-300 shadow-[0_0_10px_rgba(163,230,53,.8)]': stat.accent === 'lime',
-            'bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,.8)]': stat.accent === 'cyan',
-            'bg-red-300 shadow-[0_0_10px_rgba(252,165,165,.8)]': stat.accent === 'red',
-          }"
-        ></span>
-      </div>
+        <p class="mt-5 text-[15px] font-semibold text-white">{{ stat.label }}</p>
+        <h2 class="mt-2 text-[18px] font-bold text-white">{{ stat.value }}</h2>
 
-      <p class="mt-5 text-[15px] font-semibold text-white">{{ stat.label }}</p>
-      <h2 class="mt-2 text-[18px] font-bold text-white">{{ stat.value }}</h2>
+        <div class="mt-4 border-t border-white/10"></div>
 
-      <div class="mt-4 border-t border-white/10"></div>
-
-      <div class="mt-3 flex items-center justify-between">
-        <span class="text-[11px] text-white/75">{{ stat.sub }}</span>
-        <button class="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/10">
-          <svg class="h-3.5 w-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
+        <div class="mt-3 flex items-center justify-between">
+          <span class="text-[11px] text-white/75">{{ stat.sub }}</span>
+          <button
+            class="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/10"
+          >
+            <svg
+              class="h-3.5 w-3.5 text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 5l7 7-7 7"
+              />
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
-  </div>
-</ng-template>
+  </ng-template>
   <!-- History -->
   <app-glass-card customClass="p-4 sm:p-6">
     <div class="flex items-center justify-between gap-3 mb-4 sm:mb-5">
