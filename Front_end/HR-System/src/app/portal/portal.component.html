@@ -6,13 +6,20 @@
   <!-- Dynamic Background Layer -->
   <div class="absolute inset-0 z-0">
     <!-- Mobile/Tablet Dynamic Rotating Background Layer -->
-    <div class="block md:hidden absolute inset-0">
+    <!-- <div class="block md:hidden absolute inset-0">
       <img
         *ngFor="let bg of backgroundImages; let i = index"
         [src]="bg"
         class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out"
         [class.opacity-100]="i === currentBgIndex"
         [class.opacity-0]="i !== currentBgIndex"
+        alt="Hero Background"
+      />
+    </div> -->
+    <div class="block md:hidden absolute inset-0">
+      <img
+        src="/icons/testBg1.jpg"
+        class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out"
         alt="Hero Background"
       />
     </div>
@@ -25,9 +32,9 @@
     />
 
     <!-- Cinematic Gradients -->
-    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/10"></div>
+    <div class="hidden md:block absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/10"></div>
     <div
-      class="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-transparent"
+      class="hidden md:block absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-transparent"
     ></div>
 
     <!-- Floating Light Particles (Optional aesthetic detail) -->
@@ -46,9 +53,1539 @@
     </div>
   </div>
 
+  <!-- ========================================================= -->
+  <!-- MOBILE HOME SCREEN -->
+  <!-- ========================================================= -->
+
+  <div
+    class="md:hidden relative mx-auto flex h-dvh w-full max-w-[430px] flex-col overflow-hidden px-4 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+  >
+    <!-- ======================================================= -->
+    <!-- PHONE SCREEN -->
+    <!-- ======================================================= -->
+
+    <div class="relative z-50 flex h-full flex-col pt-2 pb-6 sm:py-4">
+      <!-- ===================================================== -->
+      <!-- MOBILE HEADER (TOP) -->
+      <!-- ===================================================== -->
+      <header
+        class="shrink-0 relative mt-10 z-[9999] overflow-visible mb-6 rounded-[22px] sm:rounded-[26px] border border-white/[0.18] bg-white/[0.055] backdrop-blur-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.12), inset_0_-1px_2px_rgba(0,0,0,0.15), 0_10px_35px_rgba(0,0,0,0.10)]"
+      >
+        <!-- AMBIENT HEADER GLOWS -->
+        <div
+          class="pointer-events-none absolute -left-10 -top-10 h-24 w-24 rounded-full bg-violet-500/[0.12] blur-3xl"
+        ></div>
+        <div
+          class="pointer-events-none absolute -right-10 -top-10 h-24 w-24 rounded-full bg-fuchsia-500/[0.08] blur-3xl"
+        ></div>
+        <!-- Top glass reflection -->
+        <div
+          class="pointer-events-none absolute left-[8%] right-[8%] top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"
+        ></div>
+
+        <div
+          class="relative z-10 flex items-center justify-between h-[58px] sm:h-[68px] px-3 sm:px-5"
+        >
+          <!-- BRAND -->
+          <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <!-- Logo -->
+            <a
+              routerLink="/portal"
+              class="group relative flex shrink-0 h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-[14px] sm:rounded-[16px] border border-white/[0.18] bg-white/[0.07] backdrop-blur-xl shadow-[inset_0_1px_2px_rgba(255,255,255,0.14), 0_6px_20px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:border-violet-400/30"
+            >
+              <div
+                class="pointer-events-none absolute -inset-2 rounded-[18px] bg-violet-500/15 blur-xl opacity-70 transition-all duration-300 group-hover:bg-violet-500/25 group-hover:opacity-100"
+              ></div>
+              <img
+                src="/icons/logo-no_bg.png"
+                alt="Captain Cargo"
+                class="relative z-10 h-8 w-8 sm:h-10 sm:w-10 object-contain"
+              />
+            </a>
+            <!-- Brand text -->
+            <div class="flex flex-col min-w-0 leading-none">
+              <span
+                class="truncate text-[16px] sm:text-xl tracking-[0.12em] text-violet-600"
+                style="font-family: Broadway, 'Limelight', serif; font-weight: normal"
+              >
+                CAPTAIN
+              </span>
+              <span
+                class="mt-0.5 truncate text-[8px] sm:text-[10px] font-semibold tracking-[0.28em] uppercase text-gray-500"
+              >
+                STAFFS
+              </span>
+            </div>
+          </div>
+
+          <!-- DESKTOP NAVIGATION (Hidden on mobile) -->
+          <nav class="hidden md:flex items-center gap-1.5 ml-auto mr-6">
+            <!-- Navigation links would go here -->
+          </nav>
+
+          <!-- PROFILE -->
+          <div class="profile-dropdown-container relative z-[10000] shrink-0">
+            <button
+              type="button"
+              (click)="toggleProfile()"
+              class="group relative flex items-center justify-center h-10 w-10 sm:h-11 sm:w-11 rounded-[14px] sm:rounded-[15px] border border-white/[0.18] bg-white/[0.07] backdrop-blur-xl shadow-[inset_0_1px_2px_rgba(255,255,255,0.14), 0_6px_20px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:border-violet-400/35"
+            >
+              <span
+                class="pointer-events-none absolute -inset-2 rounded-[18px] bg-violet-500/15 blur-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              ></span>
+              <span
+                class="relative z-10 flex h-8 w-8 sm:h-9 sm:w-9 overflow-hidden items-center justify-center rounded-xl bg-gradient-to-tr from-violet-600 to-fuchsia-500 text-white font-bold text-[10px] sm:text-xs shadow-[0_0_14px_rgba(139,92,246,0.30)]"
+              >
+                <img
+                  *ngIf="userProfile?.id"
+                  [src]="getAvatarUrl(userProfile?.id)"
+                  (error)="
+                    $any($event.target).style.display = 'none';
+                    desktopFallback.style.display = 'block'
+                  "
+                  class="absolute inset-0 h-full w-full object-cover"
+                  alt="Avatar"
+                />
+                <span #desktopFallback [style.display]="userProfile?.id ? 'none' : 'block'">{{
+                  getInitials()
+                }}</span>
+              </span>
+            </button>
+
+            <!-- PROFILE DROPDOWN -->
+            <div
+              *ngIf="isProfileOpen()"
+              class="absolute right-0 top-[calc(100%+10px)] z-[10001] w-[250px] max-w-[calc(100vw-24px)] overflow-hidden rounded-[20px] border border-violet-300/20 bg-[#211633]/90 backdrop-blur-3xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.16), inset_0_-1px_2px_rgba(0,0,0,0.25), 0_20px_50px_rgba(0,0,0,0.40), 0_0_30px_rgba(124,58,237,0.15)] animate-[profileDrop_180ms_ease-out]"
+            >
+              <div
+                class="pointer-events-none absolute -right-12 -top-12 h-28 w-28 rounded-full bg-violet-500/20 blur-3xl"
+              ></div>
+              <div
+                class="pointer-events-none absolute -left-12 bottom-0 h-24 w-24 rounded-full bg-fuchsia-500/10 blur-3xl"
+              ></div>
+              <div
+                class="pointer-events-none absolute left-6 right-6 top-0 h-px bg-gradient-to-r from-transparent via-violet-200/40 to-transparent"
+              ></div>
+
+              <div class="relative border-b border-white/[0.10] px-4 py-3.5">
+                <p class="truncate text-sm font-bold text-white">{{ userProfile?.fullName }}</p>
+                <p class="mt-1 truncate text-[10px] text-white/50">{{ userEmail }}</p>
+              </div>
+
+              <button
+                type="button"
+                routerLink="/portal"
+                class="group relative flex w-full items-center gap-3 px-4 py-3 text-left text-sm font-semibold text-white/85 transition-all duration-200 hover:bg-violet-500/10"
+              >
+                <span
+                  class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.12] bg-white/[0.06] text-white/60 transition-all duration-200 group-hover:border-violet-400/30 group-hover:bg-violet-500/10 group-hover:text-violet-300"
+                >
+                  <svg
+                    class="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-0.5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.8"
+                      d="M10 17l5-5-5-5M15 12H3m9-9h6a2 2 0 012 2v14a2 2 0 01-2 2h-6"
+                    />
+                  </svg>
+                </span>
+                <span> Portal </span>
+              </button>
+
+              <button
+                type="button"
+                (click)="logout()"
+                class="group relative flex w-full items-center gap-3 border-t border-white/[0.06] px-4 py-3 text-left text-sm font-semibold text-white/85 transition-all duration-200 hover:bg-red-500/10"
+              >
+                <span
+                  class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.12] bg-white/[0.06] text-white/60 transition-all duration-200 group-hover:border-red-400/30 group-hover:bg-red-500/10 group-hover:text-red-300"
+                >
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.8"
+                      d="M17 16l4-4m0 0l-4-4m4 4H7m6 8a2 2 0 01-2 2H5a2 2 0 01-2-2V4a2 2 0 012-2h6a2 2 0 012 2"
+                    />
+                  </svg>
+                </span>
+                <span> Sign Out </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- grid items -->
+      <div class="shrink-0 flex flex-col justify-end space-y-4 pt-4 w-full overflow-hidden">
+        <div class="grid grid-cols-4 gap-6">
+          <!-- PROFILE -->
+          <button
+            routerLink="/profile"
+            class="group aspect-square overflow-hidden rounded-[22%] border border-fuchsia-300/20 bg-gradient-to-br from-violet-600 to-fuchsia-600 shadow-[0_10px_25px_rgba(139,92,246,.25)] transition-all duration-300 active:scale-95"
+          >
+            <div class="relative flex h-full w-full flex-col items-center justify-center">
+              <!-- 3D ICON -->
+
+              <img
+                src="/icons/profile-icon.png"
+                alt="Profile"
+                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+              />
+
+              <span class="text-[8px] font-bold tracking-wide text-white"> Profile </span>
+            </div>
+          </button>
+
+          <!-- ===================================================== -->
+          <!-- Admin Dashboard -->
+          <!-- ===================================================== -->
+
+          <button
+            (click)="navigateToAdminDashboard()"
+            class="group relative aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-blue-600 to-indigo-600 shadow-[0_12px_28px_rgba(59,130,246,.28)] transition-all duration-200 active:scale-90"
+          >
+            <div
+              class="pointer-events-none absolute -left-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+            ></div>
+
+            <div
+              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+            ></div>
+
+            <div class="relative flex h-full w-full flex-col items-center justify-center">
+              <!-- 3D ICON -->
+
+              <img
+                src="/icons/admin-icon.png"
+                alt="Admin Dashboard"
+                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+              />
+
+              <span class="text-[8px] font-bold tracking-wide text-white"> Admin Dashboard </span>
+            </div>
+          </button>
+
+          <!-- ===================================================== -->
+          <!-- TASKS -->
+          <!-- ===================================================== -->
+
+          <button
+            (click)="navigateToDashboard()"
+            class="group relative aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-purple-500 to-indigo-600 shadow-[0_12px_28px_rgba(139,92,246,.28)] transition-all duration-200 active:scale-90"
+          >
+            <div
+              class="pointer-events-none absolute -right-5 -bottom-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+            ></div>
+
+            <div
+              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+            ></div>
+
+            <div class="relative flex h-full w-full flex-col items-center justify-center">
+              <!-- 3D ICON -->
+
+              <img
+                src="/icons/task-icon.png"
+                alt="Task"
+                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+              />
+
+              <span class="text-[8px] font-bold tracking-wide text-white"> Tasks </span>
+            </div>
+          </button>
+
+          <!-- ===================================================== -->
+          <!-- PAYROLL -->
+          <!-- ===================================================== -->
+
+          <button
+            (click)="openPayroll()"
+            class="group relative aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-emerald-500 to-teal-600 shadow-[0_12px_28px_rgba(16,185,129,.28)] transition-all duration-200 active:scale-90"
+          >
+            <div
+              class="pointer-events-none absolute -left-5 -bottom-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+            ></div>
+
+            <div
+              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+            ></div>
+
+            <div class="relative flex h-full w-full flex-col items-center justify-center">
+              <!-- 3D ICON -->
+
+              <img
+                src="/icons/payroll-icon.png"
+                alt="Payroll"
+                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+              />
+
+              <span class="text-[8px] font-bold tracking-wide text-white"> Payroll </span>
+            </div>
+          </button>
+        </div>
+        <!-- ======================================================= -->
+        <!-- ROW 2 -->
+        <!-- ======================================================= -->
+
+        <div class="grid grid-cols-4 gap-6">
+          <!-- ===================================================== -->
+          <!-- WHATSAPP -->
+          <!-- ===================================================== -->
+
+          <button
+            (click)="openRestrictedSection('WhatsApp')"
+            class="group relative aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-green-500 to-lime-600 shadow-[0_12px_28px_rgba(34,197,94,.28)] transition-all duration-200 active:scale-90"
+          >
+            <div
+              class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+            ></div>
+
+            <div
+              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+            ></div>
+
+            <div class="relative flex h-full w-full flex-col items-center justify-center">
+              <!-- 3D ICON -->
+
+              <img
+                src="/icons/whatsapp-icon.png"
+                alt="WhatsApp"
+                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+              />
+
+              <span class="text-[8px] font-bold tracking-wide text-white"> WhatsApp </span>
+            </div>
+          </button>
+
+          <!-- ===================================================== -->
+          <!-- AGREEMENTS -->
+          <!-- ===================================================== -->
+
+          <button
+            (click)="openAgreements()"
+            class="group relative aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-amber-500 to-orange-600 shadow-[0_12px_28px_rgba(245,158,11,.28)] transition-all duration-200 active:scale-90"
+          >
+            <div
+              class="pointer-events-none absolute -left-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+            ></div>
+
+            <div
+              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+            ></div>
+
+            <div class="relative flex h-full w-full flex-col items-center justify-center">
+              <!-- 3D ICON -->
+
+              <img
+                src="/icons/agreements-icon.png"
+                alt="Agreements"
+                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+              />
+
+              <span class="text-[8px] font-bold tracking-wide text-white"> Agreements </span>
+            </div>
+          </button>
+
+          <!-- ===================================================== -->
+          <!-- CAREERS -->
+          <!-- ===================================================== -->
+
+          <button
+            (click)="openCareers()"
+            class="group relative aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-rose-500 to-pink-600 shadow-[0_12px_28px_rgba(244,63,94,.28)] transition-all duration-200 active:scale-90"
+          >
+            <div
+              class="pointer-events-none absolute -right-5 -bottom-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+            ></div>
+
+            <div
+              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+            ></div>
+
+            <div class="relative flex h-full w-full flex-col items-center justify-center">
+              <!-- 3D ICON -->
+
+              <img
+                src="/icons/career-icon.png"
+                alt="Careers"
+                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+              />
+
+              <span class="text-[8px] font-bold tracking-wide text-white"> Careers </span>
+            </div>
+          </button>
+
+          <!-- ===================================================== -->
+          <!-- EMPLOYEE -->
+          <!-- ===================================================== -->
+
+          <button
+            (click)="openUsers()"
+            class="group relative aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-blue-500 to-indigo-600 shadow-[0_12px_28px_rgba(59,130,246,.28)] transition-all duration-200 active:scale-90"
+          >
+            <div
+              class="pointer-events-none absolute -left-5 -bottom-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+            ></div>
+
+            <div
+              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+            ></div>
+            <div class="relative flex h-full w-full flex-col items-center justify-center">
+              <!-- 3D ICON -->
+
+              <img
+                src="/icons/employee-icon.png"
+                alt="Employee"
+                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+              />
+
+              <span class="text-[8px] font-bold tracking-wide text-white"> Employee </span>
+            </div>
+          </button>
+        </div>
+        <!-- ======================================================= -->
+        <!-- ROW 3 -->
+        <!-- ======================================================= -->
+        <div class="grid grid-cols-4 gap-6">
+          <!-- Cargo App -->
+          <button
+            (click)="openCargoApp()"
+            class="group relative aspect-square overflow-hidden rounded-[22%] border border-cyan-300/20 bg-gradient-to-br from-cyan-500 to-sky-600 shadow-[0_12px_28px_rgba(6,182,212,.28)] transition-all duration-200 active:scale-90"
+          >
+            <div
+              class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+            ></div>
+
+            <div
+              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+            ></div>
+
+            <div class="relative flex h-full w-full flex-col items-center justify-center">
+              <!-- 3D ICON -->
+
+              <img
+                src="/icons/cargo-app-icon.png"
+                alt="Cargo App"
+                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+              />
+
+              <span class="text-[8px] font-bold tracking-wide text-white"> Cargo App </span>
+            </div>
+          </button>
+          <!-- Cargo Dashboard  -->
+          <button
+            (click)="openCargoDashboard()"
+            class="group relative aspect-square overflow-hidden rounded-[22%] border border-indigo-300/20 bg-gradient-to-br from-indigo-500 to-blue-600 shadow-[0_12px_28px_rgba(99,102,241,.28)] transition-all duration-200 active:scale-90"
+          >
+            <div
+              class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+            ></div>
+
+            <div
+              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+            ></div>
+
+            <div class="relative flex h-full w-full flex-col items-center justify-center">
+              <!-- 3D ICON -->
+
+              <img
+                src="/icons/cargo-dashboard-icon.png"
+                alt="Cargo Dashboard"
+                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+              />
+
+              <span class="text-[8px] font-bold tracking-wide text-white"> Cargo Dashboard </span>
+            </div>
+          </button>
+
+          <!-- Cargo Web  -->
+          <button
+            (click)="openCargoWeb()"
+            class="group relative aspect-square overflow-hidden rounded-[22%] border border-teal-300/20 bg-gradient-to-br from-teal-500 to-emerald-600 shadow-[0_12px_28px_rgba(20,184,166,.28)] transition-all duration-200 active:scale-90"
+          >
+            <div
+              class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+            ></div>
+
+            <div
+              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+            ></div>
+
+            <div class="relative flex h-full w-full flex-col items-center justify-center">
+              <!-- 3D ICON -->
+
+              <img
+                src="/icons/cargo-web-icon.png"
+                alt="Cargo Web"
+                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+              />
+
+              <span class="text-[8px] font-bold tracking-wide text-white"> Cargo Web </span>
+            </div>
+          </button>
+          <!-- New Job Form  -->
+          <button
+            routerLink="/careers/form"
+            class="group relative aspect-square overflow-hidden rounded-[22%] border border-yellow-300/20 bg-gradient-to-br from-yellow-400 to-amber-600 shadow-[0_12px_28px_rgba(234,179,8,.28)] transition-all duration-200 active:scale-90"
+          >
+            <div
+              class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+            ></div>
+
+            <div
+              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+            ></div>
+
+            <div class="relative flex h-full w-full flex-col items-center justify-center">
+              <!-- 3D ICON -->
+
+              <img
+                src="/icons/job-icon.png"
+                alt="Expense Request"
+                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+              />
+
+              <span class="text-[8px] font-bold tracking-wide text-white"> New Job Form </span>
+            </div>
+          </button>
+        </div>
+
+        <!-- ======================================================= -->
+        <!-- ROW 4 -->
+        <!-- ======================================================= -->
+        <div class="grid grid-cols-4 gap-6">
+          <!-- Attendance -->
+          <button
+            (click)="openRestrictedSection('Attendance')"
+            class="group relative aspect-square overflow-hidden rounded-[22%] border border-sky-300/20 bg-gradient-to-br from-sky-500 to-cyan-600 shadow-[0_12px_28px_rgba(14,165,233,.28)] transition-all duration-200 active:scale-90"
+          >
+            <div
+              class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+            ></div>
+
+            <div
+              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+            ></div>
+
+            <div class="relative flex h-full w-full flex-col items-center justify-center">
+              <!-- 3D ICON -->
+
+              <img
+                src="/icons/attendance-icon.png"
+                alt="Attendance"
+                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+              />
+
+              <span class="text-[8px] font-bold tracking-wide text-white"> Attendance </span>
+            </div>
+          </button>
+
+          <!-- live tracking -->
+          <button
+            (click)="openRestrictedSection('Tracking')"
+            class="group relative aspect-square overflow-hidden rounded-[22%] border border-violet-300/20 bg-gradient-to-br from-violet-500 to-purple-600 shadow-[0_12px_28px_rgba(139,92,246,.28)] transition-all duration-200 active:scale-90"
+          >
+            <div
+              class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+            ></div>
+
+            <div
+              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+            ></div>
+
+            <div class="relative flex h-full w-full flex-col items-center justify-center">
+              <!-- 3D ICON -->
+
+              <img
+                src="/icons/live-tracking-icon.png"
+                alt="Tracking"
+                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+              />
+
+              <span class="text-[8px] font-bold tracking-wide text-white"> Tracking </span>
+            </div>
+          </button>
+
+          <!-- CCTV Monitoring -->
+          <button
+            (click)="openRestrictedSection('CCTV')"
+            class="group relative aspect-square overflow-hidden rounded-[22%] border border-slate-300/20 bg-gradient-to-br from-slate-600 to-blue-700 shadow-[0_12px_28px_rgba(71,85,105,.30)] transition-all duration-200 active:scale-90"
+          >
+            <div
+              class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+            ></div>
+
+            <div
+              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+            ></div>
+
+            <div class="relative flex h-full w-full flex-col items-center justify-center">
+              <!-- 3D ICON -->
+
+              <img
+                src="/icons/cctv-icon.png"
+                alt="CCTV Monitoring"
+                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+              />
+
+              <span class="text-[8px] font-bold tracking-wide text-white"> CCTV Monitoring </span>
+            </div>
+          </button>
+          <!-- IT Department -->
+          <button
+            (click)="openRestrictedSection('IT Department')"
+            class="group relative aspect-square overflow-hidden rounded-[22%] border border-fuchsia-300/20 bg-gradient-to-br from-fuchsia-500 to-purple-600 shadow-[0_12px_28px_rgba(217,70,239,.28)] transition-all duration-200 active:scale-90"
+          >
+            <div
+              class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+            ></div>
+
+            <div
+              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+            ></div>
+
+            <div class="relative flex h-full w-full flex-col items-center justify-center">
+              <!-- 3D ICON -->
+
+              <img
+                src="/icons/it-icon.png"
+                alt="IT Department"
+                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+              />
+
+              <span class="text-[8px] font-bold tracking-wide text-white"> IT Department </span>
+            </div>
+          </button>
+        </div>
+
+        <!-- ======================================================= -->
+        <!-- ROW 5 -->
+        <!-- ======================================================= -->
+        <div class="grid grid-cols-4 gap-6">
+          <!-- Cargo Accounts -->
+          <button
+            (click)="openRestrictedSection('Cargo Accounts')"
+            class="group relative aspect-square overflow-hidden rounded-[22%] border border-orange-300/20 bg-gradient-to-br from-orange-500 to-red-600 shadow-[0_12px_28px_rgba(249,115,22,.30)] transition-all duration-200 active:scale-90"
+          >
+            <div
+              class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+            ></div>
+
+            <div
+              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+            ></div>
+
+            <div class="relative flex h-full w-full flex-col items-center justify-center">
+              <!-- 3D ICON -->
+
+              <img
+                src="/icons/cargo-accounts-icon.png"
+                alt="Cargo Accounts"
+                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+              />
+
+              <span class="text-[8px] font-bold tracking-wide text-white"> Cargo Accounts </span>
+            </div>
+          </button>
+
+          <!-- Construction -->
+          <button
+            (click)="openRestrictedSection('Construction')"
+            class="group relative aspect-square overflow-hidden rounded-[22%] border border-stone-300/20 bg-gradient-to-br from-stone-500 to-amber-700 shadow-[0_12px_28px_rgba(120,113,108,.30)] transition-all duration-200 active:scale-90"
+          >
+            <div
+              class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+            ></div>
+
+            <div
+              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+            ></div>
+
+            <div class="relative flex h-full w-full flex-col items-center justify-center">
+              <!-- 3D ICON -->
+
+              <img
+                src="/icons/construction-accounts-icon.png"
+                alt="Construction"
+                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+              />
+
+              <span class="text-[8px] font-bold tracking-wide text-white"> Construction </span>
+            </div>
+          </button>
+          <!-- Inventory  -->
+          <button
+            (click)="openRestrictedSection('Inventory')"
+            class="group relative aspect-square overflow-hidden rounded-[22%] border border-blue-300/20 bg-gradient-to-br from-blue-500 to-cyan-600 shadow-[0_12px_28px_rgba(59,130,246,.30)] transition-all duration-200 active:scale-90"
+          >
+            <div
+              class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+            ></div>
+
+            <div
+              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+            ></div>
+
+            <div class="relative flex h-full w-full flex-col items-center justify-center">
+              <!-- 3D ICON -->
+
+              <img
+                src="/icons/inventory-icon.png"
+                alt="Inventory"
+                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+              />
+
+              <span class="text-[8px] font-bold tracking-wide text-white"> Inventory </span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- =================================================== -->
+      <!-- MIDDLE (DATE + CLOCK + BUSINESS CARD) -->
+      <!-- =================================================== -->
+      <div class="flex-1 flex justify-between mt-5 flex-col gap-5 min-h-0">
+        <div class="">
+          <!-- =================================================== -->
+          <!-- DATE + CLOCK -->
+          <!-- =================================================== -->
+          <!-- <div class="grid grid-cols-2 gap-3 mb-4 shrink-0">
+  
+            <div
+              class="relative aspect-square overflow-hidden rounded-[24%] border border-white/10 bg-black/45 p-3.5 shadow-[0_15px_35px_rgba(0,0,0,.25)] backdrop-blur-xl"
+            >
+
+              <div
+                class="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full bg-fuchsia-500/20 blur-2xl"
+              ></div>
+
+              <div class="relative flex h-full flex-col justify-center">
+                <div class="flex items-baseline gap-1">
+                  <span class="text-sm font-black text-red-400">
+                    {{ currentDate | date: 'EEE' }}
+                  </span>
+
+                  <span class="text-sm font-medium text-white/80">
+                    {{ currentDate | date: 'MMM' }}
+                  </span>
+                </div>
+
+                <p class="mt-1 text-5xl font-black leading-none tracking-tight text-white">
+                  {{ currentDate | date: 'dd' }}
+                </p>
+
+                <p class="mt-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-white/40">
+                  {{ currentDate | date: 'yyyy' }}
+                </p>
+              </div>
+            </div>
+
+
+            <div
+              class="relative aspect-square overflow-hidden rounded-[24%] border border-white/60 bg-white/90 shadow-[0_15px_35px_rgba(0,0,0,.25)]"
+            >
+             
+              <div
+                class="absolute inset-[10%] rounded-[20%] border-[3px] border-dashed border-slate-300/80"
+              ></div>
+
+              <div class="relative flex h-full items-center justify-center">
+                <div class="text-center">
+                  <div class="text-[30px] font-black leading-none tracking-tight text-slate-900">
+                    {{ currentTime }}
+                  </div>
+
+                  <p class="mt-2 text-[8px] font-bold uppercase tracking-[0.2em] text-slate-400">
+                    Local Time
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div> -->
+
+          <!-- ========================================================= -->
+          <!-- BUSINESS CARD — LANDSCAPE ON MOBILE -->
+          <!-- ========================================================= -->
+
+          <div class="w-full shrink-0" *ngIf="!isBusinessCardExpanded">
+            <div
+              (click)="openBusinessCard()"
+              class="group relative w-full cursor-pointer overflow-hidden rounded-[1.75rem] border border-white/20 bg-gray-900 shadow-[0_20px_50px_rgba(0,0,0,0.45)] transition-all duration-500 hover:scale-[1.015] active:scale-[0.985]"
+            >
+              <!-- ===================================================== -->
+              <!-- BACKGROUND IMAGE -->
+              <!-- ===================================================== -->
+
+              <div
+                class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105"
+                style="background-image: url('/icons/bg_profile.png')"
+              ></div>
+
+              <!-- ===================================================== -->
+              <!-- DARK OVERLAY -->
+              <!-- ===================================================== -->
+
+              <div
+                class="absolute inset-0 bg-gradient-to-r from-black/35 via-black/65 to-black/95"
+              ></div>
+
+              <!-- ===================================================== -->
+              <!-- GLOW EFFECTS -->
+              <!-- ===================================================== -->
+
+              <div
+                class="absolute -left-20 -top-20 h-40 w-40 rounded-full bg-purple-500/30 blur-[60px]"
+              ></div>
+
+              <div
+                class="absolute -bottom-20 -right-20 h-40 w-40 rounded-full bg-pink-500/25 blur-[60px]"
+              ></div>
+
+              <!-- ===================================================== -->
+              <!-- LANDSCAPE CONTENT -->
+              <!-- ===================================================== -->
+
+              <div class="relative z-10 flex h-full w-full">
+                <!-- =================================================== -->
+                <!-- LEFT — IDENTITY -->
+                <!-- =================================================== -->
+
+                <div
+                  class="flex w-[45%] flex-col items-center justify-center border-r border-white/10 px-3"
+                >
+                  <!-- PROFILE -->
+                  <div class="relative mb-2">
+                    <div
+                      class="h-[76px] w-[76px] overflow-hidden rounded-xl border-[3px] border-white/40 bg-gradient-to-br from-purple-600 to-pink-500 shadow-[0_0_30px_rgba(255,255,255,0.15)]"
+                    >
+                      <img
+                        *ngIf="currentUser.id && !imageError"
+                        [src]="apiUrl + '/users/' + currentUser.id + '/avatar?t=' + avatarTimestamp"
+                        (error)="imageError = true"
+                        class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        alt="Profile picture"
+                      />
+
+                      <div
+                        *ngIf="!currentUser.id || imageError"
+                        class="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#7C3AED] to-[#EC4899] text-2xl font-black text-white"
+                      >
+                        {{ getInitials() }}
+                      </div>
+                    </div>
+
+                    <!-- STATUS -->
+                    <span
+                      class="absolute bottom-[-3px] right-[-3px] h-4 w-4 rounded-full border-2 border-gray-900 bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,.7)]"
+                    ></span>
+                  </div>
+
+                  <!-- NAME -->
+
+                  <h2
+                    class="w-full truncate px-1 text-center text-[13px] font-black tracking-wide text-white"
+                  >
+                    {{ currentUser.fullName || currentUser.email.split('@')[0] }}
+                  </h2>
+
+                  <!-- DESIGNATION -->
+
+                  <div
+                    class="mt-1 max-w-[95%] truncate rounded-full border border-white/10 bg-white/5 px-2.5 py-1 backdrop-blur-md"
+                  >
+                    <span
+                      class="block truncate text-[7px] font-black uppercase tracking-[0.18em] text-purple-300"
+                    >
+                      {{ currentUser.positionDescription || currentUser.role }}
+                    </span>
+                  </div>
+                </div>
+
+                <!-- =================================================== -->
+                <!-- RIGHT — CONTACT INFORMATION -->
+                <!-- =================================================== -->
+
+                <div class="flex min-w-0 flex-1 flex-col justify-between px-3 py-4">
+                  <!-- CONTACT DETAILS -->
+
+                  <div class="space-y-3">
+                    <!-- EMAIL -->
+
+                    <div class="flex min-w-0 items-center gap-2">
+                      <div
+                        class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-purple-200"
+                      >
+                        <svg
+                          class="h-3.5 w-3.5"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8"
+                          />
+
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                          />
+                        </svg>
+                      </div>
+
+                      <div class="min-w-0">
+                        <p class="text-[6px] font-bold uppercase tracking-[0.18em] text-white/40">
+                          Email Address
+                        </p>
+
+                        <p class="truncate text-[9px] font-medium tracking-wide text-white/90">
+                          {{ currentUser.email }}
+                        </p>
+                      </div>
+                    </div>
+
+                    <!-- PHONE -->
+
+                    <div class="flex min-w-0 items-center gap-2">
+                      <div
+                        class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-blue-200"
+                      >
+                        <svg
+                          class="h-3.5 w-3.5"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.04 11.04 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                          />
+                        </svg>
+                      </div>
+
+                      <div class="min-w-0">
+                        <p class="text-[6px] font-bold uppercase tracking-[0.18em] text-white/40">
+                          Direct Line
+                        </p>
+
+                        <p class="truncate text-[9px] font-medium text-white/90">
+                          {{ currentUser.primaryNumber || 'Not provided' }}
+                        </p>
+
+                        <p
+                          *ngIf="currentUser.secondaryNumber"
+                          class="truncate text-[8px] text-white/60"
+                        >
+                          {{ currentUser.secondaryNumber }}
+                        </p>
+                      </div>
+                    </div>
+
+                    <!-- OFFICE -->
+
+                    <div class="flex min-w-0 items-center gap-2">
+                      <div
+                        class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-rose-200"
+                      >
+                        <svg
+                          class="h-3.5 w-3.5"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"
+                          />
+
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                          />
+                        </svg>
+                      </div>
+
+                      <div class="min-w-0">
+                        <p class="text-[6px] font-bold uppercase tracking-[0.18em] text-white/40">
+                          Office
+                        </p>
+
+                        <p class="truncate text-[9px] font-medium leading-snug text-white/90">
+                          Captain International
+                        </p>
+
+                        <p class="truncate text-[8px] text-white/60">Riyadh, Saudi Arabia</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- ================================================= -->
+                  <!-- QR / CONNECT -->
+                  <!-- ================================================= -->
+
+                  <div
+                    class="flex items-center justify-between gap-2 border-t border-white/10 pt-2"
+                  >
+                    <div class="min-w-0">
+                      <p class="text-[6px] font-black uppercase tracking-[0.16em] text-white/40">
+                        Connect Digitally
+                      </p>
+
+                      <p
+                        class="mt-0.5 text-[7px] font-bold uppercase tracking-widest text-purple-300"
+                      >
+                        Scan Code →
+                      </p>
+                    </div>
+
+                    <!-- QR -->
+
+                    <div
+                      class="shrink-0 rotate-2 rounded-lg border-2 border-white/90 bg-white p-1 shadow-[0_6px_18px_rgba(0,0,0,.45)] transition-all duration-300 group-hover:rotate-0"
+                    >
+                      <qrcode
+                        [qrdata]="
+                          currentUser.qrCodeData ||
+                          'https://captainstaffs.com/profile/' + currentUser.email
+                        "
+                        [width]="42"
+                        [errorCorrectionLevel]="'M'"
+                        colorDark="#111827"
+                      ></qrcode>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ===================================================== -->
+              <!-- EXPAND INDICATOR -->
+              <!-- ===================================================== -->
+
+              <div
+                class="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-black/25 text-white/60 backdrop-blur-md transition-all duration-300 group-hover:bg-white/15 group-hover:text-white"
+              >
+                <svg
+                  class="h-3.5 w-3.5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5" />
+
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M20 8V4m0 0h-4m4 0l-5 5"
+                  />
+
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v4m0 0h4m-4 0l5-5" />
+
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M20 16v4m0 0h-4m4 0l-5-5"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ===================================================== -->
+        <!-- FULL SCREEN BUSINESS CARD -->
+        <!-- ===================================================== -->
+
+        <div
+          *ngIf="isBusinessCardExpanded"
+          class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 p-4 backdrop-blur-xl sm:p-8"
+          (click)="closeBusinessCard()"
+        >
+          <!-- Expanded card -->
+          <div
+            class="relative max-h-[95vh] w-full max-w-[1200px] overflow-auto rounded-[2rem] border border-white/20 bg-gray-900 shadow-[0_30px_100px_rgba(0,0,0,.65)]"
+            (click)="$event.stopPropagation()"
+          >
+            <!-- Background image -->
+            <div
+              class="absolute inset-0 bg-cover bg-center"
+              style="background-image: url('/icons/bg_profile.png')"
+            ></div>
+
+            <!-- Dark overlay -->
+            <div
+              class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/70 to-black/95 backdrop-blur-[2px]"
+            ></div>
+
+            <!-- Glows -->
+            <div
+              class="absolute -left-32 -top-32 h-64 w-64 rounded-full bg-purple-500/30 blur-[80px]"
+            ></div>
+
+            <div
+              class="absolute -bottom-32 -right-32 h-64 w-64 rounded-full bg-pink-500/20 blur-[80px]"
+            ></div>
+
+            <!-- Content -->
+            <div class="relative z-10 flex min-h-[600px] flex-col md:flex-row">
+              <!-- ================================================= -->
+              <!-- LEFT -->
+              <!-- ================================================= -->
+
+              <div
+                class="flex w-full flex-col items-center justify-center border-b border-white/10 p-6 sm:p-8 md:w-[45%] md:border-b-0 md:border-r md:p-12"
+              >
+                <!-- Profile -->
+                <div class="relative mb-5">
+                  <div
+                    class="h-28 w-28 overflow-hidden rounded-2xl border-[4px] border-white/40 shadow-[0_0_40px_rgba(255,255,255,.15)] sm:h-36 sm:w-36 md:h-44 md:w-44"
+                  >
+                    <img
+                      *ngIf="currentUser.id && !imageError"
+                      [src]="apiUrl + '/users/' + currentUser.id + '/avatar?t=' + avatarTimestamp"
+                      (error)="imageError = true"
+                      class="h-full w-full object-cover"
+                      alt="Profile"
+                    />
+
+                    <div
+                      *ngIf="!currentUser.id || imageError"
+                      class="flex h-full w-full items-center justify-center bg-gradient-to-br from-purple-600 to-pink-500 text-4xl font-black text-white"
+                    >
+                      {{ getInitials() }}
+                    </div>
+                  </div>
+
+                  <!-- Online -->
+                  <div
+                    class="absolute bottom-2 right-2 h-6 w-6 rounded-full border-[3px] border-gray-900 bg-emerald-400 shadow-[0_0_15px_rgba(52,211,153,.6)]"
+                  ></div>
+                </div>
+
+                <!-- Name -->
+                <h2
+                  class="text-center text-2xl font-black tracking-wide text-white sm:text-3xl md:text-4xl"
+                >
+                  {{ currentUser.fullName || currentUser.email?.split('@')[0] }}
+                </h2>
+
+                <!-- Designation -->
+                <div
+                  class="mt-3 inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-2 backdrop-blur-md"
+                >
+                  <span
+                    class="bg-gradient-to-r from-purple-300 to-pink-300 bg-clip-text text-xs font-black uppercase tracking-[0.2em] text-transparent sm:text-sm"
+                  >
+                    {{ currentUser.positionDescription || currentUser.role }}
+                  </span>
+                </div>
+              </div>
+
+              <!-- ================================================= -->
+              <!-- RIGHT -->
+              <!-- ================================================= -->
+
+              <div class="flex w-full flex-col justify-between p-6 sm:p-8 md:w-[55%] md:p-12">
+                <div class="space-y-6">
+                  <!-- EMAIL -->
+                  <div class="flex items-center gap-4">
+                    <div
+                      class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-purple-200"
+                    >
+                      <svg
+                        class="h-5 w-5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <path stroke-linecap="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8" />
+
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                        />
+                      </svg>
+                    </div>
+
+                    <div class="min-w-0">
+                      <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
+                        Email Address
+                      </p>
+
+                      <p class="truncate font-medium text-white/90">
+                        {{ currentUser.email }}
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- PHONE -->
+                  <div class="flex items-center gap-4">
+                    <div
+                      class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-blue-200"
+                    >
+                      <svg
+                        class="h-5 w-5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.04 11.04 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                        />
+                      </svg>
+                    </div>
+
+                    <div>
+                      <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
+                        Direct Line
+                      </p>
+
+                      <p class="font-medium text-white/90">
+                        {{ currentUser.primaryNumber || 'Not provided' }}
+                      </p>
+
+                      <p class="font-medium text-white/90">
+                        {{ currentUser.secondaryNumber || 'Not provided' }}
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- OFFICE -->
+                  <div class="flex items-center gap-4">
+                    <div
+                      class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-rose-200"
+                    >
+                      <svg
+                        class="h-5 w-5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"
+                        />
+
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                        />
+                      </svg>
+                    </div>
+
+                    <div>
+                      <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
+                        Office
+                      </p>
+
+                      <p class="font-medium leading-snug text-white/90">
+                        Captain International<br />
+                        Riyadh, Saudi Arabia
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- QR -->
+                <div
+                  class="mt-8 flex items-center justify-between gap-4 border-t border-white/10 pt-6"
+                >
+                  <div>
+                    <p class="text-[10px] font-black uppercase tracking-[0.2em] text-white/40">
+                      Connect Digitally
+                    </p>
+
+                    <p class="mt-2 text-xs font-bold uppercase tracking-widest text-purple-300">
+                      Scan Code →
+                    </p>
+                  </div>
+
+                  <div
+                    class="shrink-0 rotate-2 rounded-2xl border-[3px] border-white/90 bg-white p-2.5 shadow-[0_10px_30px_rgba(0,0,0,.5)] transition hover:rotate-0"
+                  >
+                    <qrcode
+                      [qrdata]="
+                        currentUser.qrCodeData ||
+                        'https://captainstaffs.com/profile/' + currentUser.email
+                      "
+                      [width]="76"
+                      [errorCorrectionLevel]="'M'"
+                      colorDark="#111827"
+                    ></qrcode>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Expanded Agreements Full Screen Overlay -->
+    <div
+      *ngIf="isAgreementsExpanded"
+      class="fixed inset-0 z-100 flex flex-col bg-black/95 backdrop-blur-2xl overflow-y-auto animate-fade-in transition-all duration-700"
+    >
+      <div
+        class="flex flex-col h-full w-full max-w-8xl mx-auto p-6 md:p-12 animate-fade-in-up"
+        style="animation-delay: 0.1s"
+      >
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between mb-10 pt-4">
+          <!-- Left -->
+          <div class="flex-1">
+            <h2
+              class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500 tracking-tight"
+            >
+              Documents Library
+            </h2>
+
+            <p class="text-sm sm:text-base lg:text-lg text-gray-400 mt-2">
+              Select a document to get started
+            </p>
+          </div>
+
+          <!-- Right -->
+          <div class="flex items-center gap-3 w-full lg:w-auto">
+            <!-- My Documents -->
+            <button
+              (click)="navigateToAgreements()"
+              class="group flex-1 lg:flex-none flex items-center justify-center gap-3 px-4 sm:px-5 lg:px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-black shadow-xl shadow-amber-500/20 hover:shadow-amber-500/40 hover:scale-[1.02] transition-all duration-300"
+            >
+              <!-- Icon -->
+              <div
+                class="hidden sm:flex h-10 w-10 items-center justify-center rounded-xl bg-black/15 backdrop-blur-sm transition-transform duration-300 group-hover:rotate-6"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="w-5 h-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
+                  />
+                </svg>
+              </div>
+
+              <div class="text-left leading-tight">
+                <div class="font-bold text-sm sm:text-base">My Documents</div>
+
+                <div class="hidden md:block text-[11px] text-black/70 font-medium">
+                  View completed agreements
+                </div>
+              </div>
+
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="hidden sm:block w-5 h-5 transition-transform duration-300 group-hover:translate-x-1"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <!-- Close -->
+            <button
+              (click)="closeAgreements($event)"
+              class="shrink-0 h-12 w-12 rounded-2xl bg-white/10 hover:bg-red-500/20 border border-white/10 hover:border-red-500/30 text-gray-400 hover:text-white transition-all duration-300 flex items-center justify-center"
+            >
+              <svg
+                class="w-6 h-6 transition-transform duration-300 hover:rotate-90"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div
+          *ngIf="isLoadingTemplates"
+          class="flex-1 flex flex-col justify-center items-center text-white space-y-4"
+        >
+          <div
+            class="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-amber-500"
+          ></div>
+          <p class="text-amber-500/80 font-medium tracking-widest uppercase animate-pulse">
+            Loading Documents
+          </p>
+        </div>
+
+        <!-- Error Message Banner -->
+        <div *ngIf="errorMessage" class="mb-6 animate-fade-in-up">
+          <div
+            class="flex items-center gap-3 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400"
+          >
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              ></path>
+            </svg>
+            <span class="text-sm font-medium">{{ errorMessage }}</span>
+            <button (click)="errorMessage = ''" class="ml-auto hover:text-white transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                ></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div *ngIf="!isLoadingTemplates" class="space-y-6 pb-10">
+          <ng-container *ngFor="let row of groupedTemplates()">
+            <div
+              class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:flex lg:gap-4 lg:h-[350px] lg:overflow-hidden lg:justify-center"
+            >
+              <div
+                *ngFor="let tpl of row"
+                (click)="accessibleAgreementIds.has(tpl.id) ? createDocument(tpl) : null"
+                [ngClass]="{
+                  'cursor-pointer lg:hover:flex-[4] lg:hover:max-w-[450px] hover:shadow-[0_25px_60px_rgba(245,158,11,.25)]':
+                    accessibleAgreementIds.has(tpl.id),
+                  'opacity-50 cursor-not-allowed grayscale': !accessibleAgreementIds.has(tpl.id),
+                }"
+                class="group relative h-[350px] w-full rounded-3xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(.16,1,.3,1)] lg:flex-1 lg:max-w-[250px]"
+              >
+                <!-- Lock Overlay / Badge for No Access -->
+                <div
+                  *ngIf="!accessibleAgreementIds.has(tpl.id)"
+                  class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex items-center gap-2 px-5 py-2.5 rounded-xl bg-black/80 border border-white/20 text-sm md:text-base font-bold text-gray-300 z-20 backdrop-blur-md whitespace-nowrap shadow-xl"
+                >
+                  <svg
+                    class="w-5 h-5 text-red-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                    ></path>
+                  </svg>
+                  NO ACCESS
+                </div>
+
+                <!-- Background -->
+                <img
+                  [src]="tpl.resolvedImageUrl || 'icons/template-default.png'"
+                  (error)="onImageError($event)"
+                  class="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-700"
+                />
+
+                <!-- Overlay -->
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/10 group-hover:from-black/80 group-hover:via-black/20 transition-all duration-700"
+                ></div>
+
+                <!-- Category -->
+                <div class="absolute top-5 left-5">
+                  <span
+                    class="px-3 py-1 rounded-full bg-black/60 backdrop-blur text-amber-400 text-xs font-bold tracking-wider"
+                  >
+                    {{ tpl.category }}
+                  </span>
+                </div>
+
+                <!-- Bottom Content -->
+                <div class="absolute bottom-0 left-0 right-0 p-6 flex flex-col justify-end">
+                  <h2
+                    class="text-xl font-bold text-white translate-y-12 group-hover:translate-y-0 transition-all duration-700"
+                  >
+                    {{ tpl.name }}
+                  </h2>
+
+                  <p
+                    class="mt-4 text-sm leading-6 text-gray-300 opacity-0 translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-700 delay-150 hidden group-hover:block"
+                  >
+                    {{ tpl.description }}
+                  </p>
+
+                  <button
+                    class="mt-6 w-full flex items-center justify-center gap-2 rounded-xl py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-black font-semibold opacity-0 translate-y-6 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-700 delay-300"
+                  >
+                    <svg
+                      *ngIf="creatingTemplateId === tpl.id"
+                      class="animate-spin h-5 w-5 text-black"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        class="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        stroke-width="4"
+                      ></circle>
+                      <path
+                        class="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                      ></path>
+                    </svg>
+                    <span *ngIf="creatingTemplateId !== tpl.id">Open Document →</span>
+                    <span *ngIf="creatingTemplateId === tpl.id">Creating...</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Content Layer -->
   <div
-    class="relative z-10 h-full flex flex-col justify-end p-6 md:p-12 pb-10 md:pb-16 max-w-7xl mx-auto w-full"
+    class="hidden relative z-10 md:h-full md:flex md:flex-col md:justify-end p-6 md:p-12 pb-10 md:pb-16 max-w-7xl mx-auto md:w-full"
   >
     <div
       class="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6 md:absolute md:top-6 md:left-0 md:right-0 md:px-6"
@@ -209,7 +1746,7 @@
 
       <!-- Card 3: WhatsApp -->
       <app-glass-card
-        (click)="openWhatsApp()"
+        (click)="openRestrictedSection('whatsapp')"
         [customClass]="
           'p-0 border border-white/10 group cursor-pointer hover:border-green-500/50 hover:bg-white/10 transition-all duration-500 transform hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_20px_40px_-15px_rgba(34,197,94,0.4)] relative overflow-hidden ' +
           (isAgreementsExpanded ? 'opacity-0 pointer-events-none' : '')
@@ -376,241 +1913,185 @@
       }
     </div>
   </div>
+</div>
 
-  <!-- Expanded Agreements Full Screen Overlay -->
+
+
+<!-- ===================================================== -->
+<!-- ACCESS DENIED POPUP -->
+<!-- ===================================================== -->
+
+@if (showAccessDenied) {
+  <!-- Backdrop -->
   <div
-    *ngIf="isAgreementsExpanded"
-    class="fixed inset-0 z-100 flex flex-col bg-black/95 backdrop-blur-2xl overflow-y-auto animate-fade-in transition-all duration-700"
+    class="fixed inset-0 z-[9999] flex items-center justify-center
+           bg-slate-950/55 px-5 backdrop-blur-md"
+    (click)="closeAccessDenied()"
   >
+
+    <!-- Modal -->
     <div
-      class="flex flex-col h-full w-full max-w-8xl mx-auto p-6 md:p-12 animate-fade-in-up"
-      style="animation-delay: 0.1s"
+      class="relative w-full max-w-[340px] overflow-hidden rounded-[28px]
+             border border-white/50
+             bg-white/85
+             p-6
+             shadow-[0_30px_80px_rgba(15,23,42,.35)]
+             backdrop-blur-2xl
+             animate-access-popup"
+      (click)="$event.stopPropagation()"
     >
-      <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between mb-10 pt-4">
-        <!-- Left -->
-        <div class="flex-1">
-          <h2
-            class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500 tracking-tight"
-          >
-            Documents Library
-          </h2>
 
-          <p class="text-sm sm:text-base lg:text-lg text-gray-400 mt-2">
-            Select a document to get started
-          </p>
-        </div>
-
-        <!-- Right -->
-        <div class="flex items-center gap-3 w-full lg:w-auto">
-          <!-- My Documents -->
-          <button
-            (click)="navigateToAgreements()"
-            class="group flex-1 lg:flex-none flex items-center justify-center gap-3 px-4 sm:px-5 lg:px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-black shadow-xl shadow-amber-500/20 hover:shadow-amber-500/40 hover:scale-[1.02] transition-all duration-300"
-          >
-            <!-- Icon -->
-            <div
-              class="hidden sm:flex h-10 w-10 items-center justify-center rounded-xl bg-black/15 backdrop-blur-sm transition-transform duration-300 group-hover:rotate-6"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="w-5 h-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
-                />
-              </svg>
-            </div>
-
-            <div class="text-left leading-tight">
-              <div class="font-bold text-sm sm:text-base">My Documents</div>
-
-              <div class="hidden md:block text-[11px] text-black/70 font-medium">
-                View completed agreements
-              </div>
-            </div>
-
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="hidden sm:block w-5 h-5 transition-transform duration-300 group-hover:translate-x-1"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
-
-          <!-- Close -->
-          <button
-            (click)="closeAgreements($event)"
-            class="shrink-0 h-12 w-12 rounded-2xl bg-white/10 hover:bg-red-500/20 border border-white/10 hover:border-red-500/30 text-gray-400 hover:text-white transition-all duration-300 flex items-center justify-center"
-          >
-            <svg
-              class="w-6 h-6 transition-transform duration-300 hover:rotate-90"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
-          </button>
-        </div>
-      </div>
+      <!-- Pink/Purple glow -->
+      <div
+        class="pointer-events-none absolute -right-12 -top-12
+               h-32 w-32 rounded-full
+               bg-violet-400/25 blur-3xl"
+      ></div>
 
       <div
-        *ngIf="isLoadingTemplates"
-        class="flex-1 flex flex-col justify-center items-center text-white space-y-4"
-      >
-        <div
-          class="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-amber-500"
-        ></div>
-        <p class="text-amber-500/80 font-medium tracking-widest uppercase animate-pulse">
-          Loading Documents
-        </p>
-      </div>
+        class="pointer-events-none absolute -bottom-12 -left-12
+               h-28 w-28 rounded-full
+               bg-fuchsia-400/20 blur-3xl"
+      ></div>
 
-      <!-- Error Message Banner -->
-      <div *ngIf="errorMessage" class="mb-6 animate-fade-in-up">
-        <div
-          class="flex items-center gap-3 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400"
+      <!-- Close -->
+      <button
+        type="button"
+        (click)="closeAccessDenied()"
+        class="absolute right-4 top-4
+               flex h-8 w-8 items-center justify-center
+               rounded-full
+               border border-slate-200/80
+               bg-white/70
+               text-slate-400
+               transition-all
+               hover:bg-white
+               hover:text-slate-700
+               active:scale-90"
+      >
+        <svg
+          class="h-4 w-4"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
         >
-          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M6 6l12 12M18 6L6 18"
+          />
+        </svg>
+      </button>
+
+      <!-- Icon -->
+      <div class="relative flex justify-center">
+
+        <div
+          class="flex h-16 w-16 items-center justify-center
+                 rounded-[20px]
+                 border border-violet-200/70
+                 bg-gradient-to-br from-violet-100 to-fuchsia-100
+                 shadow-[0_12px_30px_rgba(139,92,246,.18)]"
+        >
+          <div
+            class="flex h-11 w-11 items-center justify-center
+                   rounded-full
+                   bg-gradient-to-br from-violet-500 to-fuchsia-500
+                   text-white
+                   shadow-[0_8px_20px_rgba(139,92,246,.30)]"
+          >
+            <svg
+              class="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
               stroke-width="2"
-              d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-            ></path>
-          </svg>
-          <span class="text-sm font-medium">{{ errorMessage }}</span>
-          <button (click)="errorMessage = ''" class="ml-auto hover:text-white transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            >
+              <rect
+                x="5"
+                y="10"
+                width="14"
+                height="10"
+                rx="2"
+              />
+
               <path
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                stroke-width="2"
-                d="M6 18L18 6M6 6l12 12"
-              ></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <div *ngIf="!isLoadingTemplates" class="space-y-6 pb-10">
-        <ng-container *ngFor="let row of groupedTemplates()">
-          <div
-            class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:flex lg:gap-4 lg:h-[350px] lg:overflow-hidden lg:justify-center"
-          >
-            <div
-              *ngFor="let tpl of row"
-              (click)="accessibleAgreementIds.has(tpl.id) ? createDocument(tpl) : null"
-              [ngClass]="{
-                'cursor-pointer lg:hover:flex-[4] lg:hover:max-w-[450px] hover:shadow-[0_25px_60px_rgba(245,158,11,.25)]':
-                  accessibleAgreementIds.has(tpl.id),
-                'opacity-50 cursor-not-allowed grayscale': !accessibleAgreementIds.has(tpl.id),
-              }"
-              class="group relative h-[350px] w-full rounded-3xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(.16,1,.3,1)] lg:flex-1 lg:max-w-[250px]"
-            >
-              <!-- Lock Overlay / Badge for No Access -->
-              <div
-                *ngIf="!accessibleAgreementIds.has(tpl.id)"
-                class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex items-center gap-2 px-5 py-2.5 rounded-xl bg-black/80 border border-white/20 text-sm md:text-base font-bold text-gray-300 z-20 backdrop-blur-md whitespace-nowrap shadow-xl"
-              >
-                <svg
-                  class="w-5 h-5 text-red-500"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
-                  ></path>
-                </svg>
-                NO ACCESS
-              </div>
-
-              <!-- Background -->
-              <img
-                [src]="tpl.resolvedImageUrl || 'icons/template-default.png'"
-                (error)="onImageError($event)"
-                class="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-700"
+                d="M8 10V7a4 4 0 018 0v3"
               />
 
-              <!-- Overlay -->
-              <div
-                class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/10 group-hover:from-black/80 group-hover:via-black/20 transition-all duration-700"
-              ></div>
-
-              <!-- Category -->
-              <div class="absolute top-5 left-5">
-                <span
-                  class="px-3 py-1 rounded-full bg-black/60 backdrop-blur text-amber-400 text-xs font-bold tracking-wider"
-                >
-                  {{ tpl.category }}
-                </span>
-              </div>
-
-              <!-- Bottom Content -->
-              <div class="absolute bottom-0 left-0 right-0 p-6 flex flex-col justify-end">
-                <h2
-                  class="text-xl font-bold text-white translate-y-12 group-hover:translate-y-0 transition-all duration-700"
-                >
-                  {{ tpl.name }}
-                </h2>
-
-                <p
-                  class="mt-4 text-sm leading-6 text-gray-300 opacity-0 translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-700 delay-150 hidden group-hover:block"
-                >
-                  {{ tpl.description }}
-                </p>
-
-                <button
-                  class="mt-6 w-full flex items-center justify-center gap-2 rounded-xl py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-black font-semibold opacity-0 translate-y-6 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-700 delay-300"
-                >
-                  <svg
-                    *ngIf="creatingTemplateId === tpl.id"
-                    class="animate-spin h-5 w-5 text-black"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                  >
-                    <circle
-                      class="opacity-25"
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      stroke-width="4"
-                    ></circle>
-                    <path
-                      class="opacity-75"
-                      fill="currentColor"
-                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                    ></path>
-                  </svg>
-                  <span *ngIf="creatingTemplateId !== tpl.id">Open Document →</span>
-                  <span *ngIf="creatingTemplateId === tpl.id">Creating...</span>
-                </button>
-              </div>
-            </div>
+              <path
+                stroke-linecap="round"
+                d="M12 14v2"
+              />
+            </svg>
           </div>
-        </ng-container>
+        </div>
+
       </div>
+
+      <!-- Content -->
+      <div class="relative mt-5 text-center">
+
+        <p
+          class="text-[10px] font-black uppercase
+                 tracking-[0.18em]
+                 text-violet-500"
+        >
+          Access Restricted
+        </p>
+
+        <h3
+          class="mt-2 text-xl font-black tracking-tight
+                 text-slate-900"
+        >
+          No Access
+        </h3>
+
+        <p
+          class="mx-auto mt-2 max-w-[270px]
+                 text-sm font-medium leading-5
+                 text-slate-500"
+        >
+          You don't have access to
+          <span class="font-bold text-slate-700">
+            {{ accessDeniedSection }}
+          </span>.
+        </p>
+
+        <p
+          class="mt-1 text-xs font-medium text-slate-400"
+        >
+          Please contact your administrator if you need access.
+        </p>
+
+      </div>
+
+      <!-- Button -->
+      <button
+        type="button"
+        (click)="closeAccessDenied()"
+        class="relative mt-6 w-full
+               rounded-2xl
+               border border-violet-300/30
+               bg-gradient-to-r
+               from-violet-500
+               to-fuchsia-500
+               px-5 py-3
+               text-sm font-bold
+               text-white
+               shadow-[0_10px_25px_rgba(139,92,246,.28)]
+               transition-all
+               hover:-translate-y-0.5
+               hover:shadow-[0_14px_30px_rgba(139,92,246,.35)]
+               active:translate-y-0
+               active:scale-[.98]"
+      >
+        Got it
+      </button>
+
     </div>
   </div>
-</div>
+}

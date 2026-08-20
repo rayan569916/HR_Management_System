@@ -12,7 +12,8 @@ export type PayrollPermissionCode =
   | 'CAREER_MANAGEMENT'
   | 'CAREER_FOLDER_MANAGEMENT'
   | 'USER_MANAGEMENT'
-  | 'DAILY_REPORTS_MANAGEMENT';
+  | 'DAILY_REPORTS_MANAGEMENT'
+  | 'AGREEMENT_VIEW';
 
 export type PayrollTransactionType =
   | 'DAILY_SALARY'
