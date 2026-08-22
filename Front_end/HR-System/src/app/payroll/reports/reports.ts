@@ -19,6 +19,7 @@ interface DailyReportRow {
   standalone: true,
   imports: [CommonModule, FormsModule, GlassCardComponent],
   templateUrl: './reports.html',
+  styleUrl:'./reports.css'
 })
 export class Reports implements OnInit {
   payrollService = inject(PayrollService);

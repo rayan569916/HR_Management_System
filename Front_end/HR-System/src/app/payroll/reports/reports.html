@@ -238,26 +238,51 @@
     </div>
   </div>
 
-  <!-- =========================================================
-     PREMIUM SALARY SUMMARY
-     ========================================================= -->
-  <div class="grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-5">
-    <!-- =======================================================
-       TOTAL SALARY
-       ======================================================= -->
+
+  <!-- ============================================================= -->
+  <!-- PAYROLL SUMMARY -->
+  <!-- ============================================================= -->
+
+  <div class="grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-6">
+    <!-- ========================================================= -->
+    <!-- TOTAL SALARY -->
+    <!-- ========================================================= -->
+
     <div
-      class="group relative overflow-hidden rounded-2xl border border-indigo-400/30 bg-gradient-to-br from-[#6366F1] via-[#4F46E5] to-[#4338CA] p-3 shadow-[0_10px_25px_-8px_rgba(79,70,229,.45)] transition-all duration-300 hover:-translate-y-0.5"
+      class="summary-card summary-card-salary group relative overflow-hidden rounded-2xl border border-white/15 p-3 transition-all duration-500 hover:-translate-y-1"
+      [title]="formatMoney(detailedSummary().dailySalary)"
     >
+      <!-- Ambient glows -->
       <div
-        class="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full bg-white/15 blur-2xl"
+        class="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full bg-indigo-400/20 blur-2xl"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute -bottom-8 -left-8 h-20 w-20 rounded-full bg-emerald-400/10 blur-2xl"
+      ></div>
+
+      <!-- Glass sheen -->
+      <div
+        class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.10] via-white/[0.025] to-transparent"
+      ></div>
+
+      <!-- Rim -->
+      <div
+        class="pointer-events-none absolute left-3 right-3 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent"
+      ></div>
+
+      <!-- Inner border -->
+      <div
+        class="pointer-events-none absolute inset-[1px] rounded-[15px] border border-white/[0.08]"
       ></div>
 
       <div class="relative z-10 flex items-center gap-2.5">
+        <!-- Icon -->
         <div
-          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/20"
+          class="summary-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/[0.10] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,.2)] backdrop-blur-xl"
         >
           <svg
-            class="h-4 w-4 text-white"
+            class="h-4 w-4"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -272,33 +297,51 @@
         </div>
 
         <div class="min-w-0">
-          <p class="truncate text-[9px] font-bold uppercase tracking-wide text-indigo-100">
+          <p class="truncate text-[9px] font-bold uppercase tracking-[0.12em] text-white/60">
             Total Salary
           </p>
 
-          <p class="mt-0.5 truncate text-xs font-black text-white sm:text-sm">
-            {{ formatMoney(detailedSummary().dailySalary) }}
+          <p class="mt-1 truncate text-xs font-black tracking-tight text-white sm:text-sm">
+            {{`⃁ ${detailedSummary().dailySalary}` }}
           </p>
         </div>
       </div>
     </div>
 
-    <!-- =======================================================
-       BONUS
-       ======================================================= -->
+    <!-- ========================================================= -->
+    <!-- BONUS -->
+    <!-- ========================================================= -->
+
     <div
-      class="group relative overflow-hidden rounded-2xl border border-emerald-300/30 bg-gradient-to-br from-[#10B981] via-[#0D9488] to-[#0891B2] p-3 shadow-[0_10px_25px_-8px_rgba(16,185,129,.42)] transition-all duration-300 hover:-translate-y-0.5"
+      class="summary-card summary-card-bonus group relative overflow-hidden rounded-2xl border border-white/15 p-3 transition-all duration-500 hover:-translate-y-1"
+      [title]="formatMoney(detailedSummary().bonus)"
     >
       <div
-        class="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full bg-white/15 blur-2xl"
+        class="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full bg-violet-400/20 blur-2xl"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute -bottom-8 -left-8 h-20 w-20 rounded-full bg-emerald-400/10 blur-2xl"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.10] via-white/[0.025] to-transparent"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute left-3 right-3 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute inset-[1px] rounded-[15px] border border-white/[0.08]"
       ></div>
 
       <div class="relative z-10 flex items-center gap-2.5">
         <div
-          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/20"
+          class="summary-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/[0.10] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,.2)] backdrop-blur-xl"
         >
           <svg
-            class="h-4 w-4 text-white"
+            class="h-4 w-4"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -313,33 +356,51 @@
         </div>
 
         <div class="min-w-0">
-          <p class="truncate text-[9px] font-bold uppercase tracking-wide text-emerald-100">
+          <p class="truncate text-[9px] font-bold uppercase tracking-[0.12em] text-white/60">
             Bonus
           </p>
 
-          <p class="mt-0.5 truncate text-xs font-black text-white sm:text-sm">
-            {{ formatMoney(detailedSummary().bonus) }}
+          <p class="mt-1 truncate text-xs font-black tracking-tight text-white sm:text-sm">
+            {{`⃁ ${detailedSummary().bonus}` }}
           </p>
         </div>
       </div>
     </div>
 
-    <!-- =======================================================
-       COMMISSION
-       ======================================================= -->
+    <!-- ========================================================= -->
+    <!-- COMMISSION -->
+    <!-- ========================================================= -->
+
     <div
-      class="group relative overflow-hidden rounded-2xl border border-sky-300/30 bg-gradient-to-br from-[#0EA5E9] via-[#0284C7] to-[#2563EB] p-3 shadow-[0_10px_25px_-8px_rgba(14,165,233,.42)] transition-all duration-300 hover:-translate-y-0.5"
+      class="summary-card summary-card-commission group relative overflow-hidden rounded-2xl border border-white/15 p-3 transition-all duration-500 hover:-translate-y-1"
+      [title]="formatMoney(detailedSummary().commission)"
     >
       <div
-        class="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full bg-white/15 blur-2xl"
+        class="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full bg-cyan-400/20 blur-2xl"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute -bottom-8 -left-8 h-20 w-20 rounded-full bg-emerald-400/10 blur-2xl"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.10] via-white/[0.025] to-transparent"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute left-3 right-3 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute inset-[1px] rounded-[15px] border border-white/[0.08]"
       ></div>
 
       <div class="relative z-10 flex items-center gap-2.5">
         <div
-          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/20"
+          class="summary-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/[0.10] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,.2)] backdrop-blur-xl"
         >
           <svg
-            class="h-4 w-4 text-white"
+            class="h-4 w-4"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -352,70 +413,106 @@
         </div>
 
         <div class="min-w-0">
-          <p class="truncate text-[9px] font-bold uppercase tracking-wide text-sky-100">
+          <p class="truncate text-[9px] font-bold uppercase tracking-[0.12em] text-white/60">
             Commission
           </p>
 
-          <p class="mt-0.5 truncate text-xs font-black text-white sm:text-sm">
-            {{ formatMoney(detailedSummary().commission) }}
+          <p class="mt-1 truncate text-xs font-black tracking-tight text-white sm:text-sm">
+            {{`⃁ ${detailedSummary().commission}` }}
           </p>
         </div>
       </div>
     </div>
 
-    <!-- =======================================================
-       DEDUCTION
-       ======================================================= -->
+    <!-- ========================================================= -->
+    <!-- DEDUCTION -->
+    <!-- ========================================================= -->
+
     <div
-      class="group relative overflow-hidden rounded-2xl border border-pink-300/30 bg-gradient-to-br from-[#EC4899] via-[#E11D48] to-[#DB2777] p-3 shadow-[0_10px_25px_-8px_rgba(236,72,153,.42)] transition-all duration-300 hover:-translate-y-0.5"
+      class="summary-card summary-card-deduction group relative overflow-hidden rounded-2xl border border-white/15 p-3 transition-all duration-500 hover:-translate-y-1"
+      [title]="formatMoney(detailedSummary().deduction)"
     >
       <div
-        class="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full bg-white/15 blur-2xl"
+        class="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full bg-rose-400/20 blur-2xl"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute -bottom-8 -left-8 h-20 w-20 rounded-full bg-emerald-400/10 blur-2xl"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.10] via-white/[0.025] to-transparent"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute left-3 right-3 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute inset-[1px] rounded-[15px] border border-white/[0.08]"
       ></div>
 
       <div class="relative z-10 flex items-center gap-2.5">
         <div
-          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/20"
+          class="summary-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/[0.10] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,.2)] backdrop-blur-xl"
         >
           <svg
-            class="h-4 w-4 text-white"
+            class="h-4 w-4"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
-            stroke-width="2"
+            stroke-width="1.8"
           >
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14" />
           </svg>
         </div>
 
         <div class="min-w-0">
-          <p class="truncate text-[9px] font-bold uppercase tracking-wide text-pink-100">
+          <p class="truncate text-[9px] font-bold uppercase tracking-[0.12em] text-white/60">
             Deduction
           </p>
 
-          <p class="mt-0.5 truncate text-xs font-black text-white sm:text-sm">
-            {{ formatMoney(detailedSummary().deduction) }}
+          <p class="mt-1 truncate text-xs font-black tracking-tight text-white sm:text-sm">
+            {{`⃁ ${detailedSummary().deduction}` }}
           </p>
         </div>
       </div>
     </div>
 
-    <!-- =======================================================
-       NET ACCRUED
-       ======================================================= -->
+    <!-- ========================================================= -->
+    <!-- NET ACCRUED -->
+    <!-- ========================================================= -->
+
     <div
-      class="group relative col-span-2 overflow-hidden rounded-2xl border border-purple-300/30 bg-gradient-to-br from-[#8B5CF6] via-[#7C3AED] to-[#9333EA] p-3 shadow-[0_10px_25px_-8px_rgba(139,92,246,.48)] transition-all duration-300 hover:-translate-y-0.5 md:col-span-1"
+      class="summary-card summary-card-net group relative col-span-2 overflow-hidden rounded-2xl border border-white/15 p-3 transition-all duration-500 hover:-translate-y-1 md:col-span-1"
+      [title]="formatMoney(detailedSummary().grantTotal)"
     >
       <div
-        class="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full bg-white/15 blur-2xl"
+        class="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full bg-fuchsia-400/20 blur-2xl"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute -bottom-8 -left-8 h-20 w-20 rounded-full bg-emerald-400/10 blur-2xl"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.10] via-white/[0.025] to-transparent"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute left-3 right-3 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute inset-[1px] rounded-[15px] border border-white/[0.08]"
       ></div>
 
       <div class="relative z-10 flex items-center gap-2.5">
         <div
-          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/20"
+          class="summary-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/[0.10] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,.2)] backdrop-blur-xl"
         >
           <svg
-            class="h-4 w-4 text-white"
+            class="h-4 w-4"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -426,34 +523,52 @@
         </div>
 
         <div class="min-w-0">
-          <p class="truncate text-[9px] font-bold uppercase tracking-wide text-purple-100">
+          <p class="truncate text-[9px] font-bold uppercase tracking-[0.12em] text-white/60">
             Net Accrued
           </p>
 
-          <p class="mt-0.5 truncate text-xs font-black text-white sm:text-sm">
-            {{ formatMoney(detailedSummary().grantTotal) }}
+          <p class="mt-1 truncate text-xs font-black tracking-tight text-white sm:text-sm">
+            {{`⃁ ${detailedSummary().grantTotal}` }}
           </p>
         </div>
       </div>
     </div>
 
-    <!-- =======================================================
-       PAYMENT MADE
-       ======================================================= -->
+    <!-- ========================================================= -->
+    <!-- PAYMENT MADE -->
+    <!-- ========================================================= -->
+
     <div
-      class="group relative col-span-2 overflow-hidden rounded-2xl border border-indigo-300/30 bg-gradient-to-br from-[#4F46E5] via-[#4338CA] to-[#6D28D9] p-3 shadow-[0_10px_25px_-8px_rgba(79,70,229,.48)] transition-all duration-300 hover:-translate-y-0.5 md:col-span-1"
+      class="summary-card summary-card-payment group relative col-span-2 overflow-hidden rounded-2xl border border-white/15 p-3 transition-all duration-500 hover:-translate-y-1 md:col-span-1"
+      [title]="formatMoney(detailedSummary().salaryPayment)"
     >
       <div
-        class="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full bg-white/15 blur-2xl"
+        class="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full bg-teal-300/20 blur-2xl"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute -bottom-8 -left-8 h-20 w-20 rounded-full bg-emerald-400/10 blur-2xl"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.10] via-white/[0.025] to-transparent"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute left-3 right-3 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent"
+      ></div>
+
+      <div
+        class="pointer-events-none absolute inset-[1px] rounded-[15px] border border-white/[0.08]"
       ></div>
 
       <div class="relative z-10 flex items-center gap-2.5">
         <div
-          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/20"
+          class="summary-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/[0.10] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,.2)] backdrop-blur-xl"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            class="h-4 w-4 text-white"
+            class="h-4 w-4"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -470,12 +585,12 @@
         </div>
 
         <div class="min-w-0">
-          <p class="truncate text-[9px] font-bold uppercase tracking-wide text-indigo-100">
+          <p class="truncate text-[9px] font-bold uppercase tracking-[0.12em] text-white/60">
             Payment Made
           </p>
 
-          <p class="mt-0.5 truncate text-xs font-black text-white sm:text-sm">
-            {{ formatMoney(detailedSummary().salaryPayment) }}
+          <p class="mt-1 truncate text-xs font-black tracking-tight text-white sm:text-sm">
+            {{`⃁ ${detailedSummary().salaryPayment}`}}
           </p>
         </div>
       </div>

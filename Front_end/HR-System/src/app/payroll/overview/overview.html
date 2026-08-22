@@ -1,192 +1,529 @@
 <div *ngIf="wallet() as w; else noWallet">
-  <!-- Wallet + History -->
-
-  <div
-    class="relative pl-4 mx-auto w-full max-w-[360px] overflow-hidden rounded-[32px] border border-white/15 bg-[linear-gradient(135deg,rgba(127,232,184,0.16),rgba(63,201,138,0.08))] backdrop-blur-3xl shadow-[0_20px_60px_rgba(63,201,138,0.22)]"
-  >
-    <!-- Ambient Glow -->
-    <div class="absolute -top-20 -left-20 h-48 w-48 rounded-full bg-[#7fe8b8]/20 blur-[70px]"></div>
-
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+    <!-- ========================================================= -->
+    <!-- DESKTOP INFO / FEATURES CARD -->
+    <!-- ========================================================= -->
     <div
-      class="absolute -bottom-16 -right-16 h-44 w-44 rounded-full bg-[#3fc98a]/18 blur-[60px]"
-    ></div>
+      class="hidden md:flex h-[430px] flex-col justify-center rounded-[32px] border border-white/20 bg-gradient-to-br from-[#c8f5d1]/90 via-[#e0f8e3]/80 to-[#e8f8e8]/70 p-8 shadow-[0_20px_60px_rgba(34,197,94,0.15)] backdrop-blur-3xl"
+    >
+      <!-- Header -->
+      <h2 class="mb-1 text-[20px] font-black tracking-tight text-emerald-950">
+        Welcome to <span class="text-emerald-700">Captain Staffs Payroll</span>
+      </h2>
 
-    <!-- Glass Reflection -->
-    <div
-      class="absolute inset-0 rounded-[32px] bg-gradient-to-br from-white/15 via-white/[0.05] to-transparent"
-    ></div>
+      <p class="mb-6 text-[12px] font-medium leading-relaxed text-emerald-800/90">
+        Your personal payroll dashboard gives you a clear view of your salary, payments,
+        transactions, and duty schedule — all in one place.
+      </p>
 
-    <!-- Top Highlight -->
-    <div
-      class="absolute left-4 right-4 top-0 h-20 rounded-b-full bg-gradient-to-b from-white/15 to-transparent blur-xl"
-    ></div>
+      <div class="space-y-5">
+        <!-- Feature 1 — Salary Configuration -->
+        <div class="flex items-start gap-4">
+          <div
+            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-gradient-to-br from-emerald-500 to-emerald-600 shadow-[0_6px_15px_rgba(16,185,129,0.35)]"
+          >
+            <svg
+              class="h-5 w-5 text-white"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M12 21a9 9 0 100-18 9 9 0 000 18z"
+              />
+            </svg>
+          </div>
 
-    <!-- Decorative Orbs -->
-    <div
-      class="absolute left-2 top-10 h-20 w-20 rounded-full border border-white/10 bg-white/5"
-    ></div>
+          <div>
+            <h3 class="text-[13px] font-bold text-emerald-950">Monthly Salary Details</h3>
 
-    <div
-      class="absolute right-4 bottom-6 h-16 w-16 rounded-full border border-white/10 bg-white/5"
-    ></div>
+            <p class="mt-0.5 text-[11px] font-medium leading-snug text-emerald-800/80">
+              View your monthly salary configuration, including your basic salary, allowances,
+              deductions, commissions, and other earnings.
+            </p>
+          </div>
+        </div>
 
-    <!-- Wallet -->
-    <div class="relative z-10">
-      <!-- Paste your existing wallet code here -->
+        <!-- Feature 2 — Pending Salary -->
+        <div class="flex items-start gap-4">
+          <div
+            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-gradient-to-br from-emerald-500 to-emerald-600 shadow-[0_6px_15px_rgba(16,185,129,0.35)]"
+          >
+            <svg
+              class="h-5 w-5 text-white"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+          </div>
 
-      <div class="relative -mt-20 -mb-20 select-none" style="width: 320px">
-        <img src="/icons/wallet.png" alt="" class="block w-full h-auto pointer-events-none" />
+          <div>
+            <h3 class="text-[13px] font-bold text-emerald-950">Track Pending Salary</h3>
 
-        <!-- Cardholder name -->
-        <!-- <p
+            <p class="mt-0.5 text-[11px] font-medium leading-snug text-emerald-800/80">
+              Stay informed about your pending salary and keep track of what has been processed and
+              what is still awaiting payment.
+            </p>
+          </div>
+        </div>
+
+        <!-- Feature 3 — Transactions -->
+        <div class="flex items-start gap-4">
+          <div
+            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-gradient-to-br from-emerald-500 to-emerald-600 shadow-[0_6px_15px_rgba(16,185,129,0.35)]"
+          >
+            <svg
+              class="h-5 w-5 text-white"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M8 7h12m0 0l-3-3m3 3l-3 3M16 17H4m0 0l3-3m-3 3l3 3"
+              />
+            </svg>
+          </div>
+
+          <div>
+            <h3 class="text-[13px] font-bold text-emerald-950">Transaction History</h3>
+
+            <p class="mt-0.5 text-[11px] font-medium leading-snug text-emerald-800/80">
+              Review your salary payments and transaction history with a clear record of your
+              payroll activity.
+            </p>
+          </div>
+        </div>
+
+        <!-- Feature 4 — Duty Timing -->
+        <div class="flex items-start gap-4">
+          <div
+            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-gradient-to-br from-emerald-500 to-emerald-600 shadow-[0_6px_15px_rgba(16,185,129,0.35)]"
+          >
+            <svg
+              class="h-5 w-5 text-white"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 8v4l2.5 2.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+          </div>
+
+          <div>
+            <h3 class="text-[13px] font-bold text-emerald-950">Duty Timing</h3>
+
+            <p class="mt-0.5 text-[11px] font-medium leading-snug text-emerald-800/80">
+              Check your assigned duty timing and stay up to date with your scheduled working hours.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="mt-7 pt-3">
+        <p class="text-[11px] font-black text-emerald-950">
+          Know your salary. Track your payments. Stay on schedule.
+        </p>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- WALLET -->
+    <!-- ========================================================= -->
+    <div class="w-full flex justify-center">
+      <div
+        class="relative w-full max-w-[400px] overflow-hidden rounded-[32px] border border-white/15 bg-[linear-gradient(135deg,rgba(127,232,184,0.16),rgba(63,201,138,0.08))] backdrop-blur-3xl shadow-[0_20px_60px_rgba(63,201,138,0.22)]"
+      >
+        <!-- Ambient Glow -->
+        <div
+          class="absolute -top-20 -left-20 h-48 w-48 rounded-full bg-[#7fe8b8]/20 blur-[70px]"
+        ></div>
+
+        <div
+          class="absolute -bottom-16 -right-16 h-44 w-44 rounded-full bg-[#3fc98a]/18 blur-[60px]"
+        ></div>
+
+        <!-- Glass Reflection -->
+        <div
+          class="absolute inset-0 rounded-[32px] bg-gradient-to-br from-white/15 via-white/[0.05] to-transparent"
+        ></div>
+
+        <!-- Top Highlight -->
+        <div
+          class="absolute left-4 right-4 top-0 h-20 rounded-b-full bg-gradient-to-b from-white/15 to-transparent blur-xl"
+        ></div>
+
+        <!-- Decorative Orbs -->
+        <div
+          class="absolute left-2 top-10 h-20 w-20 rounded-full border border-white/10 bg-white/5"
+        ></div>
+
+        <div
+          class="absolute right-4 bottom-6 h-16 w-16 rounded-full border border-white/10 bg-white/5"
+        ></div>
+
+        <!-- Wallet -->
+        <div class="relative z-10">
+          <!-- Paste your existing wallet code here -->
+
+          <div class="relative -mt-20 -mb-20 select-none" style="width: 390px">
+            <img src="/icons/wallet.png" alt="" class="block w-full h-auto pointer-events-none" />
+
+            <!-- Cardholder name -->
+            <!-- <p
       class="absolute font-medium text-white"
       style="left: 67px; top: 158px; width: 120px; font-size: 13px"
     >
       Abin
     </p> -->
 
-        <!-- Masked card digits -->
-        <p
-          class="absolute text-white"
-          style="left: 67px; top: 175px; width: 120px; font-size: 10px; letter-spacing: 0.05em"
-        >
-          XXXX XXXX XXXX XXXX
-        </p>
+            <!-- Masked card digits -->
+            <p
+              class="absolute text-white"
+              style="left: 67px; top: 200px; width: 135px; font-size: 12px; letter-spacing: 0.05em"
+            >
+              XXXX XXXX XXXX XXXX
+            </p>
 
-        <!-- VISA mark -->
-        <p
-          class="absolute font-bold italic text-white text-right"
-          style="left: 170px; top: 158px; width: 90px; font-size: 20px"
-        >
-          VISA
-        </p>
+            <!-- VISA mark -->
+            <p
+              class="absolute font-bold italic text-white text-right"
+              style="left: 220px; top: 180px; width: 90px; font-size: 30px"
+            >
+              VISA
+            </p>
 
-        <!-- Valid thru -->
-        <p
-          class="absolute text-white/85 text-right"
-          style="left: 170px; top: 185px; width: 90px; font-size: 9px"
-        >
-          Valid: XX/XX
-        </p>
+            <!-- Valid thru -->
+            <p
+              class="absolute text-white/85 text-right"
+              style="left: 210px; top: 220px; width: 90px; font-size: 10px"
+            >
+              Valid: XX/XX
+            </p>
 
-        <!-- <p class="absolute text-white/80" style="left: 60px; top: 235px; width: 150px; font-size: 10px">
+            <!-- <p class="absolute text-white/80" style="left: 60px; top: 235px; width: 150px; font-size: 10px">
       Total Balance
     </p> -->
 
-        <!-- Balance amount -->
-        <p
-          class="absolute font-bold text-white text-center rounded-full border py-0.5 px-1.5 bg-white/10 border-white/20 backdrop-blur-xl shadow-[0_8px_25px_rgba(0,0,0,0.18),inset_0_1px_1px_rgba(255,255,255,0.25)] transition-all duration-300 hover:bg-white/15 hover:scale-105 active:scale-95"
-          style="left: 55px; top: 225px; min-width: 208px; font-size: 19px"
-        >
-          {{ isBalanceHidden(w.userId) ? 'SAR XXXXXXX' : formatMoney(w.pendingBalance) }}
-        </p>
+            <!-- Balance amount -->
+            <div
+              class="group absolute flex items-center justify-center overflow-hidden rounded-full border border-white/25 bg-white/[0.08] text-white shadow-[0_8px_25px_rgba(0,45,30,0.25),inset_0_1px_2px_rgba(255,255,255,0.35)] backdrop-blur-2xl transition-all duration-300 hover:bg-white/[0.12] hover:scale-[1.02] active:scale-[0.98]"
+              style="left: 65px; top: 280px; min-width: 265px; height: 38px"
+            >
+              <!-- ================================================= -->
+              <!-- AMBIENT GLASS GLOW -->
+              <!-- ================================================= -->
 
-        <!--  -->
-        <div
-          class="absolute flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-2 backdrop-blur-xl shadow-[0_8px_25px_rgba(0,0,0,0.18),inset_0_1px_1px_rgba(255,255,255,0.25)]"
-          style="left: 55px; top: 300px; width: 138px; height: 26px; font-size: 9px"
-        >
-          <!-- Entry -->
-          <div class="flex items-center gap-1 text-[10px] text-white">
-            <span>{{ w.entryTime | slice: 0 : 5 }}</span>
-          </div>
+              <!-- Main emerald glow -->
+              <span
+                class="pointer-events-none absolute -left-10 -top-8 h-20 w-36 rounded-full bg-emerald-300/35 blur-[28px]"
+              ></span>
 
-          <span class="text-white/40">•</span>
+              <!-- Secondary teal glow -->
+              <span
+                class="pointer-events-none absolute -right-10 -bottom-8 h-16 w-28 rounded-full bg-teal-200/25 blur-[25px]"
+              ></span>
 
-          <!-- Working Hours -->
-          <div class="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-bold text-white">
-            {{ w.workingHours }}h
-          </div>
+              <!-- Central glass illumination -->
+              <span
+                class="pointer-events-none absolute left-1/4 top-0 h-1/2 w-1/2 rounded-full bg-white/15 blur-xl"
+              ></span>
 
-          <span class="text-white/40">•</span>
+              <!-- Top glass reflection -->
+              <span
+                class="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent"
+              ></span>
 
-          <!-- Exit -->
-          <div class="flex items-center gap-1 text-[10px] text-white">
-            <span>{{ w.exitTime | slice: 0 : 5 }}</span>
+              <!-- Soft lower reflection -->
+              <span
+                class="pointer-events-none absolute bottom-0 left-1/4 h-px w-1/2 bg-gradient-to-r from-transparent via-emerald-200/40 to-transparent"
+              ></span>
+
+              <!-- Inner glass border -->
+              <span
+                class="pointer-events-none absolute inset-[1px] rounded-full border border-white/10"
+              ></span>
+
+              <!-- ================================================= -->
+              <!-- BALANCE -->
+              <!-- ================================================= -->
+
+              <span
+                class="relative z-10 text-center text-[19px] font-black tracking-tight text-white drop-shadow-[0_2px_4px_rgba(0,35,20,0.45)]"
+              >
+                {{ isBalanceHidden(w.userId) ? '⃁ XXXXXXX' : `⃁ ${w.pendingBalance}` }}
+              </span>
+            </div>
+
+            <!-- Entry / Working Hours / Exit -->
+            <div
+              class="group absolute flex items-center justify-center gap-2 overflow-hidden rounded-full border border-white/25 bg-white/[0.08] px-2 text-white shadow-[0_8px_25px_rgba(0,45,30,0.22),inset_0_1px_2px_rgba(255,255,255,0.35)] backdrop-blur-2xl transition-all duration-300 hover:bg-white/[0.12]"
+              style="left: 65px; top: 370px; width: 175px; height: 35px; font-size: 9px"
+            >
+              <!-- ================================================= -->
+              <!-- AMBIENT GLASS GLOW -->
+              <!-- ================================================= -->
+
+              <!-- Emerald light from left -->
+              <span
+                class="pointer-events-none absolute -left-8 -top-6 h-16 w-24 rounded-full bg-emerald-300/30 blur-2xl"
+              ></span>
+
+              <!-- Teal light from right -->
+              <span
+                class="pointer-events-none absolute -right-8 -bottom-6 h-14 w-20 rounded-full bg-teal-200/20 blur-2xl"
+              ></span>
+
+              <!-- Soft white reflection -->
+              <span
+                class="pointer-events-none absolute left-1/4 top-0 h-1/2 w-1/2 rounded-full bg-white/15 blur-xl"
+              ></span>
+
+              <!-- Top glass reflection -->
+              <span
+                class="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent"
+              ></span>
+
+              <!-- Inner glass edge -->
+              <span
+                class="pointer-events-none absolute inset-[1px] rounded-full border border-white/10"
+              ></span>
+
+              <!-- ================================================= -->
+              <!-- ENTRY -->
+              <!-- ================================================= -->
+
+              <div
+                class="relative z-10 flex items-center gap-1 text-[10px] font-medium text-white/95"
+              >
+                <span>
+                  {{ w.entryTime | slice: 0 : 5 }}
+                </span>
+              </div>
+
+              <!-- Separator -->
+
+              <span class="relative z-10 text-white/35"> • </span>
+
+              <!-- ================================================= -->
+              <!-- WORKING HOURS -->
+              <!-- ================================================= -->
+
+              <div
+                class="relative z-10 rounded-full border border-white/10 bg-white/15 px-2 py-0.5 text-[10px] font-bold text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)] backdrop-blur-md"
+              >
+                {{ w.workingHours }}h
+              </div>
+
+              <!-- Separator -->
+
+              <span class="relative z-10 text-white/35"> • </span>
+
+              <!-- ================================================= -->
+              <!-- EXIT -->
+              <!-- ================================================= -->
+
+              <div
+                class="relative z-10 flex items-center gap-1 text-[10px] font-medium text-white/95"
+              >
+                <span>
+                  {{ w.exitTime | slice: 0 : 5 }}
+                </span>
+              </div>
+            </div>
+            <!-- Add Balance button (real, visible label on top of the pill artwork) -->
+            <!-- Employee / Balance pill -->
+            <button
+              type="button"
+              class="group absolute flex items-center justify-center overflow-hidden rounded-full border border-white/25 bg-white/[0.08] text-white shadow-[0_8px_25px_rgba(0,45,30,0.22),inset_0_1px_2px_rgba(255,255,255,0.35)] backdrop-blur-2xl transition-all duration-300 hover:bg-white/[0.12] hover:scale-[1.02] active:scale-[0.98]"
+              style="left: 65px; top: 325px; width: 262px; height: 35px"
+              aria-label="Employee balance"
+            >
+              <!-- ================================================= -->
+              <!-- AMBIENT GLASS GLOW -->
+              <!-- ================================================= -->
+
+              <!-- Large emerald glow -->
+              <span
+                class="pointer-events-none absolute -left-8 -top-8 h-20 w-32 rounded-full bg-emerald-300/30 blur-2xl transition-opacity duration-300 group-hover:bg-emerald-200/40"
+              ></span>
+
+              <!-- Cyan/green light on right -->
+              <span
+                class="pointer-events-none absolute -left-8 -bottom-8 h-16 w-24 rounded-full bg-teal-900/20 blur-2xl"
+              ></span>
+
+              <!-- Central soft reflection -->
+              <span
+                class="pointer-events-none absolute left-1/4 top-0 h-1/2 w-1/2 rounded-full bg-green-600/50 blur-xl"
+              ></span>
+
+              <!-- Thin glass highlight -->
+              <span
+                class="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent"
+              ></span>
+
+              <!-- Inner glass border -->
+              <span
+                class="pointer-events-none absolute inset-[1px] rounded-full border border-white/10"
+              ></span>
+
+              <!-- ================================================= -->
+              <!-- CONTENT -->
+              <!-- ================================================= -->
+
+              <span
+                class="relative z-10 block w-full overflow-hidden text-ellipsis whitespace-nowrap px-4 text-center text-[14px] font-semibold tracking-tight text-white drop-shadow-[0_1px_2px_rgba(0,40,20,0.4)]"
+              >
+                {{ w.employeeName }}
+              </span>
+            </button>
+
+            <!-- ================================================= -->
+            <!-- SWAP BUTTON -->
+            <!-- ================================================= -->
+
+            <button
+              type="button"
+              class="group absolute flex items-center justify-center overflow-hidden rounded-full border border-white/25 bg-white/[0.08] text-white shadow-[0_8px_25px_rgba(0,45,30,0.22),inset_0_1px_2px_rgba(255,255,255,0.35)] backdrop-blur-2xl transition-all duration-300 hover:bg-white/[0.13] hover:scale-105 active:scale-95"
+              style="left: 245px; top: 370px; width: 35px; height: 35px"
+              aria-label="Swap"
+            >
+              <!-- Ambient emerald glow -->
+              <span
+                class="pointer-events-none absolute -left-4 -top-4 h-10 w-10 rounded-full bg-emerald-300/30 blur-xl"
+              ></span>
+
+              <!-- Teal reflection -->
+              <span
+                class="pointer-events-none absolute -bottom-4 -right-4 h-8 w-8 rounded-full bg-teal-200/25 blur-lg"
+              ></span>
+
+              <!-- Glass highlight -->
+              <span
+                class="pointer-events-none absolute left-1/4 top-0 h-1/2 w-1/2 rounded-full bg-white/15 blur-md"
+              ></span>
+
+              <!-- Top reflection -->
+              <span
+                class="pointer-events-none absolute inset-x-2 top-0 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent"
+              ></span>
+
+              <!-- Inner glass edge -->
+              <span
+                class="pointer-events-none absolute inset-[1px] rounded-full border border-white/10"
+              ></span>
+
+              <!-- Icon -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="relative z-10 h-3.5 w-3.5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2.2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M7 7h11l-3-3m3 3l-3 3M17 17H6l3 3m-3-3l3-3"
+                />
+              </svg>
+            </button>
+
+            <!-- ================================================= -->
+            <!-- HIDE BALANCE BUTTON -->
+            <!-- ================================================= -->
+
+            <button
+              type="button"
+              (click)="toggleBalance(w.userId)"
+              class="group absolute flex items-center justify-center overflow-hidden rounded-full border border-white/25 bg-white/[0.08] text-white shadow-[0_8px_25px_rgba(0,45,30,0.22),inset_0_1px_2px_rgba(255,255,255,0.35)] backdrop-blur-2xl transition-all duration-300 hover:bg-white/[0.13] hover:scale-105 active:scale-95"
+              style="left: 285px; top: 370px; width: 35px; height: 35px"
+              aria-label="Hide balance"
+            >
+              <!-- Ambient emerald glow -->
+              <span
+                class="pointer-events-none absolute -left-4 -top-4 h-10 w-10 rounded-full bg-emerald-300/30 blur-xl"
+              ></span>
+
+              <!-- Secondary glow -->
+              <span
+                class="pointer-events-none absolute -bottom-4 -right-4 h-8 w-8 rounded-full bg-teal-200/25 blur-lg"
+              ></span>
+
+              <!-- Central glass illumination -->
+              <span
+                class="pointer-events-none absolute left-1/4 top-0 h-1/2 w-1/2 rounded-full bg-white/15 blur-md"
+              ></span>
+
+              <!-- Top glass reflection -->
+              <span
+                class="pointer-events-none absolute inset-x-2 top-0 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent"
+              ></span>
+
+              <!-- Inner glass edge -->
+              <span
+                class="pointer-events-none absolute inset-[1px] rounded-full border border-white/10"
+              ></span>
+
+              <!-- Eye / Eye Off -->
+              <ng-container *ngIf="!isBalanceHidden(w.userId); else eyeClosed">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="relative z-10 h-3.5 w-3.5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7S18.5 19 12 19 1.5 12 1.5 12z"
+                  />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </ng-container>
+
+              <ng-template #eyeClosed>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="relative z-10 h-3.5 w-3.5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M3 3l18 18M10.58 10.58a2 2 0 002.83 2.83M9.88 4.24A9.5 9.5 0 0112 4c5 0 9 4 10 8-.32 1.2-.9 2.36-1.68 3.4M6.6 6.6C4.4 8 2.8 10 2 12c1 4 5 8 10 8 1.5 0 2.9-.35 4.15-.96"
+                  />
+                </svg>
+              </ng-template>
+            </button>
           </div>
         </div>
-        <!-- Add Balance button (real, visible label on top of the pill artwork) -->
-        <button
-          type="button"
-          class="absolute flex items-center justify-center rounded-full border text-white border-white/20 bg-white/10 backdrop-blur-xl shadow-[0_8px_25px_rgba(0,0,0,0.18),inset_0_1px_1px_rgba(255,255,255,0.25)] transition-all duration-300 hover:bg-white/15 hover:scale-105 active:scale-95"
-          style="left: 55px; top: 266px; width: 208px; height: 26px"
-          aria-label="Add balance"
-        >
-          <span
-            class="block w-full overflow-hidden text-ellipsis whitespace-nowrap text-center text-[14px] font-medium"
-          >
-            {{ w.employeeName }}
-          </span>
-        </button>
-
-        <!-- Swap icon -->
-        <button
-          type="button"
-          class="absolute flex items-center justify-center rounded-full border text-white border-white/20 bg-white/10 backdrop-blur-xl shadow-[0_8px_25px_rgba(0,0,0,0.18),inset_0_1px_1px_rgba(255,255,255,0.25)] transition-all duration-300 hover:bg-white/15 hover:scale-105 active:scale-95"
-          style="left: 200px; top: 300px; width: 27px; height: 27px"
-          aria-label="Swap"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="h-3.5 w-3.5"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="2.2"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M7 7h11l-3-3m3 3l-3 3M17 17H6l3 3m-3-3l3-3"
-            />
-          </svg>
-        </button>
-
-        <!-- Hide balance icon -->
-        <button
-          type="button"
-          (click)="toggleBalance(w.userId)"
-          class="absolute flex items-center justify-center rounded-full border text-white border-white/20 bg-white/10 backdrop-blur-xl shadow-[0_8px_25px_rgba(0,0,0,0.18),inset_0_1px_1px_rgba(255,255,255,0.25)] transition-all duration-300 hover:bg-white/15 hover:scale-105 active:scale-95"
-          style="left: 235px; top: 300px; width: 27px; height: 27px"
-          aria-label="Hide balance"
-        >
-          <ng-container *ngIf="!isBalanceHidden(w.userId); else eyeClosed">
-            <!-- Eye -->
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="h-3.5 w-3.5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              stroke-width="2.2"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7S18.5 19 12 19 1.5 12 1.5 12z"
-              />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-          </ng-container>
-
-          <ng-template #eyeClosed>
-            <!-- Eye Off -->
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="h-3.5 w-3.5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              stroke-width="2.2"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M3 3l18 18M10.58 10.58a2 2 0 002.83 2.83M9.88 4.24A9.5 9.5 0 0112 4c5 0 9 4 10 8-.32 1.2-.9 2.36-1.68 3.4M6.6 6.6C4.4 8 2.8 10 2 12c1 4 5 8 10 8 1.5 0 2.9-.35 4.15-.96"
-              />
-            </svg>
-          </ng-template>
-        </button>
       </div>
     </div>
   </div>
@@ -194,7 +531,7 @@
   <!-- MOBILE WALLET MARQUEE -->
   <!-- ================================================= -->
 
-  <div class="md:hidden w-full overflow-hidden my-2">
+  <div class="md:hidden w-full overflow-hidden mt-6">
     <div class="wallet-marquee" [class.wallet-marquee-running]="walletStats().length > 1">
       <!-- ================= SET 1 ================= -->
 
@@ -223,7 +560,7 @@
   </div>
 
   <!-- Desktop: unchanged static grid -->
-  <div class="hidden md:grid md:grid-cols-5 md:gap-4 my-2">
+  <div class="hidden md:grid md:grid-cols-5 md:gap-4 mt-6">
     @for (stat of walletStats(); track stat.label) {
       <ng-container *ngTemplateOutlet="statCard; context: { $implicit: stat }"></ng-container>
     }
@@ -231,115 +568,233 @@
 
   <ng-template #statCard let-stat>
     <div
-      class="relative min-w-[170px] overflow-hidden rounded-[24px] border border-white/10 bg-gradient-to-br from-[#14752a] via-[#1b9a34] to-[#36d43c] shadow-[0_15px_35px_rgba(63,201,138,.18)] transition-all duration-300 hover:-translate-y-1"
+      class="stat-card-base relative h-[190px] min-w-[170px] overflow-hidden rounded-[24px] border border-white/15 transition-all duration-500 hover:-translate-y-1.5"
+      [ngClass]="{
+        'stat-card-pending': stat.icon === 'pending',
+        'stat-card-salary': stat.icon === 'salary',
+        'stat-card-bonus': stat.icon === 'bonus',
+        'stat-card-commission': stat.icon === 'commission',
+        'stat-card-deduction': stat.icon === 'deduction',
+      }"
     >
+      <!-- ================================================= -->
+      <!-- GLASSMORPHISM LAYERS                              -->
+      <!-- ================================================= -->
+
+      <!-- Bottom-left ambient glow blob (warm, saturated) -->
       <div
-        class="absolute inset-0 bg-gradient-to-br from-white/15 via-white/5 to-transparent"
+        class="pointer-events-none absolute -bottom-8 -left-8 h-28 w-28 rounded-full bg-white/[0.08] blur-2xl"
       ></div>
-      <div class="absolute left-3 right-3 top-0 h-10 rounded-full bg-white/15 blur-xl"></div>
-      <div class="absolute -right-10 -top-10 h-24 w-24 rounded-full bg-white/10 blur-3xl"></div>
-      <div class="absolute inset-[1px] rounded-[24px] border border-white/10"></div>
 
-      <div class="relative z-10 p-4">
+      <!-- Top-right ambient glow blob -->
+      <div
+        class="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-white/[0.12] blur-2xl"
+      ></div>
+
+      <!-- Bottom-right secondary glow -->
+      <div
+        class="pointer-events-none absolute -bottom-4 right-4 h-16 w-16 rounded-full bg-white/[0.06] blur-xl"
+      ></div>
+
+      <!-- Full-card glass sheen (diagonal highlight) -->
+      <div
+        class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.12] via-white/[0.03] to-transparent"
+      ></div>
+
+      <!-- Top edge highlight bar (mimics glass rim light) -->
+      <div
+        class="pointer-events-none absolute left-4 right-4 top-0 h-[1.5px] rounded-full bg-gradient-to-r from-transparent via-white/50 to-transparent"
+      ></div>
+
+      <!-- Subtle bottom fade -->
+      <div
+        class="pointer-events-none absolute bottom-0 left-0 right-0 h-10 rounded-b-[24px] bg-gradient-to-t from-black/20 to-transparent"
+      ></div>
+
+      <!-- Inner border (glass depth illusion) -->
+      <div
+        class="pointer-events-none absolute inset-[1px] rounded-[23px] border border-white/[0.10]"
+      ></div>
+
+      <!-- ================================================= -->
+      <!-- TOP ICON                                          -->
+      <!-- ================================================= -->
+
+      <div
+        class="absolute left-3 top-3 z-30 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/[0.12] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.20)] backdrop-blur-xl"
+      >
+        <!-- Pending -->
+        <svg
+          *ngIf="stat.icon === 'pending'"
+          class="h-4 w-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 8v4l3 3M12 3a9 9 0 100 18 9 9 0 000-18"
+          />
+        </svg>
+
+        <!-- Salary -->
+        <svg
+          *ngIf="stat.icon === 'salary'"
+          class="h-4 w-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 8c-2 0-4 1-4 3s2 3 4 3 4 1 4 3-2 3-4 3m0-12V5m0 14v-2"
+          />
+        </svg>
+
+        <!-- Bonus -->
+        <svg
+          *ngIf="stat.icon === 'bonus'"
+          class="h-4 w-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 17l-5 3 1.5-6L4 9l6-.5L12 3l2 5.5L20 9l-4.5 5 1.5 6z"
+          />
+        </svg>
+
+        <!-- Commission -->
+        <svg
+          *ngIf="stat.icon === 'commission'"
+          class="h-4 w-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M5 17l5-5 4 4 5-8"
+          />
+        </svg>
+
+        <!-- Deduction -->
+        <svg
+          *ngIf="stat.icon === 'deduction'"
+          class="h-4 w-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 12H4" />
+        </svg>
+      </div>
+
+      <!-- ================================================= -->
+      <!-- STATUS DOT                                        -->
+      <!-- ================================================= -->
+
+      <span
+        class="absolute right-3 top-4 z-30 h-2.5 w-2.5 rounded-full"
+        [ngClass]="{
+          'bg-yellow-300 shadow-[0_0_10px_rgba(253,224,71,.85)]': stat.accent === 'yellow',
+          'bg-emerald-300 shadow-[0_0_10px_rgba(52,211,153,.85)]': stat.accent === 'green',
+          'bg-lime-300 shadow-[0_0_10px_rgba(163,230,53,.85)]': stat.accent === 'lime',
+          'bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,.85)]': stat.accent === 'cyan',
+          'bg-red-300 shadow-[0_0_10px_rgba(252,165,165,.85)]': stat.accent === 'red',
+        }"
+      ></span>
+
+      <!-- ================================================= -->
+      <!-- LABEL + AMOUNT                                    -->
+      <!-- ================================================= -->
+
+      <div class="absolute left-3 right-3 top-[47px] z-30">
+        <p class="text-[11px] font-semibold leading-none tracking-tight text-white/90">
+          {{ stat.label }}
+        </p>
+        <h2
+          class="mt-2 text-[16px] font-black leading-none tracking-tight text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.35)]"
+        >
+          {{ stat.value }}
+        </h2>
+      </div>
+
+      <!-- ================================================= -->
+      <!-- 3D ILLUSTRATION                                   -->
+      <!-- ================================================= -->
+
+      <div
+        class="pointer-events-none absolute left-1/2 top-[70%] md:top-[50%] z-10 flex h-[90px] w-[130px] -translate-x-1/2 -translate-y-1/2 items-center justify-center"
+      >
+        @switch (stat.icon) {
+          @case ('pending') {
+            <img
+              src="icons/pending-svg.png"
+              alt=""
+              aria-hidden="true"
+              class="h-full w-full object-contain drop-shadow-[0_4px_16px_rgba(0,0,0,0.40)]"
+            />
+          }
+          @case ('salary') {
+            <img
+              src="icons/salary-svg.png"
+              alt=""
+              aria-hidden="true"
+              class="h-full w-full object-contain drop-shadow-[0_4px_16px_rgba(0,0,0,0.40)]"
+            />
+          }
+          @case ('bonus') {
+            <img
+              src="icons/bonus-svg.png"
+              alt=""
+              aria-hidden="true"
+              class="h-full w-full object-contain drop-shadow-[0_4px_16px_rgba(0,0,0,0.40)]"
+            />
+          }
+          @case ('commission') {
+            <img
+              src="icons/commission-svg.png"
+              alt=""
+              aria-hidden="true"
+              class="h-full w-full object-contain drop-shadow-[0_4px_16px_rgba(0,0,0,0.40)]"
+            />
+          }
+          @case ('deduction') {
+            <img
+              src="icons/deduction-svg.png"
+              alt=""
+              aria-hidden="true"
+              class="h-full w-full object-contain drop-shadow-[0_4px_16px_rgba(0,0,0,0.40)]"
+            />
+          }
+        }
+      </div>
+
+      <!-- ================================================= -->
+      <!-- BOTTOM CONTENT                                    -->
+      <!-- ================================================= -->
+
+      <div class="absolute bottom-3 left-3 right-3 z-30">
         <div class="flex items-center justify-between">
-          <div
-            class="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/10 backdrop-blur-xl"
-          >
-            <svg
-              *ngIf="stat.icon === 'pending'"
-              class="h-5 w-5 text-white"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M12 8v4l3 3M12 3a9 9 0 100 18 9 9 0 000-18"
-              />
-            </svg>
-            <svg
-              *ngIf="stat.icon === 'salary'"
-              class="h-5 w-5 text-white"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M12 8c-2 0-4 1-4 3s2 3 4 3 4 1 4 3-2 3-4 3m0-12V5m0 14v-2"
-              />
-            </svg>
-            <svg
-              *ngIf="stat.icon === 'bonus'"
-              class="h-5 w-5 text-white"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M12 17l-5 3 1.5-6L4 9l6-.5L12 3l2 5.5L20 9l-4.5 5 1.5 6z"
-              />
-            </svg>
-            <svg
-              *ngIf="stat.icon === 'commission'"
-              class="h-5 w-5 text-white"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M5 17l5-5 4 4 5-8"
-              />
-            </svg>
-            <svg
-              *ngIf="stat.icon === 'deduction'"
-              class="h-5 w-5 text-white"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 12H4" />
-            </svg>
-          </div>
+          <span class="max-w-[115px] truncate text-[9px] font-medium leading-none text-white/70">
+            {{ stat.sub }}
+          </span>
 
-          <span
-            class="h-2.5 w-2.5 rounded-full"
-            [ngClass]="{
-              'bg-yellow-300 shadow-[0_0_10px_rgba(253,224,71,.8)]': stat.accent === 'yellow',
-              'bg-emerald-300 shadow-[0_0_10px_rgba(52,211,153,.8)]': stat.accent === 'green',
-              'bg-lime-300 shadow-[0_0_10px_rgba(163,230,53,.8)]': stat.accent === 'lime',
-              'bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,.8)]': stat.accent === 'cyan',
-              'bg-red-300 shadow-[0_0_10px_rgba(252,165,165,.8)]': stat.accent === 'red',
-            }"
-          ></span>
-        </div>
-
-        <p class="mt-5 text-[15px] font-semibold text-white">{{ stat.label }}</p>
-        <h2 class="mt-2 text-[18px] font-bold text-white">{{ stat.value }}</h2>
-
-        <div class="mt-4 border-t border-white/10"></div>
-
-        <div class="mt-3 flex items-center justify-between">
-          <span class="text-[11px] text-white/75">{{ stat.sub }}</span>
           <button
-            class="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/10"
+            type="button"
+            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/[0.12] text-white/90 shadow-[inset_0_1px_1px_rgba(255,255,255,0.18)] backdrop-blur-md transition-all duration-200 hover:bg-white/20 active:scale-90"
           >
-            <svg
-              class="h-3.5 w-3.5 text-white"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 stroke-width="2"
                 stroke-linecap="round"
@@ -352,42 +807,161 @@
       </div>
     </div>
   </ng-template>
-  <!-- History -->
-  <app-glass-card customClass="p-4 sm:p-6">
-    <div class="flex items-center justify-between gap-3 mb-4 sm:mb-5">
-      <div>
-        <h2 class="text-lg sm:text-xl font-black text-[#111827]">Payroll History</h2>
-        <p class="text-xs sm:text-sm text-[#6B7280]">
-          Daily salary, bonuses, commissions, deductions and payments
-        </p>
-      </div>
-      <span class="text-xs sm:text-sm text-[#6B7280]">{{ transactions().length }} records</span>
-    </div>
+
+  <!-- ========================================================= -->
+  <!-- PAYROLL HISTORY -->
+  <!-- ========================================================= -->
+
+  <div
+    class="relative mt-6 overflow-hidden rounded-[22px] border border-white/15 bg-gradient-to-br from-[#e8f8e8]/95 via-[#d8f3d9]/90 to-[#c5edc7]/85 shadow-[0_12px_30px_rgba(22,101,52,0.14)] backdrop-blur-xl transition-all duration-500 ease-out"
+    [class.min-h-[72px]]="!isPayrollHistoryExpanded"
+    [class.min-h-[200px]]="isPayrollHistoryExpanded"
+  >
+    <!-- ===================================================== -->
+    <!-- BACKGROUND EFFECTS -->
+    <!-- ===================================================== -->
+
     <div
-      *ngIf="transactions().length === 0"
-      class="py-10 text-center text-[#6B7280] border border-[rgba(0,0,0,0.1)] rounded-2xl bg-white/50 text-sm"
+      class="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-emerald-300/30 blur-3xl"
+    ></div>
+
+    <div
+      class="pointer-events-none absolute -bottom-10 -left-10 h-24 w-24 rounded-full bg-lime-300/20 blur-3xl"
+    ></div>
+
+    <div
+      class="pointer-events-none absolute inset-[1px] rounded-[21px] border border-white/40"
+    ></div>
+
+    <!-- ===================================================== -->
+    <!-- COLLAPSED / HEADER -->
+    <!-- ===================================================== -->
+
+    <button
+      type="button"
+      (click)="togglePayrollHistory()"
+      class="relative z-10 flex w-full min-h-[72px] items-center gap-3 px-4 py-2 text-left transition-all duration-300 active:scale-[0.99]"
     >
-      No payroll transactions found.
-    </div>
-    <div *ngIf="transactions().length > 0" class="space-y-3 max-h-[420px] overflow-y-auto pr-1">
-      <div
-        *ngFor="let t of transactions()"
-        class="flex items-center justify-between gap-3 rounded-2xl bg-white/50 border border-[rgba(0,0,0,0.1)] p-3 sm:p-4"
-      >
-        <div class="min-w-0">
-          <p class="font-black text-sm sm:text-base truncate text-[#111827]">
-            {{ transactionLabel(t.transactionType) }}
-          </p>
-          <p class="text-[11px] sm:text-sm text-[#6B7280] truncate">
-            {{ t.transactionDate }}<span *ngIf="t.reason"> – {{ t.reason }}</span>
-          </p>
-        </div>
-        <p class="font-black whitespace-nowrap text-sm sm:text-base text-[#111827]">
-          {{ formatMoney(t.amount) }}
+      <!-- ================================================= -->
+      <!-- TEXT -->
+      <!-- ================================================= -->
+
+      <div class="min-w-0 flex-1">
+        <h2 class="text-[14px] font-black leading-tight text-slate-800">Payroll History</h2>
+
+        <p class="mt-0.5 truncate text-[8px] font-medium leading-tight text-slate-500">
+          Detailed history & records
         </p>
+
+        <!-- Record count when expanded -->
+        @if (isPayrollHistoryExpanded) {
+          <p class="mt-1 text-[8px] font-bold text-emerald-600">
+            {{ transactions().length }} records
+          </p>
+        }
+      </div>
+
+      <!-- ================================================= -->
+      <!-- IMAGE AREA -->
+      <!-- ================================================= -->
+
+      <div class="relative flex h-[58px] w-[78px] shrink-0 items-center justify-center">
+        <!-- ================================================= -->
+        <!-- ADD YOUR PAYROLL HISTORY IMAGE HERE -->
+        <!-- ================================================= -->
+
+        <img src="icons/payroll-history-svg.png" alt="" class="h-full w-full object-contain" />
+
+        <!-- Temporary placeholder -->
+        <div class="h-full w-full rounded-xl bg-emerald-100/20"></div>
+      </div>
+
+      <!-- ================================================= -->
+      <!-- ARROW -->
+      <!-- ================================================= -->
+
+      <div
+        class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/60 bg-white/75 text-slate-500 shadow-sm backdrop-blur-md transition-all duration-300"
+        [class.rotate-90]="isPayrollHistoryExpanded"
+      >
+        <svg
+          class="h-3.5 w-3.5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </div>
+    </button>
+
+    <!-- ========================================================= -->
+    <!-- EXPANDED CONTENT -->
+    <!-- ========================================================= -->
+
+    <div
+      class="relative z-10 grid transition-all duration-500 ease-out"
+      [class.grid-rows-[1fr]]="isPayrollHistoryExpanded"
+      [class.grid-rows-[0fr]]="!isPayrollHistoryExpanded"
+    >
+      <div class="min-h-0 overflow-hidden">
+        <!-- Divider -->
+
+        <div class="mx-4 border-t border-emerald-200/60"></div>
+
+        <!-- ================================================= -->
+        <!-- TRANSACTION CONTENT -->
+        <!-- ================================================= -->
+
+        <div class="p-4">
+          <!-- Empty -->
+
+          @if (transactions().length === 0) {
+            <div
+              class="rounded-2xl border border-white/60 bg-white/45 px-4 py-8 text-center backdrop-blur-md"
+            >
+              <p class="text-sm font-semibold text-slate-500">No payroll transactions found.</p>
+            </div>
+          }
+
+          <!-- Transactions -->
+
+          @if (transactions().length > 0) {
+            <div class="max-h-[320px] space-y-2 overflow-y-auto pr-1 scrollbar-hide">
+              @for (t of transactions(); track $index) {
+                <div
+                  class="flex items-center justify-between gap-3 rounded-2xl border border-white/60 bg-white/50 p-3 shadow-[0_4px_15px_rgba(22,101,52,0.05)] backdrop-blur-md transition-all duration-200 hover:bg-white/70"
+                >
+                  <!-- Transaction info -->
+
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate text-[12px] font-black text-slate-800">
+                      {{ transactionLabel(t.transactionType) }}
+                    </p>
+
+                    <p class="mt-0.5 truncate text-[9px] font-medium text-slate-500">
+                      {{ t.transactionDate }}
+
+                      @if (t.reason) {
+                        <span> · {{ t.reason }}</span>
+                      }
+                    </p>
+                  </div>
+
+                  <!-- Amount -->
+
+                  <p class="shrink-0 text-[12px] font-black text-slate-800">
+                    {{ formatMoney(t.amount) }}
+                  </p>
+                </div>
+              }
+            </div>
+          }
+        </div>
       </div>
     </div>
-  </app-glass-card>
+  </div>
 </div>
 
 <ng-template #noWallet>

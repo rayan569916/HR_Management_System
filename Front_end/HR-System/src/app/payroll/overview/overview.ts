@@ -7,7 +7,7 @@ import { AuthService } from '../../services/auth.service';
 @Component({
   selector: 'app-payroll-overview',
   standalone: true,
-  imports: [CommonModule, GlassCardComponent],
+  imports: [CommonModule],
   templateUrl: './overview.html',
   styleUrl: './overview.css'
 })
@@ -23,6 +23,18 @@ export class Overview implements OnInit {
   isLoading = signal(true);
   hiddenBalances = new Set<number>();
   userFullName = signal(this.authService.getUserFullName() || 'Employee');
+  isPayrollHistoryExpanded = false;
+
+  ngOnInit() {
+    this.payrollService.getMyWallet().subscribe(w => this.wallet.set(w));
+    this.payrollService.getMyTransactions().subscribe(t => {
+      this.transactions.set(t);
+      this.isLoading.set(false);
+    });
+  }
+  togglePayrollHistory(): void {
+    this.isPayrollHistoryExpanded = !this.isPayrollHistoryExpanded;
+  }
 
   walletStats = computed(() => {
     const w = this.wallet();
@@ -81,13 +93,7 @@ export class Overview implements OnInit {
     return this.hiddenBalances.has(userId);
   }
 
-  ngOnInit() {
-    this.payrollService.getMyWallet().subscribe(w => this.wallet.set(w));
-    this.payrollService.getMyTransactions().subscribe(t => {
-      this.transactions.set(t);
-      this.isLoading.set(false);
-    });
-  }
+
 
   formatMoney(value: number | null | undefined) {
     return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'SAR', minimumFractionDigits: 2 })
