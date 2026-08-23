@@ -34,6 +34,7 @@ const ZODIAC_SIGNS = [
 })
 export class Management implements OnInit, OnDestroy {
 
+  @ViewChild('remarkInput') remarkInput!: ElementRef<HTMLTextAreaElement>;
   private svc = inject(CareersService);
   private route = inject(ActivatedRoute);
   authService = inject(AuthService);
@@ -181,6 +182,17 @@ export class Management implements OnInit, OnDestroy {
     );
 
     this.loadDashboard(true);
+  }
+
+  /** Reads the value from an input element, adds it as a chip, and clears the input. */
+  addStateChip(input: HTMLInputElement): void {
+    const val = input.value.trim();
+    if (!val) return;
+    if (!this.filterState.includes(val)) {
+      this.filterState = [...this.filterState, val];
+      this.loadDashboard(true);
+    }
+    input.value = '';
   }
 
   sortColumn: string = '';
@@ -1166,6 +1178,8 @@ export class Management implements OnInit, OnDestroy {
 
 
 
+
+
     // Folder cell popover (table row folder editor)
     if (
       this.openFolderEditAppId !== null &&
@@ -1173,6 +1187,13 @@ export class Management implements OnInit, OnDestroy {
     ) {
       this.openFolderEditAppId = null;
     }
+
+        if (
+          this.openFolderMenuId !== null &&
+          !target.closest('.folder-dropdown-container')
+        ) {
+          this.openFolderMenuId = null;
+        }
   }
 
 
@@ -1296,5 +1317,33 @@ carAvailableLabel(app: any): string {
   const yes = app.carAvailable.toLowerCase() === 'yes';
   if (!yes) return 'No';
   return app.carType ? `Yes • ${app.carType}` : 'Yes';
+}
+
+
+onRemarkEnter(event: Event): void {
+  const keyboardEvent = event as KeyboardEvent;
+
+  // Shift + Enter = create a new line
+  if (keyboardEvent.shiftKey) {
+    return;
+  }
+
+  // Prevent normal Enter/new line
+  keyboardEvent.preventDefault();
+
+  // Don't submit empty remarks or while saving
+  if (this.savingRemark || !this.newRemark.trim()) {
+    return;
+  }
+  if(this.selectedApp){
+    this.addRemark(this.selectedApp);
+  }
+  else{
+    this.showToast('No application selected.');
+  }
+  // Put focus back into textarea
+  setTimeout(() => {
+    this.remarkInput?.nativeElement.focus();
+  }, 0);
 }
 }

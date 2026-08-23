@@ -257,10 +257,7 @@
               #desktopStateInput
               type="text"
               placeholder="Type state and press Enter…"
-              (keydown.enter)="
-                desktopStateInput.value.trim() && toggleState(desktopStateInput.value.trim());
-                desktopStateInput.value = ''
-              "
+              (keydown.enter)="addStateChip(desktopStateInput); $event.preventDefault()"
               class="rounded-2xl border border-white/60 bg-white/55 backdrop-blur-xl py-2 px-4 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:bg-white/85 focus:border-pink-300 focus:ring-4 focus:ring-pink-300/25 outline-none transition-all duration-300 w-56"
             />
           </div>
@@ -1234,515 +1231,655 @@
       </div>
     </div>
 
-<!-- ===================================================== -->
-<!-- DESKTOP TABLE -->
-<!-- ===================================================== -->
+    <!-- ========================================================= -->
+    <!-- DESKTOP APPLICATION TABLE -->
+    <!-- ========================================================= -->
 
 <div
   *ngIf="filteredApplications.length > 0"
-  class="hidden overflow-hidden rounded-[28px] border border-pink-200/60 bg-white/45 shadow-[0_25px_70px_rgba(214,75,145,0.10),inset_0_1px_1px_rgba(255,255,255,0.85)] backdrop-blur-2xl md:block"
+  class="relative hidden flex-col overflow-hidden rounded-[24px] border border-pink-200/60 bg-white/45 shadow-[0_20px_55px_rgba(214,75,145,0.09),inset_0_1px_1px_rgba(255,255,255,0.85)] backdrop-blur-2xl md:flex"
+  style="max-height: calc(100vh - 200px)"
 >
-  <!-- Soft background glow -->
-  <div
-    class="pointer-events-none absolute"
-  ></div>
+      <!-- Soft background glow -->
+      <div
+        class="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-pink-300/10 blur-3xl"
+      ></div>
 
-  <div class="overflow-x-auto">
-    <table class="w-full text-sm">
-      <!-- ================================================= -->
-      <!-- HEADER -->
-      <!-- ================================================= -->
+      <!-- ======================================================= -->
+      <!-- TABLE -->
+      <!-- ======================================================= -->
 
-      <thead
-        class="sticky top-0 z-20 border-b border-pink-200/60 bg-white/60 backdrop-blur-2xl"
-      >
-        <tr
-          class="text-[10px] font-black uppercase tracking-wider text-slate-500"
-        >
-          <!-- ID -->
-          <th
-            class="cursor-pointer px-5 py-4 transition-colors hover:bg-pink-50/60"
-            (click)="toggleSort('id')"
-          >
-            <div class="flex items-center gap-1.5">
-              <span>ID</span>
+<div
+  class="min-h-0 flex-1 overflow-auto overscroll-contain scrollbar-thin scrollbar-thumb-pink-200 scrollbar-track-transparent"
+>
+  <table class="w-full min-w-[820px] text-sm">
+          <!-- ===================================================== -->
+          <!-- HEADER -->
+          <!-- ===================================================== -->
 
-              <div
-                class="flex flex-col"
-                [ngClass]="{
-                  'opacity-100 text-pink-600': sortColumn === 'id',
-                  'opacity-40': sortColumn !== 'id'
-                }"
+<thead
+  class="sticky top-0 z-20 border-b border-pink-200/60 bg-white/60 backdrop-blur-2xl"
+>
+  <tr class="text-[10px] font-black uppercase tracking-wider text-slate-500">
+              <!-- ID -->
+              <th
+                class="cursor-pointer px-4 py-3 text-left transition-colors hover:bg-pink-50/60"
+                (click)="toggleSort('id')"
               >
-                <svg
-                  class="mb-px h-2 w-2"
-                  [ngClass]="{
-                    'opacity-20':
-                      sortColumn === 'id' && sortDirection === 'desc'
-                  }"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="3"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M5 15l7-7 7 7"
-                  />
-                </svg>
+                <div class="flex items-center gap-1.5">
+                  <span>ID</span>
 
-                <svg
-                  class="h-2 w-2"
-                  [ngClass]="{
-                    'opacity-20':
-                      sortColumn === 'id' && sortDirection === 'asc'
-                  }"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="3"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M19 9l-7 7-7-7"
-                  />
-                </svg>
-              </div>
-            </div>
-          </th>
-
-          <!-- Applicant -->
-          <th class="px-5 py-4 text-left">
-            Applicant
-          </th>
-
-          <!-- Country -->
-          <th class="hidden px-4 py-4 text-left md:table-cell">
-            Country / State
-          </th>
-
-          <!-- Positions -->
-          <th class="hidden px-4 py-4 text-left lg:table-cell">
-            Positions
-          </th>
-
-          <!-- Languages -->
-          <th class="hidden px-4 py-4 text-left lg:table-cell">
-            Languages
-          </th>
-
-          <!-- Zodiac -->
-          @if (userRole === 'SUPER_ADMIN') {
-            <th class="hidden px-4 py-4 text-left md:table-cell">
-              Zodiac
-            </th>
-          }
-
-          <!-- Salary -->
-          <th
-            class="hidden cursor-pointer px-4 py-4 text-left transition-colors hover:bg-pink-50/60 md:table-cell"
-            (click)="toggleSort('salaryExpectation')"
-          >
-            <div class="flex items-center gap-1.5">
-              <span>Salary Exp.</span>
-
-              <div
-                class="flex flex-col"
-                [ngClass]="{
-                  'opacity-100 text-pink-600':
-                    sortColumn === 'salaryExpectation',
-                  'opacity-40':
-                    sortColumn !== 'salaryExpectation'
-                }"
-              >
-                <svg
-                  class="mb-px h-2 w-2"
-                  [ngClass]="{
-                    'opacity-20':
-                      sortColumn === 'salaryExpectation' &&
-                      sortDirection === 'desc'
-                  }"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="3"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M5 15l7-7 7 7"
-                  />
-                </svg>
-
-                <svg
-                  class="h-2 w-2"
-                  [ngClass]="{
-                    'opacity-20':
-                      sortColumn === 'salaryExpectation' &&
-                      sortDirection === 'asc'
-                  }"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="3"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M19 9l-7 7-7-7"
-                  />
-                </svg>
-              </div>
-            </div>
-          </th>
-
-          <!-- Folder -->
-          <th class="px-4 py-4 text-left">
-            Folder
-          </th>
-
-          <th class="px-4 py-4"></th>
-        </tr>
-      </thead>
-
-      <!-- ================================================= -->
-      <!-- BODY -->
-      <!-- ================================================= -->
-
-      <tbody>
-        <tr
-          *ngFor="let app of filteredApplications"
-          class="group border-b border-pink-100/60 transition-all duration-300 last:border-b-0 hover:bg-pink-50/35"
-        >
-          <!-- ID -->
-          <td
-            class="cursor-pointer px-5 py-4 font-mono text-xs font-bold text-pink-500"
-            (click)="openDetail(app)"
-          >
-            #{{ app.id }}
-          </td>
-
-          <!-- Applicant -->
-          <td
-            class="cursor-pointer px-5 py-4"
-            (click)="openDetail(app)"
-          >
-            <div class="flex items-center gap-3">
-              <div class="relative shrink-0">
-                <img
-                  *ngIf="publicImageUrl(app.photoPath); else applicantInitials"
-                  [src]="publicImageUrl(app.photoPath) || ''"
-                  (error)="app.photoPath = null"
-                  class="h-10 w-10 rounded-full border-2 border-white object-cover shadow-[0_5px_15px_rgba(214,75,145,0.15)]"
-                  [alt]="app.fullName + ' photo'"
-                />
-
-                <ng-template #applicantInitials>
                   <div
-                    class="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br from-pink-400 via-fuchsia-500 to-violet-500 text-xs font-black text-white shadow-[0_5px_15px_rgba(214,75,145,0.20)]"
+                    class="flex flex-col"
+                    [ngClass]="{
+                      'opacity-100 text-pink-600': sortColumn === 'id',
+                      'opacity-40': sortColumn !== 'id',
+                    }"
                   >
-                    {{ initials(app.fullName) }}
+                    <!-- ASC -->
+                    <svg
+                      class="mb-px h-2 w-2"
+                      [ngClass]="{
+                        'opacity-20': sortColumn === 'id' && sortDirection === 'desc',
+                      }"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="3"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                    </svg>
+
+                    <!-- DESC -->
+                    <svg
+                      class="h-2 w-2"
+                      [ngClass]="{
+                        'opacity-20': sortColumn === 'id' && sortDirection === 'asc',
+                      }"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="3"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
                   </div>
-                </ng-template>
-
-                <span
-                  class="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-pink-400"
-                ></span>
-              </div>
-
-              <div class="min-w-0">
-                <p
-                  class="truncate font-black text-[#172554] transition-colors group-hover:text-pink-600"
-                >
-                  {{ app.fullName }}
-                </p>
-
-                <p class="truncate text-xs font-medium text-slate-400">
-                  {{ app.email || app.phone1 }}
-                </p>
-              </div>
-            </div>
-          </td>
-
-          <!-- Country / State -->
-          <td
-            class="hidden cursor-pointer px-4 py-4 md:table-cell"
-            (click)="openDetail(app)"
-          >
-            <p class="font-bold text-[#172554]">
-              {{ app.country || '—' }}
-            </p>
-
-            <p class="text-xs font-medium text-slate-400">
-              {{ app.state || '—' }}
-            </p>
-          </td>
-
-          <!-- ================================================= -->
-          <!-- POSITIONS -->
-          <!-- ================================================= -->
-
-          <td
-            class="hidden cursor-pointer px-4 py-4 lg:table-cell"
-            (click)="openDetail(app)"
-          >
-            <div class="flex max-w-[260px] flex-wrap gap-1.5">
-              <span
-                *ngFor="let pos of app.positionsInterestedIn"
-                class="rounded-full border border-pink-200/80 bg-gradient-to-br from-white/80 via-pink-50/80 to-fuchsia-50/60 px-2.5 py-1 text-[10px] font-bold text-pink-600 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_3px_8px_rgba(214,75,145,0.08)] backdrop-blur-xl"
-              >
-                {{ pos }}
-              </span>
-
-              <span
-                *ngIf="!app.positionsInterestedIn.length"
-                class="text-xs text-slate-400"
-              >
-                —
-              </span>
-            </div>
-          </td>
-
-          <!-- ================================================= -->
-          <!-- LANGUAGES -->
-          <!-- ================================================= -->
-
-          <td
-            class="hidden cursor-pointer px-4 py-4 lg:table-cell"
-            (click)="openDetail(app)"
-          >
-            <div class="flex max-w-[220px] flex-wrap gap-1.5">
-              <span
-                *ngFor="let lang of app.languagesKnown"
-                class="rounded-full border border-violet-200/80 bg-gradient-to-br from-white/80 via-violet-50/80 to-fuchsia-50/60 px-2.5 py-1 text-[10px] font-bold text-violet-600 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_3px_8px_rgba(139,92,246,0.08)] backdrop-blur-xl"
-              >
-                {{ lang }}
-              </span>
-
-              <span
-                *ngIf="!app.languagesKnown.length"
-                class="text-xs text-slate-400"
-              >
-                —
-              </span>
-            </div>
-          </td>
-
-          <!-- Zodiac -->
-          @if (userRole === 'SUPER_ADMIN') {
-            <td
-              class="hidden cursor-pointer px-4 py-4 md:table-cell"
-              (click)="openDetail(app)"
-            >
-              <span
-                *ngIf="app.zodiacSign"
-                class="text-lg"
-                [title]="app.zodiacSign"
-              >
-                {{ zodiacEmoji(app.zodiacSign) }}
-              </span>
-
-              <span class="ml-1 text-xs font-medium text-slate-500">
-                {{ app.zodiacSign }}
-              </span>
-            </td>
-          }
-
-          <!-- Salary -->
-          <td
-            class="hidden cursor-pointer px-4 py-4 md:table-cell"
-            (click)="openDetail(app)"
-          >
-            <span
-              class="rounded-full border border-pink-200/70 bg-pink-50/70 px-2.5 py-1 text-xs font-black text-pink-600"
-            >
-              {{
-                app.salaryExpectation != null
-                  ? (app.salaryExpectation | number) + ' SAR'
-                  : '—'
-              }}
-            </span>
-          </td>
-
-          <!-- ================================================= -->
-          <!-- FOLDER -->
-          <!-- ================================================= -->
-
-          <td
-            class="relative px-4 py-4"
-            [ngClass]="{
-              'z-[100]': openFolderEditAppId === app.id,
-              'z-10': openFolderEditAppId !== app.id
-            }"
-          >
-            <button
-              type="button"
-              (click)="toggleFolderEdit(app); $event.stopPropagation()"
-              class="relative rounded-full border px-3 py-1.5 text-xs font-bold shadow-sm transition-all hover:-translate-y-0.5 hover:ring-2 hover:ring-pink-300/40"
-              [ngClass]="{
-                'border-yellow-200 bg-gradient-to-r from-yellow-50 to-amber-100 text-yellow-700':
-                  app.folder?.folderName === 'Bin',
-
-                'border-emerald-200 bg-gradient-to-r from-emerald-50 to-green-100 text-emerald-700':
-                  app.folder?.folderName !== 'Bin' &&
-                  app.folder !== null,
-
-                'border-slate-200 bg-white/70 text-slate-500':
-                  app.folder?.folderName !== 'Bin' &&
-                  app.folder === null
-              }"
-            >
-              {{ app.folder?.folderName || 'Not Assigned' }}
-            </button>
-
-            <!-- ================================================= -->
-            <!-- FOLDER POPOVER -->
-            <!-- ================================================= -->
-
-            <div
-              *ngIf="openFolderEditAppId === app.id"
-              class="folder-cell-dropdown-container absolute right-0 top-[calc(100%-4px)] z-[9999] w-64 overflow-hidden rounded-[22px] border border-pink-200/70 bg-white/80 p-4 shadow-[0_25px_70px_rgba(214,75,145,0.20),inset_0_1px_1px_rgba(255,255,255,0.9)] backdrop-blur-2xl"
-              (click)="$event.stopPropagation()"
-            >
-              <!-- Glow -->
-              <div
-                class="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full bg-pink-300/20 blur-3xl"
-              ></div>
-
-              <div class="relative flex items-start justify-between gap-3">
-                <div class="min-w-0">
-                  <p
-                    class="text-[10px] font-black uppercase tracking-wider text-pink-400"
-                  >
-                    Current Folder
-                  </p>
-
-                  <p
-                    class="mt-1 truncate text-sm font-black text-[#172554]"
-                  >
-                    {{ app.folder?.folderName || 'Not assigned' }}
-                  </p>
-
-                  <p
-                    *ngIf="app.folder?.folderId"
-                    class="mt-0.5 text-[11px] font-medium text-slate-400"
-                  >
-                    ID: {{ app.folder?.folderId }}
-                  </p>
                 </div>
+              </th>
 
-                <span
-                  class="shrink-0 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-black text-emerald-600"
-                >
-                  {{ app.folder ? 'Assigned' : 'Not assigned' }}
-                </span>
-              </div>
+              <!-- Applicant -->
+              <th class="px-4 py-3 text-left">Applicant</th>
 
-              <div class="relative my-3 h-px bg-pink-100"></div>
+              <!-- Country / State -->
+              <th class="hidden px-4 py-3 text-left md:table-cell">Country / State</th>
 
-              <div class="relative">
-                <select
-                  [(ngModel)]="assigningFolderId"
-                  (change)="
-                    assigningFolderId
-                      ? doAssignToFolder(app, assigningFolderId)
-                      : null;
-                    closeFolderEdit()
-                  "
-                  class="w-full appearance-none rounded-2xl border border-pink-200/80 bg-white/70 py-3 pl-4 pr-10 text-sm font-bold text-[#172554] outline-none backdrop-blur-xl transition-all hover:border-pink-300 hover:bg-white focus:border-pink-400 focus:ring-4 focus:ring-pink-100"
-                >
-                  <option [ngValue]="null">
-                    Assign to folder...
-                  </option>
+              <!-- Zodiac -->
+              @if (userRole === 'SUPER_ADMIN') {
+                <th class="hidden px-4 py-3 text-left md:table-cell">Zodiac</th>
+              }
 
-                  <option
-                    *ngFor="let f of allFolders"
-                    [ngValue]="f.id"
+              <!-- Salary -->
+              <th
+                class="hidden cursor-pointer px-4 py-3 text-left transition-colors hover:bg-pink-50/60 md:table-cell"
+                (click)="toggleSort('salaryExpectation')"
+              >
+                <div class="flex items-center gap-1.5">
+                  <span>Salary Exp.</span>
+
+                  <div
+                    class="flex flex-col"
+                    [ngClass]="{
+                      'opacity-100 text-pink-600': sortColumn === 'salaryExpectation',
+                      'opacity-40': sortColumn !== 'salaryExpectation',
+                    }"
                   >
-                    {{ f.name }}
-                  </option>
-                </select>
+                    <!-- ASC -->
+                    <svg
+                      class="mb-px h-2 w-2"
+                      [ngClass]="{
+                        'opacity-20':
+                          sortColumn === 'salaryExpectation' && sortDirection === 'desc',
+                      }"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="3"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                    </svg>
 
-                <div
-                  class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-pink-500"
-                >
-                  <svg
-                    class="h-4 w-4"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M19 9l-7 7-7-7"
-                    />
-                  </svg>
+                    <!-- DESC -->
+                    <svg
+                      class="h-2 w-2"
+                      [ngClass]="{
+                        'opacity-20': sortColumn === 'salaryExpectation' && sortDirection === 'asc',
+                      }"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="3"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </div>
                 </div>
-              </div>
-            </div>
-          </td>
+              </th>
 
-          <!-- ================================================= -->
-          <!-- ACTIONS -->
-          <!-- ================================================= -->
+              <!-- Folder -->
+              <th class="px-4 py-3 text-left">Folder</th>
 
-          <td class="flex gap-2 px-4 py-4">
-            @if (
-              userRole === 'SUPER_ADMIN' &&
-              app.folder?.folderName == 'Bin'
-            ) {
-              <button
-                type="button"
-                (click)="openDeleteModal(app.id)"
-                class="rounded-xl border border-red-200/70 bg-red-50/70 px-3 py-1.5 text-xs font-semibold text-red-600 shadow-sm transition-all hover:-translate-y-0.5 hover:bg-red-100"
-                title="Delete permanently"
+              <!-- Actions -->
+              <th class="px-4 py-3"></th>
+            </tr>
+          </thead>
+
+          <!-- ===================================================== -->
+          <!-- BODY -->
+          <!-- ===================================================== -->
+
+          <tbody>
+            <ng-container *ngFor="let app of filteredApplications">
+              <!-- ================================================= -->
+              <!-- MAIN EMPLOYEE ROW -->
+              <!-- ================================================= -->
+
+              <tr
+                class="group border-b border-pink-100/60 transition-all duration-300 hover:bg-pink-50/35"
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-5 w-5"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
+                <!-- ================= ID ================= -->
+
+                <td
+                  class="cursor-pointer pl-3 py-2.5 font-mono text-xs font-bold text-pink-500"
+                  (click)="openDetail(app)"
                 >
-                  <path
-                    d="M9 3a1 1 0 00-1 1v1H5a1 1 0 000 2h1l1 13a2 2 0 002 2h6a2 2 0 002-2l1-13h1a1 1 0 100-2h-3V4a1 1 0 00-1-1H9z"
-                  />
-                </svg>
-              </button>
-            } @else if (
-              userRole === 'SUPER_ADMIN' &&
-              app.folder?.folderName !== 'Bin'
-            ) {
-              <button
-                type="button"
-                (click)="doMoveToBin(app)"
-                class="rounded-xl border border-rose-200/70 bg-rose-50/70 px-3 py-1.5 text-xs font-semibold text-rose-600 shadow-sm transition-all hover:-translate-y-0.5 hover:bg-rose-100"
-                title="Move to Bin"
+                  #{{ app.id }}
+                </td>
+
+                <!-- ================= APPLICANT ================= -->
+
+                <td class="cursor-pointer py-2.5" (click)="openDetail(app)">
+                  <div class="flex items-start gap-3">
+                    <!-- Avatar -->
+                    <div class="relative shrink-0">
+                      <img
+                        *ngIf="publicImageUrl(app.photoPath); else applicantInitials"
+                        [src]="publicImageUrl(app.photoPath) || ''"
+                        (error)="app.photoPath = null"
+                        class="h-10 w-10 rounded-full border-2 border-white object-cover shadow-[0_5px_15px_rgba(214,75,145,0.15)]"
+                        [alt]="app.fullName + ' photo'"
+                      />
+
+                      <ng-template #applicantInitials>
+                        <div
+                          class="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br from-pink-400 via-fuchsia-500 to-violet-500 text-xs font-black text-white shadow-[0_5px_15px_rgba(214,75,145,0.20)]"
+                        >
+                          {{ initials(app.fullName) }}
+                        </div>
+                      </ng-template>
+
+                      <!-- Status -->
+                      <span
+                        class="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-pink-400"
+                      ></span>
+                    </div>
+
+                    <!-- Name -->
+                    <div class="min-w-0">
+                      <p
+                        class="truncate font-black text-[#172554] transition-colors group-hover:text-pink-600"
+                      >
+                        {{ app.fullName }}
+                      </p>
+
+                      <p class="truncate text-xs font-medium text-slate-400">
+                        {{ app.email || app.phone1 }}
+                      </p>
+                    </div>
+                  </div>
+                </td>
+
+                <!-- ================= COUNTRY / STATE ================= -->
+
+                <td class="hidden cursor-pointer px-3 py-2.5 md:table-cell" (click)="openDetail(app)">
+                  <p class="font-bold text-[#172554]">
+                    {{ app.country || '—' }}
+                  </p>
+
+                  <p class="text-xs font-medium text-slate-400">
+                    {{ app.state || '—' }}
+                  </p>
+                </td>
+
+                <!-- ================= ZODIAC ================= -->
+
+                @if (userRole === 'SUPER_ADMIN') {
+                  <td
+                    class="hidden cursor-pointer px-3 py-2.5 md:table-cell"
+                    (click)="openDetail(app)"
+                  >
+                    <span *ngIf="app.zodiacSign" class="text-lg" [title]="app.zodiacSign">
+                      {{ zodiacEmoji(app.zodiacSign) }}
+                    </span>
+
+                    <span class="ml-1 text-xs font-medium text-slate-500">
+                      {{ app.zodiacSign }}
+                    </span>
+                  </td>
+                }
+
+                <!-- ================= SALARY ================= -->
+
+                <td class="hidden cursor-pointer px-3 py-2.5 md:table-cell" (click)="openDetail(app)">
+                  <span
+                    class="rounded-full border border-pink-200/70 bg-pink-50/70 px-2.5 py-1 text-xs font-black text-pink-600"
+                  >
+                    {{
+                      app.salaryExpectation != null
+                        ? (app.salaryExpectation | number) + ' SAR'
+                        : '—'
+                    }}
+                  </span>
+                </td>
+
+                <!-- ================================================= -->
+                <!-- FOLDER -->
+                <!-- ================================================= -->
+
+                <td
+                  class="relative px-3 py-2.5"
+                  [ngClass]="{
+                    'z-[100]': openFolderEditAppId === app.id,
+                    'z-10': openFolderEditAppId !== app.id,
+                  }"
+                >
+                  <!-- Folder button -->
+                  <button
+                    type="button"
+                    (click)="toggleFolderEdit(app); $event.stopPropagation()"
+                    class="relative rounded-full border px-3 py-1.5 text-xs font-bold shadow-sm transition-all hover:-translate-y-0.5 hover:ring-2 hover:ring-pink-300/40"
+                    [ngClass]="{
+                      'border-yellow-200 bg-gradient-to-r from-yellow-50 to-amber-100 text-yellow-700':
+                        app.folder?.folderName === 'Bin',
+
+                      'border-emerald-200 bg-gradient-to-r from-emerald-50 to-green-100 text-emerald-700':
+                        app.folder?.folderName !== 'Bin' && app.folder !== null,
+
+                      'border-slate-200 bg-white/70 text-slate-500':
+                        app.folder?.folderName !== 'Bin' && app.folder === null,
+                    }"
+                  >
+                    {{ app.folder?.folderName || 'Not Assigned' }}
+                  </button>
+
+                  <!-- Folder Popover -->
+                  <div
+                    *ngIf="openFolderEditAppId === app.id"
+                    class="folder-cell-dropdown-container absolute right-0 top-[calc(100%-4px)] z-[9999] w-64 overflow-hidden rounded-[22px] border border-pink-200/70 bg-white/90 p-4 shadow-[0_25px_70px_rgba(214,75,145,0.20),inset_0_1px_1px_rgba(255,255,255,0.9)] backdrop-blur-2xl"
+                    (click)="$event.stopPropagation()"
+                  >
+                    <!-- Glow -->
+                    <div
+                      class="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full bg-pink-300/20 blur-3xl"
+                    ></div>
+
+                    <!-- Header -->
+                    <div class="relative flex items-start justify-between gap-3">
+                      <div class="min-w-0">
+                        <p class="text-[10px] font-black uppercase tracking-wider text-pink-400">
+                          Current Folder
+                        </p>
+
+                        <p class="mt-1 truncate text-sm font-black text-[#172554]">
+                          {{ app.folder?.folderName || 'Not assigned' }}
+                        </p>
+
+                        <p
+                          *ngIf="app.folder?.folderId"
+                          class="mt-0.5 text-[11px] font-medium text-slate-400"
+                        >
+                          ID: {{ app.folder?.folderId }}
+                        </p>
+                      </div>
+
+                      <span
+                        class="shrink-0 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-black text-emerald-600"
+                      >
+                        {{ app.folder ? 'Assigned' : 'Not assigned' }}
+                      </span>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="relative my-3 h-px bg-pink-100"></div>
+
+                    <!-- Select -->
+                    <div class="relative">
+                      <select
+                        [(ngModel)]="assigningFolderId"
+                        (change)="
+                          assigningFolderId ? doAssignToFolder(app, assigningFolderId) : null;
+                          closeFolderEdit()
+                        "
+                        class="w-full appearance-none rounded-2xl border border-pink-200/80 bg-white/70 py-3 pl-4 pr-10 text-sm font-bold text-[#172554] outline-none backdrop-blur-xl transition-all hover:border-pink-300 hover:bg-white focus:border-pink-400 focus:ring-4 focus:ring-pink-100"
+                      >
+                        <option [ngValue]="null">Assign to folder...</option>
+
+                        <option *ngFor="let f of allFolders" [ngValue]="f.id">
+                          {{ f.name }}
+                        </option>
+                      </select>
+
+                      <div
+                        class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-pink-500"
+                      >
+                        <svg
+                          class="h-4 w-4"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+
+                <!-- ================= ACTIONS ================= -->
+
+                <td class="flex gap-2 px-3 py-2.5">
+                  @if (userRole === 'SUPER_ADMIN' && app.folder?.folderName === 'Bin') {
+                    <button
+                      type="button"
+                      (click)="openDeleteModal(app.id)"
+                      class="rounded-xl border border-red-200/70 bg-red-50/70 px-3 py-1.5 text-xs font-semibold text-red-600 shadow-sm transition-all hover:-translate-y-0.5 hover:bg-red-100"
+                      title="Delete permanently"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-5 w-5"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                      >
+                        <path
+                          d="M9 3a1 1 0 00-1 1v1H5a1 1 0 000 2h1l1 13a2 2 0 002 2h6a2 2 0 002-2l1-13h1a1 1 0 100-2h-3V4a1 1 0 00-1-1H9z"
+                        />
+                      </svg>
+                    </button>
+                  } @else if (userRole === 'SUPER_ADMIN' && app.folder?.folderName !== 'Bin') {
+                    <button
+                      type="button"
+                      (click)="doMoveToBin(app)"
+                      class="rounded-xl border border-rose-200/70 bg-rose-50/70 px-3 py-1.5 text-xs font-semibold text-rose-600 shadow-sm transition-all hover:-translate-y-0.5 hover:bg-rose-100"
+                      title="Move to Bin"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-4.5 w-4.5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 011 1v3M4 7h16"
+                        />
+                      </svg>
+                    </button>
+                  }
+                </td>
+              </tr>
+
+              <!-- ========================================================= -->
+              <!-- POSITIONS + LANGUAGES GLASS ROW -->
+              <!-- ========================================================= -->
+
+              <tr
+                class="group border-b border-white/30 bg-white/[0.10] transition-colors duration-300"
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-4.5 w-4.5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                  />
-                </svg>
-              </button>
-            }
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+                <td colspan="100%" class="px-3 pb-2.5 pt-0 sm:px-4">
+                  <!-- Glass inner strip -->
+                  <div
+                    class="relative flex min-w-0 items-center overflow-hidden rounded-2xl border border-white/45 bg-white/[0.18] shadow-[inset_0_1px_1px_rgba(255,255,255,.65),0_4px_18px_rgba(214,75,145,.05)] backdrop-blur-xl"
+                  >
+                    <!-- Soft glass reflection -->
+                    <div
+                      class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/80 to-transparent"
+                    ></div>
+
+                    <!-- Very subtle pink glow -->
+                    <div
+                      class="pointer-events-none absolute -left-10 top-1/2 h-16 w-32 -translate-y-1/2 rounded-full bg-pink-300/[0.08] blur-3xl"
+                    ></div>
+
+                    <!-- =================================================== -->
+                    <!-- POSITIONS -->
+                    <!-- =================================================== -->
+
+                    <div class="relative flex min-w-0 flex-1 items-center gap-2 px-3 py-2">
+                      <!-- Label -->
+                      <div class="flex shrink-0 items-center gap-1.5">
+                        <div
+                          class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-pink-200/40 bg-pink-100/30 text-pink-500 shadow-[inset_0_1px_1px_rgba(255,255,255,.7)]"
+                        >
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            class="h-3 w-3"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            stroke-width="2"
+                          >
+                            <rect x="3" y="7" width="18" height="13" rx="2" />
+
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 12h18"
+                            />
+                          </svg>
+                        </div>
+
+                        <span
+                          class="hidden whitespace-nowrap text-[8px] font-black uppercase tracking-[0.12em] text-slate-400 sm:block"
+                        >
+                          Positions
+                        </span>
+                      </div>
+
+                      <!-- Positions content -->
+                      <div class="relative min-w-0 flex-1 overflow-hidden">
+                        @if (app.positionsInterestedIn?.length) {
+                          <!-- More than 3 = AUTO SCROLL -->
+                          @if (app.positionsInterestedIn.length > 3) {
+                            <div class="flex w-max items-center gap-2 py-0.5 animate-scroll-x">
+                              <!-- First set -->
+                              <div class="flex shrink-0 items-center gap-2 pr-6">
+                                @for (
+                                  position of app.positionsInterestedIn;
+                                  track position;
+                                  let last = $last
+                                ) {
+                                  <span
+                                    class="shrink-0 whitespace-nowrap rounded-full border border-pink-200/50 bg-white/[0.28] px-2.5 py-1 text-[9px] font-bold text-pink-600 shadow-[inset_0_1px_1px_rgba(255,255,255,.75),0_2px_8px_rgba(214,75,145,.06)] backdrop-blur-md"
+                                  >
+                                    {{ position }}
+                                  </span>
+
+                                  @if (!last) {
+                                    <span class="text-[9px] font-black text-pink-300/70"> • </span>
+                                  }
+                                }
+                              </div>
+
+                              <!-- Duplicate -->
+                              <div class="flex shrink-0 items-center gap-2 pr-6" aria-hidden="true">
+                                @for (
+                                  position of app.positionsInterestedIn;
+                                  track position;
+                                  let last = $last
+                                ) {
+                                  <span
+                                    class="shrink-0 whitespace-nowrap rounded-full border border-pink-200/50 bg-white/[0.28] px-2.5 py-1 text-[9px] font-bold text-pink-600 shadow-[inset_0_1px_1px_rgba(255,255,255,.75),0_2px_8px_rgba(214,75,145,.06)] backdrop-blur-md"
+                                  >
+                                    {{ position }}
+                                  </span>
+
+                                  @if (!last) {
+                                    <span class="text-[9px] font-black text-pink-300/70"> • </span>
+                                  }
+                                }
+                              </div>
+                            </div>
+                          } @else {
+                            <!-- 1–3 = STATIC -->
+                            <div
+                              class="flex items-center gap-2 overflow-x-auto py-0.5 scrollbar-hide"
+                            >
+                              @for (
+                                position of app.positionsInterestedIn;
+                                track position;
+                                let last = $last
+                              ) {
+                                <span
+                                  class="shrink-0 whitespace-nowrap rounded-full border border-pink-200/50 bg-white/[0.28] px-2.5 py-1 text-[9px] font-bold text-pink-600 shadow-[inset_0_1px_1px_rgba(255,255,255,.75),0_2px_8px_rgba(214,75,145,.06)] backdrop-blur-md"
+                                >
+                                  {{ position }}
+                                </span>
+
+                                @if (!last) {
+                                  <span class="shrink-0 text-[9px] font-black text-pink-300/70">
+                                    •
+                                  </span>
+                                }
+                              }
+                            </div>
+                          }
+                        } @else {
+                          <span class="text-[9px] font-medium text-slate-400/80">
+                            No positions
+                          </span>
+                        }
+                      </div>
+                    </div>
+
+                    <!-- =================================================== -->
+                    <!-- GLASS DIVIDER -->
+                    <!-- =================================================== -->
+
+                    <div
+                      class="relative h-7 w-px shrink-0 bg-gradient-to-b from-transparent via-white/70 to-transparent"
+                    ></div>
+
+                    <!-- =================================================== -->
+                    <!-- LANGUAGES -->
+                    <!-- =================================================== -->
+
+                    <div class="relative flex min-w-0 flex-1 items-center gap-2 px-3 py-2">
+                      <!-- Label -->
+                      <div class="flex shrink-0 items-center gap-1.5">
+                        <div
+                          class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-violet-200/40 bg-violet-100/30 text-violet-500 shadow-[inset_0_1px_1px_rgba(255,255,255,.7)]"
+                        >
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            class="h-3 w-3"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            stroke-width="2"
+                          >
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-3.582 8-8 8a9.86 9.86 0 01-4-.8L3 20l1.3-3.9A7.96 7.96 0 013 12c0-4.418 3.582-8 8-8s9 3.582 9 8z"
+                            />
+                          </svg>
+                        </div>
+
+                        <span
+                          class="hidden whitespace-nowrap text-[8px] font-black uppercase tracking-[0.12em] text-slate-400 sm:block"
+                        >
+                          Languages
+                        </span>
+                      </div>
+
+                      <!-- Languages content -->
+                      <div class="relative min-w-0 flex-1 overflow-hidden">
+                        @if (app.languagesKnown?.length) {
+                          <!-- More than 3 = AUTO SCROLL -->
+                          @if (app.languagesKnown.length > 3) {
+                            <div class="flex w-max items-center gap-2 py-0.5 animate-scroll-x">
+                              <!-- First set -->
+                              <div class="flex shrink-0 items-center gap-2 pr-6">
+                                @for (lang of app.languagesKnown; track lang; let last = $last) {
+                                  <span
+                                    class="shrink-0 whitespace-nowrap rounded-full border border-violet-200/50 bg-white/[0.28] px-2.5 py-1 text-[9px] font-bold text-violet-600 shadow-[inset_0_1px_1px_rgba(255,255,255,.75),0_2px_8px_rgba(139,92,246,.06)] backdrop-blur-md"
+                                  >
+                                    {{ lang }}
+                                  </span>
+
+                                  @if (!last) {
+                                    <span class="text-[9px] font-black text-violet-300/70">
+                                      •
+                                    </span>
+                                  }
+                                }
+                              </div>
+
+                              <!-- Duplicate -->
+                              <div class="flex shrink-0 items-center gap-2 pr-6" aria-hidden="true">
+                                @for (lang of app.languagesKnown; track lang; let last = $last) {
+                                  <span
+                                    class="shrink-0 whitespace-nowrap rounded-full border border-violet-200/50 bg-white/[0.28] px-2.5 py-1 text-[9px] font-bold text-violet-600 shadow-[inset_0_1px_1px_rgba(255,255,255,.75),0_2px_8px_rgba(139,92,246,.06)] backdrop-blur-md"
+                                  >
+                                    {{ lang }}
+                                  </span>
+
+                                  @if (!last) {
+                                    <span class="text-[9px] font-black text-violet-300/70">
+                                      •
+                                    </span>
+                                  }
+                                }
+                              </div>
+                            </div>
+                          } @else {
+                            <!-- 1–3 = STATIC -->
+                            <div
+                              class="flex items-center gap-2 overflow-x-auto py-0.5 scrollbar-hide"
+                            >
+                              @for (lang of app.languagesKnown; track lang; let last = $last) {
+                                <span
+                                  class="shrink-0 whitespace-nowrap rounded-full border border-violet-200/50 bg-white/[0.28] px-2.5 py-1 text-[9px] font-bold text-violet-600 shadow-[inset_0_1px_1px_rgba(255,255,255,.75),0_2px_8px_rgba(139,92,246,.06)] backdrop-blur-md"
+                                >
+                                  {{ lang }}
+                                </span>
+
+                                @if (!last) {
+                                  <span class="shrink-0 text-[9px] font-black text-violet-300/70">
+                                    •
+                                  </span>
+                                }
+                              }
+                            </div>
+                          }
+                        } @else {
+                          <span class="text-[9px] font-medium text-slate-400/80">
+                            No languages
+                          </span>
+                        }
+                      </div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </ng-container>
+          </tbody>
+        </table>
+      </div>
 </div>
 
     <!-- Mobile Cards -->
@@ -3115,11 +3252,9 @@
 <div
   *ngIf="selectedApp"
   class="fixed inset-0 z-[120] flex items-center justify-center bg-[#4a1235]/20 p-3 backdrop-blur-md sm:p-5 lg:p-8"
-  (click)="closeDetail()"
 >
   <div
     class="relative flex h-[calc(100vh-24px)] w-full max-w-6xl flex-col overflow-hidden rounded-[28px] border border-white/70 bg-gradient-to-b from-[#fff9fc] via-[#fff5fa] to-[#fff1f7] shadow-[0_25px_80px_rgba(214,75,145,0.22)] sm:h-[calc(100vh-40px)] lg:h-[calc(100vh-64px)]"
-    (click)="$event.stopPropagation()"
   >
     <!-- ======================================================= -->
     <!-- AMBIENT BACKGROUND -->
@@ -3137,171 +3272,144 @@
       class="pointer-events-none absolute bottom-0 left-1/4 h-64 w-64 rounded-full bg-rose-200/20 blur-[100px]"
     ></div>
 
-<div
-  class="relative z-20 shrink-0 border-b border-pink-100/80 bg-white/60 px-5 pb-4 pt-5 backdrop-blur-xl sm:px-6 sm:pb-5"
->
-  <!-- Top reflection -->
-  <div
-    class="pointer-events-none absolute left-8 right-8 top-0 h-px bg-gradient-to-r from-transparent via-pink-300/60 to-transparent"
-  ></div>
-
-  <!-- ======================================================= -->
-  <!-- HEADER GRID -->
-  <!-- Mobile: 1 column -->
-  <!-- md+: 2 columns -->
-  <!-- ======================================================= -->
-  <div class="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-center">
-
-    <!-- ===================================================== -->
-    <!-- COLUMN 1 — USER DETAILS -->
-    <!-- ===================================================== -->
-    <div class="flex min-w-0 items-center gap-3.5">
-
-      <!-- Avatar -->
-      <div class="relative shrink-0">
-        <!-- Glow -->
-        <div
-          class="pointer-events-none absolute -inset-2 rounded-full bg-pink-300/35 blur-[12px]"
-        ></div>
-
-        <img
-          *ngIf="publicImageUrl(selectedApp.photoPath); else selectedInitials"
-          [src]="publicImageUrl(selectedApp.photoPath) || ''"
-          (error)="selectedApp.photoPath = null"
-          class="relative h-[72px] w-[72px] rounded-full border-[3px] border-white object-cover shadow-[0_8px_25px_rgba(214,75,145,0.25)]"
-          [alt]="selectedApp.fullName + ' photo'"
-        />
-
-        <ng-template #selectedInitials>
-          <div
-            class="relative flex h-[72px] w-[72px] items-center justify-center rounded-full border-[3px] border-white bg-gradient-to-br from-violet-500 via-fuchsia-500 to-pink-500 text-lg font-black text-white shadow-[0_8px_25px_rgba(214,75,145,0.25)]"
-          >
-            {{ initials(selectedApp.fullName) }}
-          </div>
-        </ng-template>
-
-        <!-- Status dot -->
-        <span
-          class="absolute bottom-1 right-1 h-4 w-4 rounded-full border-[3px] border-white bg-pink-400 shadow-[0_0_10px_rgba(244,114,182,0.65)]"
-        ></span>
-      </div>
-
-      <!-- Name -->
-      <div class="min-w-0">
-        <h2
-          class="truncate text-xl font-black tracking-tight text-[#172554] sm:text-2xl"
-        >
-          {{ selectedApp.fullName }}
-        </h2>
-
-        <p
-          class="mt-0.5 truncate text-xs font-medium text-slate-400 sm:text-sm"
-        >
-          {{ selectedApp.email }}
-        </p>
-      </div>
-    </div>
-
-
-    <!-- ===================================================== -->
-    <!-- COLUMN 2 — STATUS META -->
-    <!-- ===================================================== -->
     <div
-      class="flex min-w-0 items-center gap-2 overflow-x-auto pb-1 scrollbar-hide md:justify-center md:overflow-visible md:pb-0"
+      class="relative z-20 shrink-0 border-b border-pink-100/80 bg-white/60 px-5 pb-4 pt-5 backdrop-blur-xl sm:px-6 sm:pb-5"
     >
+      <!-- Top reflection -->
+      <div
+        class="pointer-events-none absolute left-8 right-8 top-0 h-px bg-gradient-to-r from-transparent via-pink-300/60 to-transparent"
+      ></div>
 
-      <!-- Status -->
-      <span
-        class="inline-flex shrink-0 items-center gap-2 rounded-full border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 px-4 py-2 text-xs font-bold text-amber-700 shadow-sm"
-        [ngClass]="{
-          'border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 text-amber-700':
-            selectedApp.status === 'PENDING',
+      <!-- ======================================================= -->
+      <!-- HEADER GRID -->
+      <!-- Mobile: 1 column -->
+      <!-- md+: 2 columns -->
+      <!-- ======================================================= -->
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-center">
+        <!-- ===================================================== -->
+        <!-- COLUMN 1 — USER DETAILS -->
+        <!-- ===================================================== -->
+        <div class="flex min-w-0 items-center gap-3.5">
+          <!-- Avatar -->
+          <div class="relative shrink-0">
+            <!-- Glow -->
+            <div
+              class="pointer-events-none absolute -inset-2 rounded-full bg-pink-300/35 blur-[12px]"
+            ></div>
 
-          'border-emerald-200 bg-gradient-to-r from-emerald-50 to-green-50 text-emerald-700':
-            selectedApp.status === 'REVIEWED',
+            <img
+              *ngIf="publicImageUrl(selectedApp.photoPath); else selectedInitials"
+              [src]="publicImageUrl(selectedApp.photoPath) || ''"
+              (error)="selectedApp.photoPath = null"
+              class="relative h-[72px] w-[72px] rounded-full border-[3px] border-white object-cover shadow-[0_8px_25px_rgba(214,75,145,0.25)]"
+              [alt]="selectedApp.fullName + ' photo'"
+            />
 
-          'border-slate-200 bg-white text-slate-600':
-            selectedApp.status !== 'PENDING' &&
-            selectedApp.status !== 'REVIEWED'
-        }"
-      >
-        <span
-          class="h-2 w-2 rounded-full bg-current shadow-[0_0_7px_currentColor]"
-        ></span>
+            <ng-template #selectedInitials>
+              <div
+                class="relative flex h-[72px] w-[72px] items-center justify-center rounded-full border-[3px] border-white bg-gradient-to-br from-violet-500 via-fuchsia-500 to-pink-500 text-lg font-black text-white shadow-[0_8px_25px_rgba(214,75,145,0.25)]"
+              >
+                {{ initials(selectedApp.fullName) }}
+              </div>
+            </ng-template>
 
-        {{ selectedApp.status }}
-      </span>
+            <!-- Status dot -->
+            <span
+              class="absolute bottom-1 right-1 h-4 w-4 rounded-full border-[3px] border-white bg-pink-400 shadow-[0_0_10px_rgba(244,114,182,0.65)]"
+            ></span>
+          </div>
 
+          <!-- Name -->
+          <div class="min-w-0">
+            <h2 class="truncate text-xl font-black tracking-tight text-[#172554] sm:text-2xl">
+              {{ selectedApp.fullName }}
+            </h2>
 
-      <!-- Zodiac -->
-      @if (userRole === 'SUPER_ADMIN') {
-        <span
-          *ngIf="selectedApp.zodiacSign"
-          class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-fuchsia-200 bg-fuchsia-50 px-4 py-2 text-xs font-bold text-fuchsia-600"
+            <p class="mt-0.5 truncate text-xs font-medium text-slate-400 sm:text-sm">
+              {{ selectedApp.email }}
+            </p>
+          </div>
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- COLUMN 2 — STATUS META -->
+        <!-- ===================================================== -->
+        <div
+          class="flex min-w-0 items-center gap-2 overflow-x-auto pb-1 scrollbar-hide md:justify-center md:overflow-visible md:pb-0"
         >
-          <span class="text-sm">
-            {{ zodiacEmoji(selectedApp.zodiacSign) }}
+          <!-- Status -->
+          <span
+            class="inline-flex shrink-0 items-center gap-2 rounded-full border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 px-4 py-2 text-xs font-bold text-amber-700 shadow-sm"
+            [ngClass]="{
+              'border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 text-amber-700':
+                selectedApp.status === 'PENDING',
+
+              'border-emerald-200 bg-gradient-to-r from-emerald-50 to-green-50 text-emerald-700':
+                selectedApp.status === 'REVIEWED',
+
+              'border-slate-200 bg-white text-slate-600':
+                selectedApp.status !== 'PENDING' && selectedApp.status !== 'REVIEWED',
+            }"
+          >
+            <span class="h-2 w-2 rounded-full bg-current shadow-[0_0_7px_currentColor]"></span>
+
+            {{ selectedApp.status }}
           </span>
 
-          {{ selectedApp.zodiacSign }}
-        </span>
-      }
+          <!-- Zodiac -->
+          @if (userRole === 'SUPER_ADMIN') {
+            <span
+              *ngIf="selectedApp.zodiacSign"
+              class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-fuchsia-200 bg-fuchsia-50 px-4 py-2 text-xs font-bold text-fuchsia-600"
+            >
+              <span class="text-sm">
+                {{ zodiacEmoji(selectedApp.zodiacSign) }}
+              </span>
 
+              {{ selectedApp.zodiacSign }}
+            </span>
+          }
 
-      <!-- Date -->
-      <span
-        class="inline-flex shrink-0 items-center gap-2 rounded-full border border-pink-100 bg-white/80 px-4 py-2 text-xs font-semibold text-slate-600 shadow-sm"
+          <!-- Date -->
+          <span
+            class="inline-flex shrink-0 items-center gap-2 rounded-full border border-pink-100 bg-white/80 px-4 py-2 text-xs font-semibold text-slate-600 shadow-sm"
+          >
+            <svg
+              class="h-4 w-4 text-pink-500"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+
+              <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
+            </svg>
+
+            {{ selectedApp.submittedAt | date: 'dd MMM yyyy' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- ======================================================= -->
+      <!-- CLOSE BUTTON -->
+      <!-- ======================================================= -->
+      <button
+        type="button"
+        (click)="closeDetail()"
+        class="group absolute right-4 top-4 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-pink-100 bg-white/80 text-pink-500 shadow-[0_6px_18px_rgba(214,75,145,0.10)] transition-all duration-300 hover:-translate-y-0.5 hover:border-pink-200 hover:bg-pink-50 hover:shadow-[0_8px_22px_rgba(214,75,145,0.20)] active:scale-95 sm:right-5 sm:top-5"
       >
         <svg
-          class="h-4 w-4 text-pink-500"
+          class="h-5 w-5 transition-transform duration-300 group-hover:rotate-90"
           fill="none"
-          viewBox="0 0 24 24"
           stroke="currentColor"
+          viewBox="0 0 24 24"
           stroke-width="2"
         >
-          <rect
-            x="3"
-            y="4"
-            width="18"
-            height="18"
-            rx="2"
-          />
-
-          <path
-            stroke-linecap="round"
-            d="M16 2v4M8 2v4M3 10h18"
-          />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
         </svg>
-
-        {{ selectedApp.submittedAt | date: 'dd MMM yyyy' }}
-      </span>
+      </button>
     </div>
-  </div>
-
-
-  <!-- ======================================================= -->
-  <!-- CLOSE BUTTON -->
-  <!-- ======================================================= -->
-  <button
-    type="button"
-    (click)="closeDetail()"
-    class="group absolute right-4 top-4 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-pink-100 bg-white/80 text-pink-500 shadow-[0_6px_18px_rgba(214,75,145,0.10)] transition-all duration-300 hover:-translate-y-0.5 hover:border-pink-200 hover:bg-pink-50 hover:shadow-[0_8px_22px_rgba(214,75,145,0.20)] active:scale-95 sm:right-5 sm:top-5"
-  >
-    <svg
-      class="h-5 w-5 transition-transform duration-300 group-hover:rotate-90"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-      stroke-width="2"
-    >
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        d="M6 18L18 6M6 6l12 12"
-      />
-    </svg>
-  </button>
-</div>
 
     <!-- ======================================================= -->
     <!-- SCROLLABLE CONTENT -->
@@ -3585,6 +3693,128 @@
                 {{ userAge(selectedApp.realDob) }}
               </p>
             </div>
+            <!-- ================================================= -->
+            <!-- SALARY EXPECTATION -->
+            <!-- ================================================= -->
+
+            <div class="p-3">
+              <div class="flex items-center gap-2">
+                <div
+                  class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-pink-200/60 bg-pink-100/60 text-pink-500 shadow-[inset_0_1px_1px_rgba(255,255,255,0.8)]"
+                >
+                  <svg
+                    class="h-3.5 w-3.5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <!-- Money / salary -->
+                    <rect x="3" y="6" width="18" height="12" rx="2" />
+                    <circle cx="12" cy="12" r="2.5" />
+                    <path stroke-linecap="round" d="M7 9h.01M17 15h.01" />
+                  </svg>
+                </div>
+
+                <p class="text-[10px] font-medium text-slate-400">Salary Exp.</p>
+              </div>
+
+              <p class="mt-2 truncate text-[13px] font-bold text-pink-600">
+                {{
+                  selectedApp.salaryExpectation != null
+                    ? (selectedApp.salaryExpectation | number)
+                    : '—'
+                }}
+                <span
+                  *ngIf="selectedApp.salaryExpectation != null"
+                  class="text-[9px] font-bold text-slate-400"
+                >
+                  SAR
+                </span>
+              </p>
+            </div>
+
+            <!-- ================================================= -->
+            <!-- LAST SALARY -->
+            <!-- ================================================= -->
+
+            <div class="p-3">
+              <div class="flex items-center gap-2">
+                <div
+                  class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-pink-200/60 bg-pink-100/60 text-pink-500 shadow-[inset_0_1px_1px_rgba(255,255,255,0.8)]"
+                >
+                  <svg
+                    class="h-3.5 w-3.5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <!-- Wallet -->
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M4 7.5A2.5 2.5 0 016.5 5H19a2 2 0 012 2v10a2 2 0 01-2 2H6.5A2.5 2.5 0 014 16.5v-9z"
+                    />
+                    <path stroke-linecap="round" d="M4 8h15M16 13h.01" />
+                  </svg>
+                </div>
+
+                <p class="text-[10px] font-medium text-slate-400">Last Salary</p>
+              </div>
+
+              <p class="mt-2 truncate text-[13px] font-bold text-[#172554]">
+                {{ selectedApp.lastSalarySar != null ? (selectedApp.lastSalarySar | number) : '—' }}
+                <span
+                  *ngIf="selectedApp.lastSalarySar != null"
+                  class="text-[9px] font-bold text-slate-400"
+                >
+                  SAR
+                </span>
+              </p>
+            </div>
+
+            <!-- ================================================= -->
+            <!-- KSA EXPERIENCE -->
+            <!-- ================================================= -->
+
+            <div class="p-3">
+              <div class="flex items-center gap-2">
+                <div
+                  class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-pink-200/60 bg-pink-100/60 text-pink-500 shadow-[inset_0_1px_1px_rgba(255,255,255,0.8)]"
+                >
+                  <svg
+                    class="h-3.5 w-3.5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <!-- Briefcase / experience -->
+                    <rect x="3" y="7" width="18" height="13" rx="2" />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"
+                    />
+                    <path stroke-linecap="round" d="M3 12h18" />
+                  </svg>
+                </div>
+
+                <p class="text-[10px] font-medium text-slate-400">KSA Exp.</p>
+              </div>
+
+              <p class="mt-2 truncate text-[13px] font-bold text-[#172554]">
+                {{ selectedApp.yearsExperienceSaudi ?? '—' }}
+
+                <span
+                  *ngIf="selectedApp.yearsExperienceSaudi != null"
+                  class="text-[9px] font-bold text-slate-400"
+                >
+                  yrs
+                </span>
+              </p>
+            </div>
           </div>
           <!-- ================================================= -->
           <!-- CAR -->
@@ -3627,7 +3857,122 @@
         </div>
 
         <!-- =================================================== -->
-        <!-- DOCUMENTS + CAREER -->
+        <!-- POSITIONS + LANGUAGES -->
+        <!-- =================================================== -->
+
+        <div class="grid grid-cols-2 gap-3">
+          <!-- ===================================================== -->
+          <!-- POSITIONS -->
+          <!-- ===================================================== -->
+
+          <div
+            class="relative min-w-0 overflow-hidden rounded-[22px] border border-white/60 bg-white/40 p-3.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75),0_10px_30px_rgba(214,75,145,0.10)] backdrop-blur-2xl"
+          >
+            <!-- Ambient glow -->
+            <div
+              class="pointer-events-none absolute -right-10 -top-10 h-24 w-24 rounded-full bg-pink-400/20 blur-3xl"
+            ></div>
+
+            <div class="relative z-10">
+              <!-- Header -->
+
+              <div class="mb-3 flex items-center gap-2">
+                <div
+                  class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-pink-200/60 bg-pink-100/60 text-pink-500 shadow-[inset_0_1px_1px_rgba(255,255,255,0.8),0_0_10px_rgba(236,72,153,0.08)]"
+                >
+                  <svg
+                    class="h-4 w-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+
+                    <path stroke-linecap="round" d="M8 12h8" />
+                  </svg>
+                </div>
+
+                <p class="truncate text-[10px] font-black uppercase tracking-wider text-slate-500">
+                  Positions
+                </p>
+              </div>
+
+              <!-- Position values -->
+
+              <div class="flex flex-wrap gap-2">
+                <span
+                  *ngFor="let pos of selectedApp.positionsInterestedIn"
+                  class="rounded-full border border-pink-200/70 bg-pink-100/50 px-3 py-1.5 text-xs font-bold text-pink-600 shadow-[inset_0_1px_1px_rgba(255,255,255,0.7),0_3px_8px_rgba(236,72,153,0.06)] backdrop-blur-md transition-all duration-200 hover:border-pink-300 hover:bg-pink-100/70"
+                >
+                  {{ pos }}
+                </span>
+
+                <span
+                  *ngIf="!selectedApp.positionsInterestedIn.length"
+                  class="text-xs text-slate-400"
+                >
+                  —
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===================================================== -->
+          <!-- LANGUAGES -->
+          <!-- ===================================================== -->
+
+          <div
+            class="relative min-w-0 overflow-hidden rounded-[22px] border border-white/60 bg-white/40 p-3.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75),0_10px_30px_rgba(214,75,145,0.10)] backdrop-blur-2xl"
+          >
+            <!-- Ambient glow -->
+            <div
+              class="pointer-events-none absolute -left-10 -top-10 h-24 w-24 rounded-full bg-fuchsia-400/20 blur-3xl"
+            ></div>
+
+            <div class="relative z-10">
+              <!-- Header -->
+
+              <div class="mb-3 flex items-center gap-2">
+                <div
+                  class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-fuchsia-200/60 bg-fuchsia-100/60 text-fuchsia-500 shadow-[inset_0_1px_1px_rgba(255,255,255,0.8),0_0_10px_rgba(217,70,239,0.08)]"
+                >
+                  <svg
+                    class="h-4 w-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path stroke-linecap="round" d="M4 5h16M4 9h16M4 13h10" />
+                  </svg>
+                </div>
+
+                <p class="truncate text-[10px] font-black uppercase tracking-wider text-slate-500">
+                  Languages
+                </p>
+              </div>
+
+              <!-- Language values -->
+
+              <div class="flex flex-wrap gap-2">
+                <span
+                  *ngFor="let lang of selectedApp.languagesKnown"
+                  class="rounded-full border border-fuchsia-200/70 bg-fuchsia-100/50 px-3 py-1.5 text-xs font-bold text-fuchsia-600 shadow-[inset_0_1px_1px_rgba(255,255,255,0.7),0_3px_8px_rgba(217,70,239,0.06)] backdrop-blur-md transition-all duration-200 hover:border-fuchsia-300 hover:bg-fuchsia-100/70"
+                >
+                  {{ lang }}
+                </span>
+
+                <span *ngIf="!selectedApp.languagesKnown.length" class="text-xs text-slate-400">
+                  —
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================== -->
+        <!-- DOCUMENTS-->
         <!-- =================================================== -->
 
         <div class="grid grid-cols-2 gap-3">
@@ -3792,210 +4137,6 @@
               </div>
             </div>
           </div>
-
-          <!-- ===================================================== -->
-          <!-- CAREER -->
-          <!-- ===================================================== -->
-
-          <div
-            class="relative overflow-hidden rounded-[22px] border border-white/60 bg-white/40 p-3.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75),0_10px_30px_rgba(214,75,145,0.10)] backdrop-blur-2xl"
-          >
-            <!-- Ambient glow -->
-            <div
-              class="pointer-events-none absolute -left-10 -top-10 h-24 w-24 rounded-full bg-fuchsia-300/20 blur-3xl"
-            ></div>
-
-            <div class="relative z-10">
-              <!-- Header -->
-
-              <div class="mb-3 flex items-center gap-2">
-                <div
-                  class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-pink-200/60 bg-pink-100/60 text-pink-500 shadow-[inset_0_1px_1px_rgba(255,255,255,0.8),0_0_10px_rgba(236,72,153,0.08)]"
-                >
-                  <svg
-                    class="h-4 w-4"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <rect x="3" y="7" width="18" height="13" rx="2" />
-
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"
-                    />
-                  </svg>
-                </div>
-
-                <p class="text-[10px] font-black uppercase tracking-wider text-slate-500">Career</p>
-              </div>
-
-              <!-- Career stats -->
-
-              <div
-                class="grid grid-cols-3 divide-x divide-pink-200/60 rounded-2xl border border-white/60 bg-white/25 shadow-[inset_0_1px_1px_rgba(255,255,255,0.65)] backdrop-blur-xl"
-              >
-                <!-- Salary -->
-
-                <div class="p-2.5 text-center">
-                  <p class="text-[9px] font-medium text-slate-500">Salary exp.</p>
-
-                  <p class="mt-2 text-[12px] font-black text-pink-600">
-                    {{
-                      selectedApp.salaryExpectation != null
-                        ? (selectedApp.salaryExpectation | number)
-                        : '—'
-                    }}
-                  </p>
-
-                  <p class="text-[9px] font-bold text-slate-500">SAR</p>
-                </div>
-
-                <!-- Last Salary -->
-
-                <div class="p-2.5 text-center">
-                  <p class="text-[9px] font-medium text-slate-500">Last salary</p>
-
-                  <p class="mt-2 text-[12px] font-black text-[#172554]">
-                    {{
-                      selectedApp.lastSalarySar != null ? (selectedApp.lastSalarySar | number) : '—'
-                    }}
-                  </p>
-
-                  <p class="text-[9px] font-bold text-slate-500">SAR</p>
-                </div>
-
-                <!-- Experience -->
-
-                <div class="p-2.5 text-center">
-                  <p class="text-[9px] font-medium text-slate-500">KSA exp.</p>
-
-                  <p class="mt-2 text-[12px] font-black text-[#172554]">
-                    {{ selectedApp.yearsExperienceSaudi ?? '—' }}
-                  </p>
-
-                  <p class="text-[9px] font-bold text-slate-500">yrs</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- =================================================== -->
-        <!-- POSITIONS + LANGUAGES -->
-        <!-- =================================================== -->
-
-        <div class="grid grid-cols-2 gap-3">
-          <!-- ===================================================== -->
-          <!-- POSITIONS -->
-          <!-- ===================================================== -->
-
-          <div
-            class="relative min-w-0 overflow-hidden rounded-[22px] border border-white/60 bg-white/40 p-3.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75),0_10px_30px_rgba(214,75,145,0.10)] backdrop-blur-2xl"
-          >
-            <!-- Ambient glow -->
-            <div
-              class="pointer-events-none absolute -right-10 -top-10 h-24 w-24 rounded-full bg-pink-400/20 blur-3xl"
-            ></div>
-
-            <div class="relative z-10">
-              <!-- Header -->
-
-              <div class="mb-3 flex items-center gap-2">
-                <div
-                  class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-pink-200/60 bg-pink-100/60 text-pink-500 shadow-[inset_0_1px_1px_rgba(255,255,255,0.8),0_0_10px_rgba(236,72,153,0.08)]"
-                >
-                  <svg
-                    class="h-4 w-4"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <circle cx="12" cy="12" r="9" />
-
-                    <path stroke-linecap="round" d="M8 12h8" />
-                  </svg>
-                </div>
-
-                <p class="truncate text-[10px] font-black uppercase tracking-wider text-slate-500">
-                  Positions
-                </p>
-              </div>
-
-              <!-- Position values -->
-
-              <div class="flex flex-wrap gap-2">
-                <span
-                  *ngFor="let pos of selectedApp.positionsInterestedIn"
-                  class="rounded-full border border-pink-200/70 bg-pink-100/50 px-3 py-1.5 text-xs font-bold text-pink-600 shadow-[inset_0_1px_1px_rgba(255,255,255,0.7),0_3px_8px_rgba(236,72,153,0.06)] backdrop-blur-md transition-all duration-200 hover:border-pink-300 hover:bg-pink-100/70"
-                >
-                  {{ pos }}
-                </span>
-
-                <span
-                  *ngIf="!selectedApp.positionsInterestedIn.length"
-                  class="text-xs text-slate-400"
-                >
-                  —
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <!-- ===================================================== -->
-          <!-- LANGUAGES -->
-          <!-- ===================================================== -->
-
-          <div
-            class="relative min-w-0 overflow-hidden rounded-[22px] border border-white/60 bg-white/40 p-3.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75),0_10px_30px_rgba(214,75,145,0.10)] backdrop-blur-2xl"
-          >
-            <!-- Ambient glow -->
-            <div
-              class="pointer-events-none absolute -left-10 -top-10 h-24 w-24 rounded-full bg-fuchsia-400/20 blur-3xl"
-            ></div>
-
-            <div class="relative z-10">
-              <!-- Header -->
-
-              <div class="mb-3 flex items-center gap-2">
-                <div
-                  class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-fuchsia-200/60 bg-fuchsia-100/60 text-fuchsia-500 shadow-[inset_0_1px_1px_rgba(255,255,255,0.8),0_0_10px_rgba(217,70,239,0.08)]"
-                >
-                  <svg
-                    class="h-4 w-4"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path stroke-linecap="round" d="M4 5h16M4 9h16M4 13h10" />
-                  </svg>
-                </div>
-
-                <p class="truncate text-[10px] font-black uppercase tracking-wider text-slate-500">
-                  Languages
-                </p>
-              </div>
-
-              <!-- Language values -->
-
-              <div class="flex flex-wrap gap-2">
-                <span
-                  *ngFor="let lang of selectedApp.languagesKnown"
-                  class="rounded-full border border-fuchsia-200/70 bg-fuchsia-100/50 px-3 py-1.5 text-xs font-bold text-fuchsia-600 shadow-[inset_0_1px_1px_rgba(255,255,255,0.7),0_3px_8px_rgba(217,70,239,0.06)] backdrop-blur-md transition-all duration-200 hover:border-fuchsia-300 hover:bg-fuchsia-100/70"
-                >
-                  {{ lang }}
-                </span>
-
-                <span *ngIf="!selectedApp.languagesKnown.length" class="text-xs text-slate-400">
-                  —
-                </span>
-              </div>
-            </div>
-          </div>
         </div>
 
         <!-- =================================================== -->
@@ -4003,7 +4144,7 @@
         <!-- =================================================== -->
 
         <div
-          class="relative overflow-hidden rounded-[22px] border border-white/60 bg-white/40 p-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75),0_10px_30px_rgba(214,75,145,0.10)] backdrop-blur-2xl"
+          class="relative overflow-hidden mb-20 rounded-[22px] border border-white/60 bg-white/40 p-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75),0_10px_30px_rgba(214,75,145,0.10)] backdrop-blur-2xl"
         >
           <!-- ===================================================== -->
           <!-- AMBIENT GLASS GLOW -->
@@ -4188,15 +4329,15 @@
                 </div>
               </div>
 
-              <!-- Input -->
               <textarea
+                #remarkInput
                 [(ngModel)]="newRemark"
                 rows="3"
                 placeholder="Write your remark here..."
+                (keydown.enter)="onRemarkEnter($event)"
                 class="w-full resize-none rounded-2xl border border-pink-200/80 bg-white/75 px-4 py-3 text-sm font-medium text-[#172554] shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),0_4px_12px_rgba(214,75,145,0.05)] outline-none backdrop-blur-xl transition-all duration-200 placeholder:text-slate-400 hover:border-pink-300/80 hover:bg-white/85 focus:border-pink-400 focus:bg-white/90 focus:ring-4 focus:ring-pink-100/70"
               ></textarea>
 
-              <!-- Action -->
               <div class="mt-2.5 flex justify-end">
                 <button
                   type="button"
@@ -4214,7 +4355,6 @@
                     stroke-width="2"
                   >
                     <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13" />
-
                     <path stroke-linecap="round" stroke-linejoin="round" d="M22 2l-7 20-4-9-9-4z" />
                   </svg>
                 </button>

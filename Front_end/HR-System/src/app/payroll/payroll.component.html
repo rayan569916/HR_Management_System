@@ -2,167 +2,177 @@
   <!-- Background -->
   <div class="absolute inset-0 z-0">
     <img src="/payroll-bg.jpg" alt="Background" class="w-full h-full object-cover md:hidden" />
-    <img src="/payroll-bg-md.png" alt="Background" class="w-full h-full object-cover md:block hidden" />
-
+    <img
+      src="/payroll-bg-md.png"
+      alt="Background"
+      class="w-full h-full object-cover md:block hidden"
+    />
   </div>
   <!-- Main -->
   <main class="flex-1 flex flex-col h-screen overflow-hidden relative z-10 w-full pb-20 md:pb-0">
     <!-- Header -->
     <header
-      class="h-16 sm:h-20 bg-white/15 backdrop-blur-md border-b border-[rgba(255,255,255,0.35)] flex items-center justify-between px-4 sm:px-6 z-20 shadow-sm"
+      class="relative z-[9999] overflow-visible mx-2 mt-2 sm:mx-3 sm:mt-3 rounded-[22px] sm:rounded-[26px] border border-white/[0.18] bg-white/[0.055] backdrop-blur-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.12), inset_0_-1px_2px_rgba(0,0,0,0.15), 0_10px_35px_rgba(0,0,0,0.10)]"
     >
-      <div class="flex items-center gap-4 min-w-0">
-        <button
-          type="button"
-          routerLink="/portal"
-          class="text-[#111827] hover:text-[#7C3AED] transition-colors shrink-0"
-        >
-          <img src="/icons/logo-no_bg.png" alt="" class="w-12 h-12" />
-        </button>
+      <div
+        class="relative z-10 flex items-center justify-between h-[58px] sm:h-[68px] px-3 sm:px-5"
+      >
+        <!-- =================================================== -->
+        <!-- BRAND -->
+        <!-- =================================================== -->
 
-        <div class="flex flex-col leading-none min-w-0">
-          <span
-            class="text-xl text-white tracking-widest"
-            style="font-family: Broadway, 'Limelight', serif; font-weight: normal"
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <button
+            type="button"
+            routerLink="/portal"
+            class="text-[#111827] hover:text-[#7C3AED] transition-colors shrink-0"
           >
-            CAPTAIN
-          </span>
-          <span class="font-medium text-green-500 tracking-[0.3em] uppercase">STAFFS</span>
-        </div>
-      </div>
-      <div class="hidden md:block w-full">
-        <div class="w-full flex justify-end pe-10">
-          <div class="grid grid-cols-4 gap-2">
-            @for (item of visibleNavItems; track item.route) {
-              <button
-                (click)="navigate(item.route)"
-                class="group relative flex w-full items-center gap-3 overflow-hidden rounded-2xl p-2 transition-all duration-300 active:scale-[0.98]"
-                [ngClass]="
-                  activeRoute === item.route
-                    ? 'bg-gradient-to-br from-[#7fe8b8] to-[#3fc98a] text-white shadow-[0_20px_50px_-12px_rgba(63,201,138,0.55)]'
-                    : 'bg-white/20 text-[#6B7280] hover:bg-white/20 hover:text-[#111827] hover:shadow-lg'
-                "
-              >
-                <!-- Soft glow -->
-                <div
-                  *ngIf="activeRoute === item.route"
-                  class="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-transparent opacity-70"
-                ></div>
+            <img src="/icons/logo-no_bg.png" alt="" class="w-12 h-12" />
+          </button>
 
-                <!-- Icon -->
-                <div
-                  class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all duration-300"
-                  [ngClass]="
-                    activeRoute === item.route
-                      ? 'bg-white/20 ring-1 ring-white/30'
-                      : 'bg-slate-100 group-hover:bg-emerald-100'
-                  "
-                >
-                  <!-- wallet -->
-                  <ng-container *ngIf="item.icon === 'wallet'">
-                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                      />
-                    </svg>
-                  </ng-container>
-
-                  <!-- Users -->
-                  <ng-container *ngIf="item.icon === 'users'">
-                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"
-                      />
-                    </svg>
-                  </ng-container>
-
-                  <ng-container *ngIf="item.icon === 'key'">
-                    <svg
-                      class="w-5 h-5 shrink-0"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"
-                      />
-                    </svg>
-                  </ng-container>
-                  <!-- cog icon -->
-                  <ng-container *ngIf="item.icon === 'cog'">
-                    <svg
-                      class="w-5 h-5 shrink-0"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
-                      />
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                      />
-                    </svg>
-                  </ng-container>
-                  <!-- chart icon -->
-                  <ng-container *ngIf="item.icon === 'chart'">
-                    <svg
-                      class="w-5 h-5 shrink-0"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
-                      />
-                    </svg>
-                  </ng-container>
-                </div>
-
-                <!-- Label -->
-                <div class="relative flex flex-1 items-center justify-between">
-                  <span class="text-sm font-semibold tracking-wide">
-                    {{ item.label }}
-                  </span>
-
-                  <svg
-                    *ngIf="activeRoute === item.route"
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="h-4 w-4"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                  >
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                  </svg>
-                </div>
-              </button>
-            }
+          <div class="flex flex-col leading-none min-w-0">
+            <span
+              class="text-xl text-white tracking-widest"
+              style="font-family: Broadway, 'Limelight', serif; font-weight: normal"
+            >
+              CAPTAIN
+            </span>
+            <span class="font-medium text-green-500 tracking-[0.3em] uppercase">STAFFS</span>
           </div>
         </div>
-      </div>
+        <div class="hidden md:block w-full">
+          <div class="w-full flex justify-end pe-10">
+            <div class="grid grid-cols-4 gap-2">
+              @for (item of visibleNavItems; track item.route) {
+                <button
+                  (click)="navigate(item.route)"
+                  class="group relative flex w-full items-center gap-3 overflow-hidden rounded-2xl p-2 transition-all duration-300 active:scale-[0.98]"
+                  [ngClass]="
+                    activeRoute === item.route
+                      ? 'bg-gradient-to-br from-[#7fe8b8] to-[#3fc98a] text-white shadow-[0_20px_50px_-12px_rgba(63,201,138,0.55)]'
+                      : 'bg-white/20 text-[#6B7280] hover:bg-white/20 hover:text-[#111827] hover:shadow-lg'
+                  "
+                >
+                  <!-- Soft glow -->
+                  <div
+                    *ngIf="activeRoute === item.route"
+                    class="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-transparent opacity-70"
+                  ></div>
 
-      <div class="flex items-center gap-4 sm:gap-6 relative">
-        <!-- <button
+                  <!-- Icon -->
+                  <div
+                    class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all duration-300"
+                    [ngClass]="
+                      activeRoute === item.route
+                        ? 'bg-white/20 ring-1 ring-white/30'
+                        : 'bg-slate-100 group-hover:bg-emerald-100'
+                    "
+                  >
+                    <!-- wallet -->
+                    <ng-container *ngIf="item.icon === 'wallet'">
+                      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                        />
+                      </svg>
+                    </ng-container>
+
+                    <!-- Users -->
+                    <ng-container *ngIf="item.icon === 'users'">
+                      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"
+                        />
+                      </svg>
+                    </ng-container>
+
+                    <ng-container *ngIf="item.icon === 'key'">
+                      <svg
+                        class="w-5 h-5 shrink-0"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"
+                        />
+                      </svg>
+                    </ng-container>
+                    <!-- cog icon -->
+                    <ng-container *ngIf="item.icon === 'cog'">
+                      <svg
+                        class="w-5 h-5 shrink-0"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+                        />
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                        />
+                      </svg>
+                    </ng-container>
+                    <!-- chart icon -->
+                    <ng-container *ngIf="item.icon === 'chart'">
+                      <svg
+                        class="w-5 h-5 shrink-0"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                        />
+                      </svg>
+                    </ng-container>
+                  </div>
+
+                  <!-- Label -->
+                  <div class="relative flex flex-1 items-center justify-between">
+                    <span class="text-sm font-semibold tracking-wide">
+                      {{ item.label }}
+                    </span>
+
+                    <svg
+                      *ngIf="activeRoute === item.route"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-4 w-4"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </div>
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 sm:gap-6 relative">
+          <!-- <button
           type="button"
           routerLink="/portal"
           class="hidden sm:inline-flex items-center gap-2 rounded-xl bg-white/15 px-4 py-2 text-sm font-semibold text-[#111827] hover:bg-white/25 transition-all"
@@ -170,47 +180,49 @@
           Portal
         </button> -->
 
-        <div class="profile-dropdown-container">
-          <div
-            (click)="toggleProfile()"
-            class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-[rgba(255,255,255,0.35)] cursor-pointer shadow-lg overflow-hidden relative flex items-center justify-center bg-gradient-to-tr from-[#7C3AED] to-[#EC4899] text-white font-bold text-xs sm:text-sm"
-          >
-            <img
-              *ngIf="userProfile?.id"
-              [src]="getAvatarUrl(userProfile?.id)"
-              (error)="
-                $any($event.target).style.display = 'none'; desktopFallback.style.display = 'block'
-              "
-              class="w-full h-full object-cover absolute inset-0"
-              alt="Avatar"
-            />
-            <span #desktopFallback [style.display]="userProfile?.id ? 'none' : 'block'">{{
-              getInitials()
-            }}</span>
-          </div>
-
-          <div
-            *ngIf="isProfileOpen()"
-            class="absolute top-12 right-0 w-56 bg-white/40 backdrop-blur-3xl border border-[rgba(255,255,255,0.35)] rounded-xl shadow-2xl py-2 z-50"
-          >
-            <div class="px-4 py-2 border-b border-white/25">
-              <p class="text-xs font-bold text-[#111827] truncate">{{ userProfile?.fullName }}</p>
-              <p class="text-[10px] text-[#6B7280] truncate">{{ userEmail }}</p>
+          <div class="profile-dropdown-container">
+            <div
+              (click)="toggleProfile()"
+              class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-[rgba(255,255,255,0.35)] cursor-pointer shadow-lg overflow-hidden relative flex items-center justify-center bg-gradient-to-tr from-[#7C3AED] to-[#EC4899] text-white font-bold text-xs sm:text-sm"
+            >
+              <img
+                *ngIf="userProfile?.id"
+                [src]="getAvatarUrl(userProfile?.id)"
+                (error)="
+                  $any($event.target).style.display = 'none';
+                  desktopFallback.style.display = 'block'
+                "
+                class="w-full h-full object-cover absolute inset-0"
+                alt="Avatar"
+              />
+              <span #desktopFallback [style.display]="userProfile?.id ? 'none' : 'block'">{{
+                getInitials()
+              }}</span>
             </div>
-            <button
-              type="button"
-              routerLink="/portal"
-              class="w-full text-left px-4 py-2 text-[#111827] hover:bg-white/20 hover:text-[#DC2626] transition-colors flex items-center gap-2 text-sm font-semibold mt-1"
+
+            <div
+              *ngIf="isProfileOpen()"
+              class="absolute top-12 right-0 w-56 bg-white/40 backdrop-blur-3xl border border-[rgba(255,255,255,0.35)] rounded-xl shadow-2xl py-2 z-50"
             >
-              <span aria-hidden="true">&larr;</span> Portal
-            </button>
-            <button
-              type="button"
-              (click)="logout()"
-              class="w-full text-left px-4 py-2 text-[#111827] hover:bg-white/20 hover:text-[#DC2626] transition-colors flex items-center gap-2 text-sm font-semibold mt-1"
-            >
-              Sign Out
-            </button>
+              <div class="px-4 py-2 border-b border-white/25">
+                <p class="text-xs font-bold text-[#111827] truncate">{{ userProfile?.fullName }}</p>
+                <p class="text-[10px] text-[#6B7280] truncate">{{ userEmail }}</p>
+              </div>
+              <button
+                type="button"
+                routerLink="/portal"
+                class="w-full text-left px-4 py-2 text-[#111827] hover:bg-white/20 hover:text-[#DC2626] transition-colors flex items-center gap-2 text-sm font-semibold mt-1"
+              >
+                <span aria-hidden="true">&larr;</span> Portal
+              </button>
+              <button
+                type="button"
+                (click)="logout()"
+                class="w-full text-left px-4 py-2 text-[#111827] hover:bg-white/20 hover:text-[#DC2626] transition-colors flex items-center gap-2 text-sm font-semibold mt-1"
+              >
+                Sign Out
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -242,85 +254,85 @@
   </main>
 
   <!-- Mobile Bottom Navigation -->
-<nav class="bottom-nav-container">
-  <button
-    *ngFor="let item of visibleNavItems"
-    type="button"
-    (click)="navigate(item.route)"
-    class="nav-item"
-    [class.active]="activeRoute === item.route"
-  >
-    <div class="icon-wrapper">
-      <!-- Wallet -->
-      <ng-container *ngIf="item.icon === 'wallet'">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-          />
-        </svg>
-      </ng-container>
+  <nav class="bottom-nav-container">
+    <button
+      *ngFor="let item of visibleNavItems"
+      type="button"
+      (click)="navigate(item.route)"
+      class="nav-item"
+      [class.active]="activeRoute === item.route"
+    >
+      <div class="icon-wrapper">
+        <!-- Wallet -->
+        <ng-container *ngIf="item.icon === 'wallet'">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
+          </svg>
+        </ng-container>
 
-      <!-- Users -->
-      <ng-container *ngIf="item.icon === 'users'">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"
-          />
-        </svg>
-      </ng-container>
+        <!-- Users -->
+        <ng-container *ngIf="item.icon === 'users'">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"
+            />
+          </svg>
+        </ng-container>
 
-      <!-- Settings -->
-      <ng-container *ngIf="item.icon === 'cog'">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
-          />
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-          />
-        </svg>
-      </ng-container>
+        <!-- Settings -->
+        <ng-container *ngIf="item.icon === 'cog'">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+            />
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+            />
+          </svg>
+        </ng-container>
 
-      <!-- Chart -->
-      <ng-container *ngIf="item.icon === 'chart'">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
-          />
-        </svg>
-      </ng-container>
+        <!-- Chart -->
+        <ng-container *ngIf="item.icon === 'chart'">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+            />
+          </svg>
+        </ng-container>
 
-      <!-- Key -->
-      <ng-container *ngIf="item.icon === 'key'">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"
-          />
-        </svg>
-      </ng-container>
-    </div>
+        <!-- Key -->
+        <ng-container *ngIf="item.icon === 'key'">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"
+            />
+          </svg>
+        </ng-container>
+      </div>
 
-    <span class="nav-text">
-      {{ item.label }}
-    </span>
-  </button>
-</nav>
+      <span class="nav-text">
+        {{ item.label }}
+      </span>
+    </button>
+  </nav>
 </div>
