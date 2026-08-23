@@ -687,6 +687,16 @@ export class Management implements OnInit, OnDestroy {
     }
   }
 
+  onTableScroll(event: Event): void {
+    const target = event.target as HTMLElement;
+    // Check if scrolled within 150px of the bottom of the container
+    if (target.scrollHeight - target.scrollTop - target.clientHeight < 150) {
+      if (!this.loading && this.currentPage < this.totalPages - 1) {
+        this.loadNextPage();
+      }
+    }
+  }
+
   get filteredApplications() {
     return this.dashboard.applications;
   }
