@@ -58,7 +58,7 @@
   <!-- ========================================================= -->
 
   <div
-    class="md:hidden relative mx-auto flex h-dvh w-full max-w-[430px] flex-col overflow-hidden px-4 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+    class="md:hidden relative mx-auto flex h-dvh w-full max-w-[430px] flex-col overflow-y-auto overflow-x-hidden px-4 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] "
   >
     <!-- ======================================================= -->
     <!-- PHONE SCREEN -->
@@ -220,470 +220,730 @@
           </div>
         </div>
       </header>
-
-<!-- ======================================================= -->
-<!-- PREMIUM APP GRID                                        -->
-<!-- iPhone-style icon + label layout                        -->
-<!-- ======================================================= -->
+<!-- ========================================================= -->
+<!-- PREMIUM IOS STYLE APPLICATION GRID                       -->
+<!-- ========================================================= -->
 
 <div class="app-grid-wrapper">
 
-  <!-- ===================================================== -->
-  <!-- ROW 1                                                  -->
-  <!-- ===================================================== -->
+  <!-- ======================================================= -->
+  <!-- ROW 1                                                    -->
+  <!-- ======================================================= -->
 
   <div class="app-grid">
 
-    <!-- PROFILE -->
+    <!-- ===================================================== -->
+    <!-- PROFILE                                                -->
+    <!-- ===================================================== -->
+
     <div class="app-item">
+
       <button
         type="button"
         routerLink="/profile"
-        class="app-icon-button app-icon-violet"
+        class="app-card app-icon-profile group"
         aria-label="Profile"
       >
-        <span class="app-icon-glow"></span>
 
-        <img
-          src="/icons/profile-icon.png"
-          alt=""
-          aria-hidden="true"
-          class="app-icon-image"
-        />
+        <!-- Ambient glow -->
+        <div class="app-card-glow"></div>
+
+        <!-- Glass highlight -->
+        <div class="app-card-shine"></div>
+
+        <!-- Inner glass border -->
+        <div class="app-card-inner"></div>
+
+        <!-- 3D icon -->
+        <div class="app-card-content">
+          <img
+            src="/icons/profile-icon.png"
+            alt=""
+            aria-hidden="true"
+            class="app-card-image"
+          />
+        </div>
+
       </button>
 
-      <span class="app-label">Profile</span>
+      <span class="app-card-label">
+        Profile
+      </span>
+
     </div>
 
 
-    <!-- ADMIN DASHBOARD -->
+    <!-- ===================================================== -->
+    <!-- ADMIN DASHBOARD                                        -->
+    <!-- ===================================================== -->
+
     <div class="app-item">
+
       <button
         type="button"
         (click)="navigateToAdminDashboard()"
-        class="app-icon-button app-icon-blue"
+        class="app-card app-icon-admin group"
         aria-label="Admin Dashboard"
       >
-        <span class="app-icon-glow"></span>
 
-        <img
-          src="/icons/admin-icon.png"
-          alt=""
-          aria-hidden="true"
-          class="app-icon-image"
-        />
+        <div class="app-card-glow"></div>
+        <div class="app-card-shine"></div>
+        <div class="app-card-inner"></div>
+
+        <div class="app-card-content">
+          <img
+            src="/icons/admin-icon.png"
+            alt=""
+            aria-hidden="true"
+            class="app-card-image"
+          />
+        </div>
+
       </button>
 
-      <span class="app-label">Admin Dashboard</span>
+      <span class="app-card-label">
+        Admin Dashboard
+      </span>
+
     </div>
 
 
-    <!-- TASKS -->
+    <!-- ===================================================== -->
+    <!-- TASKS                                                  -->
+    <!-- ===================================================== -->
+
     <div class="app-item">
+
       <button
         type="button"
         (click)="navigateToDashboard()"
-        class="app-icon-button app-icon-purple"
+        class="app-card app-icon-tasks group"
         aria-label="Tasks"
       >
-        <span class="app-icon-glow"></span>
 
-        <img
-          src="/icons/task-icon.png"
-          alt=""
-          aria-hidden="true"
-          class="app-icon-image"
-        />
+        <div class="app-card-glow"></div>
+        <div class="app-card-shine"></div>
+        <div class="app-card-inner"></div>
+
+        <div class="app-card-content">
+          <img
+            src="/icons/task-icon.png"
+            alt=""
+            aria-hidden="true"
+            class="app-card-image"
+          />
+        </div>
+
       </button>
 
-      <span class="app-label">Tasks</span>
+      <span class="app-card-label">
+        Tasks
+      </span>
+
     </div>
 
 
-    <!-- PAYROLL -->
+    <!-- ===================================================== -->
+    <!-- PAYROLL                                                -->
+    <!-- ===================================================== -->
+
     <div class="app-item">
+
       <button
         type="button"
         (click)="openPayroll()"
-        class="app-icon-button app-icon-emerald"
+        class="app-card app-icon-payroll group"
         aria-label="Payroll"
       >
-        <span class="app-icon-glow"></span>
 
-        <img
-          src="/icons/payroll-icon.png"
-          alt=""
-          aria-hidden="true"
-          class="app-icon-image"
-        />
+        <div class="app-card-glow"></div>
+        <div class="app-card-shine"></div>
+        <div class="app-card-inner"></div>
+
+        <div class="app-card-content">
+          <img
+            src="/icons/payroll-icon.png"
+            alt=""
+            aria-hidden="true"
+            class="app-card-image"
+          />
+        </div>
+
       </button>
 
-      <span class="app-label">Payroll</span>
+      <span class="app-card-label">
+        Payroll
+      </span>
+
     </div>
 
   </div>
 
 
-  <!-- ===================================================== -->
-  <!-- ROW 2                                                  -->
-  <!-- ===================================================== -->
+  <!-- ======================================================= -->
+  <!-- ROW 2                                                    -->
+  <!-- ======================================================= -->
 
   <div class="app-grid">
 
-    <!-- WHATSAPP -->
+    <!-- ===================================================== -->
+    <!-- WHATSAPP                                               -->
+    <!-- ===================================================== -->
+
     <div class="app-item">
+
       <button
         type="button"
         (click)="openRestrictedSection('WhatsApp')"
-        class="app-icon-button app-icon-green"
+        class="app-card app-icon-whatsapp group"
         aria-label="WhatsApp"
       >
-        <span class="app-icon-glow"></span>
 
-        <img
-          src="/icons/whatsapp-icon.png"
-          alt=""
-          aria-hidden="true"
-          class="app-icon-image"
-        />
+        <div class="app-card-glow"></div>
+        <div class="app-card-shine"></div>
+        <div class="app-card-inner"></div>
+
+        <div class="app-card-content">
+          <img
+            src="/icons/whatsapp-icon.png"
+            alt=""
+            aria-hidden="true"
+            class="app-card-image"
+          />
+        </div>
+
       </button>
 
-      <span class="app-label">WhatsApp</span>
+      <span class="app-card-label">
+        WhatsApp
+      </span>
+
     </div>
 
 
-    <!-- AGREEMENTS -->
+    <!-- ===================================================== -->
+    <!-- AGREEMENTS                                             -->
+    <!-- ===================================================== -->
+
     <div class="app-item">
+
       <button
         type="button"
         (click)="openAgreements()"
-        class="app-icon-button app-icon-amber"
+        class="app-card app-icon-agreements group"
         aria-label="Agreements"
       >
-        <span class="app-icon-glow"></span>
 
-        <img
-          src="/icons/agreements-icon.png"
-          alt=""
-          aria-hidden="true"
-          class="app-icon-image"
-        />
+        <div class="app-card-glow"></div>
+        <div class="app-card-shine"></div>
+        <div class="app-card-inner"></div>
+
+        <div class="app-card-content">
+          <img
+            src="/icons/agreements-icon.png"
+            alt=""
+            aria-hidden="true"
+            class="app-card-image"
+          />
+        </div>
+
       </button>
 
-      <span class="app-label">Agreements</span>
+      <span class="app-card-label">
+        Agreements
+      </span>
+
     </div>
 
 
-    <!-- CAREERS -->
+    <!-- ===================================================== -->
+    <!-- CAREERS                                                -->
+    <!-- ===================================================== -->
+
     <div class="app-item">
+
       <button
         type="button"
         (click)="openCareers()"
-        class="app-icon-button app-icon-rose"
+        class="app-card app-icon-careers group"
         aria-label="Careers"
       >
-        <span class="app-icon-glow"></span>
 
-        <img
-          src="/icons/career-icon.png"
-          alt=""
-          aria-hidden="true"
-          class="app-icon-image"
-        />
+        <div class="app-card-glow"></div>
+        <div class="app-card-shine"></div>
+        <div class="app-card-inner"></div>
+
+        <div class="app-card-content">
+          <img
+            src="/icons/career-icon.png"
+            alt=""
+            aria-hidden="true"
+            class="app-card-image"
+          />
+        </div>
+
       </button>
 
-      <span class="app-label">Careers</span>
+      <span class="app-card-label">
+        Careers
+      </span>
+
     </div>
 
 
-    <!-- EMPLOYEE -->
+    <!-- ===================================================== -->
+    <!-- EMPLOYEE                                               -->
+    <!-- ===================================================== -->
+
     <div class="app-item">
+
       <button
         type="button"
         (click)="openUsers()"
-        class="app-icon-button app-icon-sky"
+        class="app-card app-icon-employee group"
         aria-label="Employee"
       >
-        <span class="app-icon-glow"></span>
 
-        <img
-          src="/icons/employee-icon.png"
-          alt=""
-          aria-hidden="true"
-          class="app-icon-image"
-        />
+        <div class="app-card-glow"></div>
+        <div class="app-card-shine"></div>
+        <div class="app-card-inner"></div>
+
+        <div class="app-card-content">
+          <img
+            src="/icons/employee-icon.png"
+            alt=""
+            aria-hidden="true"
+            class="app-card-image"
+          />
+        </div>
+
       </button>
 
-      <span class="app-label">Employee</span>
+      <span class="app-card-label">
+        Employee
+      </span>
+
     </div>
 
   </div>
 
 
-  <!-- ===================================================== -->
-  <!-- ROW 3                                                  -->
-  <!-- ===================================================== -->
+  <!-- ======================================================= -->
+  <!-- ROW 3                                                    -->
+  <!-- ======================================================= -->
 
   <div class="app-grid">
 
-    <!-- CARGO APP -->
+    <!-- ===================================================== -->
+    <!-- CARGO APP                                              -->
+    <!-- ===================================================== -->
+
     <div class="app-item">
+
       <button
         type="button"
         (click)="openCargoApp()"
-        class="app-icon-button app-icon-cyan"
+        class="app-card app-icon-cargo group"
         aria-label="Cargo App"
       >
-        <span class="app-icon-glow"></span>
 
-        <img
-          src="/icons/cargo-app-icon.png"
-          alt=""
-          aria-hidden="true"
-          class="app-icon-image"
-        />
+        <div class="app-card-glow"></div>
+        <div class="app-card-shine"></div>
+        <div class="app-card-inner"></div>
+
+        <div class="app-card-content">
+          <img
+            src="/icons/cargo-app-icon.png"
+            alt=""
+            aria-hidden="true"
+            class="app-card-image"
+          />
+        </div>
+
       </button>
 
-      <span class="app-label">Cargo App</span>
+      <span class="app-card-label">
+        Cargo App
+      </span>
+
     </div>
 
 
-    <!-- CARGO DASHBOARD -->
+    <!-- ===================================================== -->
+    <!-- CARGO DASHBOARD                                        -->
+    <!-- ===================================================== -->
+
     <div class="app-item">
+
       <button
         type="button"
         (click)="openCargoDashboard()"
-        class="app-icon-button app-icon-indigo"
+        class="app-card app-icon-cargo-dashboard group"
         aria-label="Cargo Dashboard"
       >
-        <span class="app-icon-glow"></span>
 
-        <img
-          src="/icons/cargo-dashboard-icon.png"
-          alt=""
-          aria-hidden="true"
-          class="app-icon-image"
-        />
+        <div class="app-card-glow"></div>
+        <div class="app-card-shine"></div>
+        <div class="app-card-inner"></div>
+
+        <div class="app-card-content">
+          <img
+            src="/icons/cargo-dashboard-icon.png"
+            alt=""
+            aria-hidden="true"
+            class="app-card-image"
+          />
+        </div>
+
       </button>
 
-      <span class="app-label">Cargo Dashboard</span>
+      <span class="app-card-label">
+        Cargo Dashboard
+      </span>
+
     </div>
 
 
-    <!-- CARGO WEB -->
+    <!-- ===================================================== -->
+    <!-- CARGO WEB                                              -->
+    <!-- ===================================================== -->
+
     <div class="app-item">
+
       <button
         type="button"
         (click)="openCargoWeb()"
-        class="app-icon-button app-icon-teal"
+        class="app-card app-icon-cargo-web group"
         aria-label="Cargo Web"
       >
-        <span class="app-icon-glow"></span>
 
-        <img
-          src="/icons/cargo-web-icon.png"
-          alt=""
-          aria-hidden="true"
-          class="app-icon-image"
-        />
+        <div class="app-card-glow"></div>
+        <div class="app-card-shine"></div>
+        <div class="app-card-inner"></div>
+
+        <div class="app-card-content">
+          <img
+            src="/icons/cargo-web-icon.png"
+            alt=""
+            aria-hidden="true"
+            class="app-card-image"
+          />
+        </div>
+
       </button>
 
-      <span class="app-label">Cargo Web</span>
+      <span class="app-card-label">
+        Cargo Web
+      </span>
+
     </div>
 
 
-    <!-- NEW JOB FORM -->
+    <!-- ===================================================== -->
+    <!-- NEW JOB FORM                                           -->
+    <!-- ===================================================== -->
+
     <div class="app-item">
+
       <button
         type="button"
         routerLink="/careers/form"
-        class="app-icon-button app-icon-gold"
+        class="app-card app-icon-job group"
         aria-label="New Job Form"
       >
-        <span class="app-icon-glow"></span>
 
-        <img
-          src="/icons/job-icon.png"
-          alt=""
-          aria-hidden="true"
-          class="app-icon-image"
-        />
+        <div class="app-card-glow"></div>
+        <div class="app-card-shine"></div>
+        <div class="app-card-inner"></div>
+
+        <div class="app-card-content">
+          <img
+            src="/icons/job-icon.png"
+            alt=""
+            aria-hidden="true"
+            class="app-card-image"
+          />
+        </div>
+
       </button>
 
-      <span class="app-label">New Job Form</span>
+      <span class="app-card-label">
+        New Job Form
+      </span>
+
     </div>
 
   </div>
 
 
-  <!-- ===================================================== -->
-  <!-- ROW 4                                                  -->
-  <!-- ===================================================== -->
+  <!-- ======================================================= -->
+  <!-- ROW 4                                                    -->
+  <!-- ======================================================= -->
 
   <div class="app-grid">
 
-    <!-- ATTENDANCE -->
+    <!-- ===================================================== -->
+    <!-- ATTENDANCE                                             -->
+    <!-- ===================================================== -->
+
     <div class="app-item">
+
       <button
         type="button"
         (click)="openRestrictedSection('Attendance')"
-        class="app-icon-button app-icon-cyan"
+        class="app-card app-icon-attendance group"
         aria-label="Attendance"
       >
-        <span class="app-icon-glow"></span>
 
-        <img
-          src="/icons/attendance-icon.png"
-          alt=""
-          aria-hidden="true"
-          class="app-icon-image"
-        />
+        <div class="app-card-glow"></div>
+        <div class="app-card-shine"></div>
+        <div class="app-card-inner"></div>
+
+        <div class="app-card-content">
+          <img
+            src="/icons/attendance-icon.png"
+            alt=""
+            aria-hidden="true"
+            class="app-card-image"
+          />
+        </div>
+
       </button>
 
-      <span class="app-label">Attendance</span>
+      <span class="app-card-label">
+        Attendance
+      </span>
+
     </div>
 
 
-    <!-- TRACKING -->
+    <!-- ===================================================== -->
+    <!-- TRACKING                                               -->
+    <!-- ===================================================== -->
+
     <div class="app-item">
+
       <button
         type="button"
         (click)="openRestrictedSection('Tracking')"
-        class="app-icon-button app-icon-violet"
+        class="app-card app-icon-tracking group"
         aria-label="Tracking"
       >
-        <span class="app-icon-glow"></span>
 
-        <img
-          src="/icons/live-tracking-icon.png"
-          alt=""
-          aria-hidden="true"
-          class="app-icon-image"
-        />
+        <div class="app-card-glow"></div>
+        <div class="app-card-shine"></div>
+        <div class="app-card-inner"></div>
+
+        <div class="app-card-content">
+          <img
+            src="/icons/live-tracking-icon.png"
+            alt=""
+            aria-hidden="true"
+            class="app-card-image"
+          />
+        </div>
+
       </button>
 
-      <span class="app-label">Tracking</span>
+      <span class="app-card-label">
+        Tracking
+      </span>
+
     </div>
 
 
-    <!-- CCTV -->
+    <!-- ===================================================== -->
+    <!-- CCTV MONITORING                                        -->
+    <!-- ===================================================== -->
+
     <div class="app-item">
+
       <button
         type="button"
         (click)="openRestrictedSection('CCTV')"
-        class="app-icon-button app-icon-slate"
+        class="app-card app-icon-cctv group"
         aria-label="CCTV Monitoring"
       >
-        <span class="app-icon-glow"></span>
 
-        <img
-          src="/icons/cctv-icon.png"
-          alt=""
-          aria-hidden="true"
-          class="app-icon-image"
-        />
+        <div class="app-card-glow"></div>
+        <div class="app-card-shine"></div>
+        <div class="app-card-inner"></div>
+
+        <div class="app-card-content">
+          <img
+            src="/icons/cctv-icon.png"
+            alt=""
+            aria-hidden="true"
+            class="app-card-image"
+          />
+        </div>
+
       </button>
 
-      <span class="app-label">CCTV Monitoring</span>
+      <span class="app-card-label">
+        CCTV Monitoring
+      </span>
+
     </div>
 
 
-    <!-- IT -->
+    <!-- ===================================================== -->
+    <!-- IT DEPARTMENT                                          -->
+    <!-- ===================================================== -->
+
     <div class="app-item">
+
       <button
         type="button"
         (click)="openRestrictedSection('IT Department')"
-        class="app-icon-button app-icon-fuchsia"
+        class="app-card app-icon-it group"
         aria-label="IT Department"
       >
-        <span class="app-icon-glow"></span>
 
-        <img
-          src="/icons/it-icon.png"
-          alt=""
-          aria-hidden="true"
-          class="app-icon-image"
-        />
+        <div class="app-card-glow"></div>
+        <div class="app-card-shine"></div>
+        <div class="app-card-inner"></div>
+
+        <div class="app-card-content">
+          <img
+            src="/icons/it-icon.png"
+            alt=""
+            aria-hidden="true"
+            class="app-card-image"
+          />
+        </div>
+
       </button>
 
-      <span class="app-label">IT Department</span>
+      <span class="app-card-label">
+        IT Department
+      </span>
+
     </div>
 
   </div>
 
 
-  <!-- ===================================================== -->
-  <!-- ROW 5                                                  -->
-  <!-- ===================================================== -->
+  <!-- ======================================================= -->
+  <!-- ROW 5                                                    -->
+  <!-- ======================================================= -->
 
   <div class="app-grid">
 
-    <!-- CARGO ACCOUNTS -->
+    <!-- ===================================================== -->
+    <!-- CARGO ACCOUNTS                                         -->
+    <!-- ===================================================== -->
+
     <div class="app-item">
+
       <button
         type="button"
         (click)="openRestrictedSection('Cargo Accounts')"
-        class="app-icon-button app-icon-orange"
+        class="app-card app-icon-cargo-accounts group"
         aria-label="Cargo Accounts"
       >
-        <span class="app-icon-glow"></span>
 
-        <img
-          src="/icons/cargo-accounts-icon.png"
-          alt=""
-          aria-hidden="true"
-          class="app-icon-image"
-        />
+        <div class="app-card-glow"></div>
+        <div class="app-card-shine"></div>
+        <div class="app-card-inner"></div>
+
+        <div class="app-card-content">
+          <img
+            src="/icons/cargo-accounts-icon.png"
+            alt=""
+            aria-hidden="true"
+            class="app-card-image"
+          />
+        </div>
+
       </button>
 
-      <span class="app-label">Cargo Accounts</span>
+      <span class="app-card-label">
+        Cargo Accounts
+      </span>
+
     </div>
 
 
-    <!-- CONSTRUCTION -->
+    <!-- ===================================================== -->
+    <!-- CONSTRUCTION                                           -->
+    <!-- ===================================================== -->
+
     <div class="app-item">
+
       <button
         type="button"
         (click)="openRestrictedSection('Construction')"
-        class="app-icon-button app-icon-stone"
+        class="app-card app-icon-construction group"
         aria-label="Construction"
       >
-        <span class="app-icon-glow"></span>
 
-        <img
-          src="/icons/construction-accounts-icon.png"
-          alt=""
-          aria-hidden="true"
-          class="app-icon-image"
-        />
+        <div class="app-card-glow"></div>
+        <div class="app-card-shine"></div>
+        <div class="app-card-inner"></div>
+
+        <div class="app-card-content">
+          <img
+            src="/icons/construction-accounts-icon.png"
+            alt=""
+            aria-hidden="true"
+            class="app-card-image"
+          />
+        </div>
+
       </button>
 
-      <span class="app-label">Construction</span>
+      <span class="app-card-label">
+        Construction
+      </span>
+
     </div>
 
 
-    <!-- INVENTORY -->
+    <!-- ===================================================== -->
+    <!-- INVENTORY                                              -->
+    <!-- ===================================================== -->
+
     <div class="app-item">
+
       <button
         type="button"
         (click)="openRestrictedSection('Inventory')"
-        class="app-icon-button app-icon-blue"
+        class="app-card app-icon-inventory group"
         aria-label="Inventory"
       >
-        <span class="app-icon-glow"></span>
 
-        <img
-          src="/icons/inventory-icon.png"
-          alt=""
-          aria-hidden="true"
-          class="app-icon-image"
-        />
+        <div class="app-card-glow"></div>
+        <div class="app-card-shine"></div>
+        <div class="app-card-inner"></div>
+
+        <div class="app-card-content">
+          <img
+            src="/icons/inventory-icon.png"
+            alt=""
+            aria-hidden="true"
+            class="app-card-image"
+          />
+        </div>
+
       </button>
 
-      <span class="app-label">Inventory</span>
+      <span class="app-card-label">
+        Inventory
+      </span>
+
     </div>
 
-    <!-- Empty fourth slot intentionally left open -->
+
+    <!-- ===================================================== -->
+    <!-- EMPTY GRID SPACE                                       -->
+    <!-- ===================================================== -->
+
+    <div
+      class="app-item pointer-events-none"
+      aria-hidden="true"
+    >
+    </div>
 
   </div>
 
@@ -755,7 +1015,7 @@
           <!-- BUSINESS CARD — LANDSCAPE ON MOBILE -->
           <!-- ========================================================= -->
 
-          <div class="w-full shrink-0" *ngIf="!isBusinessCardExpanded">
+          <div class="w-full shrink-0 mb-6" *ngIf="!isBusinessCardExpanded">
             <div
               (click)="openBusinessCard()"
               class="group relative w-full cursor-pointer overflow-hidden rounded-[1.75rem] border border-white/20 bg-gray-900 shadow-[0_20px_50px_rgba(0,0,0,0.45)] transition-all duration-500 hover:scale-[1.015] active:scale-[0.985]"
