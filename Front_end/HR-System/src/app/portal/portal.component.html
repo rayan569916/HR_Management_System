@@ -221,531 +221,473 @@
         </div>
       </header>
 
-      <!-- grid items -->
-      <div class="shrink-0 flex flex-col justify-end space-y-4 pt-4 w-full overflow-hidden">
-        <div class="grid grid-cols-4 gap-6">
-          <!-- PROFILE -->
-          <button
-            routerLink="/profile"
-            class="group aspect-square overflow-hidden rounded-[22%] border border-fuchsia-300/20 bg-gradient-to-br from-violet-600 to-fuchsia-600 shadow-[0_10px_25px_rgba(139,92,246,.25)] transition-all duration-300 active:scale-95"
-          >
-            <div class="relative flex h-full w-full flex-col items-center justify-center">
-              <!-- 3D ICON -->
-
-              <img
-                src="/icons/profile-icon.png"
-                alt="Profile"
-                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-              />
-
-              <span class="text-[8px] font-bold tracking-wide text-white"> Profile </span>
-            </div>
-          </button>
-
-          <!-- ===================================================== -->
-          <!-- Admin Dashboard -->
-          <!-- ===================================================== -->
-
-          <button
-            (click)="navigateToAdminDashboard()"
-            class="group relative aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-blue-600 to-indigo-600 shadow-[0_12px_28px_rgba(59,130,246,.28)] transition-all duration-200 active:scale-90"
-          >
-            <div
-              class="pointer-events-none absolute -left-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-            ></div>
-
-            <div
-              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-            ></div>
-
-            <div class="relative flex h-full w-full flex-col items-center justify-center">
-              <!-- 3D ICON -->
-
-              <img
-                src="/icons/admin-icon.png"
-                alt="Admin Dashboard"
-                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-              />
-
-              <span class="text-[8px] font-bold tracking-wide text-white"> Admin Dashboard </span>
-            </div>
-          </button>
-
-          <!-- ===================================================== -->
-          <!-- TASKS -->
-          <!-- ===================================================== -->
-
-          <button
-            (click)="navigateToDashboard()"
-            class="group relative aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-purple-500 to-indigo-600 shadow-[0_12px_28px_rgba(139,92,246,.28)] transition-all duration-200 active:scale-90"
-          >
-            <div
-              class="pointer-events-none absolute -right-5 -bottom-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-            ></div>
-
-            <div
-              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-            ></div>
-
-            <div class="relative flex h-full w-full flex-col items-center justify-center">
-              <!-- 3D ICON -->
-
-              <img
-                src="/icons/task-icon.png"
-                alt="Task"
-                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-              />
-
-              <span class="text-[8px] font-bold tracking-wide text-white"> Tasks </span>
-            </div>
-          </button>
-
-          <!-- ===================================================== -->
-          <!-- PAYROLL -->
-          <!-- ===================================================== -->
-
-          <button
-            (click)="openPayroll()"
-            class="group relative aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-emerald-500 to-teal-600 shadow-[0_12px_28px_rgba(16,185,129,.28)] transition-all duration-200 active:scale-90"
-          >
-            <div
-              class="pointer-events-none absolute -left-5 -bottom-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-            ></div>
-
-            <div
-              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-            ></div>
-
-            <div class="relative flex h-full w-full flex-col items-center justify-center">
-              <!-- 3D ICON -->
-
-              <img
-                src="/icons/payroll-icon.png"
-                alt="Payroll"
-                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-              />
-
-              <span class="text-[8px] font-bold tracking-wide text-white"> Payroll </span>
-            </div>
-          </button>
-        </div>
-        <!-- ======================================================= -->
-        <!-- ROW 2 -->
-        <!-- ======================================================= -->
-
-        <div class="grid grid-cols-4 gap-6">
-          <!-- ===================================================== -->
-          <!-- WHATSAPP -->
-          <!-- ===================================================== -->
-
-          <button
-            (click)="openRestrictedSection('WhatsApp')"
-            class="group relative aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-green-500 to-lime-600 shadow-[0_12px_28px_rgba(34,197,94,.28)] transition-all duration-200 active:scale-90"
-          >
-            <div
-              class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-            ></div>
-
-            <div
-              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-            ></div>
-
-            <div class="relative flex h-full w-full flex-col items-center justify-center">
-              <!-- 3D ICON -->
-
-              <img
-                src="/icons/whatsapp-icon.png"
-                alt="WhatsApp"
-                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-              />
-
-              <span class="text-[8px] font-bold tracking-wide text-white"> WhatsApp </span>
-            </div>
-          </button>
-
-          <!-- ===================================================== -->
-          <!-- AGREEMENTS -->
-          <!-- ===================================================== -->
-
-          <button
-            (click)="openAgreements()"
-            class="group relative aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-amber-500 to-orange-600 shadow-[0_12px_28px_rgba(245,158,11,.28)] transition-all duration-200 active:scale-90"
-          >
-            <div
-              class="pointer-events-none absolute -left-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-            ></div>
-
-            <div
-              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-            ></div>
-
-            <div class="relative flex h-full w-full flex-col items-center justify-center">
-              <!-- 3D ICON -->
-
-              <img
-                src="/icons/agreements-icon.png"
-                alt="Agreements"
-                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-              />
-
-              <span class="text-[8px] font-bold tracking-wide text-white"> Agreements </span>
-            </div>
-          </button>
-
-          <!-- ===================================================== -->
-          <!-- CAREERS -->
-          <!-- ===================================================== -->
-
-          <button
-            (click)="openCareers()"
-            class="group relative aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-rose-500 to-pink-600 shadow-[0_12px_28px_rgba(244,63,94,.28)] transition-all duration-200 active:scale-90"
-          >
-            <div
-              class="pointer-events-none absolute -right-5 -bottom-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-            ></div>
-
-            <div
-              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-            ></div>
-
-            <div class="relative flex h-full w-full flex-col items-center justify-center">
-              <!-- 3D ICON -->
-
-              <img
-                src="/icons/career-icon.png"
-                alt="Careers"
-                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-              />
-
-              <span class="text-[8px] font-bold tracking-wide text-white"> Careers </span>
-            </div>
-          </button>
-
-          <!-- ===================================================== -->
-          <!-- EMPLOYEE -->
-          <!-- ===================================================== -->
-
-          <button
-            (click)="openUsers()"
-            class="group relative aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-blue-500 to-indigo-600 shadow-[0_12px_28px_rgba(59,130,246,.28)] transition-all duration-200 active:scale-90"
-          >
-            <div
-              class="pointer-events-none absolute -left-5 -bottom-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-            ></div>
-
-            <div
-              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-            ></div>
-            <div class="relative flex h-full w-full flex-col items-center justify-center">
-              <!-- 3D ICON -->
-
-              <img
-                src="/icons/employee-icon.png"
-                alt="Employee"
-                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-              />
-
-              <span class="text-[8px] font-bold tracking-wide text-white"> Employee </span>
-            </div>
-          </button>
-        </div>
-        <!-- ======================================================= -->
-        <!-- ROW 3 -->
-        <!-- ======================================================= -->
-        <div class="grid grid-cols-4 gap-6">
-          <!-- Cargo App -->
-          <button
-            (click)="openCargoApp()"
-            class="group relative aspect-square overflow-hidden rounded-[22%] border border-cyan-300/20 bg-gradient-to-br from-cyan-500 to-sky-600 shadow-[0_12px_28px_rgba(6,182,212,.28)] transition-all duration-200 active:scale-90"
-          >
-            <div
-              class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-            ></div>
-
-            <div
-              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-            ></div>
-
-            <div class="relative flex h-full w-full flex-col items-center justify-center">
-              <!-- 3D ICON -->
-
-              <img
-                src="/icons/cargo-app-icon.png"
-                alt="Cargo App"
-                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-              />
-
-              <span class="text-[8px] font-bold tracking-wide text-white"> Cargo App </span>
-            </div>
-          </button>
-          <!-- Cargo Dashboard  -->
-          <button
-            (click)="openCargoDashboard()"
-            class="group relative aspect-square overflow-hidden rounded-[22%] border border-indigo-300/20 bg-gradient-to-br from-indigo-500 to-blue-600 shadow-[0_12px_28px_rgba(99,102,241,.28)] transition-all duration-200 active:scale-90"
-          >
-            <div
-              class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-            ></div>
-
-            <div
-              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-            ></div>
-
-            <div class="relative flex h-full w-full flex-col items-center justify-center">
-              <!-- 3D ICON -->
-
-              <img
-                src="/icons/cargo-dashboard-icon.png"
-                alt="Cargo Dashboard"
-                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-              />
-
-              <span class="text-[8px] font-bold tracking-wide text-white"> Cargo Dashboard </span>
-            </div>
-          </button>
-
-          <!-- Cargo Web  -->
-          <button
-            (click)="openCargoWeb()"
-            class="group relative aspect-square overflow-hidden rounded-[22%] border border-teal-300/20 bg-gradient-to-br from-teal-500 to-emerald-600 shadow-[0_12px_28px_rgba(20,184,166,.28)] transition-all duration-200 active:scale-90"
-          >
-            <div
-              class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-            ></div>
-
-            <div
-              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-            ></div>
-
-            <div class="relative flex h-full w-full flex-col items-center justify-center">
-              <!-- 3D ICON -->
-
-              <img
-                src="/icons/cargo-web-icon.png"
-                alt="Cargo Web"
-                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-              />
-
-              <span class="text-[8px] font-bold tracking-wide text-white"> Cargo Web </span>
-            </div>
-          </button>
-          <!-- New Job Form  -->
-          <button
-            routerLink="/careers/form"
-            class="group relative aspect-square overflow-hidden rounded-[22%] border border-yellow-300/20 bg-gradient-to-br from-yellow-400 to-amber-600 shadow-[0_12px_28px_rgba(234,179,8,.28)] transition-all duration-200 active:scale-90"
-          >
-            <div
-              class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-            ></div>
-
-            <div
-              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-            ></div>
-
-            <div class="relative flex h-full w-full flex-col items-center justify-center">
-              <!-- 3D ICON -->
-
-              <img
-                src="/icons/job-icon.png"
-                alt="Expense Request"
-                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-              />
-
-              <span class="text-[8px] font-bold tracking-wide text-white"> New Job Form </span>
-            </div>
-          </button>
-        </div>
-
-        <!-- ======================================================= -->
-        <!-- ROW 4 -->
-        <!-- ======================================================= -->
-        <div class="grid grid-cols-4 gap-6">
-          <!-- Attendance -->
-          <button
-            (click)="openRestrictedSection('Attendance')"
-            class="group relative aspect-square overflow-hidden rounded-[22%] border border-sky-300/20 bg-gradient-to-br from-sky-500 to-cyan-600 shadow-[0_12px_28px_rgba(14,165,233,.28)] transition-all duration-200 active:scale-90"
-          >
-            <div
-              class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-            ></div>
-
-            <div
-              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-            ></div>
-
-            <div class="relative flex h-full w-full flex-col items-center justify-center">
-              <!-- 3D ICON -->
-
-              <img
-                src="/icons/attendance-icon.png"
-                alt="Attendance"
-                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-              />
-
-              <span class="text-[8px] font-bold tracking-wide text-white"> Attendance </span>
-            </div>
-          </button>
-
-          <!-- live tracking -->
-          <button
-            (click)="openRestrictedSection('Tracking')"
-            class="group relative aspect-square overflow-hidden rounded-[22%] border border-violet-300/20 bg-gradient-to-br from-violet-500 to-purple-600 shadow-[0_12px_28px_rgba(139,92,246,.28)] transition-all duration-200 active:scale-90"
-          >
-            <div
-              class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-            ></div>
-
-            <div
-              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-            ></div>
-
-            <div class="relative flex h-full w-full flex-col items-center justify-center">
-              <!-- 3D ICON -->
-
-              <img
-                src="/icons/live-tracking-icon.png"
-                alt="Tracking"
-                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-              />
-
-              <span class="text-[8px] font-bold tracking-wide text-white"> Tracking </span>
-            </div>
-          </button>
-
-          <!-- CCTV Monitoring -->
-          <button
-            (click)="openRestrictedSection('CCTV')"
-            class="group relative aspect-square overflow-hidden rounded-[22%] border border-slate-300/20 bg-gradient-to-br from-slate-600 to-blue-700 shadow-[0_12px_28px_rgba(71,85,105,.30)] transition-all duration-200 active:scale-90"
-          >
-            <div
-              class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-            ></div>
-
-            <div
-              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-            ></div>
-
-            <div class="relative flex h-full w-full flex-col items-center justify-center">
-              <!-- 3D ICON -->
-
-              <img
-                src="/icons/cctv-icon.png"
-                alt="CCTV Monitoring"
-                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-              />
-
-              <span class="text-[8px] font-bold tracking-wide text-white"> CCTV Monitoring </span>
-            </div>
-          </button>
-          <!-- IT Department -->
-          <button
-            (click)="openRestrictedSection('IT Department')"
-            class="group relative aspect-square overflow-hidden rounded-[22%] border border-fuchsia-300/20 bg-gradient-to-br from-fuchsia-500 to-purple-600 shadow-[0_12px_28px_rgba(217,70,239,.28)] transition-all duration-200 active:scale-90"
-          >
-            <div
-              class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-            ></div>
-
-            <div
-              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-            ></div>
-
-            <div class="relative flex h-full w-full flex-col items-center justify-center">
-              <!-- 3D ICON -->
-
-              <img
-                src="/icons/it-icon.png"
-                alt="IT Department"
-                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-              />
-
-              <span class="text-[8px] font-bold tracking-wide text-white"> IT Department </span>
-            </div>
-          </button>
-        </div>
-
-        <!-- ======================================================= -->
-        <!-- ROW 5 -->
-        <!-- ======================================================= -->
-        <div class="grid grid-cols-4 gap-6">
-          <!-- Cargo Accounts -->
-          <button
-            (click)="openRestrictedSection('Cargo Accounts')"
-            class="group relative aspect-square overflow-hidden rounded-[22%] border border-orange-300/20 bg-gradient-to-br from-orange-500 to-red-600 shadow-[0_12px_28px_rgba(249,115,22,.30)] transition-all duration-200 active:scale-90"
-          >
-            <div
-              class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-            ></div>
-
-            <div
-              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-            ></div>
-
-            <div class="relative flex h-full w-full flex-col items-center justify-center">
-              <!-- 3D ICON -->
-
-              <img
-                src="/icons/cargo-accounts-icon.png"
-                alt="Cargo Accounts"
-                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-              />
-
-              <span class="text-[8px] font-bold tracking-wide text-white"> Cargo Accounts </span>
-            </div>
-          </button>
-
-          <!-- Construction -->
-          <button
-            (click)="openRestrictedSection('Construction')"
-            class="group relative aspect-square overflow-hidden rounded-[22%] border border-stone-300/20 bg-gradient-to-br from-stone-500 to-amber-700 shadow-[0_12px_28px_rgba(120,113,108,.30)] transition-all duration-200 active:scale-90"
-          >
-            <div
-              class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-            ></div>
-
-            <div
-              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-            ></div>
-
-            <div class="relative flex h-full w-full flex-col items-center justify-center">
-              <!-- 3D ICON -->
-
-              <img
-                src="/icons/construction-accounts-icon.png"
-                alt="Construction"
-                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-              />
-
-              <span class="text-[8px] font-bold tracking-wide text-white"> Construction </span>
-            </div>
-          </button>
-          <!-- Inventory  -->
-          <button
-            (click)="openRestrictedSection('Inventory')"
-            class="group relative aspect-square overflow-hidden rounded-[22%] border border-blue-300/20 bg-gradient-to-br from-blue-500 to-cyan-600 shadow-[0_12px_28px_rgba(59,130,246,.30)] transition-all duration-200 active:scale-90"
-          >
-            <div
-              class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-            ></div>
-
-            <div
-              class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-            ></div>
-
-            <div class="relative flex h-full w-full flex-col items-center justify-center">
-              <!-- 3D ICON -->
-
-              <img
-                src="/icons/inventory-icon.png"
-                alt="Inventory"
-                class="pointer-events-none h-[78%] w-[78%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-              />
-
-              <span class="text-[8px] font-bold tracking-wide text-white"> Inventory </span>
-            </div>
-          </button>
-        </div>
-      </div>
+<!-- ======================================================= -->
+<!-- PREMIUM APP GRID                                        -->
+<!-- iPhone-style icon + label layout                        -->
+<!-- ======================================================= -->
+
+<div class="app-grid-wrapper">
+
+  <!-- ===================================================== -->
+  <!-- ROW 1                                                  -->
+  <!-- ===================================================== -->
+
+  <div class="app-grid">
+
+    <!-- PROFILE -->
+    <div class="app-item">
+      <button
+        type="button"
+        routerLink="/profile"
+        class="app-icon-button app-icon-violet"
+        aria-label="Profile"
+      >
+        <span class="app-icon-glow"></span>
+
+        <img
+          src="/icons/profile-icon.png"
+          alt=""
+          aria-hidden="true"
+          class="app-icon-image"
+        />
+      </button>
+
+      <span class="app-label">Profile</span>
+    </div>
+
+
+    <!-- ADMIN DASHBOARD -->
+    <div class="app-item">
+      <button
+        type="button"
+        (click)="navigateToAdminDashboard()"
+        class="app-icon-button app-icon-blue"
+        aria-label="Admin Dashboard"
+      >
+        <span class="app-icon-glow"></span>
+
+        <img
+          src="/icons/admin-icon.png"
+          alt=""
+          aria-hidden="true"
+          class="app-icon-image"
+        />
+      </button>
+
+      <span class="app-label">Admin Dashboard</span>
+    </div>
+
+
+    <!-- TASKS -->
+    <div class="app-item">
+      <button
+        type="button"
+        (click)="navigateToDashboard()"
+        class="app-icon-button app-icon-purple"
+        aria-label="Tasks"
+      >
+        <span class="app-icon-glow"></span>
+
+        <img
+          src="/icons/task-icon.png"
+          alt=""
+          aria-hidden="true"
+          class="app-icon-image"
+        />
+      </button>
+
+      <span class="app-label">Tasks</span>
+    </div>
+
+
+    <!-- PAYROLL -->
+    <div class="app-item">
+      <button
+        type="button"
+        (click)="openPayroll()"
+        class="app-icon-button app-icon-emerald"
+        aria-label="Payroll"
+      >
+        <span class="app-icon-glow"></span>
+
+        <img
+          src="/icons/payroll-icon.png"
+          alt=""
+          aria-hidden="true"
+          class="app-icon-image"
+        />
+      </button>
+
+      <span class="app-label">Payroll</span>
+    </div>
+
+  </div>
+
+
+  <!-- ===================================================== -->
+  <!-- ROW 2                                                  -->
+  <!-- ===================================================== -->
+
+  <div class="app-grid">
+
+    <!-- WHATSAPP -->
+    <div class="app-item">
+      <button
+        type="button"
+        (click)="openRestrictedSection('WhatsApp')"
+        class="app-icon-button app-icon-green"
+        aria-label="WhatsApp"
+      >
+        <span class="app-icon-glow"></span>
+
+        <img
+          src="/icons/whatsapp-icon.png"
+          alt=""
+          aria-hidden="true"
+          class="app-icon-image"
+        />
+      </button>
+
+      <span class="app-label">WhatsApp</span>
+    </div>
+
+
+    <!-- AGREEMENTS -->
+    <div class="app-item">
+      <button
+        type="button"
+        (click)="openAgreements()"
+        class="app-icon-button app-icon-amber"
+        aria-label="Agreements"
+      >
+        <span class="app-icon-glow"></span>
+
+        <img
+          src="/icons/agreements-icon.png"
+          alt=""
+          aria-hidden="true"
+          class="app-icon-image"
+        />
+      </button>
+
+      <span class="app-label">Agreements</span>
+    </div>
+
+
+    <!-- CAREERS -->
+    <div class="app-item">
+      <button
+        type="button"
+        (click)="openCareers()"
+        class="app-icon-button app-icon-rose"
+        aria-label="Careers"
+      >
+        <span class="app-icon-glow"></span>
+
+        <img
+          src="/icons/career-icon.png"
+          alt=""
+          aria-hidden="true"
+          class="app-icon-image"
+        />
+      </button>
+
+      <span class="app-label">Careers</span>
+    </div>
+
+
+    <!-- EMPLOYEE -->
+    <div class="app-item">
+      <button
+        type="button"
+        (click)="openUsers()"
+        class="app-icon-button app-icon-sky"
+        aria-label="Employee"
+      >
+        <span class="app-icon-glow"></span>
+
+        <img
+          src="/icons/employee-icon.png"
+          alt=""
+          aria-hidden="true"
+          class="app-icon-image"
+        />
+      </button>
+
+      <span class="app-label">Employee</span>
+    </div>
+
+  </div>
+
+
+  <!-- ===================================================== -->
+  <!-- ROW 3                                                  -->
+  <!-- ===================================================== -->
+
+  <div class="app-grid">
+
+    <!-- CARGO APP -->
+    <div class="app-item">
+      <button
+        type="button"
+        (click)="openCargoApp()"
+        class="app-icon-button app-icon-cyan"
+        aria-label="Cargo App"
+      >
+        <span class="app-icon-glow"></span>
+
+        <img
+          src="/icons/cargo-app-icon.png"
+          alt=""
+          aria-hidden="true"
+          class="app-icon-image"
+        />
+      </button>
+
+      <span class="app-label">Cargo App</span>
+    </div>
+
+
+    <!-- CARGO DASHBOARD -->
+    <div class="app-item">
+      <button
+        type="button"
+        (click)="openCargoDashboard()"
+        class="app-icon-button app-icon-indigo"
+        aria-label="Cargo Dashboard"
+      >
+        <span class="app-icon-glow"></span>
+
+        <img
+          src="/icons/cargo-dashboard-icon.png"
+          alt=""
+          aria-hidden="true"
+          class="app-icon-image"
+        />
+      </button>
+
+      <span class="app-label">Cargo Dashboard</span>
+    </div>
+
+
+    <!-- CARGO WEB -->
+    <div class="app-item">
+      <button
+        type="button"
+        (click)="openCargoWeb()"
+        class="app-icon-button app-icon-teal"
+        aria-label="Cargo Web"
+      >
+        <span class="app-icon-glow"></span>
+
+        <img
+          src="/icons/cargo-web-icon.png"
+          alt=""
+          aria-hidden="true"
+          class="app-icon-image"
+        />
+      </button>
+
+      <span class="app-label">Cargo Web</span>
+    </div>
+
+
+    <!-- NEW JOB FORM -->
+    <div class="app-item">
+      <button
+        type="button"
+        routerLink="/careers/form"
+        class="app-icon-button app-icon-gold"
+        aria-label="New Job Form"
+      >
+        <span class="app-icon-glow"></span>
+
+        <img
+          src="/icons/job-icon.png"
+          alt=""
+          aria-hidden="true"
+          class="app-icon-image"
+        />
+      </button>
+
+      <span class="app-label">New Job Form</span>
+    </div>
+
+  </div>
+
+
+  <!-- ===================================================== -->
+  <!-- ROW 4                                                  -->
+  <!-- ===================================================== -->
+
+  <div class="app-grid">
+
+    <!-- ATTENDANCE -->
+    <div class="app-item">
+      <button
+        type="button"
+        (click)="openRestrictedSection('Attendance')"
+        class="app-icon-button app-icon-cyan"
+        aria-label="Attendance"
+      >
+        <span class="app-icon-glow"></span>
+
+        <img
+          src="/icons/attendance-icon.png"
+          alt=""
+          aria-hidden="true"
+          class="app-icon-image"
+        />
+      </button>
+
+      <span class="app-label">Attendance</span>
+    </div>
+
+
+    <!-- TRACKING -->
+    <div class="app-item">
+      <button
+        type="button"
+        (click)="openRestrictedSection('Tracking')"
+        class="app-icon-button app-icon-violet"
+        aria-label="Tracking"
+      >
+        <span class="app-icon-glow"></span>
+
+        <img
+          src="/icons/live-tracking-icon.png"
+          alt=""
+          aria-hidden="true"
+          class="app-icon-image"
+        />
+      </button>
+
+      <span class="app-label">Tracking</span>
+    </div>
+
+
+    <!-- CCTV -->
+    <div class="app-item">
+      <button
+        type="button"
+        (click)="openRestrictedSection('CCTV')"
+        class="app-icon-button app-icon-slate"
+        aria-label="CCTV Monitoring"
+      >
+        <span class="app-icon-glow"></span>
+
+        <img
+          src="/icons/cctv-icon.png"
+          alt=""
+          aria-hidden="true"
+          class="app-icon-image"
+        />
+      </button>
+
+      <span class="app-label">CCTV Monitoring</span>
+    </div>
+
+
+    <!-- IT -->
+    <div class="app-item">
+      <button
+        type="button"
+        (click)="openRestrictedSection('IT Department')"
+        class="app-icon-button app-icon-fuchsia"
+        aria-label="IT Department"
+      >
+        <span class="app-icon-glow"></span>
+
+        <img
+          src="/icons/it-icon.png"
+          alt=""
+          aria-hidden="true"
+          class="app-icon-image"
+        />
+      </button>
+
+      <span class="app-label">IT Department</span>
+    </div>
+
+  </div>
+
+
+  <!-- ===================================================== -->
+  <!-- ROW 5                                                  -->
+  <!-- ===================================================== -->
+
+  <div class="app-grid">
+
+    <!-- CARGO ACCOUNTS -->
+    <div class="app-item">
+      <button
+        type="button"
+        (click)="openRestrictedSection('Cargo Accounts')"
+        class="app-icon-button app-icon-orange"
+        aria-label="Cargo Accounts"
+      >
+        <span class="app-icon-glow"></span>
+
+        <img
+          src="/icons/cargo-accounts-icon.png"
+          alt=""
+          aria-hidden="true"
+          class="app-icon-image"
+        />
+      </button>
+
+      <span class="app-label">Cargo Accounts</span>
+    </div>
+
+
+    <!-- CONSTRUCTION -->
+    <div class="app-item">
+      <button
+        type="button"
+        (click)="openRestrictedSection('Construction')"
+        class="app-icon-button app-icon-stone"
+        aria-label="Construction"
+      >
+        <span class="app-icon-glow"></span>
+
+        <img
+          src="/icons/construction-accounts-icon.png"
+          alt=""
+          aria-hidden="true"
+          class="app-icon-image"
+        />
+      </button>
+
+      <span class="app-label">Construction</span>
+    </div>
+
+
+    <!-- INVENTORY -->
+    <div class="app-item">
+      <button
+        type="button"
+        (click)="openRestrictedSection('Inventory')"
+        class="app-icon-button app-icon-blue"
+        aria-label="Inventory"
+      >
+        <span class="app-icon-glow"></span>
+
+        <img
+          src="/icons/inventory-icon.png"
+          alt=""
+          aria-hidden="true"
+          class="app-icon-image"
+        />
+      </button>
+
+      <span class="app-label">Inventory</span>
+    </div>
+
+    <!-- Empty fourth slot intentionally left open -->
+
+  </div>
+
+</div>
 
       <!-- =================================================== -->
       <!-- MIDDLE (DATE + CLOCK + BUSINESS CARD) -->

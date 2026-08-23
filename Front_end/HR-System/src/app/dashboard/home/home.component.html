@@ -1,306 +1,160 @@
 <div class="max-w-7xl mx-auto flex flex-col gap-6 sm:gap-8 pb-10">
-@if (activeBanners().length > 0) {
+  @if (activeBanners().length > 0) {
+    <!-- ========================================================= -->
+    <!-- ALERT CAROUSEL -->
+    <!-- ========================================================= -->
 
-  <!-- ========================================================= -->
-  <!-- ALERT CAROUSEL -->
-  <!-- ========================================================= -->
+    <div class="relative w-full">
+      <!-- ======================================================= -->
+      <!-- CURRENT ALERT -->
+      <!-- ======================================================= -->
 
-  <div class="relative w-full">
-
-    <!-- ======================================================= -->
-    <!-- CURRENT ALERT -->
-    <!-- ======================================================= -->
-
-    @if (activeBanners()[currentBannerIndex()]; as banner) {
-
-      <div
-        class="group relative w-full"
-        [attr.key]="banner.id"
-      >
-
-        <!-- =================================================== -->
-        <!-- OUTER RED AMBIENT GLOW -->
-        <!-- =================================================== -->
-
-        <div
-          class="pointer-events-none absolute
-                 -left-8 -top-8
-                 h-32 w-32
-                 rounded-full
-                 bg-red-500/25
-                 blur-[45px]
-                 opacity-80
-                 transition-all duration-500"
-        ></div>
-
-        <div
-          class="pointer-events-none absolute
-                 -bottom-8 -right-8
-                 h-28 w-28
-                 rounded-full
-                 bg-rose-500/20
-                 blur-[40px]
-                 opacity-70"
-        ></div>
-
-
-        <!-- =================================================== -->
-        <!-- ALERT CARD -->
-        <!-- =================================================== -->
-
-        <div
-          class="alert-banner alert-slide
-                 relative overflow-hidden
-                 rounded-[20px]
-                 border border-red-400/30
-                 bg-white/[0.055]
-                 p-3 sm:p-4
-                 backdrop-blur-2xl
-                 shadow-[inset_0_1px_1px_rgba(255,255,255,0.10),
-                         inset_0_-1px_2px_rgba(0,0,0,0.22),
-                         0_8px_30px_rgba(127,29,29,0.22),
-                         0_0_22px_rgba(239,68,68,0.10)]
-                 transition-all duration-300
-                 hover:border-red-400/45
-                 hover:bg-white/[0.07]
-                 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.12),
-                              inset_0_-1px_2px_rgba(0,0,0,0.22),
-                              0_10px_35px_rgba(127,29,29,0.28),
-                              0_0_30px_rgba(239,68,68,0.16)]"
-        >
-
-          <!-- ================================================= -->
-          <!-- INTERNAL RED AMBIENT LIGHT -->
-          <!-- ================================================= -->
+      @if (activeBanners()[currentBannerIndex()]; as banner) {
+        <div class="group relative w-full" [attr.key]="banner.id">
+          <!-- =================================================== -->
+          <!-- OUTER RED AMBIENT GLOW -->
+          <!-- =================================================== -->
 
           <div
-            class="pointer-events-none absolute
-                   -left-16 -top-20
-                   h-40 w-40
-                   rounded-full
-                   bg-red-500/10
-                   blur-[45px]"
+            class="pointer-events-none absolute -left-8 -top-8 h-32 w-32 rounded-full bg-red-500/25 blur-[45px] opacity-80 transition-all duration-500"
           ></div>
 
           <div
-            class="pointer-events-none absolute
-                   -bottom-20 -right-16
-                   h-40 w-40
-                   rounded-full
-                   bg-rose-500/10
-                   blur-[45px]"
+            class="pointer-events-none absolute -bottom-8 -right-8 h-28 w-28 rounded-full bg-rose-500/20 blur-[40px] opacity-70"
           ></div>
 
-
-          <!-- ================================================= -->
-          <!-- DIAGONAL REFLECTION -->
-          <!-- ================================================= -->
-
-          <div
-            class="pointer-events-none absolute
-                   -right-20 top-1/2
-                   h-24 w-48
-                   -rotate-[22deg]
-                   rounded-full
-                   bg-red-500/[0.06]
-                   blur-[30px]"
-          ></div>
-
-
-          <!-- ================================================= -->
-          <!-- TOP GLASS REFLECTION -->
-          <!-- ================================================= -->
+          <!-- =================================================== -->
+          <!-- ALERT CARD -->
+          <!-- =================================================== -->
 
           <div
-            class="pointer-events-none absolute
-                   left-8 right-8 top-0
-                   h-px
-                   bg-gradient-to-r
-                   from-transparent
-                   via-red-200/40
-                   to-transparent"
-          ></div>
-
-
-          <!-- ================================================= -->
-          <!-- MOVING SHINE -->
-          <!-- ================================================= -->
-
-          <div
-            class="alert-shine pointer-events-none absolute inset-0"
-          ></div>
-
-
-          <!-- ================================================= -->
-          <!-- CONTENT -->
-          <!-- ================================================= -->
-
-          <div
-            class="relative z-10
-                   flex items-center
-                   gap-3 sm:gap-4"
+            class="alert-banner alert-slide relative overflow-hidden rounded-[20px] border border-red-400/30 bg-red-500/25 p-3 sm:p-4 backdrop-blur-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.10), inset_0_-1px_2px_rgba(0,0,0,0.22), 0_8px_30px_rgba(127,29,29,0.22), 0_0_22px_rgba(239,68,68,0.10)] transition-all duration-300 hover:border-red-400/45 hover:bg-white/[0.07] hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.12), inset_0_-1px_2px_rgba(0,0,0,0.22), 0_10px_35px_rgba(127,29,29,0.28), 0_0_30px_rgba(239,68,68,0.16)]"
           >
-
             <!-- ================================================= -->
-            <!-- ICON -->
+            <!-- INTERNAL RED AMBIENT LIGHT -->
             <!-- ================================================= -->
 
             <div
-              class="alert-icon
-                     relative shrink-0"
-            >
+              class="pointer-events-none absolute -left-16 -top-20 h-40 w-40 rounded-full bg-red-500/10 blur-[45px]"
+            ></div>
 
-              <!-- Icon ambient glow -->
+            <div
+              class="pointer-events-none absolute -bottom-20 -right-16 h-40 w-40 rounded-full bg-rose-500/10 blur-[45px]"
+            ></div>
 
-              <div
-                class="pointer-events-none absolute
-                       -inset-3
-                       rounded-[18px]
-                       bg-red-500/30
-                       blur-[15px]
-                       opacity-90
-                       transition-all duration-300
-                       group-hover:bg-red-500/45"
-              ></div>
+            <!-- ================================================= -->
+            <!-- DIAGONAL REFLECTION -->
+            <!-- ================================================= -->
 
+            <div
+              class="pointer-events-none absolute -right-20 top-1/2 h-24 w-48 -rotate-[22deg] rounded-full bg-red-500/[0.06] blur-[30px]"
+            ></div>
 
-              <!-- Icon glass -->
+            <!-- ================================================= -->
+            <!-- TOP GLASS REFLECTION -->
+            <!-- ================================================= -->
 
-              <div
-                class="relative
-                       flex
-                       h-11 w-11
-                       sm:h-12 sm:w-12
-                       items-center justify-center
-                       rounded-[14px] sm:rounded-[15px]
-                       border border-red-400/35
-                       bg-red-500/10
-                       text-red-300
-                       shadow-[inset_0_1px_2px_rgba(255,255,255,0.12),
-                               0_0_18px_rgba(239,68,68,0.20)]
-                       transition-all duration-300
-                       group-hover:border-red-300/50
-                       group-hover:bg-red-500/15"
-              >
+            <div
+              class="pointer-events-none absolute left-8 right-8 top-0 h-px bg-gradient-to-r from-transparent via-red-200/40 to-transparent"
+            ></div>
 
-                <svg
-                  class="h-5 w-5
-                         sm:h-6 sm:w-6
-                         drop-shadow-[0_0_7px_rgba(252,165,165,0.85)]"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+            <!-- ================================================= -->
+            <!-- MOVING SHINE -->
+            <!-- ================================================= -->
+
+            <div class="alert-shine pointer-events-none absolute inset-0"></div>
+
+            <!-- ================================================= -->
+            <!-- CONTENT -->
+            <!-- ================================================= -->
+
+            <div class="relative z-10 flex items-center gap-3 sm:gap-4">
+              <!-- ================================================= -->
+              <!-- ICON -->
+              <!-- ================================================= -->
+
+              <div class="alert-icon relative shrink-0">
+                <!-- Icon ambient glow -->
+
+                <div
+                  class="pointer-events-none absolute -inset-3 rounded-[18px] bg-red-500/30 blur-[15px] opacity-90 transition-all duration-300 group-hover:bg-red-500/45"
+                ></div>
+
+                <!-- Icon glass -->
+
+                <div
+                  class="relative flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-[14px] sm:rounded-[15px] border border-red-400/35 bg-red-500/10 text-red-300 shadow-[inset_0_1px_2px_rgba(255,255,255,0.12), 0_0_18px_rgba(239,68,68,0.20)] transition-all duration-300 group-hover:border-red-300/50 group-hover:bg-red-500/15"
                 >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="1.8"
-                    d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"
-                  />
-                </svg>
-
+                  <svg
+                    class="h-5 w-5 sm:h-6 sm:w-6 drop-shadow-[0_0_7px_rgba(252,165,165,0.85)]"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.8"
+                      d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"
+                    />
+                  </svg>
+                </div>
               </div>
 
+              <!-- ================================================= -->
+              <!-- TEXT -->
+              <!-- ================================================= -->
+
+              <div class="min-w-0 flex-1">
+                <h3
+                  class="text-sm sm:text-base font-bold tracking-wide leading-tight text-red-50 drop-shadow-[0_1px_3px_rgba(0,0,0,0.35)]"
+                >
+                  {{ banner.title }}
+                </h3>
+
+                <p
+                  class="mt-1 text-xs sm:text-sm leading-relaxed text-red-50 whitespace-pre-wrap line-clamp-3"
+                >
+                  {{ banner.message }}
+                </p>
+              </div>
             </div>
 
-
             <!-- ================================================= -->
-            <!-- TEXT -->
+            <!-- BOTTOM RED LIGHT -->
             <!-- ================================================= -->
 
-            <div class="min-w-0 flex-1">
-
-              <h3
-                class="text-sm
-                       sm:text-base
-                       font-bold
-                       tracking-wide
-                       leading-tight
-                       text-red-50
-                       drop-shadow-[0_1px_3px_rgba(0,0,0,0.35)]"
-              >
-                {{ banner.title }}
-              </h3>
-
-              <p
-                class="mt-1
-                       text-xs
-                       sm:text-sm
-                       leading-relaxed
-                       text-red-50
-                       whitespace-pre-wrap
-                       line-clamp-3"
-              >
-                {{ banner.message }}
-              </p>
-
-            </div>
-
+            <div
+              class="pointer-events-none absolute bottom-0 left-[15%] right-[15%] h-px bg-gradient-to-r from-transparent via-red-400/30 to-transparent"
+            ></div>
           </div>
-
-
-          <!-- ================================================= -->
-          <!-- BOTTOM RED LIGHT -->
-          <!-- ================================================= -->
-
-          <div
-            class="pointer-events-none absolute
-                   bottom-0 left-[15%] right-[15%]
-                   h-px
-                   bg-gradient-to-r
-                   from-transparent
-                   via-red-400/30
-                   to-transparent"
-          ></div>
-
         </div>
+      }
 
-      </div>
+      <!-- ======================================================= -->
+      <!-- CAROUSEL INDICATORS -->
+      <!-- ======================================================= -->
 
-    }
+      @if (activeBanners().length > 1) {
+        <div class="mt-2 flex items-center justify-center gap-1.5">
+          @for (banner of activeBanners(); track banner.id; let i = $index) {
+            <button
+              type="button"
+              (click)="currentBannerIndex.set(i)"
+              class="h-1 rounded-full transition-all duration-300"
+              [ngClass]="{
+                'w-5 bg-red-400 shadow-[0_0_8px_rgba(248,113,113,0.65)]':
+                  currentBannerIndex() === i,
 
-
-    <!-- ======================================================= -->
-    <!-- CAROUSEL INDICATORS -->
-    <!-- ======================================================= -->
-
-    @if (activeBanners().length > 1) {
-
-      <div
-        class="mt-2
-               flex items-center
-               justify-center gap-1.5"
-      >
-
-        @for (
-          banner of activeBanners();
-          track banner.id;
-          let i = $index
-        ) {
-
-          <button
-            type="button"
-            (click)="currentBannerIndex.set(i)"
-            class="h-1 rounded-full
-                   transition-all duration-300"
-            [ngClass]="{
-              'w-5 bg-red-400 shadow-[0_0_8px_rgba(248,113,113,0.65)]':
-                currentBannerIndex() === i,
-
-              'w-1.5 bg-white/20 hover:bg-white/40':
-                currentBannerIndex() !== i
-            }"
-            [attr.aria-label]="'Show alert ' + (i + 1)"
-          ></button>
-
-        }
-
-      </div>
-
-    }
-
-  </div>
-}
+                'w-1.5 bg-white/20 hover:bg-white/40': currentBannerIndex() !== i,
+              }"
+              [attr.aria-label]="'Show alert ' + (i + 1)"
+            ></button>
+          }
+        </div>
+      }
+    </div>
+  }
 
   <div
     *ngIf="!checkingReportStatus() && !hasSubmittedToday()"
@@ -421,495 +275,412 @@
     </div>
   </div>
 
-<div class="relative z-10 group">
-
-  <!-- ========================================= -->
-  <!-- OUTER AMBIENT PURPLE GLOW -->
-  <!-- ========================================= -->
-
-  <div
-    class="pointer-events-none absolute -inset-4 rounded-[28px] bg-gradient-to-r from-violet-600/20 via-fuchsia-500/15 to-purple-600/20 blur-[25px] sm:-inset-5 sm:rounded-[32px] sm:blur-[30px]"
-  ></div>
-
-  <!-- ========================================= -->
-  <!-- OUTER NEON BORDER GLOW -->
-  <!-- ========================================= -->
-
-  <div
-    class="pointer-events-none absolute -inset-[2px] rounded-[22px] bg-gradient-to-r from-violet-500/50 via-fuchsia-500/40 to-violet-500/50 blur-[6px] opacity-70 sm:rounded-[27px] sm:blur-[7px]"
-  ></div>
-
-  <!-- ========================================= -->
-  <!-- MAIN GLASS CONTAINER -->
-  <!-- ========================================= -->
-
-  <div
-    class="relative overflow-hidden rounded-[20px] border border-violet-300/30 bg-gradient-to-br from-[#21163d]/95 via-[#24163f]/90 to-[#17112e]/95 p-2.5 backdrop-blur-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.12),inset_0_-1px_2px_rgba(0,0,0,0.25),0_0_22px_rgba(124,58,237,0.16),0_10px_30px_rgba(0,0,0,0.20)] sm:rounded-[24px] sm:p-4"
-  >
-
+  <div class="relative z-10 group">
     <!-- ========================================= -->
-    <!-- AMBIENT LIGHT INSIDE CARD -->
+    <!-- OUTER AMBIENT PURPLE GLOW -->
     <!-- ========================================= -->
 
     <div
-      class="pointer-events-none absolute -left-16 -top-16 h-36 w-36 rounded-full bg-violet-600/20 blur-[45px] sm:-left-20 sm:-top-20 sm:h-48 sm:w-48 sm:blur-[55px]"
-    ></div>
-
-    <div
-      class="pointer-events-none absolute -bottom-16 -right-16 h-40 w-40 rounded-full bg-fuchsia-600/15 blur-[50px] sm:-bottom-20 sm:-right-20 sm:h-52 sm:w-52 sm:blur-[60px]"
+      class="pointer-events-none absolute -inset-4 rounded-[28px] bg-gradient-to-r from-violet-600/20 via-fuchsia-500/15 to-purple-600/20 blur-[25px] sm:-inset-5 sm:rounded-[32px] sm:blur-[30px]"
     ></div>
 
     <!-- ========================================= -->
-    <!-- SUBTLE TOP REFLECTION -->
+    <!-- OUTER NEON BORDER GLOW -->
     <!-- ========================================= -->
 
     <div
-      class="pointer-events-none absolute left-6 right-6 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent sm:left-8 sm:right-8"
+      class="pointer-events-none absolute -inset-[2px] rounded-[22px] bg-gradient-to-r from-violet-500/50 via-fuchsia-500/40 to-violet-500/50 blur-[6px] opacity-70 sm:rounded-[27px] sm:blur-[7px]"
     ></div>
 
     <!-- ========================================= -->
-    <!-- HEADER -->
+    <!-- MAIN GLASS CONTAINER -->
     <!-- ========================================= -->
 
-    <div class="relative z-10 mb-2.5 flex items-center justify-between sm:mb-3">
+    <div
+      class="relative overflow-hidden rounded-[20px] border border-violet-300/30 bg-gradient-to-br from-[#21163d]/95 via-[#24163f]/90 to-[#17112e]/95 p-2.5 backdrop-blur-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.12),inset_0_-1px_2px_rgba(0,0,0,0.25),0_0_22px_rgba(124,58,237,0.16),0_10px_30px_rgba(0,0,0,0.20)] sm:rounded-[24px] sm:p-4"
+    >
+      <!-- ========================================= -->
+      <!-- AMBIENT LIGHT INSIDE CARD -->
+      <!-- ========================================= -->
 
-      <!-- TITLE -->
+      <div
+        class="pointer-events-none absolute -left-16 -top-16 h-36 w-36 rounded-full bg-violet-600/20 blur-[45px] sm:-left-20 sm:-top-20 sm:h-48 sm:w-48 sm:blur-[55px]"
+      ></div>
 
-      <div>
+      <div
+        class="pointer-events-none absolute -bottom-16 -right-16 h-40 w-40 rounded-full bg-fuchsia-600/15 blur-[50px] sm:-bottom-20 sm:-right-20 sm:h-52 sm:w-52 sm:blur-[60px]"
+      ></div>
 
-        <h3
-          class="text-[14px] font-bold tracking-tight text-white drop-shadow-[0_2px_5px_rgba(0,0,0,0.25)] sm:text-[19px]"
-        >
-          Quick Actions
-        </h3>
+      <!-- ========================================= -->
+      <!-- SUBTLE TOP REFLECTION -->
+      <!-- ========================================= -->
 
-        <!-- Hide description on mobile -->
+      <div
+        class="pointer-events-none absolute left-6 right-6 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent sm:left-8 sm:right-8"
+      ></div>
 
-        <p
-          class="mt-0.5 hidden text-[11px] font-medium text-white/55 sm:block sm:text-[12px]"
-        >
-          Create and manage requests
-        </p>
+      <!-- ========================================= -->
+      <!-- HEADER -->
+      <!-- ========================================= -->
 
-      </div>
+      <div class="relative z-10 mb-2.5 flex items-center justify-between sm:mb-3">
+        <!-- TITLE -->
 
-      <!-- HEADER LIGHTNING -->
-
-      <div class="relative">
-
-        <!-- glow -->
-
-        <div
-          class="absolute -inset-1.5 rounded-[13px] bg-violet-500/40 blur-[9px] sm:-inset-2 sm:rounded-[17px] sm:blur-[12px]"
-        ></div>
-
-        <div
-          class="relative flex h-8 w-8 items-center justify-center rounded-[10px] border border-violet-400/40 bg-gradient-to-br from-violet-500/30 to-fuchsia-500/20 shadow-[inset_0_1px_2px_rgba(255,255,255,0.15),0_0_14px_rgba(139,92,246,0.30)] sm:h-11 sm:w-11 sm:rounded-[15px] sm:shadow-[inset_0_1px_2px_rgba(255,255,255,0.15),0_0_18px_rgba(139,92,246,0.30)]"
-        >
-
-          <svg
-            class="h-4 w-4 text-violet-200 drop-shadow-[0_0_7px_rgba(168,85,247,0.8)] sm:h-6 sm:w-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
+        <div>
+          <h3
+            class="text-[14px] font-bold tracking-tight text-white drop-shadow-[0_2px_5px_rgba(0,0,0,0.25)] sm:text-[19px]"
           >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M13 10V3L4 14h7v7l9-11h-7z"
-            />
-          </svg>
+            Quick Actions
+          </h3>
 
+          <!-- Hide description on mobile -->
+
+          <p class="mt-0.5 hidden text-[11px] font-medium text-white/55 sm:block sm:text-[12px]">
+            Create and manage requests
+          </p>
+        </div>
+
+        <!-- HEADER LIGHTNING -->
+
+        <div class="relative">
+          <!-- glow -->
+
+          <div
+            class="absolute -inset-1.5 rounded-[13px] bg-violet-500/40 blur-[9px] sm:-inset-2 sm:rounded-[17px] sm:blur-[12px]"
+          ></div>
+
+          <div
+            class="relative flex h-8 w-8 items-center justify-center rounded-[10px] border border-violet-400/40 bg-gradient-to-br from-violet-500/30 to-fuchsia-500/20 shadow-[inset_0_1px_2px_rgba(255,255,255,0.15),0_0_14px_rgba(139,92,246,0.30)] sm:h-11 sm:w-11 sm:rounded-[15px] sm:shadow-[inset_0_1px_2px_rgba(255,255,255,0.15),0_0_18px_rgba(139,92,246,0.30)]"
+          >
+            <svg
+              class="h-4 w-4 text-violet-200 drop-shadow-[0_0_7px_rgba(168,85,247,0.8)] sm:h-6 sm:w-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M13 10V3L4 14h7v7l9-11h-7z"
+              />
+            </svg>
+          </div>
         </div>
       </div>
 
-    </div>
+      <!-- ========================================= -->
+      <!-- ACTIONS -->
+      <!-- ========================================= -->
 
-    <!-- ========================================= -->
-    <!-- ACTIONS -->
-    <!-- ========================================= -->
+      <div class="relative z-10 grid grid-cols-3 gap-1.5 sm:gap-4">
+        <!-- ======================================= -->
+        <!-- NEW REQUEST -->
+        <!-- ======================================= -->
 
-    <div class="relative z-10 grid grid-cols-3 gap-1.5 sm:gap-4">
-
-      <!-- ======================================= -->
-      <!-- NEW REQUEST -->
-      <!-- ======================================= -->
-
-      <button
-        routerLink="/dashboard/requests/create"
-        class="group/action relative overflow-visible rounded-[18px] p-[1px] text-left transition-all duration-300 hover:-translate-y-1 sm:rounded-[26px]"
-      >
-
-        <!-- CARD GLOW -->
-
-        <div
-          class="pointer-events-none absolute -inset-1.5 rounded-[21px] bg-gradient-to-r from-violet-600/50 to-fuchsia-500/50 blur-[10px] opacity-65 transition-all duration-300 group-hover/action:opacity-100 group-hover/action:blur-[16px] sm:-inset-2 sm:rounded-[29px] sm:blur-[16px]"
-        ></div>
-
-        <!-- BORDER / GLOSSY BODY -->
-
-        <div
-          class="relative h-full min-h-[94px] overflow-hidden rounded-[18px] border border-fuchsia-300/40 bg-gradient-to-br from-[#9333ea] via-[#a21caf] to-[#7e22ce] px-2 py-2.5 shadow-[inset_0_1px_2px_rgba(255,255,255,0.30),0_8px_20px_rgba(126,34,206,0.35)] sm:min-h-0 sm:rounded-[26px] sm:px-6 sm:py-6 sm:shadow-[inset_0_1px_2px_rgba(255,255,255,0.30),0_14px_30px_rgba(126,34,206,0.35)]"
+        <button
+          routerLink="/dashboard/requests/create"
+          class="group/action relative overflow-visible rounded-[18px] p-[1px] text-left transition-all duration-300 hover:-translate-y-1 sm:rounded-[26px]"
         >
-
-          <!-- glossy top-left sheen -->
+          <!-- CARD GLOW -->
 
           <div
-            class="pointer-events-none absolute -left-7 -top-10 h-24 w-24 rounded-full bg-white/25 blur-[20px] sm:-left-10 sm:-top-14 sm:h-40 sm:w-40 sm:blur-[30px]"
+            class="pointer-events-none absolute -inset-1.5 rounded-[21px] bg-gradient-to-r from-violet-600/50 to-fuchsia-500/50 blur-[10px] opacity-65 transition-all duration-300 group-hover/action:opacity-100 group-hover/action:blur-[16px] sm:-inset-2 sm:rounded-[29px] sm:blur-[16px]"
           ></div>
 
-          <!-- ambient internal light -->
+          <!-- BORDER / GLOSSY BODY -->
 
           <div
-            class="pointer-events-none absolute -bottom-7 -right-5 h-20 w-20 rounded-full bg-fuchsia-400/30 blur-[22px] sm:-bottom-10 sm:-right-6 sm:h-28 sm:w-28 sm:blur-[28px]"
-          ></div>
-
-          <!-- SPARKLES -->
-
-          <svg
-            class="pointer-events-none absolute right-3 top-3 h-2.5 w-2.5 text-white/80 drop-shadow-[0_0_4px_rgba(255,255,255,0.6)] sm:right-5 sm:top-5 sm:h-3.5 sm:w-3.5"
-            viewBox="0 0 24 24"
-            fill="currentColor"
+            class="relative h-full min-h-[94px] overflow-hidden rounded-[18px] border border-fuchsia-300/40 bg-gradient-to-br from-[#9333ea] via-[#a21caf] to-[#7e22ce] px-2 py-2.5 shadow-[inset_0_1px_2px_rgba(255,255,255,0.30),0_8px_20px_rgba(126,34,206,0.35)] sm:min-h-0 sm:rounded-[26px] sm:px-6 sm:py-6 sm:shadow-[inset_0_1px_2px_rgba(255,255,255,0.30),0_14px_30px_rgba(126,34,206,0.35)]"
           >
-            <path
-              d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z"
-            />
-          </svg>
+            <!-- glossy top-left sheen -->
 
-          <svg
-            class="pointer-events-none absolute right-7 top-7 h-1.5 w-1.5 text-white/60 sm:right-10 sm:top-11 sm:h-2 sm:w-2"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-          >
-            <path
-              d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z"
-            />
-          </svg>
+            <div
+              class="pointer-events-none absolute -left-7 -top-10 h-24 w-24 rounded-full bg-white/25 blur-[20px] sm:-left-10 sm:-top-14 sm:h-40 sm:w-40 sm:blur-[30px]"
+            ></div>
 
-          <svg
-            class="pointer-events-none absolute right-3 top-9 h-2 w-2 text-white/70 sm:right-4 sm:top-14 sm:h-2.5 sm:w-2.5"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-          >
-            <path
-              d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z"
-            />
-          </svg>
+            <!-- ambient internal light -->
 
-          <!-- CONTENT -->
+            <div
+              class="pointer-events-none absolute -bottom-7 -right-5 h-20 w-20 rounded-full bg-fuchsia-400/30 blur-[22px] sm:-bottom-10 sm:-right-6 sm:h-28 sm:w-28 sm:blur-[28px]"
+            ></div>
 
-          <div
-            class="relative flex flex-col items-start gap-2 sm:gap-3.5"
-          >
+            <!-- SPARKLES -->
 
-            <!-- ICON -->
+            <svg
+              class="pointer-events-none absolute right-3 top-3 h-2.5 w-2.5 text-white/80 drop-shadow-[0_0_4px_rgba(255,255,255,0.6)] sm:right-5 sm:top-5 sm:h-3.5 sm:w-3.5"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" />
+            </svg>
 
-            <div class="relative">
+            <svg
+              class="pointer-events-none absolute right-7 top-7 h-1.5 w-1.5 text-white/60 sm:right-10 sm:top-11 sm:h-2 sm:w-2"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" />
+            </svg>
 
-              <div
-                class="absolute -inset-1.5 rounded-xl bg-white/20 blur-[7px] sm:-inset-2 sm:rounded-2xl sm:blur-[10px]"
-              ></div>
+            <svg
+              class="pointer-events-none absolute right-3 top-9 h-2 w-2 text-white/70 sm:right-4 sm:top-14 sm:h-2.5 sm:w-2.5"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" />
+            </svg>
 
-              <div
-                class="relative flex h-8 w-8 items-center justify-center rounded-xl border border-white/30 bg-white/20 shadow-[inset_0_2px_3px_rgba(255,255,255,0.45),inset_0_-2px_4px_rgba(0,0,0,0.15),0_3px_9px_rgba(0,0,0,0.15)] backdrop-blur-md sm:h-14 sm:w-14 sm:rounded-2xl sm:shadow-[inset_0_2px_3px_rgba(255,255,255,0.45),inset_0_-2px_4px_rgba(0,0,0,0.15),0_4px_12px_rgba(0,0,0,0.15)]"
-              >
+            <!-- CONTENT -->
 
-                <svg
-                  class="h-4 w-4 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)] sm:h-7 sm:w-7"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+            <div class="relative flex flex-col items-start gap-2 sm:gap-3.5">
+              <!-- ICON -->
+
+              <div class="relative">
+                <div
+                  class="absolute -inset-1.5 rounded-xl bg-white/20 blur-[7px] sm:-inset-2 sm:rounded-2xl sm:blur-[10px]"
+                ></div>
+
+                <div
+                  class="relative flex h-8 w-8 items-center justify-center rounded-xl border border-white/30 bg-white/20 shadow-[inset_0_2px_3px_rgba(255,255,255,0.45),inset_0_-2px_4px_rgba(0,0,0,0.15),0_3px_9px_rgba(0,0,0,0.15)] backdrop-blur-md sm:h-14 sm:w-14 sm:rounded-2xl sm:shadow-[inset_0_2px_3px_rgba(255,255,255,0.45),inset_0_-2px_4px_rgba(0,0,0,0.15),0_4px_12px_rgba(0,0,0,0.15)]"
                 >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2.5"
-                    d="M12 4v16m8-8H4"
-                  />
-                </svg>
-
+                  <svg
+                    class="h-4 w-4 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)] sm:h-7 sm:w-7"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2.5"
+                      d="M12 4v16m8-8H4"
+                    />
+                  </svg>
+                </div>
               </div>
 
-            </div>
+              <!-- TEXT -->
 
-            <!-- TEXT -->
+              <div class="relative">
+                <p class="text-[10px] font-bold leading-tight text-white sm:text-base">
+                  New Request
+                </p>
 
-            <div class="relative">
+                <!-- Hidden mobile -->
 
-              <p
-                class="text-[10px] font-bold leading-tight text-white sm:text-base"
-              >
-                New Request
-              </p>
-
-              <!-- Hidden mobile -->
-
-              <p
-                class="mt-0.5 hidden text-[11px] font-medium leading-tight text-white/75 sm:block sm:text-xs"
-              >
-                Create a new request
-              </p>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </button>
-
-
-      <!-- ======================================= -->
-      <!-- MY REQUESTS -->
-      <!-- ======================================= -->
-
-      <button
-        routerLink="/dashboard/requests/my-requests"
-        class="group/action relative overflow-visible rounded-[18px] p-[1px] text-left transition-all duration-300 hover:-translate-y-1 sm:rounded-[26px]"
-      >
-
-        <!-- CARD GLOW -->
-
-        <div
-          class="pointer-events-none absolute -inset-1.5 rounded-[21px] bg-gradient-to-r from-blue-500/45 to-indigo-500/50 blur-[10px] opacity-60 transition-all duration-300 group-hover/action:opacity-100 group-hover/action:blur-[16px] sm:-inset-2 sm:rounded-[29px] sm:blur-[16px]"
-        ></div>
-
-        <!-- BODY -->
-
-        <div
-          class="relative h-full min-h-[94px] overflow-hidden rounded-[18px] border border-blue-300/40 bg-gradient-to-br from-[#4338ca] via-[#4f46e5] to-[#3730a3] px-2 py-2.5 shadow-[inset_0_1px_2px_rgba(255,255,255,0.28),0_8px_20px_rgba(67,56,202,0.35)] sm:min-h-0 sm:rounded-[26px] sm:px-6 sm:py-6 sm:shadow-[inset_0_1px_2px_rgba(255,255,255,0.28),0_14px_30px_rgba(67,56,202,0.35)]"
-        >
-
-          <!-- LIGHT -->
-
-          <div
-            class="pointer-events-none absolute -left-7 -top-10 h-24 w-24 rounded-full bg-white/20 blur-[20px] sm:-left-10 sm:-top-14 sm:h-40 sm:w-40 sm:blur-[30px]"
-          ></div>
-
-          <div
-            class="pointer-events-none absolute -bottom-7 -right-5 h-20 w-20 rounded-full bg-blue-400/25 blur-[22px] sm:-bottom-10 sm:-right-6 sm:h-28 sm:w-28 sm:blur-[28px]"
-          ></div>
-
-          <!-- SPARKLES -->
-
-          <svg
-            class="pointer-events-none absolute right-3 top-3 h-2.5 w-2.5 text-white/75 drop-shadow-[0_0_4px_rgba(255,255,255,0.55)] sm:right-5 sm:top-5 sm:h-3.5 sm:w-3.5"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-          >
-            <path
-              d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z"
-            />
-          </svg>
-
-          <svg
-            class="pointer-events-none absolute right-7 top-7 h-1.5 w-1.5 text-white/55 sm:right-10 sm:top-11 sm:h-2 sm:w-2"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-          >
-            <path
-              d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z"
-            />
-          </svg>
-
-          <svg
-            class="pointer-events-none absolute right-3 top-9 h-2 w-2 text-white/65 sm:right-4 sm:top-14 sm:h-2.5 sm:w-2.5"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-          >
-            <path
-              d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z"
-            />
-          </svg>
-
-          <!-- CONTENT -->
-
-          <div
-            class="relative flex flex-col items-start gap-2 sm:gap-3.5"
-          >
-
-            <!-- ICON -->
-
-            <div class="relative">
-
-              <div
-                class="absolute -inset-1.5 rounded-xl bg-white/15 blur-[7px] sm:-inset-2 sm:rounded-2xl sm:blur-[10px]"
-              ></div>
-
-              <div
-                class="relative flex h-8 w-8 items-center justify-center rounded-xl border border-white/30 bg-white/20 shadow-[inset_0_2px_3px_rgba(255,255,255,0.40),inset_0_-2px_4px_rgba(0,0,0,0.15),0_3px_9px_rgba(0,0,0,0.15)] backdrop-blur-md sm:h-14 sm:w-14 sm:rounded-2xl sm:shadow-[inset_0_2px_3px_rgba(255,255,255,0.40),inset_0_-2px_4px_rgba(0,0,0,0.15),0_4px_12px_rgba(0,0,0,0.15)]"
-              >
-
-                <svg
-                  class="h-4 w-4 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)] sm:h-7 sm:w-7"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+                <p
+                  class="mt-0.5 hidden text-[11px] font-medium leading-tight text-white/75 sm:block sm:text-xs"
                 >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2.5"
-                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586A1 1 0 0113.293 3.293L18.707 8.707A1 1 0 0119 9.414V19a2 2 0 01-2 2z"
-                  />
-                </svg>
+                  Create a new request
+                </p>
+              </div>
+            </div>
+          </div>
+        </button>
 
+        <!-- ======================================= -->
+        <!-- MY REQUESTS -->
+        <!-- ======================================= -->
+
+        <button
+          routerLink="/dashboard/requests/my-requests"
+          class="group/action relative overflow-visible rounded-[18px] p-[1px] text-left transition-all duration-300 hover:-translate-y-1 sm:rounded-[26px]"
+        >
+          <!-- CARD GLOW -->
+
+          <div
+            class="pointer-events-none absolute -inset-1.5 rounded-[21px] bg-gradient-to-r from-blue-500/45 to-indigo-500/50 blur-[10px] opacity-60 transition-all duration-300 group-hover/action:opacity-100 group-hover/action:blur-[16px] sm:-inset-2 sm:rounded-[29px] sm:blur-[16px]"
+          ></div>
+
+          <!-- BODY -->
+
+          <div
+            class="relative h-full min-h-[94px] overflow-hidden rounded-[18px] border border-blue-300/40 bg-gradient-to-br from-[#4338ca] via-[#4f46e5] to-[#3730a3] px-2 py-2.5 shadow-[inset_0_1px_2px_rgba(255,255,255,0.28),0_8px_20px_rgba(67,56,202,0.35)] sm:min-h-0 sm:rounded-[26px] sm:px-6 sm:py-6 sm:shadow-[inset_0_1px_2px_rgba(255,255,255,0.28),0_14px_30px_rgba(67,56,202,0.35)]"
+          >
+            <!-- LIGHT -->
+
+            <div
+              class="pointer-events-none absolute -left-7 -top-10 h-24 w-24 rounded-full bg-white/20 blur-[20px] sm:-left-10 sm:-top-14 sm:h-40 sm:w-40 sm:blur-[30px]"
+            ></div>
+
+            <div
+              class="pointer-events-none absolute -bottom-7 -right-5 h-20 w-20 rounded-full bg-blue-400/25 blur-[22px] sm:-bottom-10 sm:-right-6 sm:h-28 sm:w-28 sm:blur-[28px]"
+            ></div>
+
+            <!-- SPARKLES -->
+
+            <svg
+              class="pointer-events-none absolute right-3 top-3 h-2.5 w-2.5 text-white/75 drop-shadow-[0_0_4px_rgba(255,255,255,0.55)] sm:right-5 sm:top-5 sm:h-3.5 sm:w-3.5"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" />
+            </svg>
+
+            <svg
+              class="pointer-events-none absolute right-7 top-7 h-1.5 w-1.5 text-white/55 sm:right-10 sm:top-11 sm:h-2 sm:w-2"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" />
+            </svg>
+
+            <svg
+              class="pointer-events-none absolute right-3 top-9 h-2 w-2 text-white/65 sm:right-4 sm:top-14 sm:h-2.5 sm:w-2.5"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" />
+            </svg>
+
+            <!-- CONTENT -->
+
+            <div class="relative flex flex-col items-start gap-2 sm:gap-3.5">
+              <!-- ICON -->
+
+              <div class="relative">
+                <div
+                  class="absolute -inset-1.5 rounded-xl bg-white/15 blur-[7px] sm:-inset-2 sm:rounded-2xl sm:blur-[10px]"
+                ></div>
+
+                <div
+                  class="relative flex h-8 w-8 items-center justify-center rounded-xl border border-white/30 bg-white/20 shadow-[inset_0_2px_3px_rgba(255,255,255,0.40),inset_0_-2px_4px_rgba(0,0,0,0.15),0_3px_9px_rgba(0,0,0,0.15)] backdrop-blur-md sm:h-14 sm:w-14 sm:rounded-2xl sm:shadow-[inset_0_2px_3px_rgba(255,255,255,0.40),inset_0_-2px_4px_rgba(0,0,0,0.15),0_4px_12px_rgba(0,0,0,0.15)]"
+                >
+                  <svg
+                    class="h-4 w-4 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)] sm:h-7 sm:w-7"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2.5"
+                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586A1 1 0 0113.293 3.293L18.707 8.707A1 1 0 0119 9.414V19a2 2 0 01-2 2z"
+                    />
+                  </svg>
+                </div>
               </div>
 
-            </div>
+              <!-- TEXT -->
 
-            <!-- TEXT -->
+              <div class="relative">
+                <p class="text-[10px] font-bold leading-tight text-white sm:text-base">
+                  My Requests
+                </p>
 
-            <div class="relative">
-
-              <p
-                class="text-[10px] font-bold leading-tight text-white sm:text-base"
-              >
-                My Requests
-              </p>
-
-              <p
-                class="mt-0.5 hidden text-[11px] font-medium leading-tight text-white/75 sm:block sm:text-xs"
-              >
-                View your submitted requests
-              </p>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </button>
-
-
-      <!-- ======================================= -->
-      <!-- REPORTS -->
-      <!-- ======================================= -->
-
-      <button
-        routerLink="/dashboard/reports/user/my"
-        class="group/action relative overflow-visible rounded-[18px] p-[1px] text-left transition-all duration-300 hover:-translate-y-1 sm:rounded-[26px]"
-      >
-
-        <!-- CARD GLOW -->
-
-        <div
-          class="pointer-events-none absolute -inset-1.5 rounded-[21px] bg-gradient-to-r from-emerald-400/45 to-teal-400/45 blur-[10px] opacity-65 transition-all duration-300 group-hover/action:opacity-100 group-hover/action:blur-[16px] sm:-inset-2 sm:rounded-[29px] sm:blur-[16px]"
-        ></div>
-
-        <!-- BODY -->
-
-        <div
-          class="relative h-full min-h-[94px] overflow-hidden rounded-[18px] border border-emerald-300/40 bg-gradient-to-br from-[#059669] via-[#10b981] to-[#0d9488] px-2 py-2.5 shadow-[inset_0_1px_2px_rgba(255,255,255,0.30),0_8px_20px_rgba(5,150,105,0.35)] sm:min-h-0 sm:rounded-[26px] sm:px-6 sm:py-6 sm:shadow-[inset_0_1px_2px_rgba(255,255,255,0.30),0_14px_30px_rgba(5,150,105,0.35)]"
-        >
-
-          <!-- LIGHT -->
-
-          <div
-            class="pointer-events-none absolute -left-7 -top-10 h-24 w-24 rounded-full bg-white/20 blur-[20px] sm:-left-10 sm:-top-14 sm:h-40 sm:w-40 sm:blur-[30px]"
-          ></div>
-
-          <div
-            class="pointer-events-none absolute -bottom-7 -right-5 h-20 w-20 rounded-full bg-emerald-300/30 blur-[22px] sm:-bottom-10 sm:-right-6 sm:h-28 sm:w-28 sm:blur-[28px]"
-          ></div>
-
-          <!-- SPARKLES -->
-
-          <svg
-            class="pointer-events-none absolute right-3 top-3 h-2.5 w-2.5 text-white/80 drop-shadow-[0_0_4px_rgba(255,255,255,0.6)] sm:right-5 sm:top-5 sm:h-3.5 sm:w-3.5"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-          >
-            <path
-              d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z"
-            />
-          </svg>
-
-          <svg
-            class="pointer-events-none absolute right-7 top-7 h-1.5 w-1.5 text-white/60 sm:right-10 sm:top-11 sm:h-2 sm:w-2"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-          >
-            <path
-              d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z"
-            />
-          </svg>
-
-          <svg
-            class="pointer-events-none absolute right-3 top-9 h-2 w-2 text-white/70 sm:right-4 sm:top-14 sm:h-2.5 sm:w-2.5"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-          >
-            <path
-              d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z"
-            />
-          </svg>
-
-          <!-- CONTENT -->
-
-          <div
-            class="relative flex flex-col items-start gap-2 sm:gap-3.5"
-          >
-
-            <!-- ICON -->
-
-            <div class="relative">
-
-              <div
-                class="absolute -inset-1.5 rounded-xl bg-white/20 blur-[7px] sm:-inset-2 sm:rounded-2xl sm:blur-[10px]"
-              ></div>
-
-              <div
-                class="relative flex h-8 w-8 items-center justify-center rounded-xl border border-white/30 bg-white/20 shadow-[inset_0_2px_3px_rgba(255,255,255,0.45),inset_0_-2px_4px_rgba(0,0,0,0.15),0_3px_9px_rgba(0,0,0,0.15)] backdrop-blur-md sm:h-14 sm:w-14 sm:rounded-2xl sm:shadow-[inset_0_2px_3px_rgba(255,255,255,0.45),inset_0_-2px_4px_rgba(0,0,0,0.15),0_4px_12px_rgba(0,0,0,0.15)]"
-              >
-
-                <svg
-                  class="h-4 w-4 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)] sm:h-7 sm:w-7"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+                <p
+                  class="mt-0.5 hidden text-[11px] font-medium leading-tight text-white/75 sm:block sm:text-xs"
                 >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2.5"
-                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                  />
-                </svg>
+                  View your submitted requests
+                </p>
+              </div>
+            </div>
+          </div>
+        </button>
 
+        <!-- ======================================= -->
+        <!-- REPORTS -->
+        <!-- ======================================= -->
+
+        <button
+          routerLink="/dashboard/reports/user/my"
+          class="group/action relative overflow-visible rounded-[18px] p-[1px] text-left transition-all duration-300 hover:-translate-y-1 sm:rounded-[26px]"
+        >
+          <!-- CARD GLOW -->
+
+          <div
+            class="pointer-events-none absolute -inset-1.5 rounded-[21px] bg-gradient-to-r from-emerald-400/45 to-teal-400/45 blur-[10px] opacity-65 transition-all duration-300 group-hover/action:opacity-100 group-hover/action:blur-[16px] sm:-inset-2 sm:rounded-[29px] sm:blur-[16px]"
+          ></div>
+
+          <!-- BODY -->
+
+          <div
+            class="relative h-full min-h-[94px] overflow-hidden rounded-[18px] border border-emerald-300/40 bg-gradient-to-br from-[#059669] via-[#10b981] to-[#0d9488] px-2 py-2.5 shadow-[inset_0_1px_2px_rgba(255,255,255,0.30),0_8px_20px_rgba(5,150,105,0.35)] sm:min-h-0 sm:rounded-[26px] sm:px-6 sm:py-6 sm:shadow-[inset_0_1px_2px_rgba(255,255,255,0.30),0_14px_30px_rgba(5,150,105,0.35)]"
+          >
+            <!-- LIGHT -->
+
+            <div
+              class="pointer-events-none absolute -left-7 -top-10 h-24 w-24 rounded-full bg-white/20 blur-[20px] sm:-left-10 sm:-top-14 sm:h-40 sm:w-40 sm:blur-[30px]"
+            ></div>
+
+            <div
+              class="pointer-events-none absolute -bottom-7 -right-5 h-20 w-20 rounded-full bg-emerald-300/30 blur-[22px] sm:-bottom-10 sm:-right-6 sm:h-28 sm:w-28 sm:blur-[28px]"
+            ></div>
+
+            <!-- SPARKLES -->
+
+            <svg
+              class="pointer-events-none absolute right-3 top-3 h-2.5 w-2.5 text-white/80 drop-shadow-[0_0_4px_rgba(255,255,255,0.6)] sm:right-5 sm:top-5 sm:h-3.5 sm:w-3.5"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" />
+            </svg>
+
+            <svg
+              class="pointer-events-none absolute right-7 top-7 h-1.5 w-1.5 text-white/60 sm:right-10 sm:top-11 sm:h-2 sm:w-2"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" />
+            </svg>
+
+            <svg
+              class="pointer-events-none absolute right-3 top-9 h-2 w-2 text-white/70 sm:right-4 sm:top-14 sm:h-2.5 sm:w-2.5"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" />
+            </svg>
+
+            <!-- CONTENT -->
+
+            <div class="relative flex flex-col items-start gap-2 sm:gap-3.5">
+              <!-- ICON -->
+
+              <div class="relative">
+                <div
+                  class="absolute -inset-1.5 rounded-xl bg-white/20 blur-[7px] sm:-inset-2 sm:rounded-2xl sm:blur-[10px]"
+                ></div>
+
+                <div
+                  class="relative flex h-8 w-8 items-center justify-center rounded-xl border border-white/30 bg-white/20 shadow-[inset_0_2px_3px_rgba(255,255,255,0.45),inset_0_-2px_4px_rgba(0,0,0,0.15),0_3px_9px_rgba(0,0,0,0.15)] backdrop-blur-md sm:h-14 sm:w-14 sm:rounded-2xl sm:shadow-[inset_0_2px_3px_rgba(255,255,255,0.45),inset_0_-2px_4px_rgba(0,0,0,0.15),0_4px_12px_rgba(0,0,0,0.15)]"
+                >
+                  <svg
+                    class="h-4 w-4 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)] sm:h-7 sm:w-7"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2.5"
+                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                    />
+                  </svg>
+                </div>
               </div>
 
+              <!-- TEXT -->
+
+              <div class="relative">
+                <p class="text-[10px] font-bold leading-tight text-white sm:text-base">Reports</p>
+
+                <p
+                  class="mt-0.5 hidden text-[11px] font-medium leading-tight text-white/75 sm:block sm:text-xs"
+                >
+                  Check attendance & activity
+                </p>
+              </div>
             </div>
-
-            <!-- TEXT -->
-
-            <div class="relative">
-
-              <p
-                class="text-[10px] font-bold leading-tight text-white sm:text-base"
-              >
-                Reports
-              </p>
-
-              <p
-                class="mt-0.5 hidden text-[11px] font-medium leading-tight text-white/75 sm:block sm:text-xs"
-              >
-                Check attendance & activity
-              </p>
-
-            </div>
-
           </div>
-
-        </div>
-
-      </button>
-
+        </button>
+      </div>
     </div>
   </div>
-</div>
 
   <!-- ===================================================== -->
   <!-- NOTIFICATIONS -->

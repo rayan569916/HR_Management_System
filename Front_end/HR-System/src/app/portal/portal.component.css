@@ -79,3 +79,404 @@
 .animate-access-popup {
   animation: access-popup 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+
+
+
+
+/* ========================================================= */
+/* PREMIUM APP GRID                                          */
+/* ========================================================= */
+
+.app-grid-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  padding: 10px 4px 18px;
+}
+
+
+/* ========================================================= */
+/* GRID ROW                                                   */
+/* ========================================================= */
+
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  column-gap: 18px;
+  row-gap: 18px;
+
+  width: 100%;
+}
+
+
+/* ========================================================= */
+/* INDIVIDUAL APP ITEM                                       */
+/* ========================================================= */
+
+.app-item {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
+  gap: 7px;
+}
+
+
+/* ========================================================= */
+/* ICON BUTTON                                                 */
+/* ========================================================= */
+
+.app-icon-button {
+  --accent: 16, 185, 129;
+
+  position: relative;
+
+  width: 64px;
+  height: 64px;
+
+  flex: 0 0 64px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  border-radius: 20px;
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.14),
+      rgba(var(--accent), 0.18) 45%,
+      rgba(0, 0, 0, 0.18)
+    );
+
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.20),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.25),
+    0 8px 18px rgba(0, 0, 0, 0.24),
+    0 0 20px rgba(var(--accent), 0.12);
+
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+
+/* ========================================================= */
+/* GLASS INNER BORDER                                         */
+/* ========================================================= */
+
+.app-icon-button::before {
+  content: "";
+
+  position: absolute;
+  inset: 1px;
+
+  border-radius: 19px;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  pointer-events: none;
+}
+
+
+/* ========================================================= */
+/* TOP GLASS HIGHLIGHT                                        */
+/* ========================================================= */
+
+.app-icon-button::after {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 12px;
+  right: 12px;
+
+  height: 1px;
+
+  border-radius: 999px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+
+  opacity: 0.8;
+
+  pointer-events: none;
+}
+
+
+/* ========================================================= */
+/* AMBIENT GLOW                                               */
+/* ========================================================= */
+
+.app-icon-glow {
+  position: absolute;
+
+  width: 42px;
+  height: 42px;
+
+  right: -12px;
+  top: -12px;
+
+  border-radius: 999px;
+
+  background: rgba(var(--accent), 0.30);
+
+  filter: blur(18px);
+
+  pointer-events: none;
+}
+
+
+/* ========================================================= */
+/* ICON IMAGE                                                  */
+/* ========================================================= */
+
+.app-icon-image {
+  position: relative;
+  z-index: 5;
+
+  width: 72%;
+  height: 72%;
+
+  object-fit: contain;
+
+  pointer-events: none;
+
+  filter:
+    drop-shadow(0 5px 7px rgba(0, 0, 0, 0.32))
+    drop-shadow(0 0 8px rgba(var(--accent), 0.12));
+
+  transition:
+    transform 180ms ease,
+    filter 180ms ease;
+}
+
+
+/* ========================================================= */
+/* LABEL                                                       */
+/* ========================================================= */
+
+.app-label {
+  width: 100%;
+
+  min-height: 22px;
+
+  padding: 0 2px;
+
+  text-align: center;
+
+  color: rgba(255, 255, 255, 0.92);
+
+  font-size: 9px;
+  font-weight: 600;
+
+  line-height: 1.15;
+
+  letter-spacing: -0.01em;
+
+  text-shadow:
+    0 1px 5px rgba(0, 0, 0, 0.45);
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+
+  overflow: hidden;
+}
+
+
+/* ========================================================= */
+/* HOVER                                                       */
+/* ========================================================= */
+
+.app-icon-button:hover {
+  transform: translateY(-2px);
+
+  border-color: rgba(255, 255, 255, 0.30);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.25),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.22),
+    0 10px 22px rgba(0, 0, 0, 0.28),
+    0 0 26px rgba(var(--accent), 0.20);
+}
+
+
+.app-icon-button:hover .app-icon-image {
+  transform: scale(1.06);
+
+  filter:
+    drop-shadow(0 6px 9px rgba(0, 0, 0, 0.35))
+    drop-shadow(0 0 12px rgba(var(--accent), 0.18));
+}
+
+
+/* ========================================================= */
+/* PRESS                                                       */
+/* ========================================================= */
+
+.app-icon-button:active {
+  transform: scale(0.90);
+
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.25),
+    0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+
+.app-icon-button:active .app-icon-image {
+  transform: scale(0.88);
+}
+
+
+/* ========================================================= */
+/* COLOUR ACCENTS                                             */
+/* ========================================================= */
+
+.app-icon-violet {
+  --accent: 139, 92, 246;
+}
+
+.app-icon-purple {
+  --accent: 168, 85, 247;
+}
+
+.app-icon-blue {
+  --accent: 59, 130, 246;
+}
+
+.app-icon-indigo {
+  --accent: 99, 102, 241;
+}
+
+.app-icon-emerald {
+  --accent: 16, 185, 129;
+}
+
+.app-icon-green {
+  --accent: 34, 197, 94;
+}
+
+.app-icon-teal {
+  --accent: 20, 184, 166;
+}
+
+.app-icon-cyan {
+  --accent: 6, 182, 212;
+}
+
+.app-icon-sky {
+  --accent: 14, 165, 233;
+}
+
+.app-icon-amber {
+  --accent: 245, 158, 11;
+}
+
+.app-icon-gold {
+  --accent: 234, 179, 8;
+}
+
+.app-icon-rose {
+  --accent: 244, 63, 94;
+}
+
+.app-icon-fuchsia {
+  --accent: 217, 70, 239;
+}
+
+.app-icon-slate {
+  --accent: 71, 85, 105;
+}
+
+.app-icon-orange {
+  --accent: 249, 115, 22;
+}
+
+.app-icon-stone {
+  --accent: 168, 162, 158;
+}
+
+
+/* ========================================================= */
+/* SMALLER PHONES                                              */
+/* ========================================================= */
+
+@media (max-width: 380px) {
+
+  .app-grid-wrapper {
+    gap: 18px;
+  }
+
+  .app-grid {
+    column-gap: 10px;
+    row-gap: 16px;
+  }
+
+  .app-icon-button {
+    width: 58px;
+    height: 58px;
+    flex-basis: 58px;
+
+    border-radius: 18px;
+  }
+
+  .app-icon-button::before {
+    border-radius: 17px;
+  }
+
+  .app-label {
+    font-size: 8px;
+  }
+}
+
+
+/* ========================================================= */
+/* TABLET / DESKTOP                                            */
+/* ========================================================= */
+
+@media (min-width: 640px) {
+
+  .app-grid-wrapper {
+    gap: 28px;
+
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .app-grid {
+    column-gap: 24px;
+    row-gap: 24px;
+  }
+
+  .app-icon-button {
+    width: 68px;
+    height: 68px;
+    flex-basis: 68px;
+  }
+
+  .app-label {
+    font-size: 9px;
+  }
+}
