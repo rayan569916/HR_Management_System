@@ -32,7 +32,9 @@
     />
 
     <!-- Cinematic Gradients -->
-    <div class="hidden md:block absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/10"></div>
+    <div
+      class="hidden md:block absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/10"
+    ></div>
     <div
       class="hidden md:block absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-transparent"
     ></div>
@@ -58,7 +60,7 @@
   <!-- ========================================================= -->
 
   <div
-    class="md:hidden relative mx-auto flex h-dvh w-full max-w-[430px] flex-col overflow-y-auto overflow-x-hidden px-4 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] "
+    class="md:hidden relative mx-auto flex h-dvh w-full max-w-[430px] flex-col overflow-y-auto overflow-x-hidden px-4 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
   >
     <!-- ======================================================= -->
     <!-- PHONE SCREEN -->
@@ -69,7 +71,7 @@
       <!-- MOBILE HEADER (TOP) -->
       <!-- ===================================================== -->
       <header
-        class="shrink-0 relative mt-10 z-[9999] overflow-visible mb-6 rounded-[22px] sm:rounded-[26px] border border-white/[0.18] bg-white/[0.055] backdrop-blur-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.12), inset_0_-1px_2px_rgba(0,0,0,0.15), 0_10px_35px_rgba(0,0,0,0.10)]"
+        class="shrink-0 relative mt-5 z-[9999] overflow-visible mb-6 rounded-[22px] sm:rounded-[26px] border border-white/[0.18] bg-white/[0.055] backdrop-blur-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.12), inset_0_-1px_2px_rgba(0,0,0,0.15), 0_10px_35px_rgba(0,0,0,0.10)]"
       >
         <!-- AMBIENT HEADER GLOWS -->
         <div
@@ -174,31 +176,6 @@
 
               <button
                 type="button"
-                routerLink="/portal"
-                class="group relative flex w-full items-center gap-3 px-4 py-3 text-left text-sm font-semibold text-white/85 transition-all duration-200 hover:bg-violet-500/10"
-              >
-                <span
-                  class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.12] bg-white/[0.06] text-white/60 transition-all duration-200 group-hover:border-violet-400/30 group-hover:bg-violet-500/10 group-hover:text-violet-300"
-                >
-                  <svg
-                    class="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-0.5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="1.8"
-                      d="M10 17l5-5-5-5M15 12H3m9-9h6a2 2 0 012 2v14a2 2 0 01-2 2h-6"
-                    />
-                  </svg>
-                </span>
-                <span> Portal </span>
-              </button>
-
-              <button
-                type="button"
                 (click)="logout()"
                 class="group relative flex w-full items-center gap-3 border-t border-white/[0.06] px-4 py-3 text-left text-sm font-semibold text-white/85 transition-all duration-200 hover:bg-red-500/10"
               >
@@ -220,797 +197,498 @@
           </div>
         </div>
       </header>
-<!-- ========================================================= -->
-<!-- PREMIUM IOS STYLE APPLICATION GRID                       -->
-<!-- ========================================================= -->
+      <!-- grid items -->
+      <div class="shrink-0 flex flex-col justify-end space-y-4 w-full overflow-visible">
+        <!-- ROW 1 -->
+        <div class="grid grid-cols-4 gap-6">
+          <!-- PROFILE -->
+          <div class="flex flex-col items-center gap-1.5">
+            <button
+              routerLink="/profile"
+              class="group w-full aspect-square overflow-hidden rounded-[22%] border border-fuchsia-300/20 bg-gradient-to-br from-violet-600 to-fuchsia-600 shadow-[0_10px_25px_rgba(139,92,246,.25)] transition-all duration-300 active:scale-95"
+            >
+              <div class="relative flex h-full w-full items-center justify-center">
+                <img
+                  src="/icons/profile-icon.png"
+                  alt="Profile"
+                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+                />
+              </div>
+            </button>
+            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
+              >Profile</span
+            >
+          </div>
 
-<div class="app-grid-wrapper">
+          <!-- Admin Dashboard -->
+          <div class="flex flex-col items-center gap-1.5">
+            <button
+              (click)="navigateToAdminDashboard()"
+              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-blue-600 to-indigo-600 shadow-[0_12px_28px_rgba(59,130,246,.28)] transition-all duration-200 active:scale-90"
+            >
+              <div
+                class="pointer-events-none absolute -left-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+              ></div>
+              <div
+                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+              ></div>
+              <div class="relative flex h-full w-full items-center justify-center">
+                <img
+                  src="/icons/admin-icon.png"
+                  alt="Admin Dashboard"
+                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+                />
+              </div>
+            </button>
+            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
+              >Admin Dashboard</span
+            >
+          </div>
 
-  <!-- ======================================================= -->
-  <!-- ROW 1                                                    -->
-  <!-- ======================================================= -->
+          <!-- TASKS -->
+          <div class="flex flex-col items-center gap-1.5">
+            <button
+              (click)="navigateToDashboard()"
+              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-purple-500 to-indigo-600 shadow-[0_12px_28px_rgba(139,92,246,.28)] transition-all duration-200 active:scale-90"
+            >
+              <div
+                class="pointer-events-none absolute -right-5 -bottom-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+              ></div>
+              <div
+                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+              ></div>
+              <div class="relative flex h-full w-full items-center justify-center">
+                <img
+                  src="/icons/task-icon.png"
+                  alt="Task"
+                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+                />
+              </div>
+            </button>
+            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
+              >Tasks</span
+            >
+          </div>
 
-  <div class="app-grid">
-
-    <!-- ===================================================== -->
-    <!-- PROFILE                                                -->
-    <!-- ===================================================== -->
-
-    <div class="app-item">
-
-      <button
-        type="button"
-        routerLink="/profile"
-        class="app-card app-icon-profile group"
-        aria-label="Profile"
-      >
-
-        <!-- Ambient glow -->
-        <div class="app-card-glow"></div>
-
-        <!-- Glass highlight -->
-        <div class="app-card-shine"></div>
-
-        <!-- Inner glass border -->
-        <div class="app-card-inner"></div>
-
-        <!-- 3D icon -->
-        <div class="app-card-content">
-          <img
-            src="/icons/profile-icon.png"
-            alt=""
-            aria-hidden="true"
-            class="app-card-image"
-          />
+          <!-- PAYROLL -->
+          <div class="flex flex-col items-center gap-1.5">
+            <button
+              (click)="openPayroll()"
+              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-emerald-500 to-teal-600 shadow-[0_12px_28px_rgba(16,185,129,.28)] transition-all duration-200 active:scale-90"
+            >
+              <div
+                class="pointer-events-none absolute -left-5 -bottom-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+              ></div>
+              <div
+                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+              ></div>
+              <div class="relative flex h-full w-full items-center justify-center">
+                <img
+                  src="/icons/payroll-icon.png"
+                  alt="Payroll"
+                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+                />
+              </div>
+            </button>
+            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
+              >Payroll</span
+            >
+          </div>
         </div>
 
-      </button>
+        <!-- ROW 2 -->
+        <div class="grid grid-cols-4 gap-6">
+          <!-- WHATSAPP -->
+          <div class="flex flex-col items-center gap-1.5">
+            <button
+              (click)="openRestrictedSection('WhatsApp')"
+              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-green-500 to-lime-600 shadow-[0_12px_28px_rgba(34,197,94,.28)] transition-all duration-200 active:scale-90"
+            >
+              <div
+                class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+              ></div>
+              <div
+                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+              ></div>
+              <div class="relative flex h-full w-full items-center justify-center">
+                <img
+                  src="/icons/whatsapp-icon.png"
+                  alt="WhatsApp"
+                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+                />
+              </div>
+            </button>
+            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
+              >WhatsApp</span
+            >
+          </div>
 
-      <span class="app-card-label">
-        Profile
-      </span>
+          <!-- AGREEMENTS -->
+          <div class="flex flex-col items-center gap-1.5">
+            <button
+              (click)="openAgreements()"
+              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-amber-500 to-orange-600 shadow-[0_12px_28px_rgba(245,158,11,.28)] transition-all duration-200 active:scale-90"
+            >
+              <div
+                class="pointer-events-none absolute -left-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+              ></div>
+              <div
+                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+              ></div>
+              <div class="relative flex h-full w-full items-center justify-center">
+                <img
+                  src="/icons/agreements-icon.png"
+                  alt="Agreements"
+                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+                />
+              </div>
+            </button>
+            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
+              >Agreements</span
+            >
+          </div>
 
-    </div>
+          <!-- CAREERS -->
+          <div class="flex flex-col items-center gap-1.5">
+            <button
+              (click)="openCareers()"
+              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-rose-500 to-pink-600 shadow-[0_12px_28px_rgba(244,63,94,.28)] transition-all duration-200 active:scale-90"
+            >
+              <div
+                class="pointer-events-none absolute -right-5 -bottom-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+              ></div>
+              <div
+                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+              ></div>
+              <div class="relative flex h-full w-full items-center justify-center">
+                <img
+                  src="/icons/career-icon.png"
+                  alt="Careers"
+                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+                />
+              </div>
+            </button>
+            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
+              >Careers</span
+            >
+          </div>
 
-
-    <!-- ===================================================== -->
-    <!-- ADMIN DASHBOARD                                        -->
-    <!-- ===================================================== -->
-
-    <div class="app-item">
-
-      <button
-        type="button"
-        (click)="navigateToAdminDashboard()"
-        class="app-card app-icon-admin group"
-        aria-label="Admin Dashboard"
-      >
-
-        <div class="app-card-glow"></div>
-        <div class="app-card-shine"></div>
-        <div class="app-card-inner"></div>
-
-        <div class="app-card-content">
-          <img
-            src="/icons/admin-icon.png"
-            alt=""
-            aria-hidden="true"
-            class="app-card-image"
-          />
+          <!-- EMPLOYEE -->
+          <div class="flex flex-col items-center gap-1.5">
+            <button
+              (click)="openUsers()"
+              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-blue-500 to-indigo-600 shadow-[0_12px_28px_rgba(59,130,246,.28)] transition-all duration-200 active:scale-90"
+            >
+              <div
+                class="pointer-events-none absolute -left-5 -bottom-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+              ></div>
+              <div
+                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+              ></div>
+              <div class="relative flex h-full w-full items-center justify-center">
+                <img
+                  src="/icons/employee-icon.png"
+                  alt="Employee"
+                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+                />
+              </div>
+            </button>
+            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
+              >Employee</span
+            >
+          </div>
         </div>
 
-      </button>
+        <!-- ROW 3 -->
+        <div class="grid grid-cols-4 gap-6">
+          <!-- Cargo App -->
+          <div class="flex flex-col items-center gap-1.5">
+            <button
+              (click)="openCargoApp()"
+              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-cyan-300/20 bg-gradient-to-br from-cyan-500 to-sky-600 shadow-[0_12px_28px_rgba(6,182,212,.28)] transition-all duration-200 active:scale-90"
+            >
+              <div
+                class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+              ></div>
+              <div
+                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+              ></div>
+              <div class="relative flex h-full w-full items-center justify-center">
+                <img
+                  src="/icons/cargo-app-icon.png"
+                  alt="Cargo App"
+                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+                />
+              </div>
+            </button>
+            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
+              >Cargo App</span
+            >
+          </div>
 
-      <span class="app-card-label">
-        Admin Dashboard
-      </span>
+          <!-- Cargo Dashboard -->
+          <div class="flex flex-col items-center gap-1.5">
+            <button
+              (click)="openCargoDashboard()"
+              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-indigo-300/20 bg-gradient-to-br from-indigo-500 to-blue-600 shadow-[0_12px_28px_rgba(99,102,241,.28)] transition-all duration-200 active:scale-90"
+            >
+              <div
+                class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+              ></div>
+              <div
+                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+              ></div>
+              <div class="relative flex h-full w-full items-center justify-center">
+                <img
+                  src="/icons/cargo-dashboard-icon.png"
+                  alt="Cargo Dashboard"
+                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+                />
+              </div>
+            </button>
+            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
+              >Cargo Dashboard</span
+            >
+          </div>
 
-    </div>
+          <!-- Cargo Web -->
+          <div class="flex flex-col items-center gap-1.5">
+            <button
+              (click)="openCargoWeb()"
+              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-teal-300/20 bg-gradient-to-br from-teal-500 to-emerald-600 shadow-[0_12px_28px_rgba(20,184,166,.28)] transition-all duration-200 active:scale-90"
+            >
+              <div
+                class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+              ></div>
+              <div
+                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+              ></div>
+              <div class="relative flex h-full w-full items-center justify-center">
+                <img
+                  src="/icons/cargo-web-icon.png"
+                  alt="Cargo Web"
+                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+                />
+              </div>
+            </button>
+            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
+              >Cargo Web</span
+            >
+          </div>
 
-
-    <!-- ===================================================== -->
-    <!-- TASKS                                                  -->
-    <!-- ===================================================== -->
-
-    <div class="app-item">
-
-      <button
-        type="button"
-        (click)="navigateToDashboard()"
-        class="app-card app-icon-tasks group"
-        aria-label="Tasks"
-      >
-
-        <div class="app-card-glow"></div>
-        <div class="app-card-shine"></div>
-        <div class="app-card-inner"></div>
-
-        <div class="app-card-content">
-          <img
-            src="/icons/task-icon.png"
-            alt=""
-            aria-hidden="true"
-            class="app-card-image"
-          />
+          <!-- New Job Form -->
+          <div class="flex flex-col items-center gap-1.5">
+            <button
+              routerLink="/careers/form"
+              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-yellow-300/20 bg-gradient-to-br from-yellow-400 to-amber-600 shadow-[0_12px_28px_rgba(234,179,8,.28)] transition-all duration-200 active:scale-90"
+            >
+              <div
+                class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+              ></div>
+              <div
+                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+              ></div>
+              <div class="relative flex h-full w-full items-center justify-center">
+                <img
+                  src="/icons/job-icon.png"
+                  alt="New Job Form"
+                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+                />
+              </div>
+            </button>
+            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
+              >New Job Form</span
+            >
+          </div>
         </div>
 
-      </button>
+        <!-- ROW 4 -->
+        <div class="grid grid-cols-4 gap-6">
+          <!-- Attendance -->
+          <div class="flex flex-col items-center gap-1.5">
+            <button
+              (click)="openRestrictedSection('Attendance')"
+              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-sky-300/20 bg-gradient-to-br from-sky-500 to-cyan-600 shadow-[0_12px_28px_rgba(14,165,233,.28)] transition-all duration-200 active:scale-90"
+            >
+              <div
+                class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+              ></div>
+              <div
+                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+              ></div>
+              <div class="relative flex h-full w-full items-center justify-center">
+                <img
+                  src="/icons/attendance-icon.png"
+                  alt="Attendance"
+                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+                />
+              </div>
+            </button>
+            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
+              >Attendance</span
+            >
+          </div>
 
-      <span class="app-card-label">
-        Tasks
-      </span>
+          <!-- Live tracking -->
+          <div class="flex flex-col items-center gap-1.5">
+            <button
+              (click)="openRestrictedSection('Tracking')"
+              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-violet-300/20 bg-gradient-to-br from-violet-500 to-purple-600 shadow-[0_12px_28px_rgba(139,92,246,.28)] transition-all duration-200 active:scale-90"
+            >
+              <div
+                class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+              ></div>
+              <div
+                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+              ></div>
+              <div class="relative flex h-full w-full items-center justify-center">
+                <img
+                  src="/icons/live-tracking-icon.png"
+                  alt="Tracking"
+                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+                />
+              </div>
+            </button>
+            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
+              >Tracking</span
+            >
+          </div>
 
-    </div>
+          <!-- CCTV Monitoring -->
+          <div class="flex flex-col items-center gap-1.5">
+            <button
+              (click)="openRestrictedSection('CCTV')"
+              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-slate-300/20 bg-gradient-to-br from-slate-600 to-blue-700 shadow-[0_12px_28px_rgba(71,85,105,.30)] transition-all duration-200 active:scale-90"
+            >
+              <div
+                class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+              ></div>
+              <div
+                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+              ></div>
+              <div class="relative flex h-full w-full items-center justify-center">
+                <img
+                  src="/icons/cctv-icon.png"
+                  alt="CCTV Monitoring"
+                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+                />
+              </div>
+            </button>
+            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
+              >CCTV Monitoring</span
+            >
+          </div>
 
-
-    <!-- ===================================================== -->
-    <!-- PAYROLL                                                -->
-    <!-- ===================================================== -->
-
-    <div class="app-item">
-
-      <button
-        type="button"
-        (click)="openPayroll()"
-        class="app-card app-icon-payroll group"
-        aria-label="Payroll"
-      >
-
-        <div class="app-card-glow"></div>
-        <div class="app-card-shine"></div>
-        <div class="app-card-inner"></div>
-
-        <div class="app-card-content">
-          <img
-            src="/icons/payroll-icon.png"
-            alt=""
-            aria-hidden="true"
-            class="app-card-image"
-          />
+          <!-- IT Department -->
+          <div class="flex flex-col items-center gap-1.5">
+            <button
+              (click)="openRestrictedSection('IT Department')"
+              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-fuchsia-300/20 bg-gradient-to-br from-fuchsia-500 to-purple-600 shadow-[0_12px_28px_rgba(217,70,239,.28)] transition-all duration-200 active:scale-90"
+            >
+              <div
+                class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+              ></div>
+              <div
+                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+              ></div>
+              <div class="relative flex h-full w-full items-center justify-center">
+                <img
+                  src="/icons/it-icon.png"
+                  alt="IT Department"
+                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+                />
+              </div>
+            </button>
+            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
+              >IT Department</span
+            >
+          </div>
         </div>
 
-      </button>
+        <!-- ROW 5 -->
+        <div class="grid grid-cols-4 gap-6">
+          <!-- Cargo Accounts -->
+          <div class="flex flex-col items-center gap-1.5">
+            <button
+              (click)="openRestrictedSection('Cargo Accounts')"
+              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-orange-300/20 bg-gradient-to-br from-orange-500 to-red-600 shadow-[0_12px_28px_rgba(249,115,22,.30)] transition-all duration-200 active:scale-90"
+            >
+              <div
+                class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+              ></div>
+              <div
+                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+              ></div>
+              <div class="relative flex h-full w-full items-center justify-center">
+                <img
+                  src="/icons/cargo-accounts-icon.png"
+                  alt="Cargo Accounts"
+                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+                />
+              </div>
+            </button>
+            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
+              >Cargo Accounts</span
+            >
+          </div>
 
-      <span class="app-card-label">
-        Payroll
-      </span>
+          <!-- Construction -->
+          <div class="flex flex-col items-center gap-1.5">
+            <button
+              (click)="openRestrictedSection('Construction')"
+              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-stone-300/20 bg-gradient-to-br from-stone-500 to-amber-700 shadow-[0_12px_28px_rgba(120,113,108,.30)] transition-all duration-200 active:scale-90"
+            >
+              <div
+                class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+              ></div>
+              <div
+                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+              ></div>
+              <div class="relative flex h-full w-full items-center justify-center">
+                <img
+                  src="/icons/construction-accounts-icon.png"
+                  alt="Construction"
+                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+                />
+              </div>
+            </button>
+            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
+              >Construction</span
+            >
+          </div>
 
-    </div>
-
-  </div>
-
-
-  <!-- ======================================================= -->
-  <!-- ROW 2                                                    -->
-  <!-- ======================================================= -->
-
-  <div class="app-grid">
-
-    <!-- ===================================================== -->
-    <!-- WHATSAPP                                               -->
-    <!-- ===================================================== -->
-
-    <div class="app-item">
-
-      <button
-        type="button"
-        (click)="openRestrictedSection('WhatsApp')"
-        class="app-card app-icon-whatsapp group"
-        aria-label="WhatsApp"
-      >
-
-        <div class="app-card-glow"></div>
-        <div class="app-card-shine"></div>
-        <div class="app-card-inner"></div>
-
-        <div class="app-card-content">
-          <img
-            src="/icons/whatsapp-icon.png"
-            alt=""
-            aria-hidden="true"
-            class="app-card-image"
-          />
+          <!-- Inventory -->
+          <div class="flex flex-col items-center gap-1.5">
+            <button
+              (click)="openRestrictedSection('Inventory')"
+              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-blue-300/20 bg-gradient-to-br from-blue-500 to-cyan-600 shadow-[0_12px_28px_rgba(59,130,246,.30)] transition-all duration-200 active:scale-90"
+            >
+              <div
+                class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
+              ></div>
+              <div
+                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+              ></div>
+              <div class="relative flex h-full w-full items-center justify-center">
+                <img
+                  src="/icons/inventory-icon.png"
+                  alt="Inventory"
+                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+                />
+              </div>
+            </button>
+            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
+              >Inventory</span
+            >
+          </div>
         </div>
-
-      </button>
-
-      <span class="app-card-label">
-        WhatsApp
-      </span>
-
-    </div>
-
-
-    <!-- ===================================================== -->
-    <!-- AGREEMENTS                                             -->
-    <!-- ===================================================== -->
-
-    <div class="app-item">
-
-      <button
-        type="button"
-        (click)="openAgreements()"
-        class="app-card app-icon-agreements group"
-        aria-label="Agreements"
-      >
-
-        <div class="app-card-glow"></div>
-        <div class="app-card-shine"></div>
-        <div class="app-card-inner"></div>
-
-        <div class="app-card-content">
-          <img
-            src="/icons/agreements-icon.png"
-            alt=""
-            aria-hidden="true"
-            class="app-card-image"
-          />
-        </div>
-
-      </button>
-
-      <span class="app-card-label">
-        Agreements
-      </span>
-
-    </div>
-
-
-    <!-- ===================================================== -->
-    <!-- CAREERS                                                -->
-    <!-- ===================================================== -->
-
-    <div class="app-item">
-
-      <button
-        type="button"
-        (click)="openCareers()"
-        class="app-card app-icon-careers group"
-        aria-label="Careers"
-      >
-
-        <div class="app-card-glow"></div>
-        <div class="app-card-shine"></div>
-        <div class="app-card-inner"></div>
-
-        <div class="app-card-content">
-          <img
-            src="/icons/career-icon.png"
-            alt=""
-            aria-hidden="true"
-            class="app-card-image"
-          />
-        </div>
-
-      </button>
-
-      <span class="app-card-label">
-        Careers
-      </span>
-
-    </div>
-
-
-    <!-- ===================================================== -->
-    <!-- EMPLOYEE                                               -->
-    <!-- ===================================================== -->
-
-    <div class="app-item">
-
-      <button
-        type="button"
-        (click)="openUsers()"
-        class="app-card app-icon-employee group"
-        aria-label="Employee"
-      >
-
-        <div class="app-card-glow"></div>
-        <div class="app-card-shine"></div>
-        <div class="app-card-inner"></div>
-
-        <div class="app-card-content">
-          <img
-            src="/icons/employee-icon.png"
-            alt=""
-            aria-hidden="true"
-            class="app-card-image"
-          />
-        </div>
-
-      </button>
-
-      <span class="app-card-label">
-        Employee
-      </span>
-
-    </div>
-
-  </div>
-
-
-  <!-- ======================================================= -->
-  <!-- ROW 3                                                    -->
-  <!-- ======================================================= -->
-
-  <div class="app-grid">
-
-    <!-- ===================================================== -->
-    <!-- CARGO APP                                              -->
-    <!-- ===================================================== -->
-
-    <div class="app-item">
-
-      <button
-        type="button"
-        (click)="openCargoApp()"
-        class="app-card app-icon-cargo group"
-        aria-label="Cargo App"
-      >
-
-        <div class="app-card-glow"></div>
-        <div class="app-card-shine"></div>
-        <div class="app-card-inner"></div>
-
-        <div class="app-card-content">
-          <img
-            src="/icons/cargo-app-icon.png"
-            alt=""
-            aria-hidden="true"
-            class="app-card-image"
-          />
-        </div>
-
-      </button>
-
-      <span class="app-card-label">
-        Cargo App
-      </span>
-
-    </div>
-
-
-    <!-- ===================================================== -->
-    <!-- CARGO DASHBOARD                                        -->
-    <!-- ===================================================== -->
-
-    <div class="app-item">
-
-      <button
-        type="button"
-        (click)="openCargoDashboard()"
-        class="app-card app-icon-cargo-dashboard group"
-        aria-label="Cargo Dashboard"
-      >
-
-        <div class="app-card-glow"></div>
-        <div class="app-card-shine"></div>
-        <div class="app-card-inner"></div>
-
-        <div class="app-card-content">
-          <img
-            src="/icons/cargo-dashboard-icon.png"
-            alt=""
-            aria-hidden="true"
-            class="app-card-image"
-          />
-        </div>
-
-      </button>
-
-      <span class="app-card-label">
-        Cargo Dashboard
-      </span>
-
-    </div>
-
-
-    <!-- ===================================================== -->
-    <!-- CARGO WEB                                              -->
-    <!-- ===================================================== -->
-
-    <div class="app-item">
-
-      <button
-        type="button"
-        (click)="openCargoWeb()"
-        class="app-card app-icon-cargo-web group"
-        aria-label="Cargo Web"
-      >
-
-        <div class="app-card-glow"></div>
-        <div class="app-card-shine"></div>
-        <div class="app-card-inner"></div>
-
-        <div class="app-card-content">
-          <img
-            src="/icons/cargo-web-icon.png"
-            alt=""
-            aria-hidden="true"
-            class="app-card-image"
-          />
-        </div>
-
-      </button>
-
-      <span class="app-card-label">
-        Cargo Web
-      </span>
-
-    </div>
-
-
-    <!-- ===================================================== -->
-    <!-- NEW JOB FORM                                           -->
-    <!-- ===================================================== -->
-
-    <div class="app-item">
-
-      <button
-        type="button"
-        routerLink="/careers/form"
-        class="app-card app-icon-job group"
-        aria-label="New Job Form"
-      >
-
-        <div class="app-card-glow"></div>
-        <div class="app-card-shine"></div>
-        <div class="app-card-inner"></div>
-
-        <div class="app-card-content">
-          <img
-            src="/icons/job-icon.png"
-            alt=""
-            aria-hidden="true"
-            class="app-card-image"
-          />
-        </div>
-
-      </button>
-
-      <span class="app-card-label">
-        New Job Form
-      </span>
-
-    </div>
-
-  </div>
-
-
-  <!-- ======================================================= -->
-  <!-- ROW 4                                                    -->
-  <!-- ======================================================= -->
-
-  <div class="app-grid">
-
-    <!-- ===================================================== -->
-    <!-- ATTENDANCE                                             -->
-    <!-- ===================================================== -->
-
-    <div class="app-item">
-
-      <button
-        type="button"
-        (click)="openRestrictedSection('Attendance')"
-        class="app-card app-icon-attendance group"
-        aria-label="Attendance"
-      >
-
-        <div class="app-card-glow"></div>
-        <div class="app-card-shine"></div>
-        <div class="app-card-inner"></div>
-
-        <div class="app-card-content">
-          <img
-            src="/icons/attendance-icon.png"
-            alt=""
-            aria-hidden="true"
-            class="app-card-image"
-          />
-        </div>
-
-      </button>
-
-      <span class="app-card-label">
-        Attendance
-      </span>
-
-    </div>
-
-
-    <!-- ===================================================== -->
-    <!-- TRACKING                                               -->
-    <!-- ===================================================== -->
-
-    <div class="app-item">
-
-      <button
-        type="button"
-        (click)="openRestrictedSection('Tracking')"
-        class="app-card app-icon-tracking group"
-        aria-label="Tracking"
-      >
-
-        <div class="app-card-glow"></div>
-        <div class="app-card-shine"></div>
-        <div class="app-card-inner"></div>
-
-        <div class="app-card-content">
-          <img
-            src="/icons/live-tracking-icon.png"
-            alt=""
-            aria-hidden="true"
-            class="app-card-image"
-          />
-        </div>
-
-      </button>
-
-      <span class="app-card-label">
-        Tracking
-      </span>
-
-    </div>
-
-
-    <!-- ===================================================== -->
-    <!-- CCTV MONITORING                                        -->
-    <!-- ===================================================== -->
-
-    <div class="app-item">
-
-      <button
-        type="button"
-        (click)="openRestrictedSection('CCTV')"
-        class="app-card app-icon-cctv group"
-        aria-label="CCTV Monitoring"
-      >
-
-        <div class="app-card-glow"></div>
-        <div class="app-card-shine"></div>
-        <div class="app-card-inner"></div>
-
-        <div class="app-card-content">
-          <img
-            src="/icons/cctv-icon.png"
-            alt=""
-            aria-hidden="true"
-            class="app-card-image"
-          />
-        </div>
-
-      </button>
-
-      <span class="app-card-label">
-        CCTV Monitoring
-      </span>
-
-    </div>
-
-
-    <!-- ===================================================== -->
-    <!-- IT DEPARTMENT                                          -->
-    <!-- ===================================================== -->
-
-    <div class="app-item">
-
-      <button
-        type="button"
-        (click)="openRestrictedSection('IT Department')"
-        class="app-card app-icon-it group"
-        aria-label="IT Department"
-      >
-
-        <div class="app-card-glow"></div>
-        <div class="app-card-shine"></div>
-        <div class="app-card-inner"></div>
-
-        <div class="app-card-content">
-          <img
-            src="/icons/it-icon.png"
-            alt=""
-            aria-hidden="true"
-            class="app-card-image"
-          />
-        </div>
-
-      </button>
-
-      <span class="app-card-label">
-        IT Department
-      </span>
-
-    </div>
-
-  </div>
-
-
-  <!-- ======================================================= -->
-  <!-- ROW 5                                                    -->
-  <!-- ======================================================= -->
-
-  <div class="app-grid">
-
-    <!-- ===================================================== -->
-    <!-- CARGO ACCOUNTS                                         -->
-    <!-- ===================================================== -->
-
-    <div class="app-item">
-
-      <button
-        type="button"
-        (click)="openRestrictedSection('Cargo Accounts')"
-        class="app-card app-icon-cargo-accounts group"
-        aria-label="Cargo Accounts"
-      >
-
-        <div class="app-card-glow"></div>
-        <div class="app-card-shine"></div>
-        <div class="app-card-inner"></div>
-
-        <div class="app-card-content">
-          <img
-            src="/icons/cargo-accounts-icon.png"
-            alt=""
-            aria-hidden="true"
-            class="app-card-image"
-          />
-        </div>
-
-      </button>
-
-      <span class="app-card-label">
-        Cargo Accounts
-      </span>
-
-    </div>
-
-
-    <!-- ===================================================== -->
-    <!-- CONSTRUCTION                                           -->
-    <!-- ===================================================== -->
-
-    <div class="app-item">
-
-      <button
-        type="button"
-        (click)="openRestrictedSection('Construction')"
-        class="app-card app-icon-construction group"
-        aria-label="Construction"
-      >
-
-        <div class="app-card-glow"></div>
-        <div class="app-card-shine"></div>
-        <div class="app-card-inner"></div>
-
-        <div class="app-card-content">
-          <img
-            src="/icons/construction-accounts-icon.png"
-            alt=""
-            aria-hidden="true"
-            class="app-card-image"
-          />
-        </div>
-
-      </button>
-
-      <span class="app-card-label">
-        Construction
-      </span>
-
-    </div>
-
-
-    <!-- ===================================================== -->
-    <!-- INVENTORY                                              -->
-    <!-- ===================================================== -->
-
-    <div class="app-item">
-
-      <button
-        type="button"
-        (click)="openRestrictedSection('Inventory')"
-        class="app-card app-icon-inventory group"
-        aria-label="Inventory"
-      >
-
-        <div class="app-card-glow"></div>
-        <div class="app-card-shine"></div>
-        <div class="app-card-inner"></div>
-
-        <div class="app-card-content">
-          <img
-            src="/icons/inventory-icon.png"
-            alt=""
-            aria-hidden="true"
-            class="app-card-image"
-          />
-        </div>
-
-      </button>
-
-      <span class="app-card-label">
-        Inventory
-      </span>
-
-    </div>
-
-
-    <!-- ===================================================== -->
-    <!-- EMPTY GRID SPACE                                       -->
-    <!-- ===================================================== -->
-
-    <div
-      class="app-item pointer-events-none"
-      aria-hidden="true"
-    >
-    </div>
-
-  </div>
-
-</div>
+      </div>
 
       <!-- =================================================== -->
-      <!-- MIDDLE (DATE + CLOCK + BUSINESS CARD) -->
+      <!--  BUSINESS CARD -->
       <!-- =================================================== -->
       <div class="flex-1 flex justify-between mt-5 flex-col gap-5 min-h-0">
         <div class="">
-          <!-- =================================================== -->
-          <!-- DATE + CLOCK -->
-          <!-- =================================================== -->
-          <!-- <div class="grid grid-cols-2 gap-3 mb-4 shrink-0">
-  
-            <div
-              class="relative aspect-square overflow-hidden rounded-[24%] border border-white/10 bg-black/45 p-3.5 shadow-[0_15px_35px_rgba(0,0,0,.25)] backdrop-blur-xl"
-            >
-
-              <div
-                class="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full bg-fuchsia-500/20 blur-2xl"
-              ></div>
-
-              <div class="relative flex h-full flex-col justify-center">
-                <div class="flex items-baseline gap-1">
-                  <span class="text-sm font-black text-red-400">
-                    {{ currentDate | date: 'EEE' }}
-                  </span>
-
-                  <span class="text-sm font-medium text-white/80">
-                    {{ currentDate | date: 'MMM' }}
-                  </span>
-                </div>
-
-                <p class="mt-1 text-5xl font-black leading-none tracking-tight text-white">
-                  {{ currentDate | date: 'dd' }}
-                </p>
-
-                <p class="mt-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-white/40">
-                  {{ currentDate | date: 'yyyy' }}
-                </p>
-              </div>
-            </div>
-
-
-            <div
-              class="relative aspect-square overflow-hidden rounded-[24%] border border-white/60 bg-white/90 shadow-[0_15px_35px_rgba(0,0,0,.25)]"
-            >
-             
-              <div
-                class="absolute inset-[10%] rounded-[20%] border-[3px] border-dashed border-slate-300/80"
-              ></div>
-
-              <div class="relative flex h-full items-center justify-center">
-                <div class="text-center">
-                  <div class="text-[30px] font-black leading-none tracking-tight text-slate-900">
-                    {{ currentTime }}
-                  </div>
-
-                  <p class="mt-2 text-[8px] font-bold uppercase tracking-[0.2em] text-slate-400">
-                    Local Time
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div> -->
-
           <!-- ========================================================= -->
           <!-- BUSINESS CARD — LANDSCAPE ON MOBILE -->
           <!-- ========================================================= -->
@@ -1058,13 +736,11 @@
                 <!-- LEFT — IDENTITY -->
                 <!-- =================================================== -->
 
-                <div
-                  class="flex w-[45%] flex-col items-center justify-center border-r border-white/10 px-3"
-                >
+                <div class="flex w-[45%] flex-col items-center justify-center px-3">
                   <!-- PROFILE -->
                   <div class="relative mb-2">
                     <div
-                      class="h-[76px] w-[76px] overflow-hidden rounded-xl border-[3px] border-white/40 bg-gradient-to-br from-purple-600 to-pink-500 shadow-[0_0_30px_rgba(255,255,255,0.15)]"
+                      class="h-[76px] w-[76px] overflow-hidden rounded-xl border-[3px] border-violet-400/60 bg-gradient-to-br from-[#14052b] via-[#211044] to-[#080713] shadow-[0_0_8px_rgba(168,85,247,.55),0_0_22px_rgba(139,92,246,.30),inset_0_1px_1px_rgba(255,255,255,.18)] from-purple-600 to-pink-500"
                     >
                       <img
                         *ngIf="currentUser.id && !imageError"
@@ -1088,24 +764,54 @@
                     ></span>
                   </div>
 
-                  <!-- NAME -->
+                  <!-- ================================================= -->
+                  <!-- PROFILE DETAILS                                   -->
+                  <!-- ================================================= -->
 
-                  <h2
-                    class="w-full truncate px-1 text-center text-[13px] font-black tracking-wide text-white"
-                  >
-                    {{ currentUser.fullName || currentUser.email.split('@')[0] }}
-                  </h2>
+                  <div class="relative mt-1 w-full text-center">
+                    <!-- ================================================= -->
+                    <!-- NAME                                              -->
+                    <!-- ================================================= -->
 
-                  <!-- DESIGNATION -->
-
-                  <div
-                    class="mt-1 max-w-[95%] truncate rounded-full border border-white/10 bg-white/5 px-2.5 py-1 backdrop-blur-md"
-                  >
-                    <span
-                      class="block truncate text-[7px] font-black uppercase tracking-[0.18em] text-purple-300"
+                    <h2
+                      class="relative z-10 w-full truncate px-1 text-[13px] font-black leading-tight tracking-wide text-white drop-shadow-[0_2px_6px_rgba(0,0,0,.65)]"
                     >
-                      {{ currentUser.positionDescription || currentUser.role }}
-                    </span>
+                      {{ currentUser.fullName || currentUser.email.split('@')[0] }}
+                    </h2>
+
+                    <!-- ================================================= -->
+                    <!-- DESIGNATION                                       -->
+                    <!-- ================================================= -->
+
+                    <div
+                      class="relative mx-auto mt-1 w-fit max-w-[100%] overflow-hidden rounded-full border border-violet-300/20 px-3 py-[4px] shadow-[inset_0_1px_1px_rgba(255,255,255,.12)] backdrop-blur-md"
+                    >
+                      <!-- subtle glow -->
+                      <div
+                        class="pointer-events-none absolute inset-x-3 top-0 h-px rounded-full bg-gradient-to-r from-transparent via-violet-300/40 to-transparent"
+                      ></div>
+
+                      <span
+                        class="relative z-10 block truncate text-[7px] font-black uppercase leading-none tracking-[0.18em] text-violet-200/90"
+                      >
+                        {{ currentUser.positionDescription || currentUser.role }}
+                      </span>
+                    </div>
+
+                    <!-- ================================================= -->
+                    <!-- SIGNATURE                                         -->
+                    <!-- ================================================= -->
+
+                    <div class="relative mx-auto mt-1 h-[27px] w-[115px]">
+                      <!-- Signature glow -->
+                      <div
+                        class="pointer-events-none absolute left-1/2 top-1/2 h-5 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-500/20 blur-xl"
+                      ></div>
+
+                      <div class="profile-signature alex-brush-regular">
+                        {{ currentUser.fullName || currentUser.email.split('@')[0] }}
+                      </div>
+                    </div>
                   </div>
                 </div>
 
@@ -1121,7 +827,7 @@
 
                     <div class="flex min-w-0 items-center gap-2">
                       <div
-                        class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-purple-200"
+                        class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#d6b56d]"
                       >
                         <svg
                           class="h-3.5 w-3.5"
@@ -1145,7 +851,7 @@
                       </div>
 
                       <div class="min-w-0">
-                        <p class="text-[6px] font-bold uppercase tracking-[0.18em] text-white/40">
+                        <p class="text-[6px] font-bold uppercase tracking-[0.18em] text-[#d6b56d]">
                           Email Address
                         </p>
 
@@ -1159,7 +865,7 @@
 
                     <div class="flex min-w-0 items-center gap-2">
                       <div
-                        class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-blue-200"
+                        class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#d6b56d]"
                       >
                         <svg
                           class="h-3.5 w-3.5"
@@ -1177,7 +883,7 @@
                       </div>
 
                       <div class="min-w-0">
-                        <p class="text-[6px] font-bold uppercase tracking-[0.18em] text-white/40">
+                        <p class="text-[6px] font-bold uppercase tracking-[0.18em] text-[#d6b56d]">
                           Direct Line
                         </p>
 
@@ -1198,7 +904,7 @@
 
                     <div class="flex min-w-0 items-center gap-2">
                       <div
-                        class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-rose-200"
+                        class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#d6b56d]"
                       >
                         <svg
                           class="h-3.5 w-3.5"
@@ -1222,7 +928,7 @@
                       </div>
 
                       <div class="min-w-0">
-                        <p class="text-[6px] font-bold uppercase tracking-[0.18em] text-white/40">
+                        <p class="text-[6px] font-bold uppercase tracking-[0.18em] text-[#d6b56d]">
                           Office
                         </p>
 
@@ -1308,19 +1014,18 @@
           </div>
         </div>
 
-
         <!-- ===================================================== -->
         <!-- FULL SCREEN BUSINESS CARD -->
         <!-- ===================================================== -->
 
         <div
           *ngIf="isBusinessCardExpanded"
-          class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 p-4 backdrop-blur-xl sm:p-8"
+          class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 p-4 backdrop-blur-xl sm:p-8 "
           (click)="closeBusinessCard()"
         >
           <!-- Expanded card -->
           <div
-            class="relative max-h-[95vh] w-full max-w-[1200px] overflow-auto rounded-[2rem] border border-white/20 bg-gray-900 shadow-[0_30px_100px_rgba(0,0,0,.65)]"
+            class="relative max-h-[95vh] w-full max-w-[1200px] overflow-hidden rounded-[2rem] border border-white/20 bg-gray-900 shadow-[0_30px_100px_rgba(0,0,0,.65)]"
             (click)="$event.stopPropagation()"
           >
             <!-- Background image -->
@@ -1349,52 +1054,90 @@
               <!-- LEFT -->
               <!-- ================================================= -->
 
+              <!-- ================================================= -->
+              <!-- PROFILE                                            -->
+              <!-- ================================================= -->
+
               <div
                 class="flex w-full flex-col items-center justify-center border-b border-white/10 p-6 sm:p-8 md:w-[45%] md:border-b-0 md:border-r md:p-12"
               >
-                <!-- Profile -->
+                <!-- ================================================= -->
+                <!-- PROFILE IMAGE                                      -->
+                <!-- ================================================= -->
+
                 <div class="relative mb-5">
                   <div
-                    class="h-28 w-28 overflow-hidden rounded-2xl border-[4px] border-white/40 shadow-[0_0_40px_rgba(255,255,255,.15)] sm:h-36 sm:w-36 md:h-44 md:w-44"
+                    class="h-28 w-28 overflow-hidden rounded-2xl border-[4px] border-violet-400/60 bg-gradient-to-br from-[#14052b] via-[#211044] to-[#080713] shadow-[ 0_0_10px_rgba(168,85,247,.55), 0_0_35px_rgba(139,92,246,.30), inset_0_1px_1px_rgba(255,255,255,.18) ] sm:h-36 sm:w-36 md:h-44 md:w-44"
                   >
                     <img
                       *ngIf="currentUser.id && !imageError"
                       [src]="apiUrl + '/users/' + currentUser.id + '/avatar?t=' + avatarTimestamp"
                       (error)="imageError = true"
-                      class="h-full w-full object-cover"
+                      class="h-full w-full object-cover transition-transform duration-700"
                       alt="Profile"
                     />
 
                     <div
                       *ngIf="!currentUser.id || imageError"
-                      class="flex h-full w-full items-center justify-center bg-gradient-to-br from-purple-600 to-pink-500 text-4xl font-black text-white"
+                      class="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#7c3aed] via-[#6d28d9] to-[#1e1038] text-4xl font-black text-white"
                     >
                       {{ getInitials() }}
                     </div>
                   </div>
 
-                  <!-- Online -->
+                  <!-- ================================================= -->
+                  <!-- ONLINE STATUS                                      -->
+                  <!-- ================================================= -->
+
                   <div
-                    class="absolute bottom-2 right-2 h-6 w-6 rounded-full border-[3px] border-gray-900 bg-emerald-400 shadow-[0_0_15px_rgba(52,211,153,.6)]"
+                    class="absolute bottom-2 right-2 h-6 w-6 rounded-full border-[3px] border-[#10091d] bg-emerald-400 shadow-[ 0_0_8px_rgba(52,211,153,.95), 0_0_16px_rgba(52,211,153,.65) ]"
                   ></div>
                 </div>
 
-                <!-- Name -->
+                <!-- ================================================= -->
+                <!-- NAME                                                -->
+                <!-- ================================================= -->
+
                 <h2
-                  class="text-center text-2xl font-black tracking-wide text-white sm:text-3xl md:text-4xl"
+                  class="profile-name-font w-full truncate text-center text-2xl font-black leading-tight tracking-wide text-white drop-shadow-[0_2px_6px_rgba(0,0,0,.65)] sm:text-3xl md:text-4xl"
                 >
                   {{ currentUser.fullName || currentUser.email?.split('@')[0] }}
                 </h2>
 
-                <!-- Designation -->
+                <!-- ================================================= -->
+                <!-- DESIGNATION                                        -->
+                <!-- ================================================= -->
+
                 <div
-                  class="mt-3 inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-2 backdrop-blur-md"
+                  class="mt-3 flex w-fit max-w-[90%] items-center justify-center rounded-full border border-violet-300/20 bg-gradient-to-r from-violet-500/[0.10] via-white/[0.06] to-violet-500/[0.10] px-4 py-2 shadow-[inset_0_1px_1px_rgba(255,255,255,.12)] backdrop-blur-md"
                 >
                   <span
-                    class="bg-gradient-to-r from-purple-300 to-pink-300 bg-clip-text text-xs font-black uppercase tracking-[0.2em] text-transparent sm:text-sm"
+                    class="profile-name-font block truncate text-center text-xs font-black uppercase leading-none tracking-[0.2em] text-violet-200/90 sm:text-sm"
                   >
                     {{ currentUser.positionDescription || currentUser.role }}
                   </span>
+                </div>
+
+                <!-- ================================================= -->
+                <!-- SIGNATURE                                          -->
+                <!-- ================================================= -->
+
+                <div
+                  class="relative mt-3 flex w-full items-center justify-center overflow-visible h-[42px]"
+                >
+                  <!-- Signature ambient glow -->
+
+                  <div
+                    class="pointer-events-none absolute left-1/2 top-1/2 h-7 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-500/15 blur-2xl"
+                  ></div>
+
+                  <!-- Signature -->
+
+                  <div
+                    class="profile-signature alex-brush-regular relative z-10 flex w-full items-center justify-center whitespace-nowrap text-center text-[24px] leading-none text-[#d6b56d] drop-shadow-[0_2px_4px_rgba(0,0,0,.75)] sm:text-[27px] md:text-[30px]"
+                  >
+                    {{ currentUser.fullName || currentUser.email?.split('@')[0] }}
+                  </div>
                 </div>
               </div>
 
@@ -1407,7 +1150,7 @@
                   <!-- EMAIL -->
                   <div class="flex items-center gap-4">
                     <div
-                      class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-purple-200"
+                      class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#d6b56d]"
                     >
                       <svg
                         class="h-5 w-5"
@@ -1427,11 +1170,11 @@
                     </div>
 
                     <div class="min-w-0">
-                      <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
+                      <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-[#d6b56d]">
                         Email Address
                       </p>
 
-                      <p class="truncate font-medium text-white/90">
+                      <p class="truncate text-sm font-medium text-white/90">
                         {{ currentUser.email }}
                       </p>
                     </div>
@@ -1440,7 +1183,7 @@
                   <!-- PHONE -->
                   <div class="flex items-center gap-4">
                     <div
-                      class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-blue-200"
+                      class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#d6b56d]"
                     >
                       <svg
                         class="h-5 w-5"
@@ -1458,15 +1201,15 @@
                     </div>
 
                     <div>
-                      <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
+                      <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-[#d6b56d]">
                         Direct Line
                       </p>
 
-                      <p class="font-medium text-white/90">
+                      <p class="text-sm font-medium text-white/90">
                         {{ currentUser.primaryNumber || 'Not provided' }}
                       </p>
 
-                      <p class="font-medium text-white/90">
+                      <p class="text-sm font-medium text-white/90">
                         {{ currentUser.secondaryNumber || 'Not provided' }}
                       </p>
                     </div>
@@ -1475,7 +1218,7 @@
                   <!-- OFFICE -->
                   <div class="flex items-center gap-4">
                     <div
-                      class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-rose-200"
+                      class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#d6b56d]"
                     >
                       <svg
                         class="h-5 w-5"
@@ -1499,11 +1242,11 @@
                     </div>
 
                     <div>
-                      <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
+                      <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-[#d6b56d]">
                         Office
                       </p>
 
-                      <p class="font-medium leading-snug text-white/90">
+                      <p class="text-sm font-medium leading-snug text-white/90">
                         Captain International<br />
                         Riyadh, Saudi Arabia
                       </p>
@@ -1513,20 +1256,20 @@
 
                 <!-- QR -->
                 <div
-                  class="mt-8 flex items-center justify-between gap-4 border-t border-white/10 pt-6"
+                  class="mt-2 flex items-center justify-between gap-4 border-t border-white/10 pt-6"
                 >
                   <div>
                     <p class="text-[10px] font-black uppercase tracking-[0.2em] text-white/40">
                       Connect Digitally
                     </p>
 
-                    <p class="mt-2 text-xs font-bold uppercase tracking-widest text-purple-300">
+                    <p class="mt-2 text-xs font-bold uppercase tracking-widest text-[#d6b56d]">
                       Scan Code →
                     </p>
                   </div>
 
                   <div
-                    class="shrink-0 rotate-2 rounded-2xl border-[3px] border-white/90 bg-white p-2.5 shadow-[0_10px_30px_rgba(0,0,0,.5)] transition hover:rotate-0"
+                    class="shrink-0 rotate-2 rounded-2xl border-[3px] shadow-[0_10px_30px_rgba(0,0,0,.5)] transition hover:rotate-0"
                   >
                     <qrcode
                       [qrdata]="
@@ -1545,7 +1288,6 @@
         </div>
       </div>
     </div>
-
 
     <!-- Expanded Agreements Full Screen Overlay -->
     <div
@@ -2117,8 +1859,6 @@
   </div>
 </div>
 
-
-
 <!-- ===================================================== -->
 <!-- ACCESS DENIED POPUP -->
 <!-- ===================================================== -->
@@ -2126,82 +1866,41 @@
 @if (showAccessDenied) {
   <!-- Backdrop -->
   <div
-    class="fixed inset-0 z-[9999] flex items-center justify-center
-           bg-slate-950/55 px-5 backdrop-blur-md"
+    class="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/55 px-5 backdrop-blur-md"
     (click)="closeAccessDenied()"
   >
-
     <!-- Modal -->
     <div
-      class="relative w-full max-w-[340px] overflow-hidden rounded-[28px]
-             border border-white/50
-             bg-white/85
-             p-6
-             shadow-[0_30px_80px_rgba(15,23,42,.35)]
-             backdrop-blur-2xl
-             animate-access-popup"
+      class="relative w-full max-w-[340px] overflow-hidden rounded-[28px] border border-white/50 bg-white/85 p-6 shadow-[0_30px_80px_rgba(15,23,42,.35)] backdrop-blur-2xl animate-access-popup"
       (click)="$event.stopPropagation()"
     >
-
       <!-- Pink/Purple glow -->
       <div
-        class="pointer-events-none absolute -right-12 -top-12
-               h-32 w-32 rounded-full
-               bg-violet-400/25 blur-3xl"
+        class="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-violet-400/25 blur-3xl"
       ></div>
 
       <div
-        class="pointer-events-none absolute -bottom-12 -left-12
-               h-28 w-28 rounded-full
-               bg-fuchsia-400/20 blur-3xl"
+        class="pointer-events-none absolute -bottom-12 -left-12 h-28 w-28 rounded-full bg-fuchsia-400/20 blur-3xl"
       ></div>
 
       <!-- Close -->
       <button
         type="button"
         (click)="closeAccessDenied()"
-        class="absolute right-4 top-4
-               flex h-8 w-8 items-center justify-center
-               rounded-full
-               border border-slate-200/80
-               bg-white/70
-               text-slate-400
-               transition-all
-               hover:bg-white
-               hover:text-slate-700
-               active:scale-90"
+        class="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full border border-slate-200/80 bg-white/70 text-slate-400 transition-all hover:bg-white hover:text-slate-700 active:scale-90"
       >
-        <svg
-          class="h-4 w-4"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M6 6l12 12M18 6L6 18"
-          />
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
         </svg>
       </button>
 
       <!-- Icon -->
       <div class="relative flex justify-center">
-
         <div
-          class="flex h-16 w-16 items-center justify-center
-                 rounded-[20px]
-                 border border-violet-200/70
-                 bg-gradient-to-br from-violet-100 to-fuchsia-100
-                 shadow-[0_12px_30px_rgba(139,92,246,.18)]"
+          class="flex h-16 w-16 items-center justify-center rounded-[20px] border border-violet-200/70 bg-gradient-to-br from-violet-100 to-fuchsia-100 shadow-[0_12px_30px_rgba(139,92,246,.18)]"
         >
           <div
-            class="flex h-11 w-11 items-center justify-center
-                   rounded-full
-                   bg-gradient-to-br from-violet-500 to-fuchsia-500
-                   text-white
-                   shadow-[0_8px_20px_rgba(139,92,246,.30)]"
+            class="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white shadow-[0_8px_20px_rgba(139,92,246,.30)]"
           >
             <svg
               class="h-5 w-5"
@@ -2210,90 +1909,42 @@
               stroke="currentColor"
               stroke-width="2"
             >
-              <rect
-                x="5"
-                y="10"
-                width="14"
-                height="10"
-                rx="2"
-              />
+              <rect x="5" y="10" width="14" height="10" rx="2" />
 
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M8 10V7a4 4 0 018 0v3"
-              />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 10V7a4 4 0 018 0v3" />
 
-              <path
-                stroke-linecap="round"
-                d="M12 14v2"
-              />
+              <path stroke-linecap="round" d="M12 14v2" />
             </svg>
           </div>
         </div>
-
       </div>
 
       <!-- Content -->
       <div class="relative mt-5 text-center">
-
-        <p
-          class="text-[10px] font-black uppercase
-                 tracking-[0.18em]
-                 text-violet-500"
-        >
+        <p class="text-[10px] font-black uppercase tracking-[0.18em] text-violet-500">
           Access Restricted
         </p>
 
-        <h3
-          class="mt-2 text-xl font-black tracking-tight
-                 text-slate-900"
-        >
-          No Access
-        </h3>
+        <h3 class="mt-2 text-xl font-black tracking-tight text-slate-900">No Access</h3>
 
-        <p
-          class="mx-auto mt-2 max-w-[270px]
-                 text-sm font-medium leading-5
-                 text-slate-500"
-        >
+        <p class="mx-auto mt-2 max-w-[270px] text-sm font-medium leading-5 text-slate-500">
           You don't have access to
-          <span class="font-bold text-slate-700">
-            {{ accessDeniedSection }}
-          </span>.
+          <span class="font-bold text-slate-700"> {{ accessDeniedSection }} </span>.
         </p>
 
-        <p
-          class="mt-1 text-xs font-medium text-slate-400"
-        >
+        <p class="mt-1 text-xs font-medium text-slate-400">
           Please contact your administrator if you need access.
         </p>
-
       </div>
 
       <!-- Button -->
       <button
         type="button"
         (click)="closeAccessDenied()"
-        class="relative mt-6 w-full
-               rounded-2xl
-               border border-violet-300/30
-               bg-gradient-to-r
-               from-violet-500
-               to-fuchsia-500
-               px-5 py-3
-               text-sm font-bold
-               text-white
-               shadow-[0_10px_25px_rgba(139,92,246,.28)]
-               transition-all
-               hover:-translate-y-0.5
-               hover:shadow-[0_14px_30px_rgba(139,92,246,.35)]
-               active:translate-y-0
-               active:scale-[.98]"
+        class="relative mt-6 w-full rounded-2xl border border-violet-300/30 bg-gradient-to-r from-violet-500 to-fuchsia-500 px-5 py-3 text-sm font-bold text-white shadow-[0_10px_25px_rgba(139,92,246,.28)] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_30px_rgba(139,92,246,.35)] active:translate-y-0 active:scale-[.98]"
       >
         Got it
       </button>
-
     </div>
   </div>
 }
