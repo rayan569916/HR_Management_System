@@ -36,4 +36,20 @@ public interface ServiceRequestRepository extends JpaRepository<ServiceRequest, 
 
     @Query("SELECT r FROM ServiceRequest r WHERE r.requester.id = :userId OR r.assignee.id = :userId")
     List<ServiceRequest> findByRequesterIdOrAssigneeId(@Param("userId") Long userId);
+
+    long countByDepartmentId(Long departmentId);
+
+    @Query("SELECT COUNT(r) FROM ServiceRequest r WHERE r.requester.id = :userId OR r.assignee.id = :userId")
+    long countByRequesterIdOrAssigneeId(@Param("userId") Long userId);
+
+    @Query("SELECT COUNT(r) FROM ServiceRequest r WHERE r.status = :status AND r.department.id = :deptId")
+    long countByStatusAndDepartmentId(@Param("status") RequestStatus status, @Param("deptId") Long deptId);
+
+    long countByRequesterId(Long requesterId);
+    long countByAssigneeId(Long assigneeId);
+    long countByStatusAndRequesterId(RequestStatus status, Long requesterId);
+    long countByStatusAndAssigneeId(RequestStatus status, Long assigneeId);
+    
+    @Query("SELECT COUNT(r) FROM ServiceRequest r WHERE r.status IN :statuses AND r.requester.id = :requesterId")
+    long countByStatusInAndRequesterId(@Param("statuses") List<RequestStatus> statuses, @Param("requesterId") Long requesterId);
 }

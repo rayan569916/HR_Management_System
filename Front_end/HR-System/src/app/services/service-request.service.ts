@@ -241,4 +241,16 @@ export class ServiceRequestService {
     if (file) formData.append('file', file, file.name);
     return this.http.post(`${this.BaseUrl}/${requestId}/comment`, formData);
   }
+
+  /**
+   * Downloads a chat attachment via HttpClient so the JWT token is
+   * automatically included (via the auth interceptor).
+   * Returns an observable that resolves to a Blob.
+   */
+  downloadAttachment(attachmentUrl: string): Observable<Blob> {
+    const fullUrl = attachmentUrl.startsWith('http')
+      ? attachmentUrl
+      : environment.apiUrl + attachmentUrl;
+    return this.http.get(fullUrl, { responseType: 'blob' });
+  }
 }

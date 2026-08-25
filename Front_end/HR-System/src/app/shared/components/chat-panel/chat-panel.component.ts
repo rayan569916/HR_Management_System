@@ -315,41 +315,103 @@ export class ChatPanelComponent implements OnChanges {
   // ATTACHMENT
   // ============================================================
 
+  /** Max file size before we attempt compression: 10 MB */
+  private readonly MAX_FILE_BYTES = 10 * 1024 * 1024;
+
   onFileSelected(event: Event): void {
 
-    const input =
-      event.target as HTMLInputElement;
+    const input = event.target as HTMLInputElement;
+    const file  = input.files?.[0] ?? null;
 
-    const file =
-      input.files?.[0] ?? null;
+    if (!file) return;
 
+    if (file.size > this.MAX_FILE_BYTES) {
+      // Images — compress in-browser via canvas
+      if (file.type.startsWith('image/')) {
+        this.compressImage(file).then(compressed => {
+          this.attachedFile = compressed;
+          const reader = new FileReader();
+          reader.onload = e => { this.attachPreview = e.target?.result as string; };
+          reader.readAsDataURL(compressed);
+        });
+      } else {
+        // Non-image over 10 MB — reject
+        alert(`File "${file.name}" exceeds the 10 MB limit and cannot be compressed. Please choose a smaller file.`);
+        input.value = '';
+      }
+      return;
+    }
 
     this.attachedFile = file;
 
-
-    if (
-      file &&
-      file.type.startsWith('image/')
-    ) {
-
-      const reader =
-        new FileReader();
-
-
-      reader.onload = (e) => {
-
-        this.attachPreview =
-          e.target?.result as string;
-
-      };
-
-
+    if (file.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onload = e => { this.attachPreview = e.target?.result as string; };
       reader.readAsDataURL(file);
-
     } else {
-
       this.attachPreview = null;
     }
+  }
+
+  /**
+   * Compress an image file via canvas to a JPEG, targeting ≤ 9 MB.
+   * Quality is stepped down until the output fits.
+   */
+  private compressImage(file: File): Promise<File> {
+    return new Promise(resolve => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = ev => {
+        const img = new Image();
+        img.src = ev.target?.result as string;
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width  = img.width;
+          canvas.height = img.height;
+          const ctx = canvas.getContext('2d')!;
+          ctx.drawImage(img, 0, 0);
+
+          let quality = 0.85;
+          const tryCompress = () => {
+            canvas.toBlob(blob => {
+              if (!blob) { resolve(file); return; }
+              if (blob.size <= this.MAX_FILE_BYTES || quality <= 0.1) {
+                resolve(new File([blob], file.name, { type: 'image/jpeg' }));
+              } else {
+                quality -= 0.1;
+                tryCompress();
+              }
+            }, 'image/jpeg', quality);
+          };
+          tryCompress();
+        };
+      };
+    });
+  }
+
+  /**
+   * Force-download an attachment via HttpClient (JWT token included automatically).
+   * Fetches as a Blob, creates a temporary object URL, clicks a hidden <a>,
+   * then revokes the URL — page never navigates away.
+   */
+  downloadAttachment(url: string, fileName: string): void {
+    this.requestService.downloadAttachment(url).subscribe({
+      next: (blob) => {
+        const objectUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = objectUrl;
+        a.download = fileName || 'attachment';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        // Release memory after a short delay
+        setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+      },
+      error: (err) => {
+        console.error('Failed to download attachment:', err);
+      }
+    });
   }
 
 

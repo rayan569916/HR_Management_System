@@ -44,4 +44,7 @@ public class RequestComment {
     @Lob
     @Column(name = "attachment_data")
     private byte[] attachmentData;
+
+    @Column(name = "attachment_path")
+    private String attachmentPath;
 }

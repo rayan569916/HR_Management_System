@@ -717,7 +717,17 @@ public class ServiceRequestService {
             try {
                 comment.setAttachmentFileName(file.getOriginalFilename());
                 comment.setAttachmentContentType(file.getContentType());
-                comment.setAttachmentData(compressBytes(file.getBytes()));
+                
+                String uploadDir = "uploads/chats/";
+                java.nio.file.Path dir = java.nio.file.Paths.get(uploadDir).toAbsolutePath();
+                java.nio.file.Files.createDirectories(dir);
+                String fileName = java.util.UUID.randomUUID() + "_" + file.getOriginalFilename();
+                java.nio.file.Path target = dir.resolve(fileName);
+                java.nio.file.Files.copy(file.getInputStream(), target, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                
+                comment.setAttachmentPath(uploadDir + fileName);
+                // No longer compressing and storing inside DB:
+                // comment.setAttachmentData(compressBytes(file.getBytes()));
             } catch (java.io.IOException e) {
                 throw new RuntimeException("Failed to read file", e);
             }
@@ -779,35 +789,40 @@ public class ServiceRequestService {
         try {
             com.captain.requestservice.entity.User currentUser = getCurrentUser();
             Long currentUserId = currentUser.getId();
-            
-            List<ServiceRequest> allRequests;
+            Long departmentId = currentUser.getDepartment() != null ? currentUser.getDepartment().getId() : null;
+
+            long totalRequests;
             if (role.equals("SUPER_ADMIN") || role.equals("ADMINISTRATOR")) {
-                allRequests = repository.findAll();
+                totalRequests = repository.count();
             } else if (role.equals("DEPARTMENT_MANAGER")) {
-                allRequests = repository.findByDepartmentId(currentUser.getDepartment().getId());
+                totalRequests = departmentId != null ? repository.countByDepartmentId(departmentId) : 0;
             } else {
-                allRequests = repository.findByRequesterIdOrAssigneeId(currentUserId); // Employee/Admin Assistant just needs their own stats, filtering in-memory
+                totalRequests = repository.countByRequesterIdOrAssigneeId(currentUserId);
             }
 
-            long totalRequests = allRequests.size();
-            long totalInprogressBasedDepartment = allRequests.stream()
-                .filter(r -> r.getStatus() == RequestStatus.IN_PROGRESS && r.getDepartment() != null && r.getDepartment().equals(currentUser.getDepartment()))
-                .count();
+            long totalInprogressBasedDepartment = departmentId != null ? 
+                repository.countByStatusAndDepartmentId(RequestStatus.IN_PROGRESS, departmentId) : 0;
 
-            long totalRequestByMe = allRequests.stream().filter(r -> r.getRequester() != null && r.getRequester().getId().equals(currentUserId)).count();
-            long totalAssignedToMe = allRequests.stream().filter(r -> r.getAssignee() != null && r.getAssignee().getId().equals(currentUserId)).count();
+            long totalRequestByMe = repository.countByRequesterId(currentUserId);
+            long totalAssignedToMe = repository.countByAssigneeId(currentUserId);
 
-            long totalApprovedRequestByMe = allRequests.stream().filter(r -> r.getStatus() == RequestStatus.APPROVED && r.getRequester() != null && r.getRequester().getId().equals(currentUserId)).count();
-            long totalApprovedAssignedToMe = allRequests.stream().filter(r -> r.getStatus() == RequestStatus.APPROVED && r.getAssignee() != null && r.getAssignee().getId().equals(currentUserId)).count();
+            long totalApprovedRequestByMe = repository.countByStatusAndRequesterId(RequestStatus.APPROVED, currentUserId);
+            long totalApprovedAssignedToMe = repository.countByStatusAndAssigneeId(RequestStatus.APPROVED, currentUserId);
 
-            long totalInprogressAssignedToMe = allRequests.stream().filter(r -> r.getStatus() == RequestStatus.IN_PROGRESS && r.getAssignee() != null && r.getAssignee().getId().equals(currentUserId)).count();
-            long totalInprogressRequestByMe = allRequests.stream().filter(r -> r.getStatus() == RequestStatus.IN_PROGRESS && r.getRequester() != null && r.getRequester().getId().equals(currentUserId)).count();
+            long totalInprogressAssignedToMe = repository.countByStatusAndAssigneeId(RequestStatus.IN_PROGRESS, currentUserId);
+            long totalInprogressRequestByMe = repository.countByStatusAndRequesterId(RequestStatus.IN_PROGRESS, currentUserId);
 
-            long totalCompletedAssignedToMe = allRequests.stream().filter(r -> r.getStatus() == RequestStatus.CLOSED && r.getAssignee() != null && r.getAssignee().getId().equals(currentUserId)).count();
-            long totalCompletedRequestToMe = allRequests.stream().filter(r -> r.getStatus().name().contains("REJECTED") && r.getRequester() != null && r.getRequester().getId().equals(currentUserId)).count();
+            long totalCompletedAssignedToMe = repository.countByStatusAndAssigneeId(RequestStatus.CLOSED, currentUserId);
+            
+            List<RequestStatus> rejectedStatuses = java.util.Arrays.asList(
+                RequestStatus.REJECTED_BY_MANAGER, 
+                RequestStatus.REJECTED_BY_ADMIN, 
+                RequestStatus.REJECTED_BY_SUPER_ADMIN
+            );
+            long totalCompletedRequestToMe = repository.countByStatusInAndRequesterId(rejectedStatuses, currentUserId);
 
-            long totalUserCompletedWaitingRequesterApprovalRequestByMe = allRequests.stream().filter(r -> r.getStatus() == RequestStatus.USER_COMPLETED_WAITING_REQUESTER_APPROVAL && r.getRequester() != null && r.getRequester().getId().equals(currentUserId)).count();
-            long totalUserCompletedWaitingRequesterApprovalAssignedToMe = allRequests.stream().filter(r -> r.getStatus() == RequestStatus.USER_COMPLETED_WAITING_REQUESTER_APPROVAL && r.getAssignee() != null && r.getAssignee().getId().equals(currentUserId)).count();
+            long totalUserCompletedWaitingRequesterApprovalRequestByMe = repository.countByStatusAndRequesterId(RequestStatus.USER_COMPLETED_WAITING_REQUESTER_APPROVAL, currentUserId);
+            long totalUserCompletedWaitingRequesterApprovalAssignedToMe = repository.countByStatusAndAssigneeId(RequestStatus.USER_COMPLETED_WAITING_REQUESTER_APPROVAL, currentUserId);
 
             stats.setTotalRequests(totalRequests);
             stats.setTotalInprogressBasedDepartment(totalInprogressBasedDepartment);
@@ -833,6 +848,13 @@ public class ServiceRequestService {
     public com.captain.requestservice.entity.RequestComment getCommentAttachment(Long commentId) {
         com.captain.requestservice.entity.RequestComment comment = requestCommentRepository.findById(commentId)
             .orElseThrow(() -> new RuntimeException("Comment not found"));
+
+        // New path: file stored on server filesystem — attachmentData stays null
+        if (comment.getAttachmentPath() != null && !comment.getAttachmentPath().isBlank()) {
+            return comment; // Controller reads directly from disk via UrlResource
+        }
+
+        // Legacy path: file was stored as compressed blob in DB
         if (comment.getAttachmentData() != null) {
             comment.setAttachmentData(decompressBytes(comment.getAttachmentData()));
         }

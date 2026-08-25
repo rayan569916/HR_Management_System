@@ -32,5 +32,15 @@ public class WebMvcConfig implements WebMvcConfigurer {
         registry.addResourceHandler("/public/images/careers/**")
                 .addResourceLocations(careerResourceLocation)
                 .setCachePeriod(3600); // 1 hour cache
+
+        Path chatUploadDir = Paths.get("uploads/chats").toAbsolutePath();
+        String chatResourceLocation = chatUploadDir.toUri().toString();
+        if (!chatResourceLocation.endsWith("/")) {
+            chatResourceLocation += "/";
+        }
+
+        registry.addResourceHandler("/public/files/chats/**")
+                .addResourceLocations(chatResourceLocation)
+                .setCachePeriod(0); // No cache — always serve latest
     }
 }

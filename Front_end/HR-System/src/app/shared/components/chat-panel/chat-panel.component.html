@@ -163,6 +163,7 @@
               class="mt-1 max-w-full overflow-hidden rounded-xl border border-white/[0.10] bg-[#1a1738]"
             >
               @if (isImage(msg.attachmentUrl)) {
+                <!-- Image: click to view full size -->
                 <a [href]="resolveUrl(msg.attachmentUrl)" target="_blank" rel="noopener">
                   <img
                     [src]="resolveUrl(msg.attachmentUrl)"
@@ -171,11 +172,12 @@
                   />
                 </a>
               } @else {
-                <a
-                  [href]="resolveUrl(msg.attachmentUrl)"
-                  target="_blank"
-                  rel="noopener"
-                  class="flex max-w-full items-center gap-2 bg-[#252047] px-2.5 py-1.5 transition-all hover:bg-[#30275c]"
+                <!-- Non-image: click to auto-download -->
+                <button
+                  type="button"
+                  (click)="downloadAttachment(msg.attachmentUrl, msg.attachmentFileName ?? 'attachment')"
+                  class="flex max-w-full w-full items-center gap-2 bg-[#252047] px-2.5 py-1.5 transition-all hover:bg-[#30275c] text-left"
+                  [title]="'Download ' + (msg.attachmentFileName ?? 'attachment')"
                 >
                   <svg
                     class="h-3.5 w-3.5 shrink-0 text-violet-300"
@@ -187,14 +189,14 @@
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       stroke-width="2"
-                      d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"
+                      d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
                     />
                   </svg>
 
                   <span class="max-w-[140px] truncate text-[10px] font-bold text-white/65">
                     {{ msg.attachmentFileName ?? 'Download file' }}
                   </span>
-                </a>
+                </button>
               }
             </div>
           }
@@ -273,6 +275,32 @@
       <!-- ================================================= -->
 
       <div class="flex items-end gap-2">
+        <!-- ================================================= -->
+        <!-- ATTACH BUTTON                                      -->
+        <!-- ================================================= -->
+
+        <!-- Hidden file input -->
+        <input
+          #fileInput
+          type="file"
+          accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip,.rar"
+          class="hidden"
+          (change)="onFileSelected($event)"
+        />
+
+        <button
+          type="button"
+          (click)="fileInput.click()"
+          [disabled]="isSending()"
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-300/[0.12] bg-[#252047] text-white/40 transition-all hover:border-violet-300/30 hover:bg-[#2b2554] hover:text-violet-300 active:scale-95 disabled:cursor-not-allowed disabled:opacity-30 md:h-11 md:w-11"
+          title="Attach file (max 10 MB)"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
+          </svg>
+        </button>
+
         <!-- ================================================= -->
         <!-- TEXTAREA                                          -->
         <!-- ================================================= -->

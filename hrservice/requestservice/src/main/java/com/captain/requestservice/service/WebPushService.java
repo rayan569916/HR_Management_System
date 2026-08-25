@@ -77,6 +77,7 @@ public class WebPushService {
         }
     }
 
+    @org.springframework.scheduling.annotation.Async
     public void sendPush(Long userId, String title, String body, String actionUrl) {
         List<UserPushSubscription> subscriptions = subscriptionRepository.findByUserIdAndIsActiveTrue(userId);
         if (subscriptions.isEmpty()) {

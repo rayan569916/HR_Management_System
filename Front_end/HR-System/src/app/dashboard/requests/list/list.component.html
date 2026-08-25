@@ -586,9 +586,6 @@
     </div>
   </div>
 
-  <!-- ===================================================== -->
-  <!-- DESKTOP REQUESTS TABLE -->
-  <!-- ===================================================== -->
 
 <!-- ===================================================== -->
 <!-- DESKTOP TABLE — AMPHION STYLE -->
@@ -721,7 +718,7 @@
                      tracking-[0.14em]
                      text-violet-200/60"
             >
-              Dept
+              Assignee
             </th>
 
             <!-- PRIORITY -->
@@ -859,18 +856,52 @@
 
             <td class="px-5 py-5">
 
-              <span
-                class="whitespace-nowrap
-                       text-xs
-                       font-semibold
-                       text-white/60
+<div class="flex min-w-0 items-center gap-2.5">
 
-                       transition-colors duration-300
+    <!-- AVATAR -->
 
-                       group-hover/row:text-violet-100/90"
-              >
-                {{ req.department || 'Unassigned' }}
-              </span>
+    <img
+      [src]="
+        req.assigneeId
+          ? apiUrl + '/users/' + req.assigneeId + '/avatar'
+          : 'https://ui-avatars.com/api/?name=' +
+            (req.assignee || 'U') +
+            '&background=0ea5e9&color=fff&size=64'
+      "
+      (error)="
+        $any($event.target).src =
+          'https://ui-avatars.com/api/?name=' +
+          (req.assignee || 'U') +
+          '&background=0ea5e9&color=fff&size=64'
+      "
+      class="h-8 w-8 shrink-0 rounded-full border border-violet-300/30 object-cover shadow-[0_0_10px_rgba(139,92,246,0.25)]"
+      alt="Assignee"
+    />
+
+    <!-- NAME + DEPARTMENT -->
+
+    <div class="min-w-0 flex-1">
+
+      <!-- Assignee -->
+
+      <p
+        class="truncate text-[11px] font-bold text-white/90 transition-colors duration-300 group-hover/row:text-white xl:text-xs"
+        [title]="req.assignee || 'Unassigned'"
+      >
+        {{ req.assignee || 'Unassigned' }}
+      </p>
+
+      <!-- Department -->
+
+      <p
+        class="mt-0.5 truncate text-[9px] font-medium text-white/40 xl:text-[10px]"
+        [title]="req.department || 'No department'"
+      >
+        {{ req.department || 'No department' }}
+      </p>
+
+    </div>
+  </div>
 
             </td>
 
@@ -1183,9 +1214,7 @@
     </div>
   </div>
 
-  <!-- ===================================================== -->
-  <!-- DETAILS MODAL -->
-  <!-- ===================================================== -->
+
 <!-- ===================================================== -->
 <!-- REQUEST DETAILS MODAL — PURPLE / FUCHSIA GLASS STYLE -->
 <!-- ===================================================== -->
@@ -1278,335 +1307,425 @@
                to-transparent"
       ></div>
 
+<!-- ================================================= -->
+<!-- STICKY REQUEST HEADER                            -->
+<!-- ================================================= -->
+
+<div
+  class="sticky top-0 z-[500]
+         border-b border-white/[0.08]
+         bg-[#160b2b]/[0.97]
+         backdrop-blur-2xl
+         shadow-[0_12px_32px_rgba(0,0,0,0.42),inset_0_1px_1px_rgba(255,255,255,0.07)]"
+>
+  <!-- ================================================= -->
+  <!-- TOP GLASS REFLECTION                              -->
+  <!-- ================================================= -->
+
+  <div
+    class="pointer-events-none absolute left-[7%] right-[7%] top-0
+           z-20 h-px
+           bg-gradient-to-r
+           from-transparent via-white/35 to-transparent"
+  ></div>
+
+
+  <!-- ================================================= -->
+  <!-- ACTION BUTTONS                                    -->
+  <!-- ================================================= -->
+
+  <div
+    *ngIf="isWaitingRequesterApproval(selectedRequest())"
+    class="absolute right-3 top-3 z-[600]
+           flex items-center gap-1.5
+           sm:right-4 sm:top-4"
+  >
+
+    <!-- ================================================= -->
+    <!-- REOPEN                                             -->
+    <!-- ================================================= -->
+
+    <button
+      type="button"
+      (click)="openReopenModal(selectedRequest()!)"
+      [disabled]="isSubmitting()"
+      title="Reopen Request"
+      class="group/reopen relative flex h-9 w-9
+             shrink-0 items-center justify-center
+             overflow-hidden rounded-xl
+             border border-blue-300/35
+             bg-blue-500/[0.10]
+             text-blue-200
+             shadow-[inset_0_1px_1px_rgba(255,255,255,0.10)]
+             backdrop-blur-xl
+             transition-all duration-300
+             hover:-translate-y-[1px]
+             hover:border-blue-300/70
+             hover:bg-blue-500/[0.18]
+             hover:text-white
+             hover:shadow-[0_0_18px_rgba(59,130,246,0.22)]
+             active:scale-[0.94]
+             disabled:cursor-not-allowed
+             disabled:opacity-40
+             sm:w-auto sm:px-2.5"
+    >
+      <svg
+        class="relative z-10 h-4 w-4
+               transition-transform duration-300
+               group-hover/reopen:-rotate-12"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M1 4v6h6M23 20v-6h-6M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"
+        />
+      </svg>
+
+      <span class="hidden text-[10px] font-bold sm:inline">
+        Reopen
+      </span>
+    </button>
+
+
+    <!-- ================================================= -->
+    <!-- CLOSE                                               -->
+    <!-- ================================================= -->
+
+    <button
+      type="button"
+      (click)="openCloseModal(selectedRequest()!)"
+      [disabled]="isSubmitting()"
+      title="Close Request"
+      class="group/request-close relative flex h-9 w-9
+             shrink-0 items-center justify-center
+             overflow-hidden rounded-xl
+             border border-emerald-300/35
+             bg-emerald-500/[0.10]
+             text-emerald-200
+             shadow-[inset_0_1px_1px_rgba(255,255,255,0.10)]
+             backdrop-blur-xl
+             transition-all duration-300
+             hover:-translate-y-[1px]
+             hover:border-emerald-300/70
+             hover:bg-emerald-500/[0.18]
+             hover:text-white
+             hover:shadow-[0_0_18px_rgba(16,185,129,0.22)]
+             active:scale-[0.94]
+             disabled:cursor-not-allowed
+             disabled:opacity-40
+             sm:w-auto sm:px-2.5"
+    >
+      <svg
+        class="relative z-10 h-4 w-4
+               transition-transform duration-300
+               group-hover/request-close:scale-110"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M5 13l4 4L19 7"
+        />
+      </svg>
+
+      <span class="hidden text-[10px] font-bold sm:inline">
+        Close
+      </span>
+    </button>
+
+
+    <!-- ================================================= -->
+    <!-- DISMISS                                             -->
+    <!-- ================================================= -->
+
+    <button
+      type="button"
+      (click)="closeDetails()"
+      title="Dismiss"
+      class="group/dismiss flex h-9 w-9
+             shrink-0 items-center justify-center
+             rounded-xl
+             border border-white/[0.10]
+             bg-white/[0.045]
+             text-white/45
+             shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]
+             backdrop-blur-xl
+             transition-all duration-300
+             hover:border-violet-300/35
+             hover:bg-violet-500/[0.10]
+             hover:text-white
+             hover:shadow-[0_0_18px_rgba(139,92,246,0.18)]
+             active:scale-[0.94]"
+    >
+      <svg
+        class="h-4 w-4
+               transition-transform duration-300
+               group-hover/dismiss:rotate-90"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M6 18L18 6M6 6l12 12"
+        />
+      </svg>
+    </button>
+
+  </div>
+
+
+  <!-- ================================================= -->
+  <!-- DEFAULT DISMISS                                    -->
+  <!-- ================================================= -->
+
+  <button
+    *ngIf="!isWaitingRequesterApproval(selectedRequest())"
+    type="button"
+    (click)="closeDetails()"
+    title="Dismiss"
+    class="group/dismiss absolute right-3 top-3 z-[600]
+           flex h-9 w-9 items-center justify-center
+           rounded-xl
+           border border-white/[0.10]
+           bg-white/[0.045]
+           text-white/45
+           shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]
+           backdrop-blur-xl
+           transition-all duration-300
+           hover:border-violet-300/35
+           hover:bg-violet-500/[0.10]
+           hover:text-white
+           hover:shadow-[0_0_18px_rgba(139,92,246,0.18)]
+           active:scale-[0.94]
+           sm:right-4 sm:top-4"
+  >
+    <svg
+      class="h-5 w-5 transition-transform duration-300
+             group-hover/dismiss:rotate-90"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M6 18L18 6M6 6l12 12"
+      />
+    </svg>
+  </button>
+
+
+  <!-- ================================================= -->
+  <!-- HEADER CONTENT                                    -->
+  <!-- ================================================= -->
+
+  <div
+    class="relative z-10
+           px-4 pb-3 pt-3
+           pr-[125px]
+           sm:px-5 sm:pb-4 sm:pt-4
+           sm:pr-[155px]"
+  >
+
+    <!-- ================================================= -->
+    <!-- REQUEST ID                                         -->
+    <!-- ================================================= -->
+
+    <div
+      class="font-mono text-[9px] font-bold
+             tracking-[0.12em] text-violet-200/65
+             sm:text-[10px]"
+    >
+      REQ-{{ selectedRequest()?.id }}
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- TITLE                                              -->
+    <!-- ================================================= -->
+
+    <h3
+      class="mt-0.5 max-w-full truncate
+             text-base font-bold leading-tight
+             text-white
+             sm:text-lg"
+      [title]="selectedRequest()?.title"
+    >
+      {{ selectedRequest()?.title }}
+    </h3>
+        <!-- STATUS / DEPARTMENT -->
+    <div class="mt-2 flex min-w-0 items-center gap-2">
+
+      <span
+        class="max-w-[220px] truncate rounded-full border border-violet-300/25 bg-violet-500/[0.10] px-2.5 py-1 text-[9px] font-bold uppercase tracking-wide text-violet-200 sm:max-w-[300px]"
+      >
+        {{ selectedRequest()?.status?.replaceAll('_', ' ') }}
+      </span>
+
+      <span
+        *ngIf="selectedRequest()?.department"
+        class="max-w-[180px] truncate rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-1 text-[9px] font-medium text-white/55"
+      >
+        {{ selectedRequest()?.department }}
+      </span>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- META                                               -->
+    <!-- ================================================= -->
+
+    <div
+      class="mt-3 grid grid-cols-2 gap-2
+             md:grid-cols-4 md:gap-2"
+    >
+
+
       <!-- ================================================= -->
-      <!-- HEADER -->
+      <!-- ASSIGNEE                                          -->
       <!-- ================================================= -->
 
       <div
-        class="relative z-10
-               border-b border-white/[0.08]
-               bg-white/[0.025]
-               px-4 pb-5 pt-5
-               sm:px-6 sm:pb-6 sm:pt-6"
+        class="min-w-0 rounded-xl
+               border border-white/[0.10]
+               bg-white/[0.055]
+               px-2.5 py-1.5
+               shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)]
+               backdrop-blur-xl
+               transition-all duration-300
+               hover:border-violet-300/25
+               hover:bg-violet-500/[0.07]"
       >
-        <!-- ================================================= -->
-        <!-- ACTION BUTTONS -->
-        <!-- ================================================= -->
+        <p
+          class="text-[8px] font-bold uppercase
+                 tracking-[0.12em] text-white/40"
+        >
+          Assignee
+        </p>
 
         <div
-          *ngIf="isWaitingRequesterApproval(selectedRequest())"
-          class="absolute right-3 top-3 z-30 flex items-center gap-1.5 sm:right-4 sm:top-4"
+          class="mt-0.5 flex min-w-0
+                 items-center gap-1.5"
         >
-          <!-- REOPEN -->
+          <img
+            [src]="
+              selectedRequest()?.assigneeId
+                ? apiUrl +
+                  '/users/' +
+                  selectedRequest()?.assigneeId +
+                  '/avatar'
+                : 'https://ui-avatars.com/api/?name=' +
+                  (selectedRequest()?.assignee || 'U') +
+                  '&background=0ea5e9&color=fff&size=64'
+            "
+            (error)="
+              $any($event.target).src =
+                'https://ui-avatars.com/api/?name=' +
+                (selectedRequest()?.assignee || 'U') +
+                '&background=0ea5e9&color=fff&size=64'
+            "
+            class="h-6 w-6 shrink-0 rounded-full
+                   border border-white/30
+                   object-cover
+                   shadow-[0_0_8px_rgba(14,165,233,0.25)]"
+            alt="Assignee"
+          />
 
-          <button
-            type="button"
-            (click)="openReopenModal(selectedRequest()!)"
-            [disabled]="isSubmitting()"
-            class="group/reopen relative flex h-9 items-center justify-center gap-1.5
-                   overflow-hidden rounded-xl
-                   border border-blue-300/40
-                   bg-gradient-to-r from-blue-500/[0.14] to-violet-500/[0.08]
-                   px-3
-                   text-xs font-bold text-blue-200
-                   shadow-[inset_0_1px_1px_rgba(255,255,255,0.10),0_0_12px_rgba(59,130,246,0.10)]
-                   transition-all duration-300
-                   hover:-translate-y-[1px]
-                   hover:border-blue-200/80
-                   hover:from-blue-500/[0.22]
-                   hover:to-violet-500/[0.16]
-                   hover:text-white
-                   hover:shadow-[0_0_20px_rgba(59,130,246,0.25)]
-                   active:scale-[0.97]
-                   disabled:cursor-not-allowed
-                   disabled:opacity-40"
+          <span
+            class="min-w-0 truncate
+                   text-[10px] font-semibold
+                   text-white/90"
           >
-            <span
-              class="pointer-events-none absolute inset-0 -translate-x-full
-                     bg-gradient-to-r from-transparent via-white/[0.10] to-transparent
-                     transition-transform duration-700
-                     group-hover/reopen:translate-x-full"
-            ></span>
-
-            <svg
-              class="relative z-10 h-4 w-4 transition-transform duration-300 group-hover/reopen:-rotate-12"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M1 4v6h6M23 20v-6h-6M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"
-              />
-            </svg>
-
-            <span class="relative z-10 hidden sm:inline">Reopen</span>
-          </button>
-
-          <!-- CLOSE -->
-
-          <button
-            type="button"
-            (click)="openCloseModal(selectedRequest()!)"
-            [disabled]="isSubmitting()"
-            class="group/close relative flex h-9 items-center justify-center gap-1.5
-                   overflow-hidden rounded-xl
-                   border border-emerald-300/40
-                   bg-gradient-to-r from-emerald-500/[0.14] to-teal-500/[0.08]
-                   px-3
-                   text-xs font-bold text-emerald-200
-                   shadow-[inset_0_1px_1px_rgba(255,255,255,0.10),0_0_12px_rgba(16,185,129,0.10)]
-                   transition-all duration-300
-                   hover:-translate-y-[1px]
-                   hover:border-emerald-200/80
-                   hover:from-emerald-500/[0.22]
-                   hover:to-teal-500/[0.16]
-                   hover:text-white
-                   hover:shadow-[0_0_20px_rgba(16,185,129,0.25)]
-                   active:scale-[0.97]
-                   disabled:cursor-not-allowed
-                   disabled:opacity-40"
-          >
-            <span
-              class="pointer-events-none absolute inset-0 -translate-x-full
-                     bg-gradient-to-r from-transparent via-white/[0.10] to-transparent
-                     transition-transform duration-700
-                     group-hover/close:translate-x-full"
-            ></span>
-
-            <svg
-              class="relative z-10 h-4 w-4 transition-transform duration-300 group-hover/close:scale-110"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M5 13l4 4L19 7"
-              />
-            </svg>
-
-            <span class="relative z-10 hidden sm:inline">Close</span>
-          </button>
-
-          <!-- DISMISS -->
-
-          <button
-            type="button"
-            (click)="closeDetails()"
-            class="group/dismiss flex h-9 w-9 items-center justify-center
-                   rounded-xl
-                   border border-white/[0.10]
-                   bg-white/[0.045]
-                   text-white/45
-                   shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]
-                   transition-all duration-300
-                   hover:border-violet-300/30
-                   hover:bg-violet-500/[0.08]
-                   hover:text-white
-                   hover:shadow-[0_0_18px_rgba(139,92,246,0.15)]
-                   active:scale-[0.95]"
-          >
-            <svg
-              class="h-4 w-4 transition-transform duration-300 group-hover/dismiss:rotate-90"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
-          </button>
-        </div>
-
-        <!-- DEFAULT DISMISS -->
-
-        <button
-          *ngIf="!isWaitingRequesterApproval(selectedRequest())"
-          type="button"
-          (click)="closeDetails()"
-          class="group/dismiss absolute right-4 top-4 z-30 flex h-9 w-9
-                 items-center justify-center rounded-xl
-                 border border-white/[0.10]
-                 bg-white/[0.045]
-                 text-white/45
-                 transition-all duration-300
-                 hover:border-violet-300/30
-                 hover:bg-violet-500/[0.08]
-                 hover:text-white
-                 hover:shadow-[0_0_18px_rgba(139,92,246,0.15)]
-                 active:scale-[0.95]"
-        >
-          <svg
-            class="h-5 w-5 transition-transform duration-300 group-hover/dismiss:rotate-90"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M6 18L18 6M6 6l12 12"
-            />
-          </svg>
-        </button>
-
-        <!-- ================================================= -->
-        <!-- REQUEST INFO -->
-        <!-- ================================================= -->
-
-        <div>
-          <!-- ID -->
-
-          <div
-            class="mb-1 font-mono text-[10px] font-bold
-                   tracking-[0.12em] text-violet-200/70"
-          >
-            REQ-{{ selectedRequest()?.id }}
-          </div>
-
-          <!-- TITLE -->
-
-          <h3
-            class="max-w-[72%] text-lg font-bold leading-tight
-                   text-white sm:text-xl"
-          >
-            {{ selectedRequest()?.title }}
-          </h3>
-
-          <!-- ================================================= -->
-          <!-- META -->
-          <!-- ================================================= -->
-
-          <div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
-            <!-- ASSIGNEE -->
-
-            <div
-              class="rounded-xl
-                     border border-white/[0.10]
-                     bg-white/[0.055]
-                     px-3 py-2
-                     shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)]
-                     transition-all duration-300
-                     hover:border-violet-300/25
-                     hover:bg-violet-500/[0.07]"
-            >
-              <p
-                class="text-[9px] font-bold uppercase
-                       tracking-[0.12em] text-white/45"
-              >
-                Assignee
-              </p>
-
-              <p
-                class="mt-0.5 truncate text-xs
-                       font-semibold text-white/90"
-              >
-                {{ selectedRequest()?.assignee || 'Unassigned' }}
-              </p>
-            </div>
-
-            <!-- DEPARTMENT -->
-
-            <div
-              class="rounded-xl
-                     border border-white/[0.10]
-                     bg-white/[0.055]
-                     px-3 py-2
-                     shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)]
-                     transition-all duration-300
-                     hover:border-violet-300/25
-                     hover:bg-violet-500/[0.07]"
-            >
-              <p
-                class="text-[9px] font-bold uppercase
-                       tracking-[0.12em] text-white/45"
-              >
-                Department
-              </p>
-
-              <p
-                class="mt-0.5 truncate text-xs
-                       font-semibold text-white/90"
-              >
-                {{ selectedRequest()?.department || 'N/A' }}
-              </p>
-            </div>
-
-            <!-- STATUS -->
-
-            <div
-              class="rounded-xl
-                     border border-violet-300/25
-                     bg-violet-500/[0.08]
-                     px-3 py-2
-                     shadow-[inset_0_1px_1px_rgba(255,255,255,0.08),0_0_14px_rgba(139,92,246,0.06)]
-                     transition-all duration-300
-                     hover:border-violet-300/40
-                     hover:bg-violet-500/[0.12]"
-            >
-              <p
-                class="text-[9px] font-bold uppercase
-                       tracking-[0.12em] text-violet-200/60"
-              >
-                Status
-              </p>
-
-              <p
-                class="mt-0.5 truncate text-xs
-                       font-bold text-violet-200"
-              >
-                {{ displayStatus(selectedRequest()?.status) }}
-              </p>
-            </div>
-          </div>
-
-          <!-- ================================================= -->
-          <!-- WAITING APPROVAL -->
-          <!-- ================================================= -->
-
-          <div
-            *ngIf="isWaitingRequesterApproval(selectedRequest())"
-            class="mt-4 overflow-hidden rounded-xl
-                   border border-amber-300/30
-                   bg-amber-500/[0.08]
-                   px-3 py-3
-                   text-xs leading-relaxed
-                   text-amber-100/80
-                   shadow-[inset_0_1px_1px_rgba(255,255,255,0.06),0_0_15px_rgba(245,158,11,0.06)]"
-          >
-            <div class="flex items-start gap-2">
-              <svg
-                class="mt-0.5 h-4 w-4 shrink-0 text-amber-300"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="1.8"
-                  d="M12 9v3m0 4h.01M10.29 3.86l-7.6 13.18A2 2 0 004.42 20h15.16a2 2 0 001.73-2.96l-7.6-13.18a2 2 0 00-3.42 0z"
-                />
-              </svg>
-
-              <span>
-                The assignee marked this request complete. Add a comment,
-                then close it or reopen it for more work.
-              </span>
-            </div>
-          </div>
+            {{ selectedRequest()?.assignee || 'Unassigned' }}
+          </span>
         </div>
       </div>
+
+
+      <!-- ================================================= -->
+      <!-- DEPARTMENT                                        -->
+      <!-- ================================================= -->
+
+      <div
+        class="min-w-0 rounded-xl
+               border border-white/[0.10]
+               bg-white/[0.055]
+               px-2.5 py-1.5
+               shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)]
+               backdrop-blur-xl
+               transition-all duration-300
+               hover:border-violet-300/25
+               hover:bg-violet-500/[0.07]"
+      >
+        <p
+          class="text-[8px] font-bold uppercase
+                 tracking-[0.12em] text-white/40"
+        >
+          Department
+        </p>
+
+        <p
+          class="mt-0.5 truncate
+                 text-[10px] font-semibold
+                 text-white/90"
+        >
+          {{ selectedRequest()?.department || 'N/A' }}
+        </p>
+      </div>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- WAITING APPROVAL                                  -->
+    <!-- ================================================= -->
+
+    <div
+      *ngIf="isWaitingRequesterApproval(selectedRequest())"
+      class="mt-2.5 flex items-start gap-2
+             rounded-xl
+             border border-amber-300/25
+             bg-amber-500/[0.07]
+             px-2.5 py-2
+             text-[9px] leading-relaxed
+             text-amber-100/75
+             shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)]"
+    >
+      <svg
+        class="mt-0.5 h-3.5 w-3.5 shrink-0
+               text-amber-300"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.8"
+          d="M12 9v3m0 4h.01M10.29 3.86l-7.6 13.18A2 2 0 004.42 20h15.16a2 2 0 001.73-2.96l-7.6-13.18a2 2 0 00-3.42 0z"
+        />
+      </svg>
+
+      <span>
+        The assignee marked this request complete. Add a comment,
+        then close it or reopen it for more work.
+      </span>
+    </div>
+
+  </div>
+</div>
 
       <!-- ================================================= -->
       <!-- DESCRIPTION + CHAT -->

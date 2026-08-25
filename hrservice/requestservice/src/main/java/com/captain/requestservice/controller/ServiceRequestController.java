@@ -197,16 +197,32 @@ public class ServiceRequestController {
     }
 
     @GetMapping("/comments/{commentId}/attachment")
-    public ResponseEntity<byte[]> getCommentAttachment(@PathVariable Long commentId) {
+    public ResponseEntity<Resource> getCommentAttachment(@PathVariable Long commentId) {
         try {
             com.captain.requestservice.entity.RequestComment comment = service.getCommentAttachment(commentId);
-            if (comment == null || comment.getAttachmentData() == null) {
+            if (comment == null) {
                 return ResponseEntity.notFound().build();
             }
+
+            Resource resource = null;
+            byte[] data = comment.getAttachmentData();
+
+            if (comment.getAttachmentPath() != null && !comment.getAttachmentPath().isEmpty()) {
+                Path filePath = Paths.get(comment.getAttachmentPath()).toAbsolutePath().normalize();
+                resource = new UrlResource(filePath.toUri());
+                if (!resource.exists()) {
+                    return ResponseEntity.notFound().build();
+                }
+            } else if (data != null) {
+                resource = new org.springframework.core.io.ByteArrayResource(data);
+            } else {
+                return ResponseEntity.notFound().build();
+            }
+
             return ResponseEntity.ok()
                     .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + comment.getAttachmentFileName() + "\"")
                     .contentType(MediaType.parseMediaType(comment.getAttachmentContentType() != null ? comment.getAttachmentContentType() : "application/octet-stream"))
-                    .body(comment.getAttachmentData());
+                    .body(resource);
         } catch (Exception e) {
             return ResponseEntity.internalServerError().build();
         }
