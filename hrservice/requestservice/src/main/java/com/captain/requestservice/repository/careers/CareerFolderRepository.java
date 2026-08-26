@@ -9,4 +9,5 @@ import java.util.Optional;
 @Repository
 public interface CareerFolderRepository extends JpaRepository<CareerFolder, Long> {
     Optional<CareerFolder> findByIsBinTrue();
+    Optional<CareerFolder> findByIsUnassignedTrue();
 }

@@ -365,6 +365,7 @@ public class CareerServiceImpl implements CareerService {
                 .iqamaPhotoPath(iqamaPath)
                 .cvPath(cvPath)
                 .humanVerImgPath(humanVerImgPath)
+                .folderId(getOrCreateUnassignedFolder().getId())
                 .status("PENDING")
                 .build();
 
@@ -772,6 +773,9 @@ public class CareerServiceImpl implements CareerService {
         if (Boolean.TRUE.equals(folder.getIsBin())) {
             throw new RuntimeException("Cannot modify the Bin folder");
         }
+        if (Boolean.TRUE.equals(folder.getIsUnassigned())) {
+            throw new RuntimeException("Cannot modify the Unassigned folder");
+        }
         folder.setName(request.getName());
         folder.setMinimumCount(request.getMinimumCount());
         folder.setPriorityOrder(request.getPriorityOrder());
@@ -807,8 +811,50 @@ public class CareerServiceImpl implements CareerService {
                 .minimumCount(folder.getMinimumCount())
                 .priorityOrder(folder.getPriorityOrder())
                 .isBin(folder.getIsBin())
+                .isUnassigned(folder.getIsUnassigned())
                 .applicantCount(count)
                 .build();
+    }
+
+    // ─── Unassigned Folder Helper ────────────────────────────────────────────────
+
+    private CareerFolder getOrCreateUnassignedFolder() {
+        return careerFolderRepository.findByIsUnassignedTrue()
+                .orElseGet(() -> careerFolderRepository.save(
+                        CareerFolder.builder()
+                                .name("Unassigned")
+                                .priorityOrder(0)
+                                .isBin(false)
+                                .isUnassigned(true)
+                                .build()));
+    }
+
+    @Override
+    @Transactional
+    public void deleteFolder(Long folderId) {
+        CareerFolder folder = careerFolderRepository.findById(folderId)
+                .orElseThrow(() -> new RuntimeException("Folder not found: " + folderId));
+
+        if (Boolean.TRUE.equals(folder.getIsBin())) {
+            throw new RuntimeException("Cannot delete the Bin folder");
+        }
+        if (Boolean.TRUE.equals(folder.getIsUnassigned())) {
+            throw new RuntimeException("Cannot delete the Unassigned folder");
+        }
+
+        // Move all applicants in this folder → Unassigned
+        CareerFolder unassigned = getOrCreateUnassignedFolder();
+        List<CareerApplication> applicants = careerApplicationRepository.findByFolderId(folderId);
+        applicants.forEach(app -> app.setFolderId(unassigned.getId()));
+        if (!applicants.isEmpty()) {
+            careerApplicationRepository.saveAll(applicants);
+        }
+
+        // Remove user folder-access rows for this folder
+        folderAccessRepository.deleteByFolderId(folderId);
+
+        // Delete the folder itself
+        careerFolderRepository.delete(folder);
     }
 
     @Override

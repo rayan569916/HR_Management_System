@@ -26,4 +26,8 @@ public class CareerFolder {
     @Column(nullable = false)
     @Builder.Default
     private Boolean isBin = false;
+
+    @Column(nullable = false)
+    @Builder.Default
+    private Boolean isUnassigned = false;
 }

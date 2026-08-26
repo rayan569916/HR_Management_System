@@ -28,6 +28,7 @@ public enum PayrollPermissionCode {
 
     // user management permissions
     USER_MANAGEMENT,
+    BANNER_MANAGEMENT,
 
     // daily reports permissions
     DAILY_REPORTS_MANAGEMENT,

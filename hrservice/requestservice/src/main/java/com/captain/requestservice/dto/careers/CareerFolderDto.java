@@ -15,7 +15,9 @@ public class CareerFolderDto {
     private Integer minimumCount;
     private Integer priorityOrder;
     private Boolean isBin;
+    private Boolean isUnassigned;
     private Long applicantCount;
 }
+
 
 

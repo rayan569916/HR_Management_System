@@ -172,6 +172,12 @@ public class CareersController {
         return ResponseEntity.noContent().build();
     }
 
+    @DeleteMapping("/management/folders/{id}")
+    public ResponseEntity<Void> deleteFolder(@PathVariable Long id) {
+        careerService.deleteFolder(id);
+        return ResponseEntity.noContent().build();
+    }
+
     @GetMapping("/management/users-with-career-access")
     public ResponseEntity<List<UserWithCareerAccessDto>> getUsersWithCareerAccess() {
         return ResponseEntity.ok(careerService.getUsersWithCareerAccess());

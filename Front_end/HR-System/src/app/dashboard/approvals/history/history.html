@@ -652,43 +652,40 @@
               <!-- ================================================= -->
 
               <td class="px-5 py-5">
-<div class="flex min-w-0 items-center gap-2.5">
+                <div class="flex min-w-0 items-center gap-2.5">
+                  <!-- AVATAR -->
 
-    <!-- AVATAR -->
+                  <img
+                    [src]="
+                      req.requesterId
+                        ? apiUrl + '/users/' + req.requesterId + '/avatar'
+                        : 'https://ui-avatars.com/api/?name=' +
+                          (req.assignee || 'U') +
+                          '&background=0ea5e9&color=fff&size=64'
+                    "
+                    (error)="
+                      $any($event.target).src =
+                        'https://ui-avatars.com/api/?name=' +
+                        (req.assignee || 'U') +
+                        '&background=0ea5e9&color=fff&size=64'
+                    "
+                    class="h-8 w-8 shrink-0 rounded-full border border-violet-300/30 object-cover shadow-[0_0_10px_rgba(139,92,246,0.25)]"
+                    alt="Assignee"
+                  />
 
-    <img
-      [src]="
-        req.requesterId
-          ? apiUrl + '/users/' + req.requesterId + '/avatar'
-          : 'https://ui-avatars.com/api/?name=' +
-            (req.assignee || 'U') +
-            '&background=0ea5e9&color=fff&size=64'
-      "
-      (error)="
-        $any($event.target).src =
-          'https://ui-avatars.com/api/?name=' +
-          (req.assignee || 'U') +
-          '&background=0ea5e9&color=fff&size=64'
-      "
-      class="h-8 w-8 shrink-0 rounded-full border border-violet-300/30 object-cover shadow-[0_0_10px_rgba(139,92,246,0.25)]"
-      alt="Assignee"
-    />
+                  <!-- NAME + DEPARTMENT -->
 
-    <!-- NAME + DEPARTMENT -->
+                  <div class="min-w-0 flex-1">
+                    <!-- Requester -->
 
-    <div class="min-w-0 flex-1">
-
-      <!-- Requester -->
-
-      <p
-        class="truncate text-[11px] font-bold text-white/90 transition-colors duration-300 group-hover/row:text-white xl:text-xs"
-        [title]="req.requesterName || 'Unassigned'"
-      >
-        {{ req.requesterName || 'Unassigned' }}
-      </p>
-
-    </div>
-  </div>
+                    <p
+                      class="truncate text-[11px] font-bold text-white/90 transition-colors duration-300 group-hover/row:text-white xl:text-xs"
+                      [title]="req.requesterName || 'Unassigned'"
+                    >
+                      {{ req.requesterName || 'Unassigned' }}
+                    </p>
+                  </div>
+                </div>
               </td>
 
               <!-- ================================================= -->
@@ -696,52 +693,49 @@
               <!-- ================================================= -->
 
               <td class="px-5 py-5">
-<div class="flex min-w-0 items-center gap-2.5">
+                <div class="flex min-w-0 items-center gap-2.5">
+                  <!-- AVATAR -->
 
-    <!-- AVATAR -->
+                  <img
+                    [src]="
+                      req.assigneeId
+                        ? apiUrl + '/users/' + req.assigneeId + '/avatar'
+                        : 'https://ui-avatars.com/api/?name=' +
+                          (req.assignee || 'U') +
+                          '&background=0ea5e9&color=fff&size=64'
+                    "
+                    (error)="
+                      $any($event.target).src =
+                        'https://ui-avatars.com/api/?name=' +
+                        (req.assignee || 'U') +
+                        '&background=0ea5e9&color=fff&size=64'
+                    "
+                    class="h-8 w-8 shrink-0 rounded-full border border-violet-300/30 object-cover shadow-[0_0_10px_rgba(139,92,246,0.25)]"
+                    alt="Assignee"
+                  />
 
-    <img
-      [src]="
-        req.assigneeId
-          ? apiUrl + '/users/' + req.assigneeId + '/avatar'
-          : 'https://ui-avatars.com/api/?name=' +
-            (req.assignee || 'U') +
-            '&background=0ea5e9&color=fff&size=64'
-      "
-      (error)="
-        $any($event.target).src =
-          'https://ui-avatars.com/api/?name=' +
-          (req.assignee || 'U') +
-          '&background=0ea5e9&color=fff&size=64'
-      "
-      class="h-8 w-8 shrink-0 rounded-full border border-violet-300/30 object-cover shadow-[0_0_10px_rgba(139,92,246,0.25)]"
-      alt="Assignee"
-    />
+                  <!-- NAME + DEPARTMENT -->
 
-    <!-- NAME + DEPARTMENT -->
+                  <div class="min-w-0 flex-1">
+                    <!-- Assignee -->
 
-    <div class="min-w-0 flex-1">
+                    <p
+                      class="truncate text-[11px] font-bold text-white/90 transition-colors duration-300 group-hover/row:text-white xl:text-xs"
+                      [title]="req.assignee || 'Unassigned'"
+                    >
+                      {{ req.assignee || 'Unassigned' }}
+                    </p>
 
-      <!-- Assignee -->
+                    <!-- Department -->
 
-      <p
-        class="truncate text-[11px] font-bold text-white/90 transition-colors duration-300 group-hover/row:text-white xl:text-xs"
-        [title]="req.assignee || 'Unassigned'"
-      >
-        {{ req.assignee || 'Unassigned' }}
-      </p>
-
-      <!-- Department -->
-
-      <p
-        class="mt-0.5 truncate text-[9px] font-medium text-white/40 xl:text-[10px]"
-        [title]="req.department || 'No department'"
-      >
-        {{ req.department || 'No department' }}
-      </p>
-
-    </div>
-  </div>
+                    <p
+                      class="mt-0.5 truncate text-[9px] font-medium text-white/40 xl:text-[10px]"
+                      [title]="req.department || 'No department'"
+                    >
+                      {{ req.department || 'No department' }}
+                    </p>
+                  </div>
+                </div>
               </td>
 
               <!-- ================================================= -->
@@ -752,111 +746,100 @@
                 <app-status-badge [statusValue]="req.status"></app-status-badge>
               </td>
 
-<!-- ================================================= -->
-<!-- ACTIONS -->
-<!-- ================================================= -->
+              <!-- ================================================= -->
+              <!-- ACTIONS -->
+              <!-- ================================================= -->
 
-<td
-  class="px-4 py-4 text-right xl:px-5"
-  (click)="$event.stopPropagation()"
->
-  <div class="flex items-center justify-end gap-1.5 xl:gap-2">
+              <td class="px-4 py-4 text-right xl:px-5" (click)="$event.stopPropagation()">
+                <div class="flex items-center justify-end gap-1.5 xl:gap-2">
+                  <!-- ================================================= -->
+                  <!-- REJECT -->
+                  <!-- ================================================= -->
 
-    <!-- ================================================= -->
-    <!-- REJECT -->
-    <!-- ================================================= -->
+                  <button
+                    *ngIf="req.rejectable"
+                    type="button"
+                    (click)="openRejectModal(req)"
+                    title="Reject Request"
+                    class="group/reject relative inline-flex h-8 items-center gap-1.5 overflow-hidden rounded-lg border border-amber-300/65 bg-amber-500/20 px-2.5 text-[9px] font-extrabold uppercase tracking-wide text-amber-100 shadow-[0_3px_12px_rgba(245,158,11,0.12),inset_0_1px_1px_rgba(255,255,255,0.14)] transition-all duration-200 hover:-translate-y-[1px] hover:border-amber-200 hover:bg-amber-500/35 hover:text-white hover:shadow-[0_5px_18px_rgba(245,158,11,0.25)] active:translate-y-0 active:scale-[0.96]"
+                  >
+                    <!-- Subtle shine -->
+                    <span
+                      class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-500 group-hover/reject:translate-x-full"
+                    ></span>
 
-    <button
-      *ngIf="req.rejectable"
-      type="button"
-      (click)="openRejectModal(req)"
-      title="Reject Request"
-      class="group/reject relative inline-flex h-8 items-center gap-1.5 overflow-hidden rounded-lg border border-amber-300/65 bg-amber-500/20 px-2.5 text-[9px] font-extrabold uppercase tracking-wide text-amber-100 shadow-[0_3px_12px_rgba(245,158,11,0.12),inset_0_1px_1px_rgba(255,255,255,0.14)] transition-all duration-200 hover:-translate-y-[1px] hover:border-amber-200 hover:bg-amber-500/35 hover:text-white hover:shadow-[0_5px_18px_rgba(245,158,11,0.25)] active:translate-y-0 active:scale-[0.96]"
-    >
-      <!-- Subtle shine -->
-      <span
-        class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-500 group-hover/reject:translate-x-full"
-      ></span>
+                    <!-- Icon -->
+                    <span
+                      class="relative z-10 flex h-5 w-5 items-center justify-center rounded-md border border-amber-200/40 bg-amber-400/20"
+                    >
+                      <svg
+                        class="h-3 w-3 transition-transform duration-200 group-hover/reject:rotate-90"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2.5"
+                          d="M6 18L18 6M6 6l12 12"
+                        />
+                      </svg>
+                    </span>
 
-      <!-- Icon -->
-      <span
-        class="relative z-10 flex h-5 w-5 items-center justify-center rounded-md border border-amber-200/40 bg-amber-400/20"
-      >
-        <svg
-          class="h-3 w-3 transition-transform duration-200 group-hover/reject:rotate-90"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2.5"
-            d="M6 18L18 6M6 6l12 12"
-          />
-        </svg>
-      </span>
+                    <span class="relative z-10"> Reject </span>
+                  </button>
 
-      <span class="relative z-10">
-        Reject
-      </span>
-    </button>
+                  <!-- ================================================= -->
+                  <!-- DELETE -->
+                  <!-- ================================================= -->
 
+                  <button
+                    *ngIf="isSuperAdmin()"
+                    type="button"
+                    (click)="openDeleteModal(req)"
+                    title="Delete Request"
+                    class="group/delete relative inline-flex h-8 items-center gap-1.5 overflow-hidden rounded-lg border border-fuchsia-300/65 bg-fuchsia-500/20 px-2.5 text-[9px] font-extrabold uppercase tracking-wide text-fuchsia-100 shadow-[0_3px_12px_rgba(217,70,239,0.14),inset_0_1px_1px_rgba(255,255,255,0.14)] transition-all duration-200 hover:-translate-y-[1px] hover:border-fuchsia-200 hover:bg-fuchsia-500/35 hover:text-white hover:shadow-[0_5px_20px_rgba(217,70,239,0.28)] active:translate-y-0 active:scale-[0.96]"
+                  >
+                    <!-- Subtle shine -->
+                    <span
+                      class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-500 group-hover/delete:translate-x-full"
+                    ></span>
 
-    <!-- ================================================= -->
-    <!-- DELETE -->
-    <!-- ================================================= -->
+                    <!-- Icon -->
+                    <span
+                      class="relative z-10 flex h-5 w-5 items-center justify-center rounded-md border border-fuchsia-200/40 bg-fuchsia-400/20"
+                    >
+                      <svg
+                        class="h-3 w-3 transition-transform duration-200 group-hover/delete:scale-110"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2.3"
+                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6V7M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16"
+                        />
+                      </svg>
+                    </span>
 
-    <button
-      *ngIf="isSuperAdmin()"
-      type="button"
-      (click)="openDeleteModal(req)"
-      title="Delete Request"
-      class="group/delete relative inline-flex h-8 items-center gap-1.5 overflow-hidden rounded-lg border border-fuchsia-300/65 bg-fuchsia-500/20 px-2.5 text-[9px] font-extrabold uppercase tracking-wide text-fuchsia-100 shadow-[0_3px_12px_rgba(217,70,239,0.14),inset_0_1px_1px_rgba(255,255,255,0.14)] transition-all duration-200 hover:-translate-y-[1px] hover:border-fuchsia-200 hover:bg-fuchsia-500/35 hover:text-white hover:shadow-[0_5px_20px_rgba(217,70,239,0.28)] active:translate-y-0 active:scale-[0.96]"
-    >
-      <!-- Subtle shine -->
-      <span
-        class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-500 group-hover/delete:translate-x-full"
-      ></span>
+                    <span class="relative z-10"> Delete </span>
+                  </button>
 
-      <!-- Icon -->
-      <span
-        class="relative z-10 flex h-5 w-5 items-center justify-center rounded-md border border-fuchsia-200/40 bg-fuchsia-400/20"
-      >
-        <svg
-          class="h-3 w-3 transition-transform duration-200 group-hover/delete:scale-110"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2.3"
-            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6V7M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16"
-          />
-        </svg>
-      </span>
+                  <!-- ================================================= -->
+                  <!-- NONE -->
+                  <!-- ================================================= -->
 
-      <span class="relative z-10">
-        Delete
-      </span>
-    </button>
-
-
-    <!-- ================================================= -->
-    <!-- NONE -->
-    <!-- ================================================= -->
-
-    <span
-      *ngIf="!req.rejectable && !isSuperAdmin()"
-      class="px-2 text-[9px] italic text-white/30"
-    >
-      None
-    </span>
-
-  </div>
-</td>
+                  <span
+                    *ngIf="!req.rejectable && !isSuperAdmin()"
+                    class="px-2 text-[9px] italic text-white/30"
+                  >
+                    None
+                  </span>
+                </div>
+              </td>
             </tr>
           </tbody>
         </table>
@@ -920,7 +903,7 @@
       <!-- ===================================================== -->
 
       <div
-        class="relative max-h-[calc(100dvh-1rem)] overflow-y-auto overscroll-contain rounded-[27px] border border-violet-300/30 bg-[rgba(139,92,246,0.12)] backdrop-blur-2xl shadow-[inset_0_1px_2px_rgba(255,255,255,0.14),0_15px_55px_rgba(0,0,0,0.38),0_0_25px_rgba(139,92,246,0.18)] transition-all duration-300 sm:max-h-[94dvh] [scrollbar-width:thin] [scrollbar-color:rgba(139,92,246,0.35)_transparent]"
+        class="relative max-h-[calc(100dvh-1rem)] overflow-y-auto overflow-x-hidden rounded-[27px] border border-violet-300/30 bg-[rgba(139,92,246,0.12)] backdrop-blur-2xl shadow-[inset_0_1px_2px_rgba(255,255,255,0.14),0_15px_55px_rgba(0,0,0,0.38),0_0_25px_rgba(139,92,246,0.18)] transition-all duration-300 sm:max-h-[94dvh] [scrollbar-width:thin] [scrollbar-color:rgba(139,92,246,0.35)_transparent]"
       >
         <!-- ================================================= -->
         <!-- INTERNAL AMBIENT LIGHT -->
@@ -952,7 +935,7 @@
           <!-- ================================================= -->
 
           <div
-            class="sticky top-0 z-[100] isolate overflow-hidden border-b border-white/[0.12]  shadow-[0_12px_35px_rgba(0,0,0,0.45)]"
+            class="sticky top-0 z-[100] isolate overflow-hidden border-b border-white/[0.12] shadow-[0_12px_35px_rgba(0,0,0,0.45)]"
           >
             <!-- ================================================= -->
             <!-- HEADER TOP / ACTION BAR                           -->

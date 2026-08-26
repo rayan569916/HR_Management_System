@@ -25,11 +25,12 @@
     </div>
 
     <!-- Desktop Premium Static/Slow-Zoom Background Layer -->
-    <img
+    <!-- <img
       src="/icons/landscape.png"
       class="hidden md:block absolute inset-0 w-full h-full object-cover animate-ken-burns scale-105"
       alt="Desktop Hero Background"
-    />
+    /> -->
+
 
     <!-- Cinematic Gradients -->
     <div
@@ -60,7 +61,7 @@
   <!-- ========================================================= -->
 
   <div
-    class="md:hidden relative mx-auto flex h-dvh w-full max-w-[430px] flex-col overflow-y-auto overflow-x-hidden px-4 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+    class="relative mx-auto flex min-h-dvh w-full max-w-[430px] md:max-w-full flex-col overflow-y-auto overflow-x-hidden px-4 md:px-8 lg:px-12 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
   >
     <!-- ======================================================= -->
     <!-- PHONE SCREEN -->
@@ -197,1666 +198,940 @@
           </div>
         </div>
       </header>
-      <!-- grid items -->
-      <div class="shrink-0 flex flex-col justify-end space-y-4 w-full overflow-visible">
-        <!-- ROW 1 -->
-        <div class="grid grid-cols-4 gap-6">
-          <!-- PROFILE -->
-          <div class="flex flex-col items-center gap-1.5">
-            <button
-              routerLink="/profile"
-              class="group w-full aspect-square overflow-hidden rounded-[22%] border border-fuchsia-300/20 bg-gradient-to-br from-violet-600 to-fuchsia-600 shadow-[0_10px_25px_rgba(139,92,246,.25)] transition-all duration-300 active:scale-95"
-            >
-              <div class="relative flex h-full w-full items-center justify-center">
-                <img
-                  src="/icons/profile-icon.png"
-                  alt="Profile"
-                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-                />
-              </div>
-            </button>
-            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
-              >Profile</span
-            >
-          </div>
+      <!-- ========================================================= -->
+      <!-- MAIN PORTAL LAYOUT                                        -->
+      <!-- ========================================================= -->
 
-          <!-- Admin Dashboard -->
-          <div class="flex flex-col items-center gap-1.5">
-            <button
-              (click)="navigateToAdminDashboard()"
-              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-blue-600 to-indigo-600 shadow-[0_12px_28px_rgba(59,130,246,.28)] transition-all duration-200 active:scale-90"
-            >
-              <div
-                class="pointer-events-none absolute -left-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-              ></div>
-              <div
-                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-              ></div>
-              <div class="relative flex h-full w-full items-center justify-center">
-                <img
-                  src="/icons/admin-icon.png"
-                  alt="Admin Dashboard"
-                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-                />
-              </div>
-            </button>
-            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
-              >Admin Dashboard</span
-            >
-          </div>
+      <div
+        class="flex min-h-0 w-full flex-1 flex-col gap-6 md:flex-row md:items-start md:justify-center md:gap-5 lg:gap-7 xl:gap-9"
+        cdkDropList
+        cdkDropListOrientation="mixed"
+        (cdkDropListDropped)="onLayoutDrop($event)"
+      >
+        <ng-container *ngFor="let block of layoutOrder; trackBy: trackByBlock">
+          <!-- ===================================================== -->
+          <!-- BLOCK A — APPLICATION GRID                            -->
+          <!-- ===================================================== -->
 
-          <!-- TASKS -->
-          <div class="flex flex-col items-center gap-1.5">
-            <button
-              (click)="navigateToDashboard()"
-              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-purple-500 to-indigo-600 shadow-[0_12px_28px_rgba(139,92,246,.28)] transition-all duration-200 active:scale-90"
-            >
-              <div
-                class="pointer-events-none absolute -right-5 -bottom-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-              ></div>
-              <div
-                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-              ></div>
-              <div class="relative flex h-full w-full items-center justify-center">
-                <img
-                  src="/icons/task-icon.png"
-                  alt="Task"
-                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-                />
-              </div>
-            </button>
-            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
-              >Tasks</span
-            >
-          </div>
+          <div
+            *ngIf="block === 'grid'"
+            cdkDrag
+            [cdkDragStartDelay]="{ touch: 400, mouse: 0 }"
+            [cdkDragDisabled]="false"
+            class="min-w-0 flex-1 md:w-0"
+          >
+            <!-- ================================================= -->
+            <!-- APPLICATION GRID                                  -->
+            <!-- ================================================= -->
 
-          <!-- PAYROLL -->
-          <div class="flex flex-col items-center gap-1.5">
-            <button
-              (click)="openPayroll()"
-              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-emerald-500 to-teal-600 shadow-[0_12px_28px_rgba(16,185,129,.28)] transition-all duration-200 active:scale-90"
-            >
-              <div
-                class="pointer-events-none absolute -left-5 -bottom-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-              ></div>
-              <div
-                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-              ></div>
-              <div class="relative flex h-full w-full items-center justify-center">
-                <img
-                  src="/icons/payroll-icon.png"
-                  alt="Payroll"
-                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-                />
-              </div>
-            </button>
-            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
-              >Payroll</span
-            >
-          </div>
-        </div>
-
-        <!-- ROW 2 -->
-        <div class="grid grid-cols-4 gap-6">
-          <!-- WHATSAPP -->
-          <div class="flex flex-col items-center gap-1.5">
-            <button
-              (click)="openRestrictedSection('WhatsApp')"
-              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-green-500 to-lime-600 shadow-[0_12px_28px_rgba(34,197,94,.28)] transition-all duration-200 active:scale-90"
-            >
-              <div
-                class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-              ></div>
-              <div
-                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-              ></div>
-              <div class="relative flex h-full w-full items-center justify-center">
-                <img
-                  src="/icons/whatsapp-icon.png"
-                  alt="WhatsApp"
-                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-                />
-              </div>
-            </button>
-            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
-              >WhatsApp</span
-            >
-          </div>
-
-          <!-- AGREEMENTS -->
-          <div class="flex flex-col items-center gap-1.5">
-            <button
-              (click)="openAgreements()"
-              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-amber-500 to-orange-600 shadow-[0_12px_28px_rgba(245,158,11,.28)] transition-all duration-200 active:scale-90"
-            >
-              <div
-                class="pointer-events-none absolute -left-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-              ></div>
-              <div
-                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-              ></div>
-              <div class="relative flex h-full w-full items-center justify-center">
-                <img
-                  src="/icons/agreements-icon.png"
-                  alt="Agreements"
-                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-                />
-              </div>
-            </button>
-            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
-              >Agreements</span
-            >
-          </div>
-
-          <!-- CAREERS -->
-          <div class="flex flex-col items-center gap-1.5">
-            <button
-              (click)="openCareers()"
-              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-rose-500 to-pink-600 shadow-[0_12px_28px_rgba(244,63,94,.28)] transition-all duration-200 active:scale-90"
-            >
-              <div
-                class="pointer-events-none absolute -right-5 -bottom-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-              ></div>
-              <div
-                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-              ></div>
-              <div class="relative flex h-full w-full items-center justify-center">
-                <img
-                  src="/icons/career-icon.png"
-                  alt="Careers"
-                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-                />
-              </div>
-            </button>
-            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
-              >Careers</span
-            >
-          </div>
-
-          <!-- EMPLOYEE -->
-          <div class="flex flex-col items-center gap-1.5">
-            <button
-              (click)="openUsers()"
-              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-white/20 bg-gradient-to-br from-blue-500 to-indigo-600 shadow-[0_12px_28px_rgba(59,130,246,.28)] transition-all duration-200 active:scale-90"
-            >
-              <div
-                class="pointer-events-none absolute -left-5 -bottom-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-              ></div>
-              <div
-                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-              ></div>
-              <div class="relative flex h-full w-full items-center justify-center">
-                <img
-                  src="/icons/employee-icon.png"
-                  alt="Employee"
-                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-                />
-              </div>
-            </button>
-            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
-              >Employee</span
-            >
-          </div>
-        </div>
-
-        <!-- ROW 3 -->
-        <div class="grid grid-cols-4 gap-6">
-          <!-- Cargo App -->
-          <div class="flex flex-col items-center gap-1.5">
-            <button
-              (click)="openCargoApp()"
-              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-cyan-300/20 bg-gradient-to-br from-cyan-500 to-sky-600 shadow-[0_12px_28px_rgba(6,182,212,.28)] transition-all duration-200 active:scale-90"
-            >
-              <div
-                class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-              ></div>
-              <div
-                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-              ></div>
-              <div class="relative flex h-full w-full items-center justify-center">
-                <img
-                  src="/icons/cargo-app-icon.png"
-                  alt="Cargo App"
-                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-                />
-              </div>
-            </button>
-            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
-              >Cargo App</span
-            >
-          </div>
-
-          <!-- Cargo Dashboard -->
-          <div class="flex flex-col items-center gap-1.5">
-            <button
-              (click)="openCargoDashboard()"
-              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-indigo-300/20 bg-gradient-to-br from-indigo-500 to-blue-600 shadow-[0_12px_28px_rgba(99,102,241,.28)] transition-all duration-200 active:scale-90"
-            >
-              <div
-                class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-              ></div>
-              <div
-                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-              ></div>
-              <div class="relative flex h-full w-full items-center justify-center">
-                <img
-                  src="/icons/cargo-dashboard-icon.png"
-                  alt="Cargo Dashboard"
-                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-                />
-              </div>
-            </button>
-            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
-              >Cargo Dashboard</span
-            >
-          </div>
-
-          <!-- Cargo Web -->
-          <div class="flex flex-col items-center gap-1.5">
-            <button
-              (click)="openCargoWeb()"
-              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-teal-300/20 bg-gradient-to-br from-teal-500 to-emerald-600 shadow-[0_12px_28px_rgba(20,184,166,.28)] transition-all duration-200 active:scale-90"
-            >
-              <div
-                class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-              ></div>
-              <div
-                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-              ></div>
-              <div class="relative flex h-full w-full items-center justify-center">
-                <img
-                  src="/icons/cargo-web-icon.png"
-                  alt="Cargo Web"
-                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-                />
-              </div>
-            </button>
-            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
-              >Cargo Web</span
-            >
-          </div>
-
-          <!-- New Job Form -->
-          <div class="flex flex-col items-center gap-1.5">
-            <button
-              routerLink="/careers/form"
-              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-yellow-300/20 bg-gradient-to-br from-yellow-400 to-amber-600 shadow-[0_12px_28px_rgba(234,179,8,.28)] transition-all duration-200 active:scale-90"
-            >
-              <div
-                class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-              ></div>
-              <div
-                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-              ></div>
-              <div class="relative flex h-full w-full items-center justify-center">
-                <img
-                  src="/icons/job-icon.png"
-                  alt="New Job Form"
-                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-                />
-              </div>
-            </button>
-            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
-              >New Job Form</span
-            >
-          </div>
-        </div>
-
-        <!-- ROW 4 -->
-        <div class="grid grid-cols-4 gap-6">
-          <!-- Attendance -->
-          <div class="flex flex-col items-center gap-1.5">
-            <button
-              (click)="openRestrictedSection('Attendance')"
-              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-sky-300/20 bg-gradient-to-br from-sky-500 to-cyan-600 shadow-[0_12px_28px_rgba(14,165,233,.28)] transition-all duration-200 active:scale-90"
-            >
-              <div
-                class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-              ></div>
-              <div
-                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-              ></div>
-              <div class="relative flex h-full w-full items-center justify-center">
-                <img
-                  src="/icons/attendance-icon.png"
-                  alt="Attendance"
-                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-                />
-              </div>
-            </button>
-            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
-              >Attendance</span
-            >
-          </div>
-
-          <!-- Live tracking -->
-          <div class="flex flex-col items-center gap-1.5">
-            <button
-              (click)="openRestrictedSection('Tracking')"
-              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-violet-300/20 bg-gradient-to-br from-violet-500 to-purple-600 shadow-[0_12px_28px_rgba(139,92,246,.28)] transition-all duration-200 active:scale-90"
-            >
-              <div
-                class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-              ></div>
-              <div
-                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-              ></div>
-              <div class="relative flex h-full w-full items-center justify-center">
-                <img
-                  src="/icons/live-tracking-icon.png"
-                  alt="Tracking"
-                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-                />
-              </div>
-            </button>
-            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
-              >Tracking</span
-            >
-          </div>
-
-          <!-- CCTV Monitoring -->
-          <div class="flex flex-col items-center gap-1.5">
-            <button
-              (click)="openRestrictedSection('CCTV')"
-              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-slate-300/20 bg-gradient-to-br from-slate-600 to-blue-700 shadow-[0_12px_28px_rgba(71,85,105,.30)] transition-all duration-200 active:scale-90"
-            >
-              <div
-                class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-              ></div>
-              <div
-                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-              ></div>
-              <div class="relative flex h-full w-full items-center justify-center">
-                <img
-                  src="/icons/cctv-icon.png"
-                  alt="CCTV Monitoring"
-                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-                />
-              </div>
-            </button>
-            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
-              >CCTV Monitoring</span
-            >
-          </div>
-
-          <!-- IT Department -->
-          <div class="flex flex-col items-center gap-1.5">
-            <button
-              (click)="openRestrictedSection('IT Department')"
-              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-fuchsia-300/20 bg-gradient-to-br from-fuchsia-500 to-purple-600 shadow-[0_12px_28px_rgba(217,70,239,.28)] transition-all duration-200 active:scale-90"
-            >
-              <div
-                class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-              ></div>
-              <div
-                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-              ></div>
-              <div class="relative flex h-full w-full items-center justify-center">
-                <img
-                  src="/icons/it-icon.png"
-                  alt="IT Department"
-                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-                />
-              </div>
-            </button>
-            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
-              >IT Department</span
-            >
-          </div>
-        </div>
-
-        <!-- ROW 5 -->
-        <div class="grid grid-cols-4 gap-6">
-          <!-- Cargo Accounts -->
-          <div class="flex flex-col items-center gap-1.5">
-            <button
-              (click)="openRestrictedSection('Cargo Accounts')"
-              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-orange-300/20 bg-gradient-to-br from-orange-500 to-red-600 shadow-[0_12px_28px_rgba(249,115,22,.30)] transition-all duration-200 active:scale-90"
-            >
-              <div
-                class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-              ></div>
-              <div
-                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-              ></div>
-              <div class="relative flex h-full w-full items-center justify-center">
-                <img
-                  src="/icons/cargo-accounts-icon.png"
-                  alt="Cargo Accounts"
-                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-                />
-              </div>
-            </button>
-            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
-              >Cargo Accounts</span
-            >
-          </div>
-
-          <!-- Construction -->
-          <div class="flex flex-col items-center gap-1.5">
-            <button
-              (click)="openRestrictedSection('Construction')"
-              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-stone-300/20 bg-gradient-to-br from-stone-500 to-amber-700 shadow-[0_12px_28px_rgba(120,113,108,.30)] transition-all duration-200 active:scale-90"
-            >
-              <div
-                class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-              ></div>
-              <div
-                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-              ></div>
-              <div class="relative flex h-full w-full items-center justify-center">
-                <img
-                  src="/icons/construction-accounts-icon.png"
-                  alt="Construction"
-                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-                />
-              </div>
-            </button>
-            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
-              >Construction</span
-            >
-          </div>
-
-          <!-- Inventory -->
-          <div class="flex flex-col items-center gap-1.5">
-            <button
-              (click)="openRestrictedSection('Inventory')"
-              class="group relative w-full aspect-square overflow-hidden rounded-[22%] border border-blue-300/20 bg-gradient-to-br from-blue-500 to-cyan-600 shadow-[0_12px_28px_rgba(59,130,246,.30)] transition-all duration-200 active:scale-90"
-            >
-              <div
-                class="pointer-events-none absolute -right-5 -top-5 h-14 w-14 rounded-full bg-white/20 blur-2xl"
-              ></div>
-              <div
-                class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
-              ></div>
-              <div class="relative flex h-full w-full items-center justify-center">
-                <img
-                  src="/icons/inventory-icon.png"
-                  alt="Inventory"
-                  class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
-                />
-              </div>
-            </button>
-            <span class="text-[9px] font-bold tracking-wide text-white text-center leading-tight"
-              >Inventory</span
-            >
-          </div>
-        </div>
-      </div>
-
-      <!-- =================================================== -->
-      <!--  BUSINESS CARD -->
-      <!-- =================================================== -->
-      <div class="flex-1 flex justify-between mt-5 flex-col gap-5 min-h-0">
-        <div class="">
-          <!-- ========================================================= -->
-          <!-- BUSINESS CARD — LANDSCAPE ON MOBILE -->
-          <!-- ========================================================= -->
-
-          <div class="w-full shrink-0 mb-6" *ngIf="!isBusinessCardExpanded">
             <div
-              (click)="openBusinessCard()"
-              class="group relative w-full cursor-pointer overflow-hidden rounded-[1.75rem] border border-white/20 bg-gray-900 shadow-[0_20px_50px_rgba(0,0,0,0.45)] transition-all duration-500 hover:scale-[1.015] active:scale-[0.985]"
+              cdkDropList
+              cdkDropListOrientation="mixed"
+              (cdkDropListDropped)="onIconDrop($event)"
+              class="grid w-full grid-cols-4 gap-x-3 gap-y-5 sm:grid-cols-5 sm:gap-x-4 sm:gap-y-6 md:grid-cols-5 md:gap-x-4 md:gap-y-6 lg:grid-cols-6 lg:gap-x-5 lg:gap-y-7 xl:grid-cols-10 xl:gap-x-5 xl:gap-y-7"
             >
-              <!-- ===================================================== -->
-              <!-- BACKGROUND IMAGE -->
-              <!-- ===================================================== -->
+              <!-- ================================================= -->
+              <!-- APP ITEM                                           -->
+              <!-- ================================================= -->
 
               <div
-                class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105"
-                style="background-image: url('/icons/bg_profile.png')"
-              ></div>
+                *ngFor="let item of menuItems; trackBy: trackById"
+                cdkDrag
+                [cdkDragStartDelay]="{ touch: 400, mouse: 0 }"
+                class="group relative flex min-w-0 flex-col items-center gap-1.5 sm:gap-2"
+              >
+                <!-- ================================================= -->
+                <!-- APP BUTTON                                        -->
+                <!-- ================================================= -->
 
-              <!-- ===================================================== -->
-              <!-- DARK OVERLAY -->
-              <!-- ===================================================== -->
+                <button
+                  type="button"
+                  (click)="item.action()"
+                  [ngClass]="[
+                    'group relative aspect-square w-full overflow-hidden rounded-[22%] border bg-gradient-to-br transition-all duration-200 active:scale-90',
+                    item.bgGradient,
+                    item.borderClass,
+                    item.shadowClass,
+                  ]"
+                >
+                  <!-- Glow -->
+                  <div
+                    *ngIf="item.hasGlow"
+                    [ngClass]="
+                      'pointer-events-none absolute h-14 w-14 rounded-full bg-white/20 blur-2xl ' +
+                      item.glowPos
+                    "
+                  ></div>
 
-              <div
-                class="absolute inset-0 bg-gradient-to-r from-black/35 via-black/65 to-black/95"
-              ></div>
+                  <!-- Glass inner border -->
+                  <div
+                    class="pointer-events-none absolute inset-[1px] rounded-[21%] border border-white/15 bg-gradient-to-br from-white/15 via-transparent to-black/10"
+                  ></div>
 
-              <!-- ===================================================== -->
-              <!-- GLOW EFFECTS -->
-              <!-- ===================================================== -->
-
-              <div
-                class="absolute -left-20 -top-20 h-40 w-40 rounded-full bg-purple-500/30 blur-[60px]"
-              ></div>
-
-              <div
-                class="absolute -bottom-20 -right-20 h-40 w-40 rounded-full bg-pink-500/25 blur-[60px]"
-              ></div>
-
-              <!-- ===================================================== -->
-              <!-- LANDSCAPE CONTENT -->
-              <!-- ===================================================== -->
-
-              <div class="relative z-10 flex h-full w-full">
-                <!-- =================================================== -->
-                <!-- LEFT — IDENTITY -->
-                <!-- =================================================== -->
-
-                <div class="flex w-[45%] flex-col items-center justify-center px-3">
-                  <!-- PROFILE -->
-                  <div class="relative mb-2">
-                    <div
-                      class="h-[76px] w-[76px] overflow-hidden rounded-xl border-[3px] border-violet-400/60 bg-gradient-to-br from-[#14052b] via-[#211044] to-[#080713] shadow-[0_0_8px_rgba(168,85,247,.55),0_0_22px_rgba(139,92,246,.30),inset_0_1px_1px_rgba(255,255,255,.18)] from-purple-600 to-pink-500"
-                    >
-                      <img
-                        *ngIf="currentUser.id && !imageError"
-                        [src]="apiUrl + '/users/' + currentUser.id + '/avatar?t=' + avatarTimestamp"
-                        (error)="imageError = true"
-                        class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        alt="Profile picture"
-                      />
-
-                      <div
-                        *ngIf="!currentUser.id || imageError"
-                        class="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#7C3AED] to-[#EC4899] text-2xl font-black text-white"
-                      >
-                        {{ getInitials() }}
-                      </div>
-                    </div>
-
-                    <!-- STATUS -->
-                    <span
-                      class="absolute bottom-[-3px] right-[-3px] h-4 w-4 rounded-full border-2 border-gray-900 bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,.7)]"
-                    ></span>
+                  <!-- Icon -->
+                  <div class="relative flex h-full w-full items-center justify-center">
+                    <img
+                      [src]="item.icon"
+                      [alt]="item.label"
+                      class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+                    />
                   </div>
+                </button>
 
+                <!-- ================================================= -->
+                <!-- APP NAME                                          -->
+                <!-- ================================================= -->
+
+                <span
+                  class="w-full truncate px-0.5 text-center text-[8px] font-bold leading-tight tracking-wide text-white sm:text-[9px] md:text-[10px] lg:text-[10px]"
+                  [title]="item.label"
+                >
+                  {{ item.label }}
+                </span>
+
+                <!-- Drag placeholder -->
+                <div
+                  *cdkDragPlaceholder
+                  class="aspect-square w-full rounded-[22%] border-2 border-dashed border-white/50 opacity-30"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===================================================== -->
+          <!-- BLOCK B — BUSINESS CARD                              -->
+          <!-- ===================================================== -->
+
+          <div
+            *ngIf="block === 'card'"
+            cdkDrag
+            [cdkDragStartDelay]="{ touch: 400, mouse: 0 }"
+            [cdkDragDisabled]="false"
+            class="w-full shrink-0 md:w-[300px] "
+          >
+            <!-- =================================================== -->
+            <!-- BUSINESS CARD                                       -->
+            <!-- =================================================== -->
+
+            <div class="mb-6 w-full shrink-0" *ngIf="!isBusinessCardExpanded">
+              <div
+                (click)="openBusinessCard()"
+                class="group relative w-full cursor-pointer overflow-hidden rounded-[1.75rem] border border-white/20 bg-gray-900 shadow-[0_20px_50px_rgba(0,0,0,0.45)] transition-all duration-500 hover:scale-[1.015] active:scale-[0.985]"
+              >
+                <!-- ================================================= -->
+                <!-- BACKGROUND IMAGE                                  -->
+                <!-- ================================================= -->
+
+                <div
+                  class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105"
+                  style="background-image: url('/icons/bg_profile.png')"
+                ></div>
+
+                <!-- ================================================= -->
+                <!-- DARK OVERLAY                                      -->
+                <!-- ================================================= -->
+
+                <div
+                  class="absolute inset-0 bg-gradient-to-r from-black/35 via-black/65 to-black/95"
+                ></div>
+
+                <!-- ================================================= -->
+                <!-- GLOW EFFECTS                                      -->
+                <!-- ================================================= -->
+
+                <div
+                  class="absolute -left-20 -top-20 h-40 w-40 rounded-full bg-purple-500/30 blur-[60px]"
+                ></div>
+
+                <div
+                  class="absolute -bottom-20 -right-20 h-40 w-40 rounded-full bg-pink-500/25 blur-[60px]"
+                ></div>
+
+                <!-- ================================================= -->
+                <!-- BUSINESS CARD CONTENT                             -->
+                <!-- ================================================= -->
+
+                <div class="relative z-10 flex h-full w-full flex-row md:flex-col">
                   <!-- ================================================= -->
-                  <!-- PROFILE DETAILS                                   -->
-                  <!-- ================================================= -->
-
-                  <div class="relative mt-1 w-full text-center">
-                    <!-- ================================================= -->
-                    <!-- NAME                                              -->
-                    <!-- ================================================= -->
-
-                    <h2
-                      class="relative z-10 w-full truncate px-1 text-[13px] font-black leading-tight tracking-wide text-white drop-shadow-[0_2px_6px_rgba(0,0,0,.65)]"
-                    >
-                      {{ currentUser.fullName || currentUser.email.split('@')[0] }}
-                    </h2>
-
-                    <!-- ================================================= -->
-                    <!-- DESIGNATION                                       -->
-                    <!-- ================================================= -->
-
-                    <div
-                      class="relative mx-auto mt-1 w-fit max-w-[100%] overflow-hidden rounded-full border border-violet-300/20 px-3 py-[4px] shadow-[inset_0_1px_1px_rgba(255,255,255,.12)] backdrop-blur-md"
-                    >
-                      <!-- subtle glow -->
-                      <div
-                        class="pointer-events-none absolute inset-x-3 top-0 h-px rounded-full bg-gradient-to-r from-transparent via-violet-300/40 to-transparent"
-                      ></div>
-
-                      <span
-                        class="relative z-10 block truncate text-[7px] font-black uppercase leading-none tracking-[0.18em] text-violet-200/90"
-                      >
-                        {{ currentUser.positionDescription || currentUser.role }}
-                      </span>
-                    </div>
-
-                    <!-- ================================================= -->
-                    <!-- SIGNATURE                                         -->
-                    <!-- ================================================= -->
-
-                    <div class="relative mx-auto mt-1 h-[27px] w-[115px]">
-                      <!-- Signature glow -->
-                      <div
-                        class="pointer-events-none absolute left-1/2 top-1/2 h-5 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-500/20 blur-xl"
-                      ></div>
-
-                      <div class="profile-signature alex-brush-regular">
-                        {{ currentUser.fullName || currentUser.email.split('@')[0] }}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- =================================================== -->
-                <!-- RIGHT — CONTACT INFORMATION -->
-                <!-- =================================================== -->
-
-                <div class="flex min-w-0 flex-1 flex-col justify-between px-3 py-4">
-                  <!-- CONTACT DETAILS -->
-
-                  <div class="space-y-3">
-                    <!-- EMAIL -->
-
-                    <div class="flex min-w-0 items-center gap-2">
-                      <div
-                        class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#d6b56d]"
-                      >
-                        <svg
-                          class="h-3.5 w-3.5"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                          stroke-width="2"
-                        >
-                          <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8"
-                          />
-
-                          <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            d="M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                          />
-                        </svg>
-                      </div>
-
-                      <div class="min-w-0">
-                        <p class="text-[6px] font-bold uppercase tracking-[0.18em] text-[#d6b56d]">
-                          Email Address
-                        </p>
-
-                        <p class="truncate text-[9px] font-medium tracking-wide text-white/90">
-                          {{ currentUser.email }}
-                        </p>
-                      </div>
-                    </div>
-
-                    <!-- PHONE -->
-
-                    <div class="flex min-w-0 items-center gap-2">
-                      <div
-                        class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#d6b56d]"
-                      >
-                        <svg
-                          class="h-3.5 w-3.5"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                          stroke-width="2"
-                        >
-                          <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.04 11.04 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                          />
-                        </svg>
-                      </div>
-
-                      <div class="min-w-0">
-                        <p class="text-[6px] font-bold uppercase tracking-[0.18em] text-[#d6b56d]">
-                          Direct Line
-                        </p>
-
-                        <p class="truncate text-[9px] font-medium text-white/90">
-                          {{ currentUser.primaryNumber || 'Not provided' }}
-                        </p>
-
-                        <p
-                          *ngIf="currentUser.secondaryNumber"
-                          class="truncate text-[8px] text-white/60"
-                        >
-                          {{ currentUser.secondaryNumber }}
-                        </p>
-                      </div>
-                    </div>
-
-                    <!-- OFFICE -->
-
-                    <div class="flex min-w-0 items-center gap-2">
-                      <div
-                        class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#d6b56d]"
-                      >
-                        <svg
-                          class="h-3.5 w-3.5"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                          stroke-width="2"
-                        >
-                          <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"
-                          />
-
-                          <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                          />
-                        </svg>
-                      </div>
-
-                      <div class="min-w-0">
-                        <p class="text-[6px] font-bold uppercase tracking-[0.18em] text-[#d6b56d]">
-                          Office
-                        </p>
-
-                        <p class="truncate text-[9px] font-medium leading-snug text-white/90">
-                          Captain International
-                        </p>
-
-                        <p class="truncate text-[8px] text-white/60">Riyadh, Saudi Arabia</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- ================================================= -->
-                  <!-- QR / CONNECT -->
+                  <!-- PROFILE                                          -->
                   <!-- ================================================= -->
 
                   <div
-                    class="flex items-center justify-between gap-2 border-t border-white/10 pt-2"
+                    class="flex w-[45%] flex-col items-center justify-center px-3 py-4 md:w-full md:border-b md:border-white/10 md:py-6"
                   >
-                    <div class="min-w-0">
-                      <p class="text-[6px] font-black uppercase tracking-[0.16em] text-white/40">
-                        Connect Digitally
-                      </p>
-
-                      <p
-                        class="mt-0.5 text-[7px] font-bold uppercase tracking-widest text-purple-300"
+                    <div class="relative mb-2">
+                      <div
+                        class="h-[76px] w-[76px] overflow-hidden rounded-xl border-[3px] border-violet-400/60 bg-gradient-to-br from-[#14052b] via-[#211044] to-[#080713] shadow-[0_0_8px_rgba(168,85,247,.55),0_0_22px_rgba(139,92,246,.30),inset_0_1px_1px_rgba(255,255,255,.18)] sm:h-[84px] sm:w-[84px] md:h-[96px] md:w-[96px] lg:h-[105px] lg:w-[105px] xl:h-[115px] xl:w-[115px]"
                       >
-                        Scan Code →
-                      </p>
+                        <img
+                          *ngIf="currentUser.id && !imageError"
+                          [src]="
+                            apiUrl + '/users/' + currentUser.id + '/avatar?t=' + avatarTimestamp
+                          "
+                          (error)="imageError = true"
+                          class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          alt="Profile picture"
+                        />
+
+                        <div
+                          *ngIf="!currentUser.id || imageError"
+                          class="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#7C3AED] to-[#EC4899] text-2xl font-black text-white"
+                        >
+                          {{ getInitials() }}
+                        </div>
+                      </div>
+
+                      <!-- STATUS -->
+                      <span
+                        class="absolute bottom-[-3px] right-[-3px] h-4 w-4 rounded-full border-2 border-gray-900 bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,.7)]"
+                      ></span>
+                    </div>
+
+                    <!-- PROFILE DETAILS -->
+
+                    <div class="relative mt-1 w-full text-center">
+                      <h2
+                        class="relative z-10 w-full truncate px-1 text-[13px] font-black leading-tight tracking-wide text-white drop-shadow-[0_2px_6px_rgba(0,0,0,.65)]"
+                      >
+                        {{ currentUser.fullName || currentUser.email.split('@')[0] }}
+                      </h2>
+
+                      <div
+                        class="relative mx-auto mt-1 w-fit max-w-full overflow-hidden rounded-full border border-violet-300/20 px-3 py-[4px] shadow-[inset_0_1px_1px_rgba(255,255,255,.12)] backdrop-blur-md"
+                      >
+                        <span
+                          class="relative z-10 block truncate text-[7px] font-black uppercase leading-none tracking-[0.18em] text-violet-200/90"
+                        >
+                          {{ currentUser.positionDescription || currentUser.role }}
+                        </span>
+                      </div>
+
+                      <div class="relative mx-auto mt-1 h-[27px] w-[115px]">
+                        <div
+                          class="pointer-events-none absolute left-1/2 top-1/2 h-5 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-500/20 blur-xl"
+                        ></div>
+
+                        <div class="profile-signature alex-brush-regular">
+                          {{ currentUser.fullName || currentUser.email.split('@')[0] }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- ================================================= -->
+                  <!-- CONTACT INFORMATION                              -->
+                  <!-- ================================================= -->
+
+                  <div
+                    class="flex min-w-0 flex-1 flex-col justify-between px-3 py-4 md:px-5 md:py-5"
+                  >
+                    <div class="space-y-3">
+                      <!-- EMAIL -->
+
+                      <div class="flex min-w-0 items-center gap-2">
+                        <div
+                          class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#d6b56d]"
+                        >
+                          <svg
+                            class="h-3.5 w-3.5"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            stroke-width="2"
+                          >
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8"
+                            />
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                            />
+                          </svg>
+                        </div>
+
+                        <div class="min-w-0">
+                          <p
+                            class="text-[6px] font-bold uppercase tracking-[0.18em] text-[#d6b56d]"
+                          >
+                            Email Address
+                          </p>
+
+                          <p class="truncate text-[9px] font-medium tracking-wide text-white/90">
+                            {{ currentUser.email }}
+                          </p>
+                        </div>
+                      </div>
+
+                      <!-- PHONE -->
+
+                      <div class="flex min-w-0 items-center gap-2">
+                        <div
+                          class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#d6b56d]"
+                        >
+                          <svg
+                            class="h-3.5 w-3.5"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            stroke-width="2"
+                          >
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.04 11.04 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a2 2 0 012 2v1a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                            />
+                          </svg>
+                        </div>
+
+                        <div class="min-w-0">
+                          <p
+                            class="text-[6px] font-bold uppercase tracking-[0.18em] text-[#d6b56d]"
+                          >
+                            Direct Line
+                          </p>
+
+                          <p class="truncate text-[9px] font-medium text-white/90">
+                            {{ currentUser.primaryNumber || 'Not provided' }}
+                          </p>
+
+                          <p
+                            *ngIf="currentUser.secondaryNumber"
+                            class="truncate text-[8px] text-white/60"
+                          >
+                            {{ currentUser.secondaryNumber }}
+                          </p>
+                        </div>
+                      </div>
+
+                      <!-- OFFICE -->
+
+                      <div class="flex min-w-0 items-center gap-2">
+                        <div
+                          class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#d6b56d]"
+                        >
+                          <svg
+                            class="h-3.5 w-3.5"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            stroke-width="2"
+                          >
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"
+                            />
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                            />
+                          </svg>
+                        </div>
+
+                        <div class="min-w-0">
+                          <p
+                            class="text-[6px] font-bold uppercase tracking-[0.18em] text-[#d6b56d]"
+                          >
+                            Office
+                          </p>
+
+                          <p class="truncate text-[9px] font-medium leading-snug text-white/90">
+                            Captain International
+                          </p>
+
+                          <p class="truncate text-[8px] text-white/60">Riyadh, Saudi Arabia</p>
+                        </div>
+                      </div>
                     </div>
 
                     <!-- QR -->
 
                     <div
-                      class="shrink-0 rotate-2 rounded-lg border-2 border-white/90 bg-white p-1 shadow-[0_6px_18px_rgba(0,0,0,.45)] transition-all duration-300 group-hover:rotate-0"
+                      class="flex items-center justify-between gap-2 border-t border-white/10 pt-2"
                     >
-                      <qrcode
-                        [qrdata]="
-                          currentUser.qrCodeData ||
-                          'https://captainstaffs.com/profile/' + currentUser.email
-                        "
-                        [width]="42"
-                        [errorCorrectionLevel]="'M'"
-                        colorDark="#111827"
-                      ></qrcode>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                      <div class="min-w-0">
+                        <p class="text-[6px] font-black uppercase tracking-[0.16em] text-white/40">
+                          Connect Digitally
+                        </p>
 
-              <!-- ===================================================== -->
-              <!-- EXPAND INDICATOR -->
-              <!-- ===================================================== -->
+                        <p
+                          class="mt-0.5 text-[7px] font-bold uppercase tracking-widest text-purple-300"
+                        >
+                          Scan Code →
+                        </p>
+                      </div>
 
-              <div
-                class="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-black/25 text-white/60 backdrop-blur-md transition-all duration-300 group-hover:bg-white/15 group-hover:text-white"
-              >
-                <svg
-                  class="h-3.5 w-3.5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5" />
-
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M20 8V4m0 0h-4m4 0l-5 5"
-                  />
-
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v4m0 0h4m-4 0l5-5" />
-
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M20 16v4m0 0h-4m4 0l-5-5"
-                  />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ===================================================== -->
-        <!-- FULL SCREEN BUSINESS CARD -->
-        <!-- ===================================================== -->
-
-        <div
-          *ngIf="isBusinessCardExpanded"
-          class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 p-4 backdrop-blur-xl sm:p-8 "
-          (click)="closeBusinessCard()"
-        >
-          <!-- Expanded card -->
-          <div
-            class="relative max-h-[95vh] w-full max-w-[1200px] overflow-hidden rounded-[2rem] border border-white/20 bg-gray-900 shadow-[0_30px_100px_rgba(0,0,0,.65)]"
-            (click)="$event.stopPropagation()"
-          >
-            <!-- Background image -->
-            <div
-              class="absolute inset-0 bg-cover bg-center"
-              style="background-image: url('/icons/bg_profile.png')"
-            ></div>
-
-            <!-- Dark overlay -->
-            <div
-              class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/70 to-black/95 backdrop-blur-[2px]"
-            ></div>
-
-            <!-- Glows -->
-            <div
-              class="absolute -left-32 -top-32 h-64 w-64 rounded-full bg-purple-500/30 blur-[80px]"
-            ></div>
-
-            <div
-              class="absolute -bottom-32 -right-32 h-64 w-64 rounded-full bg-pink-500/20 blur-[80px]"
-            ></div>
-
-            <!-- Content -->
-            <div class="relative z-10 flex min-h-[600px] flex-col md:flex-row">
-              <!-- ================================================= -->
-              <!-- LEFT -->
-              <!-- ================================================= -->
-
-              <!-- ================================================= -->
-              <!-- PROFILE                                            -->
-              <!-- ================================================= -->
-
-              <div
-                class="flex w-full flex-col items-center justify-center border-b border-white/10 p-6 sm:p-8 md:w-[45%] md:border-b-0 md:border-r md:p-12"
-              >
-                <!-- ================================================= -->
-                <!-- PROFILE IMAGE                                      -->
-                <!-- ================================================= -->
-
-                <div class="relative mb-5">
-                  <div
-                    class="h-28 w-28 overflow-hidden rounded-2xl border-[4px] border-violet-400/60 bg-gradient-to-br from-[#14052b] via-[#211044] to-[#080713] shadow-[ 0_0_10px_rgba(168,85,247,.55), 0_0_35px_rgba(139,92,246,.30), inset_0_1px_1px_rgba(255,255,255,.18) ] sm:h-36 sm:w-36 md:h-44 md:w-44"
-                  >
-                    <img
-                      *ngIf="currentUser.id && !imageError"
-                      [src]="apiUrl + '/users/' + currentUser.id + '/avatar?t=' + avatarTimestamp"
-                      (error)="imageError = true"
-                      class="h-full w-full object-cover transition-transform duration-700"
-                      alt="Profile"
-                    />
-
-                    <div
-                      *ngIf="!currentUser.id || imageError"
-                      class="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#7c3aed] via-[#6d28d9] to-[#1e1038] text-4xl font-black text-white"
-                    >
-                      {{ getInitials() }}
-                    </div>
-                  </div>
-
-                  <!-- ================================================= -->
-                  <!-- ONLINE STATUS                                      -->
-                  <!-- ================================================= -->
-
-                  <div
-                    class="absolute bottom-2 right-2 h-6 w-6 rounded-full border-[3px] border-[#10091d] bg-emerald-400 shadow-[ 0_0_8px_rgba(52,211,153,.95), 0_0_16px_rgba(52,211,153,.65) ]"
-                  ></div>
-                </div>
-
-                <!-- ================================================= -->
-                <!-- NAME                                                -->
-                <!-- ================================================= -->
-
-                <h2
-                  class="profile-name-font w-full truncate text-center text-2xl font-black leading-tight tracking-wide text-white drop-shadow-[0_2px_6px_rgba(0,0,0,.65)] sm:text-3xl md:text-4xl"
-                >
-                  {{ currentUser.fullName || currentUser.email?.split('@')[0] }}
-                </h2>
-
-                <!-- ================================================= -->
-                <!-- DESIGNATION                                        -->
-                <!-- ================================================= -->
-
-                <div
-                  class="mt-3 flex w-fit max-w-[90%] items-center justify-center rounded-full border border-violet-300/20 bg-gradient-to-r from-violet-500/[0.10] via-white/[0.06] to-violet-500/[0.10] px-4 py-2 shadow-[inset_0_1px_1px_rgba(255,255,255,.12)] backdrop-blur-md"
-                >
-                  <span
-                    class="profile-name-font block truncate text-center text-xs font-black uppercase leading-none tracking-[0.2em] text-violet-200/90 sm:text-sm"
-                  >
-                    {{ currentUser.positionDescription || currentUser.role }}
-                  </span>
-                </div>
-
-                <!-- ================================================= -->
-                <!-- SIGNATURE                                          -->
-                <!-- ================================================= -->
-
-                <div
-                  class="relative mt-3 flex w-full items-center justify-center overflow-visible h-[42px]"
-                >
-                  <!-- Signature ambient glow -->
-
-                  <div
-                    class="pointer-events-none absolute left-1/2 top-1/2 h-7 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-500/15 blur-2xl"
-                  ></div>
-
-                  <!-- Signature -->
-
-                  <div
-                    class="profile-signature alex-brush-regular relative z-10 flex w-full items-center justify-center whitespace-nowrap text-center text-[24px] leading-none text-[#d6b56d] drop-shadow-[0_2px_4px_rgba(0,0,0,.75)] sm:text-[27px] md:text-[30px]"
-                  >
-                    {{ currentUser.fullName || currentUser.email?.split('@')[0] }}
-                  </div>
-                </div>
-              </div>
-
-              <!-- ================================================= -->
-              <!-- RIGHT -->
-              <!-- ================================================= -->
-
-              <div class="flex w-full flex-col justify-between p-6 sm:p-8 md:w-[55%] md:p-12">
-                <div class="space-y-6">
-                  <!-- EMAIL -->
-                  <div class="flex items-center gap-4">
-                    <div
-                      class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#d6b56d]"
-                    >
-                      <svg
-                        class="h-5 w-5"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        stroke-width="2"
+                      <div
+                        class="shrink-0 rotate-2 rounded-lg border-2 border-white/90 bg-white p-1 shadow-[0_6px_18px_rgba(0,0,0,.45)] transition-all duration-300 group-hover:rotate-0"
                       >
-                        <path stroke-linecap="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8" />
-
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          d="M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                        />
-                      </svg>
-                    </div>
-
-                    <div class="min-w-0">
-                      <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-[#d6b56d]">
-                        Email Address
-                      </p>
-
-                      <p class="truncate text-sm font-medium text-white/90">
-                        {{ currentUser.email }}
-                      </p>
-                    </div>
-                  </div>
-
-                  <!-- PHONE -->
-                  <div class="flex items-center gap-4">
-                    <div
-                      class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#d6b56d]"
-                    >
-                      <svg
-                        class="h-5 w-5"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        stroke-width="2"
-                      >
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.04 11.04 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                        />
-                      </svg>
-                    </div>
-
-                    <div>
-                      <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-[#d6b56d]">
-                        Direct Line
-                      </p>
-
-                      <p class="text-sm font-medium text-white/90">
-                        {{ currentUser.primaryNumber || 'Not provided' }}
-                      </p>
-
-                      <p class="text-sm font-medium text-white/90">
-                        {{ currentUser.secondaryNumber || 'Not provided' }}
-                      </p>
-                    </div>
-                  </div>
-
-                  <!-- OFFICE -->
-                  <div class="flex items-center gap-4">
-                    <div
-                      class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#d6b56d]"
-                    >
-                      <svg
-                        class="h-5 w-5"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        stroke-width="2"
-                      >
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"
-                        />
-
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                        />
-                      </svg>
-                    </div>
-
-                    <div>
-                      <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-[#d6b56d]">
-                        Office
-                      </p>
-
-                      <p class="text-sm font-medium leading-snug text-white/90">
-                        Captain International<br />
-                        Riyadh, Saudi Arabia
-                      </p>
+                        <qrcode
+                          [qrdata]="
+                            currentUser.qrCodeData ||
+                            'https://captainstaffs.com/profile/' + currentUser.email
+                          "
+                          [width]="42"
+                          [errorCorrectionLevel]="'M'"
+                          colorDark="#111827"
+                        ></qrcode>
+                      </div>
                     </div>
                   </div>
                 </div>
 
-                <!-- QR -->
+                <!-- EXPAND -->
+
                 <div
-                  class="mt-2 flex items-center justify-between gap-4 border-t border-white/10 pt-6"
+                  class="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-black/25 text-white/60 backdrop-blur-md transition-all duration-300 group-hover:bg-white/15 group-hover:text-white"
                 >
-                  <div>
-                    <p class="text-[10px] font-black uppercase tracking-[0.2em] text-white/40">
-                      Connect Digitally
-                    </p>
-
-                    <p class="mt-2 text-xs font-bold uppercase tracking-widest text-[#d6b56d]">
-                      Scan Code →
-                    </p>
-                  </div>
-
-                  <div
-                    class="shrink-0 rotate-2 rounded-2xl border-[3px] shadow-[0_10px_30px_rgba(0,0,0,.5)] transition hover:rotate-0"
-                  >
-                    <qrcode
-                      [qrdata]="
-                        currentUser.qrCodeData ||
-                        'https://captainstaffs.com/profile/' + currentUser.email
-                      "
-                      [width]="76"
-                      [errorCorrectionLevel]="'M'"
-                      colorDark="#111827"
-                    ></qrcode>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Expanded Agreements Full Screen Overlay -->
-    <div
-      *ngIf="isAgreementsExpanded"
-      class="fixed inset-0 z-100 flex flex-col bg-black/95 backdrop-blur-2xl overflow-y-auto animate-fade-in transition-all duration-700"
-    >
-      <div
-        class="flex flex-col h-full w-full max-w-8xl mx-auto p-6 md:p-12 animate-fade-in-up"
-        style="animation-delay: 0.1s"
-      >
-        <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between mb-10 pt-4">
-          <!-- Left -->
-          <div class="flex-1">
-            <h2
-              class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500 tracking-tight"
-            >
-              Documents Library
-            </h2>
-
-            <p class="text-sm sm:text-base lg:text-lg text-gray-400 mt-2">
-              Select a document to get started
-            </p>
-          </div>
-
-          <!-- Right -->
-          <div class="flex items-center gap-3 w-full lg:w-auto">
-            <!-- My Documents -->
-            <button
-              (click)="navigateToAgreements()"
-              class="group flex-1 lg:flex-none flex items-center justify-center gap-3 px-4 sm:px-5 lg:px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-black shadow-xl shadow-amber-500/20 hover:shadow-amber-500/40 hover:scale-[1.02] transition-all duration-300"
-            >
-              <!-- Icon -->
-              <div
-                class="hidden sm:flex h-10 w-10 items-center justify-center rounded-xl bg-black/15 backdrop-blur-sm transition-transform duration-300 group-hover:rotate-6"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="w-5 h-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
-                  />
-                </svg>
-              </div>
-
-              <div class="text-left leading-tight">
-                <div class="font-bold text-sm sm:text-base">My Documents</div>
-
-                <div class="hidden md:block text-[11px] text-black/70 font-medium">
-                  View completed agreements
-                </div>
-              </div>
-
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="hidden sm:block w-5 h-5 transition-transform duration-300 group-hover:translate-x-1"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-
-            <!-- Close -->
-            <button
-              (click)="closeAgreements($event)"
-              class="shrink-0 h-12 w-12 rounded-2xl bg-white/10 hover:bg-red-500/20 border border-white/10 hover:border-red-500/30 text-gray-400 hover:text-white transition-all duration-300 flex items-center justify-center"
-            >
-              <svg
-                class="w-6 h-6 transition-transform duration-300 hover:rotate-90"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <div
-          *ngIf="isLoadingTemplates"
-          class="flex-1 flex flex-col justify-center items-center text-white space-y-4"
-        >
-          <div
-            class="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-amber-500"
-          ></div>
-          <p class="text-amber-500/80 font-medium tracking-widest uppercase animate-pulse">
-            Loading Documents
-          </p>
-        </div>
-
-        <!-- Error Message Banner -->
-        <div *ngIf="errorMessage" class="mb-6 animate-fade-in-up">
-          <div
-            class="flex items-center gap-3 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400"
-          >
-            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-              ></path>
-            </svg>
-            <span class="text-sm font-medium">{{ errorMessage }}</span>
-            <button (click)="errorMessage = ''" class="ml-auto hover:text-white transition-colors">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M6 18L18 6M6 6l12 12"
-                ></path>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <div *ngIf="!isLoadingTemplates" class="space-y-6 pb-10">
-          <ng-container *ngFor="let row of groupedTemplates()">
-            <div
-              class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:flex lg:gap-4 lg:h-[350px] lg:overflow-hidden lg:justify-center"
-            >
-              <div
-                *ngFor="let tpl of row"
-                (click)="accessibleAgreementIds.has(tpl.id) ? createDocument(tpl) : null"
-                [ngClass]="{
-                  'cursor-pointer lg:hover:flex-[4] lg:hover:max-w-[450px] hover:shadow-[0_25px_60px_rgba(245,158,11,.25)]':
-                    accessibleAgreementIds.has(tpl.id),
-                  'opacity-50 cursor-not-allowed grayscale': !accessibleAgreementIds.has(tpl.id),
-                }"
-                class="group relative h-[350px] w-full rounded-3xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(.16,1,.3,1)] lg:flex-1 lg:max-w-[250px]"
-              >
-                <!-- Lock Overlay / Badge for No Access -->
-                <div
-                  *ngIf="!accessibleAgreementIds.has(tpl.id)"
-                  class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex items-center gap-2 px-5 py-2.5 rounded-xl bg-black/80 border border-white/20 text-sm md:text-base font-bold text-gray-300 z-20 backdrop-blur-md whitespace-nowrap shadow-xl"
-                >
-                  <svg
-                    class="w-5 h-5 text-red-500"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
+                  <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       stroke-width="2"
-                      d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
-                    ></path>
+                      d="M4 8V4m0 0h4M4 4l5 5"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M20 8V4m0 0h-4m4 0l-5 5"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M4 16v4m0 0h4m-4 0l5-5"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M20 16v4m0 0h-4m4 0l-5-5"
+                    />
                   </svg>
-                  NO ACCESS
-                </div>
-
-                <!-- Background -->
-                <img
-                  [src]="tpl.resolvedImageUrl || 'icons/template-default.png'"
-                  (error)="onImageError($event)"
-                  class="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-700"
-                />
-
-                <!-- Overlay -->
-                <div
-                  class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/10 group-hover:from-black/80 group-hover:via-black/20 transition-all duration-700"
-                ></div>
-
-                <!-- Category -->
-                <div class="absolute top-5 left-5">
-                  <span
-                    class="px-3 py-1 rounded-full bg-black/60 backdrop-blur text-amber-400 text-xs font-bold tracking-wider"
-                  >
-                    {{ tpl.category }}
-                  </span>
-                </div>
-
-                <!-- Bottom Content -->
-                <div class="absolute bottom-0 left-0 right-0 p-6 flex flex-col justify-end">
-                  <h2
-                    class="text-xl font-bold text-white translate-y-12 group-hover:translate-y-0 transition-all duration-700"
-                  >
-                    {{ tpl.name }}
-                  </h2>
-
-                  <p
-                    class="mt-4 text-sm leading-6 text-gray-300 opacity-0 translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-700 delay-150 hidden group-hover:block"
-                  >
-                    {{ tpl.description }}
-                  </p>
-
-                  <button
-                    class="mt-6 w-full flex items-center justify-center gap-2 rounded-xl py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-black font-semibold opacity-0 translate-y-6 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-700 delay-300"
-                  >
-                    <svg
-                      *ngIf="creatingTemplateId === tpl.id"
-                      class="animate-spin h-5 w-5 text-black"
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                    >
-                      <circle
-                        class="opacity-25"
-                        cx="12"
-                        cy="12"
-                        r="10"
-                        stroke="currentColor"
-                        stroke-width="4"
-                      ></circle>
-                      <path
-                        class="opacity-75"
-                        fill="currentColor"
-                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                      ></path>
-                    </svg>
-                    <span *ngIf="creatingTemplateId !== tpl.id">Open Document →</span>
-                    <span *ngIf="creatingTemplateId === tpl.id">Creating...</span>
-                  </button>
                 </div>
               </div>
             </div>
-          </ng-container>
+          </div>
+        </ng-container>
+      </div>
+
+      <!-- ===================================================== -->
+      <!-- FULL SCREEN BUSINESS CARD -->
+      <!-- ===================================================== -->
+
+      <div
+        *ngIf="isBusinessCardExpanded"
+        class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 p-4 backdrop-blur-xl sm:p-8"
+        (click)="closeBusinessCard()"
+      >
+        <!-- Expanded card -->
+        <div
+          class="relative max-h-[95vh] w-full max-w-[1200px] overflow-hidden rounded-[2rem] border border-white/20 bg-gray-900 shadow-[0_30px_100px_rgba(0,0,0,.65)]"
+          (click)="$event.stopPropagation()"
+        >
+          <!-- Background image -->
+          <div
+            class="absolute inset-0 bg-cover bg-center"
+            style="background-image: url('/icons/bg_profile.png')"
+          ></div>
+
+          <!-- Dark overlay -->
+          <div
+            class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/70 to-black/95 backdrop-blur-[2px]"
+          ></div>
+
+          <!-- Glows -->
+          <div
+            class="absolute -left-32 -top-32 h-64 w-64 rounded-full bg-purple-500/30 blur-[80px]"
+          ></div>
+
+          <div
+            class="absolute -bottom-32 -right-32 h-64 w-64 rounded-full bg-pink-500/20 blur-[80px]"
+          ></div>
+
+          <!-- Content -->
+          <div class="relative z-10 flex min-h-[600px] flex-col md:flex-row">
+            <!-- ================================================= -->
+            <!-- LEFT -->
+            <!-- ================================================= -->
+
+            <!-- ================================================= -->
+            <!-- PROFILE                                            -->
+            <!-- ================================================= -->
+
+            <div
+              class="flex w-full flex-col items-center justify-center border-b border-white/10 p-6 sm:p-8 md:w-[45%] md:border-b-0 md:border-r md:p-12"
+            >
+              <!-- ================================================= -->
+              <!-- PROFILE IMAGE                                      -->
+              <!-- ================================================= -->
+
+              <div class="relative mb-5">
+                <div
+                  class="h-28 w-28 overflow-hidden rounded-2xl border-[4px] border-violet-400/60 bg-gradient-to-br from-[#14052b] via-[#211044] to-[#080713] shadow-[ 0_0_10px_rgba(168,85,247,.55), 0_0_35px_rgba(139,92,246,.30), inset_0_1px_1px_rgba(255,255,255,.18) ] sm:h-36 sm:w-36 md:h-44 md:w-44"
+                >
+                  <img
+                    *ngIf="currentUser.id && !imageError"
+                    [src]="apiUrl + '/users/' + currentUser.id + '/avatar?t=' + avatarTimestamp"
+                    (error)="imageError = true"
+                    class="h-full w-full object-cover transition-transform duration-700"
+                    alt="Profile"
+                  />
+
+                  <div
+                    *ngIf="!currentUser.id || imageError"
+                    class="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#7c3aed] via-[#6d28d9] to-[#1e1038] text-4xl font-black text-white"
+                  >
+                    {{ getInitials() }}
+                  </div>
+                </div>
+
+                <!-- ================================================= -->
+                <!-- ONLINE STATUS                                      -->
+                <!-- ================================================= -->
+
+                <div
+                  class="absolute bottom-2 right-2 h-6 w-6 rounded-full border-[3px] border-[#10091d] bg-emerald-400 shadow-[ 0_0_8px_rgba(52,211,153,.95), 0_0_16px_rgba(52,211,153,.65) ]"
+                ></div>
+              </div>
+
+              <!-- ================================================= -->
+              <!-- NAME                                                -->
+              <!-- ================================================= -->
+
+              <h2
+                class="profile-name-font w-full truncate text-center text-2xl font-black leading-tight tracking-wide text-white drop-shadow-[0_2px_6px_rgba(0,0,0,.65)] sm:text-3xl md:text-4xl"
+              >
+                {{ currentUser.fullName || currentUser.email?.split('@')[0] }}
+              </h2>
+
+              <!-- ================================================= -->
+              <!-- DESIGNATION                                        -->
+              <!-- ================================================= -->
+
+              <div
+                class="mt-3 flex w-fit max-w-[90%] items-center justify-center rounded-full border border-violet-300/20 bg-gradient-to-r from-violet-500/[0.10] via-white/[0.06] to-violet-500/[0.10] px-4 py-2 shadow-[inset_0_1px_1px_rgba(255,255,255,.12)] backdrop-blur-md"
+              >
+                <span
+                  class="profile-name-font block truncate text-center text-xs font-black uppercase leading-none tracking-[0.2em] text-violet-200/90 sm:text-sm"
+                >
+                  {{ currentUser.positionDescription || currentUser.role }}
+                </span>
+              </div>
+
+              <!-- ================================================= -->
+              <!-- SIGNATURE                                          -->
+              <!-- ================================================= -->
+
+              <div
+                class="relative mt-3 flex w-full items-center justify-center overflow-visible h-[42px]"
+              >
+                <!-- Signature ambient glow -->
+
+                <div
+                  class="pointer-events-none absolute left-1/2 top-1/2 h-7 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-500/15 blur-2xl"
+                ></div>
+
+                <!-- Signature -->
+
+                <div
+                  class="profile-signature alex-brush-regular relative z-10 flex w-full items-center justify-center whitespace-nowrap text-center text-[24px] leading-none text-[#d6b56d] drop-shadow-[0_2px_4px_rgba(0,0,0,.75)] sm:text-[27px] md:text-[30px]"
+                >
+                  {{ currentUser.fullName || currentUser.email?.split('@')[0] }}
+                </div>
+              </div>
+            </div>
+
+            <!-- ================================================= -->
+            <!-- RIGHT -->
+            <!-- ================================================= -->
+
+            <div class="flex w-full flex-col justify-between p-6 sm:p-8 md:w-[55%] md:p-12">
+              <div class="space-y-6">
+                <!-- EMAIL -->
+                <div class="flex items-center gap-4">
+                  <div
+                    class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#d6b56d]"
+                  >
+                    <svg
+                      class="h-5 w-5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path stroke-linecap="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8" />
+
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                      />
+                    </svg>
+                  </div>
+
+                  <div class="min-w-0">
+                    <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-[#d6b56d]">
+                      Email Address
+                    </p>
+
+                    <p class="truncate text-sm font-medium text-white/90">
+                      {{ currentUser.email }}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- PHONE -->
+                <div class="flex items-center gap-4">
+                  <div
+                    class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#d6b56d]"
+                  >
+                    <svg
+                      class="h-5 w-5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.04 11.04 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                      />
+                    </svg>
+                  </div>
+
+                  <div>
+                    <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-[#d6b56d]">
+                      Direct Line
+                    </p>
+
+                    <p class="text-sm font-medium text-white/90">
+                      {{ currentUser.primaryNumber || 'Not provided' }}
+                    </p>
+
+                    <p class="text-sm font-medium text-white/90">
+                      {{ currentUser.secondaryNumber || 'Not provided' }}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- OFFICE -->
+                <div class="flex items-center gap-4">
+                  <div
+                    class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#d6b56d]"
+                  >
+                    <svg
+                      class="h-5 w-5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"
+                      />
+
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                      />
+                    </svg>
+                  </div>
+
+                  <div>
+                    <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-[#d6b56d]">
+                      Office
+                    </p>
+
+                    <p class="text-sm font-medium leading-snug text-white/90">
+                      Captain International<br />
+                      Riyadh, Saudi Arabia
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- QR -->
+              <div
+                class="mt-2 flex items-center justify-between gap-4 border-t border-white/10 pt-6"
+              >
+                <div>
+                  <p class="text-[10px] font-black uppercase tracking-[0.2em] text-white/40">
+                    Connect Digitally
+                  </p>
+
+                  <p class="mt-2 text-xs font-bold uppercase tracking-widest text-[#d6b56d]">
+                    Scan Code →
+                  </p>
+                </div>
+
+                <div
+                  class="shrink-0 rotate-2 rounded-2xl border-[3px] shadow-[0_10px_30px_rgba(0,0,0,.5)] transition hover:rotate-0"
+                >
+                  <qrcode
+                    [qrdata]="
+                      currentUser.qrCodeData ||
+                      'https://captainstaffs.com/profile/' + currentUser.email
+                    "
+                    [width]="76"
+                    [errorCorrectionLevel]="'M'"
+                    colorDark="#111827"
+                  ></qrcode>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Content Layer -->
+  <!-- Expanded Agreements Full Screen Overlay -->
   <div
-    class="hidden relative z-10 md:h-full md:flex md:flex-col md:justify-end p-6 md:p-12 pb-10 md:pb-16 max-w-7xl mx-auto md:w-full"
+    *ngIf="isAgreementsExpanded"
+    class="fixed inset-0 z-100 flex flex-col bg-black/95 backdrop-blur-2xl overflow-y-auto animate-fade-in transition-all duration-700"
   >
     <div
-      class="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6 md:absolute md:top-6 md:left-0 md:right-0 md:px-6"
+      class="flex flex-col h-full w-full max-w-8xl mx-auto p-6 md:p-12 animate-fade-in-up"
+      style="animation-delay: 0.1s"
     >
-      <div class="flex justify-end">
-        <div class="flex items-center gap-3">
-          <!-- Admin Portal -->
-          @if (userRole === 'SUPER_ADMIN') {
-            <button
-              (click)="navigateToAdminDashboard()"
-              class="group flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 backdrop-blur-xl px-4 py-3 shadow-lg transition-all duration-300 hover:scale-105 hover:border-purple-400/50 hover:bg-purple-500/15 hover:shadow-[0_15px_40px_rgba(168,85,247,.35)]"
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between mb-10 pt-4">
+        <!-- Left -->
+        <div class="flex-1">
+          <h2
+            class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500 tracking-tight"
+          >
+            Documents Library
+          </h2>
+
+          <p class="text-sm sm:text-base lg:text-lg text-gray-400 mt-2">
+            Select a document to get started
+          </p>
+        </div>
+
+        <!-- Right -->
+        <div class="flex items-center gap-3 w-full lg:w-auto">
+          <!-- My Documents -->
+          <button
+            (click)="navigateToAgreements()"
+            class="group flex-1 lg:flex-none flex items-center justify-center gap-3 px-4 sm:px-5 lg:px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-black shadow-xl shadow-amber-500/20 hover:shadow-amber-500/40 hover:scale-[1.02] transition-all duration-300"
+          >
+            <!-- Icon -->
+            <div
+              class="hidden sm:flex h-10 w-10 items-center justify-center rounded-xl bg-black/15 backdrop-blur-sm transition-transform duration-300 group-hover:rotate-6"
             >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-5 h-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
+                />
+              </svg>
+            </div>
+
+            <div class="text-left leading-tight">
+              <div class="font-bold text-sm sm:text-base">My Documents</div>
+
+              <div class="hidden md:block text-[11px] text-black/70 font-medium">
+                View completed agreements
+              </div>
+            </div>
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="hidden sm:block w-5 h-5 transition-transform duration-300 group-hover:translate-x-1"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <!-- Close -->
+          <button
+            (click)="closeAgreements($event)"
+            class="shrink-0 h-12 w-12 rounded-2xl bg-white/10 hover:bg-red-500/20 border border-white/10 hover:border-red-500/30 text-gray-400 hover:text-white transition-all duration-300 flex items-center justify-center"
+          >
+            <svg
+              class="w-6 h-6 transition-transform duration-300 hover:rotate-90"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div
+        *ngIf="isLoadingTemplates"
+        class="flex-1 flex flex-col justify-center items-center text-white space-y-4"
+      >
+        <div
+          class="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-amber-500"
+        ></div>
+        <p class="text-amber-500/80 font-medium tracking-widest uppercase animate-pulse">
+          Loading Documents
+        </p>
+      </div>
+
+      <!-- Error Message Banner -->
+      <div *ngIf="errorMessage" class="mb-6 animate-fade-in-up">
+        <div
+          class="flex items-center gap-3 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400"
+        >
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+            ></path>
+          </svg>
+          <span class="text-sm font-medium">{{ errorMessage }}</span>
+          <button (click)="errorMessage = ''" class="ml-auto hover:text-white transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="!isLoadingTemplates" class="space-y-6 pb-10">
+        <ng-container *ngFor="let row of groupedTemplates()">
+          <div
+            class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:flex lg:gap-4 lg:h-[350px] lg:overflow-hidden lg:justify-center"
+          >
+            <div
+              *ngFor="let tpl of row"
+              (click)="accessibleAgreementIds.has(tpl.id) ? createDocument(tpl) : null"
+              [ngClass]="{
+                'cursor-pointer lg:hover:flex-[4] lg:hover:max-w-[450px] hover:shadow-[0_25px_60px_rgba(245,158,11,.25)]':
+                  accessibleAgreementIds.has(tpl.id),
+                'opacity-50 cursor-not-allowed grayscale': !accessibleAgreementIds.has(tpl.id),
+              }"
+              class="group relative h-[350px] w-full rounded-3xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(.16,1,.3,1)] lg:flex-1 lg:max-w-[250px]"
+            >
+              <!-- Lock Overlay / Badge for No Access -->
               <div
-                class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 shadow-lg transition-transform group-hover:rotate-12"
+                *ngIf="!accessibleAgreementIds.has(tpl.id)"
+                class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex items-center gap-2 px-5 py-2.5 rounded-xl bg-black/80 border border-white/20 text-sm md:text-base font-bold text-gray-300 z-20 backdrop-blur-md whitespace-nowrap shadow-xl"
               >
                 <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-5 w-5 text-white"
+                  class="w-5 h-5 text-red-500"
                   fill="none"
-                  viewBox="0 0 24 24"
                   stroke="currentColor"
-                  stroke-width="2"
+                  viewBox="0 0 24 24"
                 >
                   <path
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                    d="M3 7h18M3 12h18M3 17h18"
-                  />
+                    stroke-width="2"
+                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                  ></path>
                 </svg>
+                NO ACCESS
               </div>
 
-              <div class="hidden lg:block text-left">
-                <p class="font-semibold text-white leading-none">Admin Portal</p>
-
-                <p class="mt-1 text-xs text-slate-300">Dashboard & Management</p>
-              </div>
-            </button>
-          }
-
-          <!-- Profile -->
-          <button
-            routerLink="/profile"
-            class="group flex h-16 w-16 items-center justify-center rounded-2xl border border-white/15 bg-white/10 backdrop-blur-xl shadow-lg transition-all duration-300 hover:scale-105 hover:border-pink-400/50 hover:bg-pink-500/15 hover:shadow-[0_15px_40px_rgba(224,97,159,.35)]"
-          >
-            <div
-              class="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-2 border-white/35 bg-gradient-to-tr from-[#7C3AED] to-[#EC4899] text-sm font-bold text-white shadow-lg"
-            >
+              <!-- Background -->
               <img
-                *ngIf="userProfile?.id"
-                [src]="getAvatarUrl(userProfile?.id)"
-                (error)="
-                  $any($event.target).style.display = 'none';
-                  desktopFallback.style.display = 'block'
-                "
-                class="absolute inset-0 h-full w-full object-cover"
-                alt="Avatar"
+                [src]="tpl.resolvedImageUrl || 'icons/template-default.png'"
+                (error)="onImageError($event)"
+                class="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-700"
               />
 
-              <span #desktopFallback [style.display]="userProfile?.id ? 'none' : 'block'">
-                {{ getInitials() }}
-              </span>
+              <!-- Overlay -->
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/10 group-hover:from-black/80 group-hover:via-black/20 transition-all duration-700"
+              ></div>
+
+              <!-- Category -->
+              <div class="absolute top-5 left-5">
+                <span
+                  class="px-3 py-1 rounded-full bg-black/60 backdrop-blur text-amber-400 text-xs font-bold tracking-wider"
+                >
+                  {{ tpl.category }}
+                </span>
+              </div>
+
+              <!-- Bottom Content -->
+              <div class="absolute bottom-0 left-0 right-0 p-6 flex flex-col justify-end">
+                <h2
+                  class="text-xl font-bold text-white translate-y-12 group-hover:translate-y-0 transition-all duration-700"
+                >
+                  {{ tpl.name }}
+                </h2>
+
+                <p
+                  class="mt-4 text-sm leading-6 text-gray-300 opacity-0 translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-700 delay-150 hidden group-hover:block"
+                >
+                  {{ tpl.description }}
+                </p>
+
+                <button
+                  class="mt-6 w-full flex items-center justify-center gap-2 rounded-xl py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-black font-semibold opacity-0 translate-y-6 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-700 delay-300"
+                >
+                  <svg
+                    *ngIf="creatingTemplateId === tpl.id"
+                    class="animate-spin h-5 w-5 text-black"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle
+                      class="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      stroke-width="4"
+                    ></circle>
+                    <path
+                      class="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                    ></path>
+                  </svg>
+                  <span *ngIf="creatingTemplateId !== tpl.id">Open Document →</span>
+                  <span *ngIf="creatingTemplateId === tpl.id">Creating...</span>
+                </button>
+              </div>
             </div>
-          </button>
-        </div>
+          </div>
+        </ng-container>
       </div>
     </div>
-
-    <!-- Quick Access Grid -->
-    <div
-      class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-3 gap-3 md:gap-5 xl:gap-6 animate-fade-in-up"
-      style="animation-delay: 0.2s"
-    >
-      <!-- Card 1: Tasks -->
-      <app-glass-card
-        (click)="navigateToDashboard()"
-        [customClass]="
-          'p-0 border border-white/10 group cursor-pointer hover:border-purple-500/50 hover:bg-white/10 transition-all duration-500 transform hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_20px_40px_-15px_rgba(168,85,247,0.4)] relative overflow-hidden ' +
-          (isAgreementsExpanded ? 'opacity-0 pointer-events-none' : '')
-        "
-      >
-        <!-- Card Shine -->
-        <div
-          class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-        ></div>
-        <div
-          class="p-4 md:p-5 xl:p-8 xl:p-8 flex flex-col items-center md:items-start text-center md:text-left h-full"
-        >
-          <div
-            class="w-12 h-12 md:w-12 md:h-12 xl:w-16 xl:h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-600 p-3 mb-4 shadow-lg ring-2 ring-white/20 group-hover:scale-110 transition-transform duration-500"
-          >
-            <svg
-              class="w-full h-full text-white"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"
-              ></path>
-            </svg>
-          </div>
-          <h3 class="text-base md:text-lg xl:text-2xl font-bold text-white tracking-wide mb-1">
-            Tasks
-          </h3>
-          <p
-            class="text-gray-400 group-hover:text-gray-300 transition-colors hidden md:block text-[11px] xl:text-sm text-gray-400 leading-relaxed"
-          >
-            View assigned tasks and pending requests
-          </p>
-        </div>
-      </app-glass-card>
-
-      <!-- Card 2: Payroll -->
-      <app-glass-card
-        *ngIf="canOpenPayroll"
-        (click)="openPayroll()"
-        [customClass]="
-          'p-0 border border-white/10 group cursor-pointer hover:border-emerald-500/50 hover:bg-white/10 transition-all duration-500 transform hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_20px_40px_-15px_rgba(16,185,129,0.4)] relative overflow-hidden ' +
-          (isAgreementsExpanded ? 'opacity-0 pointer-events-none' : '')
-        "
-      >
-        <div
-          class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-        ></div>
-        <div
-          class="p-4 md:p-5 xl:p-8 flex flex-col items-center md:items-start text-center md:text-left h-full"
-        >
-          <div
-            class="w-12 h-12 md:w-12 md:h-12 xl:w-16 xl:h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 p-3 mb-4 shadow-lg ring-2 ring-white/20 group-hover:scale-110 transition-transform duration-500"
-          >
-            <svg
-              class="w-full h-full text-white"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-              ></path>
-            </svg>
-          </div>
-          <h3 class="text-base md:text-lg xl:text-2xl font-bold text-white tracking-wide mb-1">
-            Payroll
-          </h3>
-          <p
-            class="text-gray-400 group-hover:text-gray-300 transition-colors hidden md:block text-[11px] xl:text-sm text-gray-400 leading-relaxed"
-          >
-            Attendance records and salary information
-          </p>
-        </div>
-      </app-glass-card>
-
-      <!-- Card 3: WhatsApp -->
-      <app-glass-card
-        (click)="openRestrictedSection('whatsapp')"
-        [customClass]="
-          'p-0 border border-white/10 group cursor-pointer hover:border-green-500/50 hover:bg-white/10 transition-all duration-500 transform hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_20px_40px_-15px_rgba(34,197,94,0.4)] relative overflow-hidden ' +
-          (isAgreementsExpanded ? 'opacity-0 pointer-events-none' : '')
-        "
-      >
-        <div
-          class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-        ></div>
-        <div
-          class="p-4 md:p-5 xl:p-8 flex flex-col items-center md:items-start text-center md:text-left h-full"
-        >
-          <div
-            class="w-12 h-12 md:w-12 md:h-12 xl:w-16 xl:h-16 rounded-2xl bg-gradient-to-br from-green-500 to-lime-600 p-3 mb-4 shadow-lg ring-2 ring-white/20 group-hover:scale-110 transition-transform duration-500"
-          >
-            <svg class="w-full h-full text-white" fill="currentColor" viewBox="0 0 24 24">
-              <path
-                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766 0 1.011.266 1.996.772 2.863l-.818 2.99 3.056-.803a5.727 5.727 0 002.758.704h.001c3.181 0 5.768-2.586 5.768-5.766 0-3.181-2.587-5.767-5.769-5.767zm0 10.518h-.001a4.793 4.793 0 01-2.438-.667l-.175-.104-1.815.476.486-1.77-.114-.182a4.786 4.786 0 01-.733-2.573c0-2.645 2.152-4.797 4.798-4.797 2.646 0 4.797 2.152 4.797 4.797 0 2.646-2.151 4.797-4.797 4.797H12.031l.001-.001h-.001zm2.637-3.593c-.145-.072-.857-.423-.99-.472-.132-.049-.228-.072-.325.072-.096.145-.373.472-.457.568-.084.096-.168.109-.313.037-.145-.072-.612-.226-1.165-.718-.431-.384-.722-.858-.806-1.003-.084-.145-.009-.224.063-.296.064-.064.145-.168.217-.253.072-.084.096-.145.145-.241.049-.096.024-.181-.012-.253-.036-.072-.325-.785-.445-1.074-.117-.283-.236-.245-.325-.249h-.277c-.096 0-.253.036-.385.181-.132.145-.506.494-.506 1.205s.518 1.398.59 1.494c.072.096 1.018 1.554 2.467 2.176.345.148.614.237.824.303.346.11.661.094.908.057.276-.041.857-.35 .978-.688.12-.338.12-.627.084-.688-.036-.06-.132-.096-.277-.169v.001zM11.994 2a10 10 0 100 20 10 10 0 000-20zm0 18.252a8.251 8.251 0 01-4.208-1.144l-4.665 1.225 1.248-4.545A8.25 8.25 0 1111.994 20.252v.001z"
-              />
-            </svg>
-          </div>
-          <h3 class="text-base md:text-lg xl:text-2xl font-bold text-white tracking-wide mb-1">
-            WhatsApp
-          </h3>
-          <p
-            class="text-gray-400 group-hover:text-gray-300 transition-colors hidden md:block text-[11px] xl:text-sm text-gray-400 leading-relaxed"
-          >
-            Direct communication with management
-          </p>
-        </div>
-      </app-glass-card>
-
-      <!-- Card 4: Agreements -->
-      <app-glass-card
-        (click)="openAgreements()"
-        [customClass]="
-          'p-0 border border-white/10 group cursor-pointer hover:border-amber-500/50 hover:bg-white/10 transition-all duration-500 transform hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_20px_40px_-15px_rgba(245,158,11,0.4)] relative overflow-hidden ' +
-          (isAgreementsExpanded ? 'opacity-0 pointer-events-none' : '')
-        "
-      >
-        <div
-          class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-        ></div>
-        <div
-          class="p-4 md:p-5 xl:p-8 flex flex-col items-center md:items-start text-center md:text-left h-full"
-        >
-          <div
-            class="w-12 h-12 md:w-12 md:h-12 xl:w-16 xl:h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 p-3 mb-4 shadow-lg ring-2 ring-white/20 group-hover:scale-110 transition-transform duration-500"
-          >
-            <svg
-              class="w-full h-full text-white"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-              ></path>
-            </svg>
-          </div>
-          <h3 class="text-base md:text-lg xl:text-2xl font-bold text-white tracking-wide mb-1">
-            Documents
-          </h3>
-          <p
-            class="text-gray-400 group-hover:text-gray-300 transition-colors hidden md:block text-[11px] xl:text-sm text-gray-400 leading-relaxed"
-          >
-            Employment documents and policies
-          </p>
-        </div>
-      </app-glass-card>
-      <!-- career mangement -->
-      @if (canOpenCareers) {
-        <app-glass-card
-          (click)="openCareers()"
-          [customClass]="'p-0 border border-white/10 group cursor-pointer hover:border-amber-500/50 hover:bg-white/10 transition-all duration-500 transform hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_20px_40px_-15px_rgba(245,158,11,0.4)] relative overflow-hidden '"
-        >
-          <div
-            class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-          ></div>
-          <div
-            class="p-4 md:p-5 xl:p-8 flex flex-col items-center md:items-start text-center md:text-left h-full"
-          >
-            <div
-              class="w-12 h-12 md:w-12 md:h-12 xl:w-16 xl:h-16 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 p-3 mb-4 shadow-lg ring-2 ring-white/20 group-hover:scale-110 transition-transform duration-500"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="w-full h-full text-white"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M16 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"
-                />
-                <circle cx="10" cy="7" r="3" stroke-linecap="round" stroke-linejoin="round" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16 8h5m-2.5-2.5V10.5" />
-              </svg>
-            </div>
-            <h3 class="text-base md:text-lg xl:text-2xl font-bold text-white tracking-wide mb-1">
-              Careers
-            </h3>
-            <p
-              class="text-gray-400 group-hover:text-gray-300 transition-colors hidden md:block text-[11px] xl:text-sm text-gray-400 leading-relaxed"
-            >
-              Careers and job opportunities
-            </p>
-          </div>
-        </app-glass-card>
-      }
-      @if (canOpenUsers) {
-        <app-glass-card
-          (click)="openUsers()"
-          [customClass]="'p-0 border border-white/10 group cursor-pointer hover:border-amber-500/50 hover:bg-white/10 transition-all duration-500 transform hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_20px_40px_-15px_rgba(245,158,11,0.4)] relative overflow-hidden '"
-        >
-          <div
-            class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-          ></div>
-          <div
-            class="p-4 md:p-5 xl:p-8 flex flex-col items-center md:items-start text-center md:text-left h-full"
-          >
-            <div
-              class="w-12 h-12 md:w-12 md:h-12 xl:w-16 xl:h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 p-3 mb-4 shadow-lg ring-2 ring-white/20 group-hover:scale-110 transition-transform duration-500"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="w-full h-full text-white"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <!-- Employee -->
-                <circle cx="9" cy="7" r="3" stroke-linecap="round" stroke-linejoin="round" />
-
-                <!-- Employee body -->
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M3 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"
-                />
-
-                <!-- Management / team -->
-                <circle cx="17" cy="9" r="2" />
-
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16 15h1a4 4 0 014 4v2" />
-              </svg>
-            </div>
-            <h3 class="text-base md:text-lg xl:text-2xl font-bold text-white tracking-wide mb-1">
-              Employee
-            </h3>
-            <p
-              class="text-gray-400 group-hover:text-gray-300 transition-colors hidden md:block text-[11px] xl:text-sm text-gray-400 leading-relaxed"
-            >
-              Employee Management
-            </p>
-          </div>
-        </app-glass-card>
-      }
-    </div>
   </div>
+
 </div>
 
 <!-- ===================================================== -->

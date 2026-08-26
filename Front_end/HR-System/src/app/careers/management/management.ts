@@ -1057,7 +1057,7 @@ onWindowScroll(): void {
   }
 
   openEditFolder(f: CareerFolderDto): void {
-    if (f.isBin) return;
+    if (f.isBin || f.isUnassigned) return;
     this.editingFolder = f;
     this.newFolder = { name: f.name, minimumCount: f.minimumCount ?? null, priorityOrder: f.priorityOrder ?? null };
     this.showFolderForm = true;
@@ -1089,6 +1089,33 @@ onWindowScroll(): void {
     this.filterFolderId = folderId != null ? [folderId] : [];
     this.setTab('applicants');
     this.loadDashboard(true);
+  }
+
+  openDeleteFolder(f: CareerFolderDto): void {
+    if (!f.id || f.isBin || f.isUnassigned) return;
+    this.openGlassConfirm(
+      'Delete Folder',
+      `Delete folder "${f.name}"? All applicants inside will be moved to Unassigned.`,
+      'delete',
+      () => {
+        this.glassModalLoading = true;
+        this.svc.deleteFolder(f.id!).subscribe({
+          next: () => {
+            this.glassModalVisible = false;
+            this.glassModalLoading = false;
+            this.loadFolders();
+            this.getAllFolders();
+            this.showToast(`Folder "${f.name}" deleted. Applicants moved to Unassigned.`);
+            this.cdr.detectChanges();
+          },
+          error: () => {
+            this.glassModalVisible = false;
+            this.glassModalLoading = false;
+            this.showToast('Failed to delete folder.');
+          }
+        });
+      }
+    );
   }
 
   doMoveToBin(app: CareerApplicationManagementDto): void {
@@ -1157,7 +1184,7 @@ onWindowScroll(): void {
   }
 
   get regularFolders(): CareerFolderDto[] {
-    return this.folders.filter(f => !f.isBin);
+    return this.folders.filter(f => !f.isBin && !f.isUnassigned);
   }
 
   get binFolder(): CareerFolderDto | undefined {

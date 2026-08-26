@@ -6,14 +6,26 @@ import { AuthService } from '../services/auth.service';
 import { PayrollService } from '../services/payroll.service';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../environment/environment';
-import { AgreementTemplate } from '../agreements/admin/create/create';
 import { FormsModule } from '@angular/forms';
 import { QRCodeComponent } from 'angularx-qrcode';
+import { CdkDragDrop, moveItemInArray, DragDropModule } from '@angular/cdk/drag-drop';
+
+export interface MenuItem {
+  id: string;
+  label: string;
+  icon: string;
+  bgGradient: string;
+  borderClass: string;
+  shadowClass: string;
+  hasGlow: boolean;
+  glowPos: string;
+  action: () => void;
+}
 
 @Component({
   selector: 'app-portal',
   standalone: true,
-  imports: [CommonModule, QRCodeComponent, FormsModule, GlassCardComponent, RouterLink],
+  imports: [CommonModule, QRCodeComponent, FormsModule, GlassCardComponent, RouterLink, DragDropModule],
   templateUrl: './portal.component.html',
   styleUrl: './portal.component.css'
 })
@@ -77,6 +89,127 @@ export class PortalComponent implements OnInit, OnDestroy {
   showAccessDenied = false;
   accessDeniedSection = '';
 
+  private readonly ICON_ORDER_KEY = 'cs_portal_icon_order';
+  private readonly LAYOUT_ORDER_KEY = 'cs_portal_layout_order';
+
+  layoutOrder: ('grid' | 'card')[] = ['grid', 'card'];
+
+  menuItems: MenuItem[] = [
+    {
+      id: 'profile', label: 'Profile', icon: '/icons/profile-icon.png',
+      bgGradient: 'from-violet-600 to-fuchsia-600', borderClass: 'border-fuchsia-300/20',
+      shadowClass: 'shadow-[0_10px_25px_rgba(139,92,246,.25)]', hasGlow: false, glowPos: '',
+      action: () => this.router.navigate(['/profile']),
+    },
+    {
+      id: 'admin', label: 'Admin Dashboard', icon: '/icons/admin-icon.png',
+      bgGradient: 'from-blue-600 to-indigo-600', borderClass: 'border-white/20',
+      shadowClass: 'shadow-[0_12px_28px_rgba(59,130,246,.28)]', hasGlow: true, glowPos: '-left-5 -top-5',
+      action: () => this.navigateToAdminDashboard(),
+    },
+    {
+      id: 'tasks', label: 'Tasks', icon: '/icons/task-icon.png',
+      bgGradient: 'from-purple-500 to-indigo-600', borderClass: 'border-white/20',
+      shadowClass: 'shadow-[0_12px_28px_rgba(139,92,246,.28)]', hasGlow: true, glowPos: '-right-5 -bottom-5',
+      action: () => this.navigateToDashboard(),
+    },
+    {
+      id: 'payroll', label: 'Payroll', icon: '/icons/payroll-icon.png',
+      bgGradient: 'from-emerald-500 to-teal-600', borderClass: 'border-white/20',
+      shadowClass: 'shadow-[0_12px_28px_rgba(16,185,129,.28)]', hasGlow: true, glowPos: '-left-5 -bottom-5',
+      action: () => this.openPayroll(),
+    },
+    {
+      id: 'whatsapp', label: 'WhatsApp', icon: '/icons/whatsapp-icon.png',
+      bgGradient: 'from-green-500 to-lime-600', borderClass: 'border-white/20',
+      shadowClass: 'shadow-[0_12px_28px_rgba(34,197,94,.28)]', hasGlow: true, glowPos: '-right-5 -top-5',
+      action: () => this.openRestrictedSection('WhatsApp'),
+    },
+    {
+      id: 'agreements', label: 'Agreements', icon: '/icons/agreements-icon.png',
+      bgGradient: 'from-amber-500 to-orange-600', borderClass: 'border-white/20',
+      shadowClass: 'shadow-[0_12px_28px_rgba(245,158,11,.28)]', hasGlow: true, glowPos: '-left-5 -top-5',
+      action: () => this.openAgreements(),
+    },
+    {
+      id: 'careers', label: 'Careers', icon: '/icons/career-icon.png',
+      bgGradient: 'from-rose-500 to-pink-600', borderClass: 'border-white/20',
+      shadowClass: 'shadow-[0_12px_28px_rgba(244,63,94,.28)]', hasGlow: true, glowPos: '-right-5 -bottom-5',
+      action: () => this.openCareers(),
+    },
+    {
+      id: 'employee', label: 'Employee', icon: '/icons/employee-icon.png',
+      bgGradient: 'from-blue-500 to-indigo-600', borderClass: 'border-white/20',
+      shadowClass: 'shadow-[0_12px_28px_rgba(59,130,246,.28)]', hasGlow: true, glowPos: '-left-5 -bottom-5',
+      action: () => this.openUsers(),
+    },
+    {
+      id: 'cargo-app', label: 'Cargo App', icon: '/icons/cargo-app-icon.png',
+      bgGradient: 'from-cyan-500 to-sky-600', borderClass: 'border-cyan-300/20',
+      shadowClass: 'shadow-[0_12px_28px_rgba(6,182,212,.28)]', hasGlow: true, glowPos: '-right-5 -top-5',
+      action: () => this.openCargoApp(),
+    },
+    {
+      id: 'cargo-dashboard', label: 'Cargo Dashboard', icon: '/icons/cargo-dashboard-icon.png',
+      bgGradient: 'from-indigo-500 to-blue-600', borderClass: 'border-indigo-300/20',
+      shadowClass: 'shadow-[0_12px_28px_rgba(99,102,241,.28)]', hasGlow: true, glowPos: '-right-5 -top-5',
+      action: () => this.openCargoDashboard(),
+    },
+    {
+      id: 'cargo-web', label: 'Cargo Web', icon: '/icons/cargo-web-icon.png',
+      bgGradient: 'from-teal-500 to-emerald-600', borderClass: 'border-teal-300/20',
+      shadowClass: 'shadow-[0_12px_28px_rgba(20,184,166,.28)]', hasGlow: true, glowPos: '-right-5 -top-5',
+      action: () => this.openCargoWeb(),
+    },
+    {
+      id: 'new-job-form', label: 'New Job Form', icon: '/icons/job-icon.png',
+      bgGradient: 'from-yellow-400 to-amber-600', borderClass: 'border-yellow-300/20',
+      shadowClass: 'shadow-[0_12px_28px_rgba(234,179,8,.28)]', hasGlow: true, glowPos: '-right-5 -top-5',
+      action: () => this.router.navigate(['/careers/form']),
+    },
+    {
+      id: 'attendance', label: 'Attendance', icon: '/icons/attendance-icon.png',
+      bgGradient: 'from-sky-500 to-cyan-600', borderClass: 'border-sky-300/20',
+      shadowClass: 'shadow-[0_12px_28px_rgba(14,165,233,.28)]', hasGlow: true, glowPos: '-right-5 -top-5',
+      action: () => this.openRestrictedSection('Attendance'),
+    },
+    {
+      id: 'tracking', label: 'Tracking', icon: '/icons/live-tracking-icon.png',
+      bgGradient: 'from-violet-500 to-purple-600', borderClass: 'border-violet-300/20',
+      shadowClass: 'shadow-[0_12px_28px_rgba(139,92,246,.28)]', hasGlow: true, glowPos: '-right-5 -top-5',
+      action: () => this.openRestrictedSection('Tracking'),
+    },
+    {
+      id: 'cctv', label: 'CCTV Monitoring', icon: '/icons/cctv-icon.png',
+      bgGradient: 'from-slate-600 to-blue-700', borderClass: 'border-slate-300/20',
+      shadowClass: 'shadow-[0_12px_28px_rgba(71,85,105,.30)]', hasGlow: true, glowPos: '-right-5 -top-5',
+      action: () => this.openRestrictedSection('CCTV'),
+    },
+    {
+      id: 'it-department', label: 'IT Department', icon: '/icons/it-icon.png',
+      bgGradient: 'from-fuchsia-500 to-purple-600', borderClass: 'border-fuchsia-300/20',
+      shadowClass: 'shadow-[0_12px_28px_rgba(217,70,239,.28)]', hasGlow: true, glowPos: '-right-5 -top-5',
+      action: () => this.openRestrictedSection('IT Department'),
+    },
+    {
+      id: 'cargo-accounts', label: 'Cargo Accounts', icon: '/icons/cargo-accounts-icon.png',
+      bgGradient: 'from-orange-500 to-red-600', borderClass: 'border-orange-300/20',
+      shadowClass: 'shadow-[0_12px_28px_rgba(249,115,22,.30)]', hasGlow: true, glowPos: '-right-5 -top-5',
+      action: () => this.openRestrictedSection('Cargo Accounts'),
+    },
+    {
+      id: 'construction', label: 'Construction', icon: '/icons/construction-accounts-icon.png',
+      bgGradient: 'from-stone-500 to-amber-700', borderClass: 'border-stone-300/20',
+      shadowClass: 'shadow-[0_12px_28px_rgba(120,113,108,.30)]', hasGlow: true, glowPos: '-right-5 -top-5',
+      action: () => this.openRestrictedSection('Construction'),
+    },
+    {
+      id: 'inventory', label: 'Inventory', icon: '/icons/inventory-icon.png',
+      bgGradient: 'from-blue-500 to-cyan-600', borderClass: 'border-blue-300/20',
+      shadowClass: 'shadow-[0_12px_28px_rgba(59,130,246,.30)]', hasGlow: true, glowPos: '-right-5 -top-5',
+      action: () => this.openRestrictedSection('Inventory'),
+    }
+  ];
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
@@ -100,6 +233,8 @@ export class PortalComponent implements OnInit, OnDestroy {
 
       this.startRotationInterval();
     }
+
+    this.restoreSavedOrder();
 
     this.updateClock();
     this.fetchProfile();
@@ -425,5 +560,45 @@ export class PortalComponent implements OnInit, OnDestroy {
     );
   }
 
+  private restoreSavedOrder(): void {
+    try {
+      const savedIcons = localStorage.getItem(this.ICON_ORDER_KEY);
+      if (savedIcons) {
+        const order: string[] = JSON.parse(savedIcons);
+        this.menuItems.sort(
+          (a, b) => order.indexOf(a.id) - order.indexOf(b.id)
+        );
+      }
+      const savedLayout = localStorage.getItem(this.LAYOUT_ORDER_KEY);
+      if (savedLayout) {
+        this.layoutOrder = JSON.parse(savedLayout);
+      }
+    } catch {
+      // Corrupt/old data — ignore and keep defaults.
+    }
+  }
+
+  onIconDrop(event: CdkDragDrop<MenuItem[]>): void {
+    if (event.previousIndex === event.currentIndex) return;
+    moveItemInArray(this.menuItems, event.previousIndex, event.currentIndex);
+    localStorage.setItem(
+      this.ICON_ORDER_KEY,
+      JSON.stringify(this.menuItems.map((i) => i.id))
+    );
+  }
+
+  onLayoutDrop(event: CdkDragDrop<('grid' | 'card')[]>): void {
+    if (event.previousIndex === event.currentIndex) return;
+    moveItemInArray(this.layoutOrder, event.previousIndex, event.currentIndex);
+    localStorage.setItem(this.LAYOUT_ORDER_KEY, JSON.stringify(this.layoutOrder));
+  }
+
+  trackById(_: number, item: MenuItem): string {
+    return item.id;
+  }
+
+  trackByBlock(_: number, block: string): string {
+    return block;
+  }
 
 }

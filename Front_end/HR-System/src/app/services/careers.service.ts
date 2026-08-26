@@ -96,6 +96,7 @@ export interface CareerFolderDto {
   minimumCount?: number | null;
   priorityOrder?: number | null;
   isBin?: boolean;
+  isUnassigned?: boolean;
   applicantCount?: number;
 }
 
@@ -289,6 +290,10 @@ export class CareersService {
     );
   }
 
+
+  deleteFolder(folderId: number): Observable<void> {
+    return this.http.delete<void>(`${this.base}/management/folders/${folderId}`);
+  }
 
 /** Returns users who have CAREER_MANAGEMENT — for the Assign modal picker */
 getUsersWithAccess(): Observable<UserWithCareerAccessDto[]> {

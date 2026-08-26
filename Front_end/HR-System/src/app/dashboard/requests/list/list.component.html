@@ -429,62 +429,60 @@
           <!-- TOP ROW -->
           <!-- ================================================= -->
 
-<div class="flex min-w-0 items-start justify-between gap-2">
-  <!-- LEFT -->
-  <div class="min-w-0 flex-1">
-    <!-- ID + TITLE -->
-    <div class="flex min-w-0 items-center gap-2">
-      <span
-        class="shrink-0 font-mono text-[9px] font-bold tracking-[0.12em] text-violet-200/70"
-      >
-        REQ-{{ req.id }}
-      </span>
+          <div class="flex min-w-0 items-start justify-between gap-2">
+            <!-- LEFT -->
+            <div class="min-w-0 flex-1">
+              <!-- ID + TITLE -->
+              <div class="flex min-w-0 items-center gap-2">
+                <span
+                  class="shrink-0 font-mono text-[9px] font-bold tracking-[0.12em] text-violet-200/70"
+                >
+                  REQ-{{ req.id }}
+                </span>
 
-      <h3
-        class="min-w-0 truncate text-[13px] font-bold leading-snug text-white/90 transition-colors duration-300 group-hover/card:text-white"
-        [title]="req.title"
-      >
-        {{ req.title }}
-      </h3>
-    </div>
+                <h3
+                  class="min-w-0 truncate text-[13px] font-bold leading-snug text-white/90 transition-colors duration-300 group-hover/card:text-white"
+                  [title]="req.title"
+                >
+                  {{ req.title }}
+                </h3>
+              </div>
 
-    <!-- META -->
-    <div class="mt-2 flex items-center justify-between text-[9px]">
-      <!-- Priority -->
-      <span
-        class="flex min-w-0 items-center gap-1.5 truncate font-bold uppercase tracking-wider text-white/65"
-      >
-        <span
-          class="h-1.5 w-1.5 shrink-0 rounded-full shadow-[0_0_8px_currentColor]"
-          [ngClass]="{
-            'bg-red-500 text-red-500': req.priority === 'URGENT',
-            'bg-orange-500 text-orange-500': req.priority === 'HIGH',
-            'bg-yellow-400 text-yellow-400': req.priority === 'MEDIUM',
-            'bg-blue-400 text-blue-400': req.priority === 'LOW'
-          }"
-        ></span>
+              <!-- META -->
+              <div class="mt-2 flex items-center justify-between text-[9px]">
+                <!-- Priority -->
+                <span
+                  class="flex min-w-0 items-center gap-1.5 truncate font-bold uppercase tracking-wider text-white/65"
+                >
+                  <span
+                    class="h-1.5 w-1.5 shrink-0 rounded-full shadow-[0_0_8px_currentColor]"
+                    [ngClass]="{
+                      'bg-red-500 text-red-500': req.priority === 'URGENT',
+                      'bg-orange-500 text-orange-500': req.priority === 'HIGH',
+                      'bg-yellow-400 text-yellow-400': req.priority === 'MEDIUM',
+                      'bg-blue-400 text-blue-400': req.priority === 'LOW',
+                    }"
+                  ></span>
 
-        <span class="truncate">
-          {{ req.priority }}
-        </span>
-      </span>
+                  <span class="truncate">
+                    {{ req.priority }}
+                  </span>
+                </span>
 
-      <!-- Date -->
-      <span class="ml-2 shrink-0 font-medium text-white/45">
-        {{ req.createdAt | date: 'MMM d' }}
-      </span>
-    </div>
-  </div>
+                <!-- Date -->
+                <span class="ml-2 shrink-0 font-medium text-white/45">
+                  {{ req.createdAt | date: 'MMM d' }}
+                </span>
+              </div>
+            </div>
 
-  <!-- STATUS -->
-  <div
-    class="relative z-10 min-w-0 max-w-[125px] shrink-0 overflow-hidden sm:max-w-[160px]"
-  >
-    <app-status-badge
-      [statusValue]="req.status"
-    ></app-status-badge>
-  </div>
-</div>
+            <!-- STATUS -->
+            <div
+              class="relative z-10 min-w-0 max-w-[125px] shrink-0 overflow-hidden sm:max-w-[160px]"
+            >
+              <app-status-badge [statusValue]="req.status"></app-status-badge>
+            </div>
+          </div>
 
           <!-- ================================================= -->
           <!-- ASSIGNEE / DEPARTMENT -->
@@ -586,510 +584,299 @@
     </div>
   </div>
 
-
-<!-- ===================================================== -->
-<!-- DESKTOP TABLE — AMPHION STYLE -->
-<!-- ===================================================== -->
-
-<div
-  *ngIf="!isLoading() && requests().length > 0"
-  class="group/table relative hidden overflow-visible rounded-[24px] p-[1px] md:block md:flex-1"
->
-  <!-- ================================================= -->
-  <!-- OUTER PURPLE / FUCHSIA GLOW -->
-  <!-- ================================================= -->
+  <!-- ===================================================== -->
+  <!-- DESKTOP TABLE — AMPHION STYLE -->
+  <!-- ===================================================== -->
 
   <div
-    class="pointer-events-none absolute -inset-2 rounded-[28px]
-           bg-gradient-to-r
-           from-violet-600/20
-           via-purple-500/15
-           to-fuchsia-500/20
-           blur-[16px]
-           opacity-70
-           transition-all duration-300
-           group-hover/table:opacity-90"
-  ></div>
-
-  <!-- ================================================= -->
-  <!-- MAIN TABLE CARD -->
-  <!-- ================================================= -->
-
-  <div
-    class="relative h-full overflow-hidden rounded-[23px]
-           border border-violet-300/30
-           bg-[rgba(139,92,246,0.12)]
-           backdrop-blur-2xl
-           shadow-[inset_0_1px_2px_rgba(255,255,255,0.14),0_12px_40px_rgba(0,0,0,0.32),0_0_18px_rgba(139,92,246,0.16)]
-           transition-all duration-300
-           group-hover/table:border-violet-300/45
-           group-hover/table:bg-[rgba(139,92,246,0.14)]
-           group-hover/table:shadow-[inset_0_1px_2px_rgba(255,255,255,0.18),0_15px_45px_rgba(0,0,0,0.38),0_0_26px_rgba(139,92,246,0.22)]"
+    *ngIf="!isLoading() && requests().length > 0"
+    class="group/table relative hidden overflow-visible rounded-[24px] p-[1px] md:block md:flex-1"
   >
-
     <!-- ================================================= -->
-    <!-- INTERNAL AMBIENT LIGHT -->
+    <!-- OUTER PURPLE / FUCHSIA GLOW -->
     <!-- ================================================= -->
 
     <div
-      class="pointer-events-none absolute -right-24 -top-24
-             h-64 w-64 rounded-full
-             bg-violet-500/15
-             blur-[85px]
-             transition-all duration-500
-             group-hover/table:bg-violet-400/20"
-    ></div>
-
-    <div
-      class="pointer-events-none absolute -bottom-28 left-[18%]
-             h-60 w-60 rounded-full
-             bg-fuchsia-500/10
-             blur-[80px]"
+      class="pointer-events-none absolute -inset-2 rounded-[28px] bg-gradient-to-r from-violet-600/20 via-purple-500/15 to-fuchsia-500/20 blur-[16px] opacity-70 transition-all duration-300 group-hover/table:opacity-90"
     ></div>
 
     <!-- ================================================= -->
-    <!-- TOP GLASS REFLECTION -->
+    <!-- MAIN TABLE CARD -->
     <!-- ================================================= -->
 
     <div
-      class="pointer-events-none absolute left-8 right-8 top-0
-             z-20 h-px
-             bg-gradient-to-r
-             from-transparent
-             via-white/35
-             to-transparent"
-    ></div>
-
-    <!-- ================================================= -->
-    <!-- TABLE WRAPPER -->
-    <!-- ================================================= -->
-
-    <div
-      class="relative z-10 w-full overflow-x-auto
-             [scrollbar-color:rgba(139,92,246,0.35)_transparent]
-             [scrollbar-width:thin]"
+      class="relative h-full overflow-hidden rounded-[23px] border border-violet-300/30 bg-[rgba(139,92,246,0.12)] backdrop-blur-2xl shadow-[inset_0_1px_2px_rgba(255,255,255,0.14),0_12px_40px_rgba(0,0,0,0.32),0_0_18px_rgba(139,92,246,0.16)] transition-all duration-300 group-hover/table:border-violet-300/45 group-hover/table:bg-[rgba(139,92,246,0.14)] group-hover/table:shadow-[inset_0_1px_2px_rgba(255,255,255,0.18),0_15px_45px_rgba(0,0,0,0.38),0_0_26px_rgba(139,92,246,0.22)]"
     >
+      <!-- ================================================= -->
+      <!-- INTERNAL AMBIENT LIGHT -->
+      <!-- ================================================= -->
 
-      <table class="w-full min-w-[900px] border-collapse text-left">
+      <div
+        class="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-violet-500/15 blur-[85px] transition-all duration-500 group-hover/table:bg-violet-400/20"
+      ></div>
 
-        <!-- ================================================= -->
-        <!-- HEADER -->
-        <!-- ================================================= -->
+      <div
+        class="pointer-events-none absolute -bottom-28 left-[18%] h-60 w-60 rounded-full bg-fuchsia-500/10 blur-[80px]"
+      ></div>
 
-        <thead>
-          <tr
-            class="border-b border-violet-300/20
-                   bg-violet-500/[0.075]"
-          >
+      <!-- ================================================= -->
+      <!-- TOP GLASS REFLECTION -->
+      <!-- ================================================= -->
 
-            <!-- ID -->
+      <div
+        class="pointer-events-none absolute left-8 right-8 top-0 z-20 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
+      ></div>
 
-            <th
-              class="px-5 py-4
-                     text-[10px]
-                     font-bold
-                     uppercase
-                     tracking-[0.14em]
-                     text-violet-200/60"
-            >
-              ID
-            </th>
+      <!-- ================================================= -->
+      <!-- TABLE WRAPPER -->
+      <!-- ================================================= -->
 
-            <!-- TITLE -->
-
-            <th
-              class="px-5 py-4
-                     text-[10px]
-                     font-bold
-                     uppercase
-                     tracking-[0.14em]
-                     text-violet-200/60"
-            >
-              Title
-            </th>
-
-            <!-- DEPARTMENT -->
-
-            <th
-              class="px-5 py-4
-                     text-[10px]
-                     font-bold
-                     uppercase
-                     tracking-[0.14em]
-                     text-violet-200/60"
-            >
-              Assignee
-            </th>
-
-            <!-- PRIORITY -->
-
-            <th
-              class="px-5 py-4
-                     text-[10px]
-                     font-bold
-                     uppercase
-                     tracking-[0.14em]
-                     text-violet-200/60"
-            >
-              Priority
-            </th>
-
-            <!-- STATUS -->
-
-            <th
-              class="px-5 py-4
-                     text-[10px]
-                     font-bold
-                     uppercase
-                     tracking-[0.14em]
-                     text-violet-200/60"
-            >
-              Status
-            </th>
-
-            <!-- CREATED -->
-
-            <th
-              class="px-5 py-4
-                     text-[10px]
-                     font-bold
-                     uppercase
-                     tracking-[0.14em]
-                     text-violet-200/60"
-            >
-              Created
-            </th>
-
-            <!-- ACTION -->
-
-            <th
-              class="px-5 py-4
-                     text-right
-                     text-[10px]
-                     font-bold
-                     uppercase
-                     tracking-[0.14em]
-                     text-violet-200/60"
-            >
-              Actions
-            </th>
-
-          </tr>
-        </thead>
-
-
-        <!-- ================================================= -->
-        <!-- BODY -->
-        <!-- ================================================= -->
-
-        <tbody>
-
-          <tr
-            *ngFor="let req of requests()"
-            (click)="openDetails(req)"
-            class="group/row
-                   cursor-pointer
-                   border-b border-white/[0.07]
-                   bg-transparent
-                   transition-all duration-300
-
-                   hover:bg-violet-500/[0.075]"
-          >
-
-            <!-- ================================================= -->
-            <!-- ID -->
-            <!-- ================================================= -->
-
-            <td class="px-5 py-5">
-
-              <span
-                class="inline-flex
-                       rounded-lg
-                       border border-violet-300/[0.14]
-                       bg-violet-500/[0.055]
-                       px-2.5 py-1
-
-                       font-mono
-                       text-[10px]
-                       font-semibold
-                       tracking-wide
-                       text-violet-200/65
-
-                       transition-all duration-300
-
-                       group-hover/row:border-violet-300/30
-                       group-hover/row:bg-violet-500/[0.10]
-                       group-hover/row:text-violet-100
-                       group-hover/row:shadow-[0_0_12px_rgba(139,92,246,0.10)]"
-              >
-                REQ-{{ req.id }}
-              </span>
-
-            </td>
-
-
-            <!-- ================================================= -->
-            <!-- TITLE -->
-            <!-- ================================================= -->
-
-            <td class="max-w-[280px] px-5 py-5">
-
-              <div
-                class="truncate
-                       text-sm
-                       font-bold
-                       text-white/90
-
-                       transition-colors duration-300
-
-                       group-hover/row:text-white"
-              >
-                {{ req.title }}
-              </div>
-
-            </td>
-
-
-            <!-- ================================================= -->
-            <!-- DEPARTMENT -->
-            <!-- ================================================= -->
-
-            <td class="px-5 py-5">
-
-<div class="flex min-w-0 items-center gap-2.5">
-
-    <!-- AVATAR -->
-
-    <img
-      [src]="
-        req.assigneeId
-          ? apiUrl + '/users/' + req.assigneeId + '/avatar'
-          : 'https://ui-avatars.com/api/?name=' +
-            (req.assignee || 'U') +
-            '&background=0ea5e9&color=fff&size=64'
-      "
-      (error)="
-        $any($event.target).src =
-          'https://ui-avatars.com/api/?name=' +
-          (req.assignee || 'U') +
-          '&background=0ea5e9&color=fff&size=64'
-      "
-      class="h-8 w-8 shrink-0 rounded-full border border-violet-300/30 object-cover shadow-[0_0_10px_rgba(139,92,246,0.25)]"
-      alt="Assignee"
-    />
-
-    <!-- NAME + DEPARTMENT -->
-
-    <div class="min-w-0 flex-1">
-
-      <!-- Assignee -->
-
-      <p
-        class="truncate text-[11px] font-bold text-white/90 transition-colors duration-300 group-hover/row:text-white xl:text-xs"
-        [title]="req.assignee || 'Unassigned'"
+      <div
+        class="relative z-10 w-full overflow-x-auto [scrollbar-color:rgba(139,92,246,0.35)_transparent] [scrollbar-width:thin]"
       >
-        {{ req.assignee || 'Unassigned' }}
-      </p>
+        <table class="w-full min-w-[900px] border-collapse text-left">
+          <!-- ================================================= -->
+          <!-- HEADER -->
+          <!-- ================================================= -->
 
-      <!-- Department -->
+          <thead>
+            <tr class="border-b border-violet-300/20 bg-violet-500/[0.075]">
+              <!-- ID -->
 
-      <p
-        class="mt-0.5 truncate text-[9px] font-medium text-white/40 xl:text-[10px]"
-        [title]="req.department || 'No department'"
-      >
-        {{ req.department || 'No department' }}
-      </p>
-
-    </div>
-  </div>
-
-            </td>
-
-
-            <!-- ================================================= -->
-            <!-- PRIORITY -->
-            <!-- ================================================= -->
-
-            <td class="px-5 py-5">
-
-              <span
-                class="inline-flex
-                       items-center
-                       gap-2
-                       text-xs
-                       font-bold"
+              <th
+                class="px-5 py-4 text-[10px] font-bold uppercase tracking-[0.14em] text-violet-200/60"
               >
+                ID
+              </th>
 
+              <!-- TITLE -->
+
+              <th
+                class="px-5 py-4 text-[10px] font-bold uppercase tracking-[0.14em] text-violet-200/60"
+              >
+                Title
+              </th>
+
+              <!-- DEPARTMENT -->
+
+              <th
+                class="px-5 py-4 text-[10px] font-bold uppercase tracking-[0.14em] text-violet-200/60"
+              >
+                Assignee
+              </th>
+
+              <!-- PRIORITY -->
+
+              <th
+                class="px-5 py-4 text-[10px] font-bold uppercase tracking-[0.14em] text-violet-200/60"
+              >
+                Priority
+              </th>
+
+              <!-- STATUS -->
+
+              <th
+                class="px-5 py-4 text-[10px] font-bold uppercase tracking-[0.14em] text-violet-200/60"
+              >
+                Status
+              </th>
+
+              <!-- CREATED -->
+
+              <th
+                class="px-5 py-4 text-[10px] font-bold uppercase tracking-[0.14em] text-violet-200/60"
+              >
+                Created
+              </th>
+
+              <!-- ACTION -->
+
+              <th
+                class="px-5 py-4 text-right text-[10px] font-bold uppercase tracking-[0.14em] text-violet-200/60"
+              >
+                Actions
+              </th>
+            </tr>
+          </thead>
+
+          <!-- ================================================= -->
+          <!-- BODY -->
+          <!-- ================================================= -->
+
+          <tbody>
+            <tr
+              *ngFor="let req of requests()"
+              (click)="openDetails(req)"
+              class="group/row cursor-pointer border-b border-white/[0.07] bg-transparent transition-all duration-300 hover:bg-violet-500/[0.075]"
+            >
+              <!-- ================================================= -->
+              <!-- ID -->
+              <!-- ================================================= -->
+
+              <td class="px-5 py-5">
                 <span
-                  class="h-2 w-2 shrink-0 rounded-full
-                         shadow-[0_0_9px_currentColor]"
-                  [ngClass]="{
-                    'bg-red-500 text-red-500':
-                      req.priority === 'URGENT',
-
-                    'bg-orange-500 text-orange-500':
-                      req.priority === 'HIGH',
-
-                    'bg-yellow-400 text-yellow-400':
-                      req.priority === 'MEDIUM',
-
-                    'bg-blue-400 text-blue-400':
-                      req.priority === 'LOW'
-                  }"
-                ></span>
-
-                <span
-                  [ngClass]="{
-                    'text-red-300':
-                      req.priority === 'URGENT',
-
-                    'text-orange-300':
-                      req.priority === 'HIGH',
-
-                    'text-yellow-300':
-                      req.priority === 'MEDIUM',
-
-                    'text-blue-300':
-                      req.priority === 'LOW'
-                  }"
+                  class="inline-flex rounded-lg border border-violet-300/[0.14] bg-violet-500/[0.055] px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wide text-violet-200/65 transition-all duration-300 group-hover/row:border-violet-300/30 group-hover/row:bg-violet-500/[0.10] group-hover/row:text-violet-100 group-hover/row:shadow-[0_0_12px_rgba(139,92,246,0.10)]"
                 >
-                  {{ req.priority }}
+                  REQ-{{ req.id }}
                 </span>
+              </td>
 
-              </span>
+              <!-- ================================================= -->
+              <!-- TITLE -->
+              <!-- ================================================= -->
 
-            </td>
-
-
-            <!-- ================================================= -->
-            <!-- STATUS -->
-            <!-- ================================================= -->
-
-            <td class="px-5 py-5">
-
-              <app-status-badge
-                [statusValue]="req.status"
-              ></app-status-badge>
-
-            </td>
-
-
-            <!-- ================================================= -->
-            <!-- CREATED -->
-            <!-- ================================================= -->
-
-            <td class="px-5 py-5">
-
-              <span
-                class="whitespace-nowrap
-                       text-xs
-                       font-semibold
-                       text-white/50
-
-                       transition-colors duration-300
-
-                       group-hover/row:text-white/75"
-              >
-                {{ req.createdAt | date: 'MMM d, yyyy' }}
-              </span>
-
-            </td>
-
-
-            <!-- ================================================= -->
-            <!-- ACTION -->
-            <!-- ================================================= -->
-
-            <td class="px-5 py-5 text-right">
-
-              <button
-                type="button"
-                (click)="openDetails(req); $event.stopPropagation()"
-                class="group/details
-                       relative
-                       inline-flex
-                       items-center
-                       gap-1.5
-                       overflow-hidden
-                       rounded-xl
-
-                       border border-violet-300/20
-                       bg-violet-500/[0.06]
-
-                       px-3
-                       py-1.5
-
-                       text-[10px]
-                       font-bold
-                       uppercase
-                       tracking-wider
-                       text-violet-300/70
-
-                       opacity-0
-
-                       transition-all duration-300
-
-                       group-hover/row:opacity-100
-
-                       hover:-translate-y-[1px]
-                       hover:border-violet-200/60
-                       hover:bg-violet-500/[0.13]
-                       hover:text-violet-100
-                       hover:shadow-[0_0_22px_rgba(139,92,246,0.20)]
-
-                       active:translate-y-0
-                       active:scale-[0.97]"
-              >
-
-                <!-- Shine -->
-
-                <span
-                  class="pointer-events-none absolute inset-0
-                         -translate-x-full
-                         bg-gradient-to-r
-                         from-transparent
-                         via-white/[0.08]
-                         to-transparent
-
-                         transition-transform duration-700
-
-                         group-hover/details:translate-x-full"
-                ></span>
-
-                <span class="relative z-10">
-                  Details
-                </span>
-
-                <svg
-                  class="relative z-10 h-3 w-3
-                         transition-transform duration-300
-                         group-hover/details:translate-x-0.5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+              <td class="max-w-[280px] px-5 py-5">
+                <div
+                  class="truncate text-sm font-bold text-white/90 transition-colors duration-300 group-hover/row:text-white"
                 >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M9 5l7 7-7 7"
+                  {{ req.title }}
+                </div>
+              </td>
+
+              <!-- ================================================= -->
+              <!-- DEPARTMENT -->
+              <!-- ================================================= -->
+
+              <td class="px-5 py-5">
+                <div class="flex min-w-0 items-center gap-2.5">
+                  <!-- AVATAR -->
+
+                  <img
+                    [src]="
+                      req.assigneeId
+                        ? apiUrl + '/users/' + req.assigneeId + '/avatar'
+                        : 'https://ui-avatars.com/api/?name=' +
+                          (req.assignee || 'U') +
+                          '&background=0ea5e9&color=fff&size=64'
+                    "
+                    (error)="
+                      $any($event.target).src =
+                        'https://ui-avatars.com/api/?name=' +
+                        (req.assignee || 'U') +
+                        '&background=0ea5e9&color=fff&size=64'
+                    "
+                    class="h-8 w-8 shrink-0 rounded-full border border-violet-300/30 object-cover shadow-[0_0_10px_rgba(139,92,246,0.25)]"
+                    alt="Assignee"
                   />
-                </svg>
 
-              </button>
+                  <!-- NAME + DEPARTMENT -->
 
-            </td>
+                  <div class="min-w-0 flex-1">
+                    <!-- Assignee -->
 
-          </tr>
+                    <p
+                      class="truncate text-[11px] font-bold text-white/90 transition-colors duration-300 group-hover/row:text-white xl:text-xs"
+                      [title]="req.assignee || 'Unassigned'"
+                    >
+                      {{ req.assignee || 'Unassigned' }}
+                    </p>
 
-        </tbody>
+                    <!-- Department -->
 
-      </table>
+                    <p
+                      class="mt-0.5 truncate text-[9px] font-medium text-white/40 xl:text-[10px]"
+                      [title]="req.department || 'No department'"
+                    >
+                      {{ req.department || 'No department' }}
+                    </p>
+                  </div>
+                </div>
+              </td>
 
+              <!-- ================================================= -->
+              <!-- PRIORITY -->
+              <!-- ================================================= -->
+
+              <td class="px-5 py-5">
+                <span class="inline-flex items-center gap-2 text-xs font-bold">
+                  <span
+                    class="h-2 w-2 shrink-0 rounded-full shadow-[0_0_9px_currentColor]"
+                    [ngClass]="{
+                      'bg-red-500 text-red-500': req.priority === 'URGENT',
+
+                      'bg-orange-500 text-orange-500': req.priority === 'HIGH',
+
+                      'bg-yellow-400 text-yellow-400': req.priority === 'MEDIUM',
+
+                      'bg-blue-400 text-blue-400': req.priority === 'LOW',
+                    }"
+                  ></span>
+
+                  <span
+                    [ngClass]="{
+                      'text-red-300': req.priority === 'URGENT',
+
+                      'text-orange-300': req.priority === 'HIGH',
+
+                      'text-yellow-300': req.priority === 'MEDIUM',
+
+                      'text-blue-300': req.priority === 'LOW',
+                    }"
+                  >
+                    {{ req.priority }}
+                  </span>
+                </span>
+              </td>
+
+              <!-- ================================================= -->
+              <!-- STATUS -->
+              <!-- ================================================= -->
+
+              <td class="px-5 py-5">
+                <app-status-badge [statusValue]="req.status"></app-status-badge>
+              </td>
+
+              <!-- ================================================= -->
+              <!-- CREATED -->
+              <!-- ================================================= -->
+
+              <td class="px-5 py-5">
+                <span
+                  class="whitespace-nowrap text-xs font-semibold text-white/50 transition-colors duration-300 group-hover/row:text-white/75"
+                >
+                  {{ req.createdAt | date: 'MMM d, yyyy' }}
+                </span>
+              </td>
+
+              <!-- ================================================= -->
+              <!-- ACTION -->
+              <!-- ================================================= -->
+
+              <td class="px-5 py-5 text-right">
+                <button
+                  type="button"
+                  (click)="openDetails(req); $event.stopPropagation()"
+                  class="group/details relative inline-flex items-center gap-1.5 overflow-hidden rounded-xl border border-violet-300/20 bg-violet-500/[0.06] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-violet-300/70 opacity-0 transition-all duration-300 group-hover/row:opacity-100 hover:-translate-y-[1px] hover:border-violet-200/60 hover:bg-violet-500/[0.13] hover:text-violet-100 hover:shadow-[0_0_22px_rgba(139,92,246,0.20)] active:translate-y-0 active:scale-[0.97]"
+                >
+                  <!-- Shine -->
+
+                  <span
+                    class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/[0.08] to-transparent transition-transform duration-700 group-hover/details:translate-x-full"
+                  ></span>
+
+                  <span class="relative z-10"> Details </span>
+
+                  <svg
+                    class="relative z-10 h-3 w-3 transition-transform duration-300 group-hover/details:translate-x-0.5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 5l7 7-7 7"
+                    />
+                  </svg>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-
   </div>
-</div>
 
   <!-- ===================================================== -->
   <!-- PAGINATION -->
@@ -1214,566 +1001,102 @@
     </div>
   </div>
 
-
-<!-- ===================================================== -->
-<!-- REQUEST DETAILS MODAL — PURPLE / FUCHSIA GLASS STYLE -->
-<!-- ===================================================== -->
-
-<div
-  *ngIf="showDetailsModal() && selectedRequest()"
-  class="fixed inset-0 z-[10000] flex items-center justify-center bg-[#08051a]/80 p-2 backdrop-blur-md sm:p-5"
->
-  <!-- ================================================= -->
-  <!-- MODAL OUTER GLOW -->
-  <!-- ================================================= -->
+  <!-- ===================================================== -->
+  <!-- REQUEST DETAILS MODAL — PURPLE / FUCHSIA GLASS STYLE -->
+  <!-- ===================================================== -->
 
   <div
-    class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(139,92,246,0.12),transparent_45%)]"
-  ></div>
-
-  <!-- ================================================= -->
-  <!-- MODAL GLOW WRAPPER -->
-  <!-- ================================================= -->
-
-  <div
-    class="relative w-full max-w-3xl overflow-visible rounded-[30px] p-[1px] transition-all duration-300"
+    *ngIf="showDetailsModal() && selectedRequest()"
+    class="fixed inset-0 z-[10000] flex items-center justify-center bg-[#08051a]/80 p-2 backdrop-blur-md sm:p-5"
   >
-    <!-- Purple / Fuchsia Ambient Glow -->
+    <!-- ================================================= -->
+    <!-- MODAL OUTER GLOW -->
+    <!-- ================================================= -->
 
     <div
-      class="pointer-events-none absolute -inset-3 rounded-[34px]
-             bg-gradient-to-r
-             from-violet-600/35
-             via-purple-500/25
-             to-fuchsia-500/30
-             blur-[18px]
-             opacity-70"
+      class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(139,92,246,0.12),transparent_45%)]"
     ></div>
 
     <!-- ================================================= -->
-    <!-- MODAL -->
+    <!-- MODAL GLOW WRAPPER -->
     <!-- ================================================= -->
 
     <div
-      class="relative max-h-[calc(100dvh-1rem)]
-             w-full
-             overflow-y-auto
-             overscroll-contain
-             rounded-[28px]
-             border border-violet-300/30
-             bg-[rgba(139,92,246,0.12)]
-             backdrop-blur-2xl
-             shadow-[inset_0_1px_2px_rgba(255,255,255,0.14),0_25px_80px_rgba(0,0,0,0.55),0_0_35px_rgba(139,92,246,0.18)]
-             transition-all duration-300
-             sm:max-h-[94dvh]
-             [scrollbar-color:rgba(139,92,246,0.45)_transparent]
-             [scrollbar-width:thin]"
+      class="relative w-full max-w-3xl overflow-visible rounded-[30px] p-[1px] transition-all duration-300"
     >
-      <!-- ================================================= -->
-      <!-- INTERNAL AMBIENT LIGHT -->
-      <!-- ================================================= -->
+      <!-- Purple / Fuchsia Ambient Glow -->
 
       <div
-        class="pointer-events-none absolute -left-32 -top-32
-               h-72 w-72 rounded-full
-               bg-violet-500/20
-               blur-[100px]"
-      ></div>
-
-      <div
-        class="pointer-events-none absolute -right-32 top-[25%]
-               h-72 w-72 rounded-full
-               bg-fuchsia-500/15
-               blur-[100px]"
-      ></div>
-
-      <div
-        class="pointer-events-none absolute -bottom-32 left-[25%]
-               h-72 w-72 rounded-full
-               bg-purple-600/10
-               blur-[100px]"
+        class="pointer-events-none absolute -inset-3 rounded-[34px] bg-gradient-to-r from-violet-600/35 via-purple-500/25 to-fuchsia-500/30 blur-[18px] opacity-70"
       ></div>
 
       <!-- ================================================= -->
-      <!-- TOP GLASS REFLECTION -->
+      <!-- MODAL -->
       <!-- ================================================= -->
 
       <div
-        class="pointer-events-none absolute left-[7%] right-[7%] top-0
-               z-50 h-px
-               bg-gradient-to-r
-               from-transparent
-               via-white/35
-               to-transparent"
-      ></div>
-
-<!-- ================================================= -->
-<!-- STICKY REQUEST HEADER                            -->
-<!-- ================================================= -->
-
-<div
-  class="sticky top-0 z-[500]
-         border-b border-white/[0.08]
-         bg-[#160b2b]/[0.97]
-         backdrop-blur-2xl
-         shadow-[0_12px_32px_rgba(0,0,0,0.42),inset_0_1px_1px_rgba(255,255,255,0.07)]"
->
-  <!-- ================================================= -->
-  <!-- TOP GLASS REFLECTION                              -->
-  <!-- ================================================= -->
-
-  <div
-    class="pointer-events-none absolute left-[7%] right-[7%] top-0
-           z-20 h-px
-           bg-gradient-to-r
-           from-transparent via-white/35 to-transparent"
-  ></div>
-
-
-  <!-- ================================================= -->
-  <!-- ACTION BUTTONS                                    -->
-  <!-- ================================================= -->
-
-  <div
-    *ngIf="isWaitingRequesterApproval(selectedRequest())"
-    class="absolute right-3 top-3 z-[600]
-           flex items-center gap-1.5
-           sm:right-4 sm:top-4"
-  >
-
-    <!-- ================================================= -->
-    <!-- REOPEN                                             -->
-    <!-- ================================================= -->
-
-    <button
-      type="button"
-      (click)="openReopenModal(selectedRequest()!)"
-      [disabled]="isSubmitting()"
-      title="Reopen Request"
-      class="group/reopen relative flex h-9 w-9
-             shrink-0 items-center justify-center
-             overflow-hidden rounded-xl
-             border border-blue-300/35
-             bg-blue-500/[0.10]
-             text-blue-200
-             shadow-[inset_0_1px_1px_rgba(255,255,255,0.10)]
-             backdrop-blur-xl
-             transition-all duration-300
-             hover:-translate-y-[1px]
-             hover:border-blue-300/70
-             hover:bg-blue-500/[0.18]
-             hover:text-white
-             hover:shadow-[0_0_18px_rgba(59,130,246,0.22)]
-             active:scale-[0.94]
-             disabled:cursor-not-allowed
-             disabled:opacity-40
-             sm:w-auto sm:px-2.5"
-    >
-      <svg
-        class="relative z-10 h-4 w-4
-               transition-transform duration-300
-               group-hover/reopen:-rotate-12"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M1 4v6h6M23 20v-6h-6M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"
-        />
-      </svg>
-
-      <span class="hidden text-[10px] font-bold sm:inline">
-        Reopen
-      </span>
-    </button>
-
-
-    <!-- ================================================= -->
-    <!-- CLOSE                                               -->
-    <!-- ================================================= -->
-
-    <button
-      type="button"
-      (click)="openCloseModal(selectedRequest()!)"
-      [disabled]="isSubmitting()"
-      title="Close Request"
-      class="group/request-close relative flex h-9 w-9
-             shrink-0 items-center justify-center
-             overflow-hidden rounded-xl
-             border border-emerald-300/35
-             bg-emerald-500/[0.10]
-             text-emerald-200
-             shadow-[inset_0_1px_1px_rgba(255,255,255,0.10)]
-             backdrop-blur-xl
-             transition-all duration-300
-             hover:-translate-y-[1px]
-             hover:border-emerald-300/70
-             hover:bg-emerald-500/[0.18]
-             hover:text-white
-             hover:shadow-[0_0_18px_rgba(16,185,129,0.22)]
-             active:scale-[0.94]
-             disabled:cursor-not-allowed
-             disabled:opacity-40
-             sm:w-auto sm:px-2.5"
-    >
-      <svg
-        class="relative z-10 h-4 w-4
-               transition-transform duration-300
-               group-hover/request-close:scale-110"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M5 13l4 4L19 7"
-        />
-      </svg>
-
-      <span class="hidden text-[10px] font-bold sm:inline">
-        Close
-      </span>
-    </button>
-
-
-    <!-- ================================================= -->
-    <!-- DISMISS                                             -->
-    <!-- ================================================= -->
-
-    <button
-      type="button"
-      (click)="closeDetails()"
-      title="Dismiss"
-      class="group/dismiss flex h-9 w-9
-             shrink-0 items-center justify-center
-             rounded-xl
-             border border-white/[0.10]
-             bg-white/[0.045]
-             text-white/45
-             shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]
-             backdrop-blur-xl
-             transition-all duration-300
-             hover:border-violet-300/35
-             hover:bg-violet-500/[0.10]
-             hover:text-white
-             hover:shadow-[0_0_18px_rgba(139,92,246,0.18)]
-             active:scale-[0.94]"
-    >
-      <svg
-        class="h-4 w-4
-               transition-transform duration-300
-               group-hover/dismiss:rotate-90"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M6 18L18 6M6 6l12 12"
-        />
-      </svg>
-    </button>
-
-  </div>
-
-
-  <!-- ================================================= -->
-  <!-- DEFAULT DISMISS                                    -->
-  <!-- ================================================= -->
-
-  <button
-    *ngIf="!isWaitingRequesterApproval(selectedRequest())"
-    type="button"
-    (click)="closeDetails()"
-    title="Dismiss"
-    class="group/dismiss absolute right-3 top-3 z-[600]
-           flex h-9 w-9 items-center justify-center
-           rounded-xl
-           border border-white/[0.10]
-           bg-white/[0.045]
-           text-white/45
-           shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]
-           backdrop-blur-xl
-           transition-all duration-300
-           hover:border-violet-300/35
-           hover:bg-violet-500/[0.10]
-           hover:text-white
-           hover:shadow-[0_0_18px_rgba(139,92,246,0.18)]
-           active:scale-[0.94]
-           sm:right-4 sm:top-4"
-  >
-    <svg
-      class="h-5 w-5 transition-transform duration-300
-             group-hover/dismiss:rotate-90"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-    >
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M6 18L18 6M6 6l12 12"
-      />
-    </svg>
-  </button>
-
-
-  <!-- ================================================= -->
-  <!-- HEADER CONTENT                                    -->
-  <!-- ================================================= -->
-
-  <div
-    class="relative z-10
-           px-4 pb-3 pt-3
-           pr-[125px]
-           sm:px-5 sm:pb-4 sm:pt-4
-           sm:pr-[155px]"
-  >
-
-    <!-- ================================================= -->
-    <!-- REQUEST ID                                         -->
-    <!-- ================================================= -->
-
-    <div
-      class="font-mono text-[9px] font-bold
-             tracking-[0.12em] text-violet-200/65
-             sm:text-[10px]"
-    >
-      REQ-{{ selectedRequest()?.id }}
-    </div>
-
-
-    <!-- ================================================= -->
-    <!-- TITLE                                              -->
-    <!-- ================================================= -->
-
-    <h3
-      class="mt-0.5 max-w-full truncate
-             text-base font-bold leading-tight
-             text-white
-             sm:text-lg"
-      [title]="selectedRequest()?.title"
-    >
-      {{ selectedRequest()?.title }}
-    </h3>
-        <!-- STATUS / DEPARTMENT -->
-    <div class="mt-2 flex min-w-0 items-center gap-2">
-
-      <span
-        class="max-w-[220px] truncate rounded-full border border-violet-300/25 bg-violet-500/[0.10] px-2.5 py-1 text-[9px] font-bold uppercase tracking-wide text-violet-200 sm:max-w-[300px]"
-      >
-        {{ selectedRequest()?.status?.replaceAll('_', ' ') }}
-      </span>
-
-      <span
-        *ngIf="selectedRequest()?.department"
-        class="max-w-[180px] truncate rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-1 text-[9px] font-medium text-white/55"
-      >
-        {{ selectedRequest()?.department }}
-      </span>
-
-    </div>
-
-
-    <!-- ================================================= -->
-    <!-- META                                               -->
-    <!-- ================================================= -->
-
-    <div
-      class="mt-3 grid grid-cols-2 gap-2
-             md:grid-cols-4 md:gap-2"
-    >
-
-
-      <!-- ================================================= -->
-      <!-- ASSIGNEE                                          -->
-      <!-- ================================================= -->
-
-      <div
-        class="min-w-0 rounded-xl
-               border border-white/[0.10]
-               bg-white/[0.055]
-               px-2.5 py-1.5
-               shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)]
-               backdrop-blur-xl
-               transition-all duration-300
-               hover:border-violet-300/25
-               hover:bg-violet-500/[0.07]"
-      >
-        <p
-          class="text-[8px] font-bold uppercase
-                 tracking-[0.12em] text-white/40"
-        >
-          Assignee
-        </p>
-
-        <div
-          class="mt-0.5 flex min-w-0
-                 items-center gap-1.5"
-        >
-          <img
-            [src]="
-              selectedRequest()?.assigneeId
-                ? apiUrl +
-                  '/users/' +
-                  selectedRequest()?.assigneeId +
-                  '/avatar'
-                : 'https://ui-avatars.com/api/?name=' +
-                  (selectedRequest()?.assignee || 'U') +
-                  '&background=0ea5e9&color=fff&size=64'
-            "
-            (error)="
-              $any($event.target).src =
-                'https://ui-avatars.com/api/?name=' +
-                (selectedRequest()?.assignee || 'U') +
-                '&background=0ea5e9&color=fff&size=64'
-            "
-            class="h-6 w-6 shrink-0 rounded-full
-                   border border-white/30
-                   object-cover
-                   shadow-[0_0_8px_rgba(14,165,233,0.25)]"
-            alt="Assignee"
-          />
-
-          <span
-            class="min-w-0 truncate
-                   text-[10px] font-semibold
-                   text-white/90"
-          >
-            {{ selectedRequest()?.assignee || 'Unassigned' }}
-          </span>
-        </div>
-      </div>
-
-
-      <!-- ================================================= -->
-      <!-- DEPARTMENT                                        -->
-      <!-- ================================================= -->
-
-      <div
-        class="min-w-0 rounded-xl
-               border border-white/[0.10]
-               bg-white/[0.055]
-               px-2.5 py-1.5
-               shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)]
-               backdrop-blur-xl
-               transition-all duration-300
-               hover:border-violet-300/25
-               hover:bg-violet-500/[0.07]"
-      >
-        <p
-          class="text-[8px] font-bold uppercase
-                 tracking-[0.12em] text-white/40"
-        >
-          Department
-        </p>
-
-        <p
-          class="mt-0.5 truncate
-                 text-[10px] font-semibold
-                 text-white/90"
-        >
-          {{ selectedRequest()?.department || 'N/A' }}
-        </p>
-      </div>
-
-    </div>
-
-
-    <!-- ================================================= -->
-    <!-- WAITING APPROVAL                                  -->
-    <!-- ================================================= -->
-
-    <div
-      *ngIf="isWaitingRequesterApproval(selectedRequest())"
-      class="mt-2.5 flex items-start gap-2
-             rounded-xl
-             border border-amber-300/25
-             bg-amber-500/[0.07]
-             px-2.5 py-2
-             text-[9px] leading-relaxed
-             text-amber-100/75
-             shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)]"
-    >
-      <svg
-        class="mt-0.5 h-3.5 w-3.5 shrink-0
-               text-amber-300"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="1.8"
-          d="M12 9v3m0 4h.01M10.29 3.86l-7.6 13.18A2 2 0 004.42 20h15.16a2 2 0 001.73-2.96l-7.6-13.18a2 2 0 00-3.42 0z"
-        />
-      </svg>
-
-      <span>
-        The assignee marked this request complete. Add a comment,
-        then close it or reopen it for more work.
-      </span>
-    </div>
-
-  </div>
-</div>
-
-      <!-- ================================================= -->
-      <!-- DESCRIPTION + CHAT -->
-      <!-- ================================================= -->
-
-      <div
-        class="relative z-10
-               bg-black/[0.08]
-               p-4
-               sm:p-6"
+        class="relative max-h-[calc(100dvh-1rem)] w-full overflow-y-auto overflow-x-hidden rounded-[28px] border border-violet-300/30 bg-[rgba(139,92,246,0.12)] backdrop-blur-2xl shadow-[inset_0_1px_2px_rgba(255,255,255,0.14),0_25px_80px_rgba(0,0,0,0.55),0_0_35px_rgba(139,92,246,0.18)] transition-all duration-300 sm:max-h-[94dvh] [scrollbar-color:rgba(139,92,246,0.45)_transparent] [scrollbar-width:thin]"
       >
         <!-- ================================================= -->
-        <!-- DESCRIPTION -->
+        <!-- INTERNAL AMBIENT LIGHT -->
         <!-- ================================================= -->
 
         <div
-          class="group/description relative mb-5 overflow-hidden
-                 rounded-2xl
-                 border border-white/[0.10]
-                 bg-white/[0.055]
-                 p-4
-                 shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)]
-                 transition-all duration-300
-                 hover:border-violet-300/20
-                 hover:bg-violet-500/[0.06]"
+          class="pointer-events-none absolute -left-32 -top-32 h-72 w-72 rounded-full bg-violet-500/20 blur-[100px]"
+        ></div>
+
+        <div
+          class="pointer-events-none absolute -right-32 top-[25%] h-72 w-72 rounded-full bg-fuchsia-500/15 blur-[100px]"
+        ></div>
+
+        <div
+          class="pointer-events-none absolute -bottom-32 left-[25%] h-72 w-72 rounded-full bg-purple-600/10 blur-[100px]"
+        ></div>
+
+        <!-- ================================================= -->
+        <!-- TOP GLASS REFLECTION -->
+        <!-- ================================================= -->
+
+        <div
+          class="pointer-events-none absolute left-[7%] right-[7%] top-0 z-50 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
+        ></div>
+
+        <!-- ================================================= -->
+        <!-- STICKY REQUEST HEADER                            -->
+        <!-- ================================================= -->
+
+        <div
+          class="sticky top-0 z-[500] border-b border-white/[0.08] bg-[#160b2b]/[0.97] backdrop-blur-2xl shadow-[0_12px_32px_rgba(0,0,0,0.42),inset_0_1px_1px_rgba(255,255,255,0.07)]"
         >
-          <!-- Description glow -->
+          <!-- ================================================= -->
+          <!-- TOP GLASS REFLECTION                              -->
+          <!-- ================================================= -->
 
           <div
-            class="pointer-events-none absolute -right-10 -top-10
-                   h-28 w-28 rounded-full
-                   bg-violet-500/15
-                   blur-[45px]"
+            class="pointer-events-none absolute left-[7%] right-[7%] top-0 z-20 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
           ></div>
 
-          <!-- Heading -->
+          <!-- ================================================= -->
+          <!-- ACTION BUTTONS                                    -->
+          <!-- ================================================= -->
 
-          <div class="relative z-10 mb-3 flex items-center gap-2">
-            <div
-              class="flex h-7 w-7 shrink-0 items-center justify-center
-                     rounded-lg
-                     border border-violet-300/20
-                     bg-violet-500/[0.10]
-                     text-violet-300
-                     shadow-[0_0_14px_rgba(139,92,246,0.12)]"
+          <div
+            *ngIf="isWaitingRequesterApproval(selectedRequest())"
+            class="absolute right-3 top-3 z-[600] flex items-center gap-1.5 sm:right-4 sm:top-4"
+          >
+            <!-- ================================================= -->
+            <!-- REOPEN                                             -->
+            <!-- ================================================= -->
+
+            <button
+              type="button"
+              (click)="openReopenModal(selectedRequest()!)"
+              [disabled]="isSubmitting()"
+              title="Reopen Request"
+              class="group/reopen relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-blue-300/35 bg-blue-500/[0.10] text-blue-200 shadow-[inset_0_1px_1px_rgba(255,255,255,0.10)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-[1px] hover:border-blue-300/70 hover:bg-blue-500/[0.18] hover:text-white hover:shadow-[0_0_18px_rgba(59,130,246,0.22)] active:scale-[0.94] disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto sm:px-2.5"
             >
               <svg
-                class="h-3.5 w-3.5"
+                class="relative z-10 h-4 w-4 transition-transform duration-300 group-hover/reopen:-rotate-12"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -1781,49 +1104,81 @@
                 <path
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                  stroke-width="1.8"
-                  d="M4 6h16M4 10h16M4 14h10M4 18h7"
+                  stroke-width="2"
+                  d="M1 4v6h6M23 20v-6h-6M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"
                 />
               </svg>
-            </div>
 
-            <h4
-              class="text-xs font-bold uppercase
-                     tracking-[0.12em] text-white/65"
+              <span class="hidden text-[10px] font-bold sm:inline"> Reopen </span>
+            </button>
+
+            <!-- ================================================= -->
+            <!-- CLOSE                                               -->
+            <!-- ================================================= -->
+
+            <button
+              type="button"
+              (click)="openCloseModal(selectedRequest()!)"
+              [disabled]="isSubmitting()"
+              title="Close Request"
+              class="group/request-close relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-emerald-300/35 bg-emerald-500/[0.10] text-emerald-200 shadow-[inset_0_1px_1px_rgba(255,255,255,0.10)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-[1px] hover:border-emerald-300/70 hover:bg-emerald-500/[0.18] hover:text-white hover:shadow-[0_0_18px_rgba(16,185,129,0.22)] active:scale-[0.94] disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto sm:px-2.5"
             >
-              Description
-            </h4>
+              <svg
+                class="relative z-10 h-4 w-4 transition-transform duration-300 group-hover/request-close:scale-110"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+
+              <span class="hidden text-[10px] font-bold sm:inline"> Close </span>
+            </button>
+
+            <!-- ================================================= -->
+            <!-- DISMISS                                             -->
+            <!-- ================================================= -->
+
+            <button
+              type="button"
+              (click)="closeDetails()"
+              title="Dismiss"
+              class="group/dismiss flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.10] bg-white/[0.045] text-white/45 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] backdrop-blur-xl transition-all duration-300 hover:border-violet-300/35 hover:bg-violet-500/[0.10] hover:text-white hover:shadow-[0_0_18px_rgba(139,92,246,0.18)] active:scale-[0.94]"
+            >
+              <svg
+                class="h-4 w-4 transition-transform duration-300 group-hover/dismiss:rotate-90"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
           </div>
 
-          <!-- Description -->
+          <!-- ================================================= -->
+          <!-- DEFAULT DISMISS                                    -->
+          <!-- ================================================= -->
 
-          <p
-            class="relative z-10 whitespace-pre-wrap
-                   break-words text-sm
-                   leading-relaxed text-white/65"
-          >
-            {{ selectedRequest()?.description }}
-          </p>
-        </div>
-
-        <!-- ================================================= -->
-        <!-- CHAT -->
-        <!-- ================================================= -->
-
-        <h4
-          class="mb-3 flex items-center gap-2
-                 text-sm font-bold text-white/85"
-        >
-          <span
-            class="flex h-7 w-7 shrink-0 items-center justify-center
-                   rounded-lg
-                   border border-violet-300/20
-                   bg-violet-500/[0.10]
-                   text-violet-300
-                   shadow-[0_0_15px_rgba(139,92,246,0.10)]"
+          <button
+            *ngIf="!isWaitingRequesterApproval(selectedRequest())"
+            type="button"
+            (click)="closeDetails()"
+            title="Dismiss"
+            class="group/dismiss absolute right-3 top-3 z-[600] flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.10] bg-white/[0.045] text-white/45 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] backdrop-blur-xl transition-all duration-300 hover:border-violet-300/35 hover:bg-violet-500/[0.10] hover:text-white hover:shadow-[0_0_18px_rgba(139,92,246,0.18)] active:scale-[0.94] sm:right-4 sm:top-4"
           >
             <svg
-              class="h-4 w-4"
+              class="h-5 w-5 transition-transform duration-300 group-hover/dismiss:rotate-90"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -1832,71 +1187,250 @@
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 stroke-width="2"
-                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 3.03-8 9-8s9 3.582 9 8z"
+                d="M6 18L18 6M6 6l12 12"
               />
             </svg>
-          </span>
+          </button>
 
-          Chat
-        </h4>
+          <!-- ================================================= -->
+          <!-- HEADER CONTENT                                    -->
+          <!-- ================================================= -->
 
-        <!-- CHAT GLASS CONTAINER -->
+          <div
+            class="relative z-10 px-4 pb-3 pt-3 pr-[125px] sm:px-5 sm:pb-4 sm:pt-4 sm:pr-[155px]"
+          >
+            <!-- ================================================= -->
+            <!-- REQUEST ID                                         -->
+            <!-- ================================================= -->
+
+            <div
+              class="font-mono text-[9px] font-bold tracking-[0.12em] text-violet-200/65 sm:text-[10px]"
+            >
+              REQ-{{ selectedRequest()?.id }}
+            </div>
+
+            <!-- ================================================= -->
+            <!-- TITLE                                              -->
+            <!-- ================================================= -->
+
+            <h3
+              class="mt-0.5 max-w-full truncate text-base font-bold leading-tight text-white sm:text-lg"
+              [title]="selectedRequest()?.title"
+            >
+              {{ selectedRequest()?.title }}
+            </h3>
+            <!-- STATUS / DEPARTMENT -->
+            <div class="mt-2 flex min-w-0 items-center gap-2">
+              <span
+                class="max-w-[220px] truncate rounded-full border border-violet-300/25 bg-violet-500/[0.10] px-2.5 py-1 text-[9px] font-bold uppercase tracking-wide text-violet-200 sm:max-w-[300px]"
+              >
+                {{ selectedRequest()?.status?.replaceAll('_', ' ') }}
+              </span>
+
+              <span
+                *ngIf="selectedRequest()?.department"
+                class="max-w-[180px] truncate rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-1 text-[9px] font-medium text-white/55"
+              >
+                {{ selectedRequest()?.department }}
+              </span>
+            </div>
+
+            <!-- ================================================= -->
+            <!-- META                                               -->
+            <!-- ================================================= -->
+
+            <div class="mt-3 grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-2">
+              <!-- ================================================= -->
+              <!-- ASSIGNEE                                          -->
+              <!-- ================================================= -->
+
+              <div
+                class="min-w-0 rounded-xl border border-white/[0.10] bg-white/[0.055] px-2.5 py-1.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)] backdrop-blur-xl transition-all duration-300 hover:border-violet-300/25 hover:bg-violet-500/[0.07]"
+              >
+                <p class="text-[8px] font-bold uppercase tracking-[0.12em] text-white/40">
+                  Assignee
+                </p>
+
+                <div class="mt-0.5 flex min-w-0 items-center gap-1.5">
+                  <img
+                    [src]="
+                      selectedRequest()?.assigneeId
+                        ? apiUrl + '/users/' + selectedRequest()?.assigneeId + '/avatar'
+                        : 'https://ui-avatars.com/api/?name=' +
+                          (selectedRequest()?.assignee || 'U') +
+                          '&background=0ea5e9&color=fff&size=64'
+                    "
+                    (error)="
+                      $any($event.target).src =
+                        'https://ui-avatars.com/api/?name=' +
+                        (selectedRequest()?.assignee || 'U') +
+                        '&background=0ea5e9&color=fff&size=64'
+                    "
+                    class="h-6 w-6 shrink-0 rounded-full border border-white/30 object-cover shadow-[0_0_8px_rgba(14,165,233,0.25)]"
+                    alt="Assignee"
+                  />
+
+                  <span class="min-w-0 truncate text-[10px] font-semibold text-white/90">
+                    {{ selectedRequest()?.assignee || 'Unassigned' }}
+                  </span>
+                </div>
+              </div>
+
+              <!-- ================================================= -->
+              <!-- DEPARTMENT                                        -->
+              <!-- ================================================= -->
+
+              <div
+                class="min-w-0 rounded-xl border border-white/[0.10] bg-white/[0.055] px-2.5 py-1.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)] backdrop-blur-xl transition-all duration-300 hover:border-violet-300/25 hover:bg-violet-500/[0.07]"
+              >
+                <p class="text-[8px] font-bold uppercase tracking-[0.12em] text-white/40">
+                  Department
+                </p>
+
+                <p class="mt-0.5 truncate text-[10px] font-semibold text-white/90">
+                  {{ selectedRequest()?.department || 'N/A' }}
+                </p>
+              </div>
+            </div>
+
+            <!-- ================================================= -->
+            <!-- WAITING APPROVAL                                  -->
+            <!-- ================================================= -->
+
+            <div
+              *ngIf="isWaitingRequesterApproval(selectedRequest())"
+              class="mt-2.5 flex items-start gap-2 rounded-xl border border-amber-300/25 bg-amber-500/[0.07] px-2.5 py-2 text-[9px] leading-relaxed text-amber-100/75 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)]"
+            >
+              <svg
+                class="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  d="M12 9v3m0 4h.01M10.29 3.86l-7.6 13.18A2 2 0 004.42 20h15.16a2 2 0 001.73-2.96l-7.6-13.18a2 2 0 00-3.42 0z"
+                />
+              </svg>
+
+              <span>
+                The assignee marked this request complete. Add a comment, then close it or reopen it
+                for more work.
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================= -->
+        <!-- DESCRIPTION + CHAT -->
+        <!-- ================================================= -->
+
+        <div class="relative z-10 bg-black/[0.08] p-4 sm:p-6">
+          <!-- ================================================= -->
+          <!-- DESCRIPTION -->
+          <!-- ================================================= -->
+
+          <div
+            class="group/description relative mb-5 overflow-hidden rounded-2xl border border-white/[0.10] bg-white/[0.055] p-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)] transition-all duration-300 hover:border-violet-300/20 hover:bg-violet-500/[0.06]"
+          >
+            <!-- Description glow -->
+
+            <div
+              class="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-violet-500/15 blur-[45px]"
+            ></div>
+
+            <!-- Heading -->
+
+            <div class="relative z-10 mb-3 flex items-center gap-2">
+              <div
+                class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-violet-300/20 bg-violet-500/[0.10] text-violet-300 shadow-[0_0_14px_rgba(139,92,246,0.12)]"
+              >
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    d="M4 6h16M4 10h16M4 14h10M4 18h7"
+                  />
+                </svg>
+              </div>
+
+              <h4 class="text-xs font-bold uppercase tracking-[0.12em] text-white/65">
+                Description
+              </h4>
+            </div>
+
+            <!-- Description -->
+
+            <p
+              class="relative z-10 whitespace-pre-wrap break-words text-sm leading-relaxed text-white/65"
+            >
+              {{ selectedRequest()?.description }}
+            </p>
+          </div>
+
+          <!-- ================================================= -->
+          <!-- CHAT -->
+          <!-- ================================================= -->
+
+          <h4 class="mb-3 flex items-center gap-2 text-sm font-bold text-white/85">
+            <span
+              class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-violet-300/20 bg-violet-500/[0.10] text-violet-300 shadow-[0_0_15px_rgba(139,92,246,0.10)]"
+            >
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 3.03-8 9-8s9 3.582 9 8z"
+                />
+              </svg>
+            </span>
+
+            Chat
+          </h4>
+
+          <!-- CHAT GLASS CONTAINER -->
+
+          <div
+            class="overflow-hidden rounded-2xl border border-white/[0.10] bg-white/[0.055] shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)] transition-all duration-300 hover:border-violet-300/20"
+          >
+            <app-chat-panel
+              [requestId]="selectedRequest()!.id"
+              [canComment]="true"
+            ></app-chat-panel>
+          </div>
+        </div>
+
+        <!-- ================================================= -->
+        <!-- FOOTER -->
+        <!-- ================================================= -->
 
         <div
-          class="overflow-hidden rounded-2xl
-                 border border-white/[0.10]
-                 bg-white/[0.055]
-                 shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)]
-                 transition-all duration-300
-                 hover:border-violet-300/20"
+          *ngIf="isWaitingRequesterApproval(selectedRequest())"
+          class="relative z-10 border-t border-amber-300/[0.12] bg-amber-500/[0.045] px-4 py-3 text-center text-[10px] font-semibold text-amber-100/65 sm:text-xs"
         >
-          <app-chat-panel
-            [requestId]="selectedRequest()!.id"
-            [canComment]="true"
-          ></app-chat-panel>
+          <span class="text-amber-300">⚠</span>
+
+          Task is complete — Chat above, then use the
+
+          <span class="font-bold text-blue-300 drop-shadow-[0_0_6px_rgba(59,130,246,0.30)]">
+            Reopen
+          </span>
+
+          /
+
+          <span class="font-bold text-emerald-300 drop-shadow-[0_0_6px_rgba(16,185,129,0.30)]">
+            Close
+          </span>
+
+          buttons.
         </div>
-      </div>
-
-      <!-- ================================================= -->
-      <!-- FOOTER -->
-      <!-- ================================================= -->
-
-      <div
-        *ngIf="isWaitingRequesterApproval(selectedRequest())"
-        class="relative z-10
-               border-t border-amber-300/[0.12]
-               bg-amber-500/[0.045]
-               px-4 py-3
-               text-center
-               text-[10px] font-semibold
-               text-amber-100/65
-               sm:text-xs"
-      >
-        <span class="text-amber-300">⚠</span>
-
-        Task is complete — Chat above, then use the
-
-        <span
-          class="font-bold text-blue-300
-                 drop-shadow-[0_0_6px_rgba(59,130,246,0.30)]"
-        >
-          Reopen
-        </span>
-
-        /
-
-        <span
-          class="font-bold text-emerald-300
-                 drop-shadow-[0_0_6px_rgba(16,185,129,0.30)]"
-        >
-          Close
-        </span>
-
-        buttons.
       </div>
     </div>
   </div>
-</div>
   <!-- Remarks Modal -->
   <app-remarks-modal
     [isOpen]="isModalOpen()"

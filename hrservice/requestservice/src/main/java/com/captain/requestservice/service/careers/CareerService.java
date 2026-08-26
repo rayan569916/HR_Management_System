@@ -40,6 +40,8 @@ public interface CareerService {
 
     void moveToBin(Long applicationId);
 
+    void deleteFolder(Long folderId);
+
     CareerApplicationManagementDto addApplicationRemark(Long applicationId, Long userId,
             AddCareerRemarkRequest request);
 
