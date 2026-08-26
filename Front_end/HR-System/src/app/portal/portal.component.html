@@ -16,13 +16,16 @@
         alt="Hero Background"
       />
     </div> -->
-    <div class="block md:hidden absolute inset-0">
-      <img
-        src="/testBg1.jpg"
-        class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out"
-        alt="Hero Background"
-      />
-    </div>
+<div
+  class="pointer-events-none absolute inset-0 z-0 select-none"
+>
+  <img
+    src="/testBg1.jpg"
+    alt=""
+    draggable="false"
+    class="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
+  />
+</div>
 
     <!-- Desktop Premium Static/Slow-Zoom Background Layer -->
     <!-- <img
@@ -61,7 +64,8 @@
   <!-- ========================================================= -->
 
   <div
-    class="relative mx-auto flex min-h-dvh w-full max-w-[430px] md:max-w-full flex-col overflow-y-auto overflow-x-hidden px-4 md:px-8 lg:px-12 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+    class="relative mx-auto flex min-h-dvh w-full max-w-[430px] md:max-w-full flex-col overflow-y-auto overflow-x-hidden px-4 md:px-8 lg:px-12 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] [&::-webkit-scrollbar]:hidden"
+    style="-ms-overflow-style: none; scrollbar-width: none;"
   >
     <!-- ======================================================= -->
     <!-- PHONE SCREEN -->
@@ -218,7 +222,8 @@
             cdkDrag
             [cdkDragStartDelay]="{ touch: 400, mouse: 0 }"
             [cdkDragDisabled]="false"
-            class="min-w-0 flex-1 md:w-0"
+            class="min-w-0 flex-1 md:w-0 select-none"
+            style="touch-action: pan-y !important; -webkit-touch-callout: none;"
           >
             <!-- ================================================= -->
             <!-- APPLICATION GRID                                  -->
@@ -238,7 +243,8 @@
                 *ngFor="let item of menuItems; trackBy: trackById"
                 cdkDrag
                 [cdkDragStartDelay]="{ touch: 400, mouse: 0 }"
-                class="group relative flex min-w-0 flex-col items-center gap-1.5 sm:gap-2"
+                class="group relative flex min-w-0 flex-col items-center gap-1.5 sm:gap-2 select-none"
+                style="touch-action: pan-y !important; -webkit-touch-callout: none;"
               >
                 <!-- ================================================= -->
                 <!-- APP BUTTON                                        -->
@@ -269,11 +275,11 @@
                   ></div>
 
                   <!-- Icon -->
-                  <div class="relative flex h-full w-full items-center justify-center">
+                  <div class="relative flex h-full w-full items-center justify-center pointer-events-none select-none">
                     <img
                       [src]="item.icon"
                       [alt]="item.label"
-                      class="pointer-events-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
+                      class="pointer-events-none select-none h-[70%] w-[70%] object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)] transition-transform duration-300 group-active:scale-90"
                     />
                   </div>
                 </button>
@@ -307,7 +313,8 @@
             cdkDrag
             [cdkDragStartDelay]="{ touch: 400, mouse: 0 }"
             [cdkDragDisabled]="false"
-            class="w-full shrink-0 md:w-[300px] "
+            class="w-full shrink-0 md:w-[300px] select-none"
+            style="touch-action: pan-y !important; -webkit-touch-callout: none;"
           >
             <!-- =================================================== -->
             <!-- BUSINESS CARD                                       -->
@@ -323,7 +330,7 @@
                 <!-- ================================================= -->
 
                 <div
-                  class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105"
+                  class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105 pointer-events-none select-none"
                   style="background-image: url('/icons/bg_profile.png')"
                 ></div>
 
@@ -369,7 +376,7 @@
                             apiUrl + '/users/' + currentUser.id + '/avatar?t=' + avatarTimestamp
                           "
                           (error)="imageError = true"
-                          class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 pointer-events-none select-none"
                           alt="Profile picture"
                         />
 
