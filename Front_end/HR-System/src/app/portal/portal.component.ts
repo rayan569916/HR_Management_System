@@ -25,7 +25,7 @@ export interface MenuItem {
 @Component({
   selector: 'app-portal',
   standalone: true,
-  imports: [CommonModule, QRCodeComponent, FormsModule, GlassCardComponent, RouterLink, DragDropModule],
+  imports: [CommonModule, QRCodeComponent, FormsModule, RouterLink, DragDropModule],
   templateUrl: './portal.component.html',
   styleUrl: './portal.component.css'
 })

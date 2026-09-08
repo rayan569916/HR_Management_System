@@ -10,7 +10,9 @@ public interface AgreementAdminService {
     TemplateResponse updateTemplate(Long id, TemplateRequest request);
     List<TemplateResponse> getAllTemplates();
     TemplateResponse getTemplateById(Long id);
+    TemplateConfigurationResponse getTemplateConfiguration(Long id);
     void archiveTemplate(Long id);
+    void deleteTemplate(Long id);
     com.captain.requestservice.dto.agreement.AgreementDtos.DocxUploadResponse uploadTemplateDocx(Long templateId, org.springframework.web.multipart.MultipartFile file, Long userId);
     org.springframework.core.io.Resource downloadTemplateDocx(Long templateId);
     com.captain.requestservice.dto.agreement.AgreementDtos.ImageUploadResponse uploadTemplateImage(Long templateId, org.springframework.web.multipart.MultipartFile file);

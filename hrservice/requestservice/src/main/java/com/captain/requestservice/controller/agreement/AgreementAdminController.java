@@ -51,6 +51,12 @@ public class AgreementAdminController {
         return ResponseEntity.ok(adminService.getTemplateById(id));
     }
 
+    @GetMapping("/templates/{id}/configuration")
+    @RequiresAgreementPermission(PayrollPermissionCode.AGREEMENT_VIEW)
+    public ResponseEntity<TemplateConfigurationResponse> getTemplateConfiguration(@PathVariable Long id) {
+        return ResponseEntity.ok(adminService.getTemplateConfiguration(id));
+    }
+
     @GetMapping("/list")
     @RequiresAgreementPermission({
             PayrollPermissionCode.AGREEMENT_VIEW,
@@ -66,6 +72,13 @@ public class AgreementAdminController {
     @RequiresAgreementPermission(PayrollPermissionCode.AGREEMENT_TEMPLATE_EDIT)
     public ResponseEntity<Void> archiveTemplate(@PathVariable Long id) {
         adminService.archiveTemplate(id);
+        return ResponseEntity.ok().build();
+    }
+
+    @DeleteMapping("/templates/{id}")
+    @RequiresAgreementPermission(PayrollPermissionCode.AGREEMENT_TEMPLATE_EDIT)
+    public ResponseEntity<Void> deleteTemplate(@PathVariable Long id) {
+        adminService.deleteTemplate(id);
         return ResponseEntity.ok().build();
     }
     

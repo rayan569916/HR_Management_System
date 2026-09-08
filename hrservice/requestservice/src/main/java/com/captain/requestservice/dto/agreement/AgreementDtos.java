@@ -13,6 +13,7 @@ public class AgreementDtos {
         private String description;
         private String category;
         private boolean active;
+        private Long workflowId;
     }
 
     @Data
@@ -26,6 +27,19 @@ public class AgreementDtos {
         private LocalDateTime createdDate;
         private Long currentVersionId;
         private String imageUrl;
+        private Long workflowId;
+        private String workflowName;
+        private Integer fieldCount;
+        private Integer sectionCount;
+        private Integer workflowStageCount;
+    }
+
+    @Data
+    public static class TemplateConfigurationResponse {
+        private TemplateResponse template;
+        private List<PlaceholderResponse> fields;
+        private List<SectionResponse> sections;
+        private WorkflowResponse workflow;
     }
 
     @Data
@@ -94,6 +108,7 @@ public class AgreementDtos {
         private boolean visible;
         private boolean editable;
         private String permissionRequired;
+        private Long templateId;
     }
 
     @Data
@@ -105,6 +120,7 @@ public class AgreementDtos {
         private boolean visible;
         private boolean editable;
         private String permissionRequired;
+        private Long templateId;
     }
 
     @Data

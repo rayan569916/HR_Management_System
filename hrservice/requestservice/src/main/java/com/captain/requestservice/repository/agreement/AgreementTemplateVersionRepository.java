@@ -8,4 +8,6 @@ import java.util.List;
 @Repository
 public interface AgreementTemplateVersionRepository extends JpaRepository<AgreementTemplateVersion, Long> {
     List<AgreementTemplateVersion> findByTemplateId(Long templateId);
+
+    void deleteByTemplateId(Long templateId);
 }

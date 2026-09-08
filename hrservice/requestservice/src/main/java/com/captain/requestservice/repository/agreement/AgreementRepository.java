@@ -10,5 +10,5 @@ import java.util.List;
 
 @Repository
 public interface AgreementRepository extends JpaRepository<Agreement, Long> {
-
+    boolean existsByTemplateVersion_Template_Id(Long templateId);
 }

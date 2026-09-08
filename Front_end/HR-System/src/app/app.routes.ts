@@ -84,6 +84,7 @@ export const routes: Routes = [
           { path: '', redirectTo: 'templates', pathMatch: 'full' },
           { path: 'create', loadComponent: () => import('./agreements/admin/create/create').then(m => m.CreateAgreement) },
           { path: 'templates', loadComponent: () => import('./agreements/admin/templates/templates').then(m => m.Templates) },
+          { path: 'templates/:id/configure', loadComponent: () => import('./agreements/admin/template-configure/template-configure').then(m => m.TemplateConfigure) },
           { path: 'placeholders', loadComponent: () => import('./agreements/admin/placeholders/placeholders').then(m => m.Placeholders) },
           { path: 'sections', loadComponent: () => import('./agreements/admin/sections/sections').then(m => m.Sections) },
           { path: 'workflows', loadComponent: () => import('./agreements/admin/workflows/workflows').then(m => m.Workflows) },

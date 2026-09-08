@@ -674,7 +674,10 @@ public class AgreementInstanceService {
         Long templateId = (agreement.getTemplateVersion() != null && agreement.getTemplateVersion().getTemplate() != null)
                 ? agreement.getTemplateVersion().getTemplate().getId() : null;
 
-        List<AgreementFillSectionResponse> sections = sectionRepository.findAll().stream()
+        List<AgreementSection> templateSections = templateId != null
+                ? sectionRepository.findByTemplateIdOrderByDisplayOrderAsc(templateId)
+                : sectionRepository.findAll();
+        List<AgreementFillSectionResponse> sections = templateSections.stream()
                 .filter(AgreementSection::isVisible)
                 .sorted(Comparator.comparing(section -> section.getDisplayOrder() != null ? section.getDisplayOrder() : Integer.MAX_VALUE))
                 .map(section -> mapToFillSectionResponse(section, stagePermission, userId, valuesByPlaceholderId, templateId))

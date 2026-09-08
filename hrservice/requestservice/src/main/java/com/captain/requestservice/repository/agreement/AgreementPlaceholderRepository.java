@@ -18,4 +18,6 @@ public interface AgreementPlaceholderRepository extends JpaRepository<AgreementP
 
     /** Find by section */
     List<AgreementPlaceholder> findBySectionsId(Long sectionId);
+
+    void deleteByTemplateId(Long templateId);
 }

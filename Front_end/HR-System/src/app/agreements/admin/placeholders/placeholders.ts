@@ -60,11 +60,7 @@ export class Placeholders implements OnInit {
         error: () => {}
       });
 
-    this.http.get<any[]>(`${this.apiUrl}/admin/agreements/sections`)
-      .subscribe({
-        next: data => { this.sections = data; this.cdr.detectChanges(); },
-        error: () => {}
-      });
+    this.loadSections();
 
     this.http.get<any[]>(`${this.apiUrl}/admin/agreements/templates`)
       .subscribe({
@@ -99,7 +95,20 @@ export class Placeholders implements OnInit {
     });
   }
 
-  onTemplateFilterChange() { this.loadPlaceholders(); }
+  onTemplateFilterChange() {
+    this.loadSections();
+    this.loadPlaceholders();
+  }
+
+  loadSections() {
+    const url = this.filterTemplateId
+      ? `${this.apiUrl}/admin/agreements/templates/${this.filterTemplateId}/sections`
+      : `${this.apiUrl}/admin/agreements/sections`;
+    this.http.get<any[]>(url).subscribe({
+      next: data => { this.sections = data; this.cdr.detectChanges(); },
+      error: () => { this.sections = []; }
+    });
+  }
 
   applyFilter() {
     const q = this.search.toLowerCase();

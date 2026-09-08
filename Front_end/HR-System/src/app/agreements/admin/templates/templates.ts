@@ -78,12 +78,19 @@ export class Templates implements OnInit {
 
   closeModal() { this.showModal = false; }
 
+  goToConfigure(templateId: number, tab?: string) {
+    this.router.navigate(
+      ['/agreements/admin/templates', templateId, 'configure'],
+      tab ? { queryParams: { tab } } : undefined
+    );
+  }
+
   goToPlaceholders(templateId: number) {
-    this.router.navigate(['../placeholders'], { relativeTo: this.route, queryParams: { templateId } });
+    this.goToConfigure(templateId, 'fields');
   }
 
   goToSections(templateId: number) {
-    this.router.navigate(['../sections'], { relativeTo: this.route, queryParams: { templateId } });
+    this.goToConfigure(templateId, 'sections');
   }
 
   save() {
@@ -99,8 +106,12 @@ export class Templates implements OnInit {
             return;
           }
         }
-        this.closeModal(); 
+        this.closeModal();
         this.cdr.detectChanges();
+        if (!this.editingTemplate && response?.id) {
+          this.goToConfigure(response.id);
+          return;
+        }
         this.loadTemplates(); 
       }, 
         error: err => console.error(err) 

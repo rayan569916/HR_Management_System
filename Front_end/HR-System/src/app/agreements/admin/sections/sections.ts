@@ -20,7 +20,7 @@ export class Sections implements OnInit {
   showModal = false;
   editingSection: any = null;
   templates: any[] = [];
-  form = { name: '', description: '', displayOrder: 0, permissionRequired: '', visible: true, editable: true };
+  form = { name: '', description: '', displayOrder: 0, permissionRequired: '', visible: true, editable: true, templateId: null as number | null };
   apiUrl = environment.apiUrl;
   filterTemplateId: any = null;
   private cdr = inject(ChangeDetectorRef);
@@ -77,16 +77,19 @@ export class Sections implements OnInit {
 
   openModal(section?: any) {
     this.editingSection = section || null;
-    this.form = section ? { ...section } : { name: '', description: '', displayOrder: 0, permissionRequired: '', visible: true, editable: true };
+    this.form = section
+      ? { ...section, templateId: section.templateId ?? this.filterTemplateId }
+      : { name: '', description: '', displayOrder: 0, permissionRequired: '', visible: true, editable: true, templateId: this.filterTemplateId };
     this.showModal = true;
   }
 
   closeModal() { this.showModal = false; }
 
   save() {
+    const payload = { ...this.form, templateId: this.form.templateId ?? this.filterTemplateId };
     const req = this.editingSection
-      ? this.http.put(`${this.apiUrl}/admin/agreements/sections/${this.editingSection.id}`, this.form)
-      : this.http.post(`${this.apiUrl}/admin/agreements/sections`, this.form);
+      ? this.http.put(`${this.apiUrl}/admin/agreements/sections/${this.editingSection.id}`, payload)
+      : this.http.post(`${this.apiUrl}/admin/agreements/sections`, payload);
     req.subscribe({ next: () => { this.closeModal(); this.loadSections(); }, error: err => console.error(err) });
   }
 

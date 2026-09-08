@@ -6,9 +6,11 @@ import com.captain.requestservice.enums.PayrollPermissionCode;
 import com.captain.requestservice.repository.UserPermissionRepository;
 import com.captain.requestservice.repository.agreement.*;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -44,6 +46,7 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
         template.setCategory(request.getCategory());
         template.setActive(request.isActive());
         template.setCreatedBy(userId);
+        applyWorkflow(template, request.getWorkflowId());
         
         template = templateRepository.save(template);
         return mapToTemplateResponse(template);
@@ -57,19 +60,35 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
         template.setDescription(request.getDescription());
         template.setCategory(request.getCategory());
         template.setActive(request.isActive());
+        applyWorkflow(template, request.getWorkflowId());
         
         template = templateRepository.save(template);
         return mapToTemplateResponse(template);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<TemplateResponse> getAllTemplates() {
         return templateRepository.findAll().stream().map(this::mapToTemplateResponse).collect(Collectors.toList());
     }
 
     @Override
+    @Transactional(readOnly = true)
     public TemplateResponse getTemplateById(Long id) {
         return templateRepository.findById(id).map(this::mapToTemplateResponse).orElseThrow(() -> new RuntimeException("Template not found"));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public TemplateConfigurationResponse getTemplateConfiguration(Long id) {
+        TemplateConfigurationResponse response = new TemplateConfigurationResponse();
+        response.setTemplate(getTemplateById(id));
+        response.setFields(getPlaceholdersByTemplate(id));
+        response.setSections(getTemplateSections(id));
+        if (response.getTemplate().getWorkflowId() != null) {
+            response.setWorkflow(getWorkflowById(response.getTemplate().getWorkflowId()));
+        }
+        return response;
     }
 
     @Override
@@ -87,6 +106,36 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
         AgreementTemplate template = templateRepository.findById(id).orElseThrow(() -> new RuntimeException("Template not found"));
         template.setActive(false);
         templateRepository.save(template);
+    }
+
+    @Override
+    @Transactional
+    public void deleteTemplate(Long id) {
+        AgreementTemplate template = templateRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Template not found"));
+
+        if (agreementRepository.existsByTemplateVersion_Template_Id(id)) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Cannot delete a template that is used by existing agreements. Archive it instead."
+            );
+        }
+
+        List<AgreementPlaceholder> placeholders = placeholderRepository.findByTemplateId(id);
+        for (AgreementPlaceholder placeholder : placeholders) {
+            placeholder.getSections().clear();
+        }
+        placeholderRepository.saveAll(placeholders);
+        placeholderRepository.deleteAll(placeholders);
+
+        sectionRepository.deleteByTemplateId(id);
+
+        template.setWorkflow(null);
+        template.setCurrentVersion(null);
+        templateRepository.saveAndFlush(template);
+
+        versionRepository.deleteByTemplateId(id);
+        templateRepository.delete(template);
     }
 
     @Override
@@ -243,6 +292,9 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
     @Override
     @Transactional
     public SectionResponse createSection(SectionRequest request) {
+        if (request.getTemplateId() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "templateId is required");
+        }
         AgreementSection section = new AgreementSection();
         updateSectionEntity(section, request);
         section = sectionRepository.save(section);
@@ -265,7 +317,7 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
 
     @Override
     public List<SectionResponse> getTemplateSections(Long templateId) {
-        return sectionRepository.findByTemplateId(templateId).stream().map(this::mapToSectionResponse).collect(Collectors.toList());
+        return sectionRepository.findByTemplateIdOrderByDisplayOrderAsc(templateId).stream().map(this::mapToSectionResponse).collect(Collectors.toList());
     }
 
     @Override
@@ -325,8 +377,9 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
         final AgreementWorkflow workflow = new AgreementWorkflow();
         workflow.setName(request.getName());
         workflow.setDescription(request.getDescription());
+        workflow.setActive(request.isActive());
         
-        List<AgreementWorkflowStage> stages = request.getStages().stream().map(s -> {
+        List<AgreementWorkflowStage> stages = (request.getStages() == null ? java.util.List.<WorkflowStageRequest>of() : request.getStages()).stream().map(s -> {
             AgreementWorkflowStage stage = new AgreementWorkflowStage();
             stage.setWorkflow(workflow);
             stage.setName(s.getName());
@@ -349,9 +402,10 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
         AgreementWorkflow workflow = workflowRepository.findById(id).orElseThrow();
         workflow.setName(request.getName());
         workflow.setDescription(request.getDescription());
+        workflow.setActive(request.isActive());
         
         workflow.getStages().clear();
-        for (WorkflowStageRequest s : request.getStages()) {
+        if (request.getStages() != null) for (WorkflowStageRequest s : request.getStages()) {
             AgreementWorkflowStage stage = new AgreementWorkflowStage();
             stage.setWorkflow(workflow);
             stage.setName(s.getName());
@@ -379,6 +433,14 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
 
 
     // --- Mappers ---
+    private void applyWorkflow(AgreementTemplate template, Long workflowId) {
+        if (workflowId == null) {
+            return;
+        }
+        template.setWorkflow(workflowRepository.findById(workflowId)
+                .orElseThrow(() -> new RuntimeException("Workflow not found")));
+    }
+
     private TemplateResponse mapToTemplateResponse(AgreementTemplate entity) {
         TemplateResponse response = new TemplateResponse();
         response.setId(entity.getId());
@@ -393,6 +455,22 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
         }
         if (entity.getImagePath() != null) {
             response.setImageUrl("/admin/agreements/templates/" + entity.getId() + "/image");
+        }
+        if (entity.getWorkflow() != null) {
+            response.setWorkflowId(entity.getWorkflow().getId());
+            response.setWorkflowName(entity.getWorkflow().getName());
+            response.setWorkflowStageCount(entity.getWorkflow().getStages() != null
+                    ? entity.getWorkflow().getStages().size()
+                    : 0);
+        } else {
+            response.setWorkflowStageCount(0);
+        }
+        if (entity.getId() != null) {
+            response.setFieldCount(placeholderRepository.findByTemplateIdAndActiveTrue(entity.getId()).size());
+            response.setSectionCount(sectionRepository.findByTemplateId(entity.getId()).size());
+        } else {
+            response.setFieldCount(0);
+            response.setSectionCount(0);
         }
         return response;
     }
@@ -480,6 +558,9 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
         section.setPermissionRequired(request.getPermissionRequired());
         section.setVisible(request.isVisible());
         section.setEditable(request.isEditable());
+        if (request.getTemplateId() != null) {
+            section.setTemplate(templateRepository.findById(request.getTemplateId()).orElse(null));
+        }
     }
 
     private SectionResponse mapToSectionResponse(AgreementSection entity) {
@@ -490,6 +571,9 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
         response.setPermissionRequired(entity.getPermissionRequired());
         response.setVisible(entity.isVisible());
         response.setEditable(entity.isEditable());
+        if (entity.getTemplate() != null) {
+            response.setTemplateId(entity.getTemplate().getId());
+        }
         return response;
     }
     

@@ -1,182 +1,57 @@
-
-  <div class="p-4 sm:p-6 lg:p-8 flex flex-col gap-6">
-    <!-- Header -->
-    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-      <div>
-        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">
-          Agreement Administration
-        </h1>
-        <!-- <p class="text-sm sm:text-base text-gray-500 mt-1">
-          Manage templates, placeholders, sections, and workflows
-        </p> -->
-      </div>
-    </div>
-
-    <!-- Navigation Tabs (Scrollable on mobile) -->
-    <!-- <div class="hidden lg:block border-b border-gray-200">
-            <nav class="-mb-px flex space-x-6 overflow-x-auto pb-1" aria-label="Tabs">
-                <a routerLink="templates" routerLinkActive="border-primary text-primary" class="whitespace-nowrap border-b-2 border-transparent py-3 px-1 text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700">
-                    Templates
-                </a>
-                <a routerLink="create" routerLinkActive="border-primary text-primary" class="whitespace-nowrap border-b-2 border-transparent py-3 px-1 text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700">
-                    Create Document
-                </a>
-                <a routerLink="placeholders" routerLinkActive="border-primary text-primary" class="whitespace-nowrap border-b-2 border-transparent py-3 px-1 text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700">
-                    Placeholders
-                </a>
-                <a routerLink="sections" routerLinkActive="border-primary text-primary" class="whitespace-nowrap border-b-2 border-transparent py-3 px-1 text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700">
-                    Sections
-                </a>
-                <a routerLink="workflows" routerLinkActive="border-primary text-primary" class="whitespace-nowrap border-b-2 border-transparent py-3 px-1 text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700">
-                    Workflows
-                </a>
-                <a routerLink="lookups" routerLinkActive="border-primary text-primary" class="whitespace-nowrap border-b-2 border-transparent py-3 px-1 text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700">
-                    Lookups
-                </a>
-                <a routerLink="list" routerLinkActive="border-primary text-primary" class="whitespace-nowrap border-b-2 border-transparent py-3 px-1 text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700">
-                    Agreements
-                </a>
-            </nav>
-        </div> -->
-    <!-- Mobile Navigation -->
+<div class="p-4 sm:p-6 lg:p-8 flex flex-col gap-6">
   <div
-    class="rounded-2xl border border-white/30 bg-white/15 backdrop-blur-xl shadow-lg p-2">
+    *ngIf="!isConfigureWorkspace"
+    class="rounded-2xl border border-white/30 bg-white/15 backdrop-blur-xl shadow-lg p-2"
+  >
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+      <a
+        routerLink="templates"
+        routerLinkActive="bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg border-transparent"
+        [routerLinkActiveOptions]="{ exact: false }"
+        class="group flex flex-col items-center justify-center rounded-xl border border-white/20 bg-white/10 backdrop-blur-md py-3 transition-all duration-300 hover:bg-white/20 hover:scale-[1.03] text-gray-700"
+      >
+        <svg class="w-5 h-5 mb-1 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414A1 1 0 0119 9.414V19a2 2 0 01-2 2z" />
+        </svg>
+        <span class="text-[11px] font-medium">Templates</span>
+      </a>
 
-    <div class="grid grid-cols-3 md:grid-cols-7 gap-2">
-        <a
-          routerLink="templates"
-          routerLinkActive="bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg border-transparent"
-          class="group flex flex-col items-center justify-center rounded-xl border border-white/20 bg-white/10 backdrop-blur-md py-3 transition-all duration-300 hover:bg-white/20 hover:scale-[1.03] text-gray-700"
-        >
-          <svg class="w-5 h-5 mb-1 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414A1 1 0 0119 9.414V19a2 2 0 01-2 2z"
-            />
-          </svg>
-          <span class="text-[11px] font-medium">Templates</span>
-        </a>
+      <a
+        routerLink="lookups"
+        routerLinkActive="bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg border-transparent"
+        class="group flex flex-col items-center justify-center rounded-xl border border-white/20 bg-white/10 backdrop-blur-md py-3 transition-all duration-300 hover:bg-white/20 hover:scale-[1.03] text-gray-700"
+      >
+        <svg class="w-5 h-5 mb-1 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l4-4 4 4m0 6l-4 4-4-4" />
+        </svg>
+        <span class="text-[11px] font-medium">Lookups</span>
+      </a>
 
-        <a
-          routerLink="placeholders"
-          routerLinkActive="bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg border-transparent"
-          class="group flex flex-col items-center justify-center rounded-xl border border-white/20 bg-white/10 backdrop-blur-md py-3 transition-all duration-300 hover:bg-white/20 hover:scale-[1.03] text-gray-700"
-        >
-          <svg class="w-5 h-5 mb-1 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M4 6h16M4 12h16M4 18h16"
-            />
-          </svg>
-          <span class="text-[11px] font-medium">Fields</span>
-        </a>
+      <a
+        routerLink="agreement-category"
+        routerLinkActive="bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg border-transparent"
+        class="group flex flex-col items-center justify-center rounded-xl border border-white/20 bg-white/10 backdrop-blur-md py-3 transition-all duration-300 hover:bg-white/20 hover:scale-[1.03] text-gray-700"
+      >
+        <svg class="w-5 h-5 mb-1 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+        </svg>
+        <span class="text-[11px] font-medium">Categories</span>
+      </a>
 
-        <a
-          routerLink="sections"
-          routerLinkActive="bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg border-transparent"
-          class="group flex flex-col items-center justify-center rounded-xl border border-white/20 bg-white/10 backdrop-blur-md py-3 transition-all duration-300 hover:bg-white/20 hover:scale-[1.03] text-gray-700"
-        >
-          <svg class="w-5 h-5 mb-1 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M4 6h16M4 12h16M4 18h16"
-            />
-          </svg>
-          <span class="text-[11px] font-medium">Sections</span>
-        </a>
-
-        <a
-          routerLink="workflows"
-          routerLinkActive="bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg border-transparent"
-          class="group flex flex-col items-center justify-center rounded-xl border border-white/20 bg-white/10 backdrop-blur-md py-3 transition-all duration-300 hover:bg-white/20 hover:scale-[1.03] text-gray-700"
-        >
-          <svg class="w-5 h-5 mb-1 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M13 10V3L4 14h7v7l9-11h-7z"
-            />
-          </svg>
-          <span class="text-[11px] font-medium">Flow</span>
-        </a>
-
-        <a
-          routerLink="lookups"
-          routerLinkActive="bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg border-transparent"
-          class="group flex flex-col items-center justify-center rounded-xl border border-white/20 bg-white/10 backdrop-blur-md py-3 transition-all duration-300 hover:bg-white/20 hover:scale-[1.03] text-gray-700"
-        >
-          <svg class="w-5 h-5 mb-1 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M8 9l4-4 4 4m0 6l-4 4-4-4"
-            />
-          </svg>
-          <span class="text-[11px] font-medium">Lookups</span>
-        </a>
-        <a
-          routerLink="agreement-category"
-          routerLinkActive="bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg border-transparent"
-          class="group flex flex-col items-center justify-center rounded-xl border border-white/20 bg-white/10 backdrop-blur-md py-3 transition-all duration-300 hover:bg-white/20 hover:scale-[1.03] text-gray-700"
-        >
-          <svg class="w-5 h-5 mb-1 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M9 17v-2m0-4V9m0-4V3m6 14v-2m0-4V9m0-4V3"
-            />
-          </svg>
-          <span class="text-[11px] font-medium">Category</span>
-        </a>
-        <a
-          routerLink="category-access"
-          routerLinkActive="bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg border-transparent"
-          class="group flex flex-col items-center justify-center rounded-xl border border-white/20 bg-white/10 backdrop-blur-md py-3 transition-all duration-300 hover:bg-white/20 hover:scale-[1.03] text-gray-700"
-        >
-          <svg class="w-5 h-5 mb-1 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M9 17v-2m0-4V9m0-4V3m6 14v-2m0-4V9m0-4V3"
-            />
-          </svg>
-          <span class="text-[11px] font-medium">Access</span>
-        </a>
-      </div>
-
-      <!-- Agreements Button -->
-      <!-- <div class="px-3 pb-3">
-        <a
-          routerLink="list"
-          routerLinkActive="bg-purple-600 text-white"
-          class="flex items-center justify-center gap-2 rounded-xl border border-gray-200 py-2 text-sm font-medium text-gray-700"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M9 17v-2m0-4V9m0-4V3m6 14v-2m0-4V9m0-4V3"
-            />
-          </svg>
-          Agreements
-        </a>
-      </div> -->
-    </div>
-
-    <!-- Content Area -->
-    <div class="bg-white/15 rounded-xl shadow-sm border border-white/30 overflow-hidden">
-      <router-outlet></router-outlet>
+      <a
+        routerLink="category-access"
+        routerLinkActive="bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg border-transparent"
+        class="group flex flex-col items-center justify-center rounded-xl border border-white/20 bg-white/10 backdrop-blur-md py-3 transition-all duration-300 hover:bg-white/20 hover:scale-[1.03] text-gray-700"
+      >
+        <svg class="w-5 h-5 mb-1 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+        <span class="text-[11px] font-medium">Access</span>
+      </a>
     </div>
   </div>
 
+  <div class="bg-white/15 rounded-xl shadow-sm border border-white/30 overflow-hidden">
+    <router-outlet></router-outlet>
+  </div>
+</div>
