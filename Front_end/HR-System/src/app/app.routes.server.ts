@@ -12,6 +12,10 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Server
   }, 
   {
+    path: 'agreements/admin/templates/:id/configure',
+    renderMode: RenderMode.Server
+  },
+  {
     path: 'careers/dashboard/management/:section',
     renderMode: RenderMode.Server
   },
@@ -20,3 +24,5 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Prerender
   }
 ];
+
+// ✘ [ERROR] The 'agreements/admin/templates/:id/configure' route uses prerendering and includes parameters, but 'getPrerenderParams' is missing. Please define 'getPrerenderParams' function for this route in your server routing configuration or specify a different 'renderMode'.
