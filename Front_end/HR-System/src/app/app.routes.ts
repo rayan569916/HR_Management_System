@@ -6,6 +6,7 @@ import { authGuard, redirectIfLoggedInGuard, roleGuard } from './auth.guard';
 import { payrollManagerGuard, payrollReportGuard } from './payroll/payroll.guard';
 import { careerManagementGuard } from './careers/careers.guard';
 import { userManagementGuard } from './dashboard/admin/user.management.guard';
+import { DraftDiscardGuard } from './agreements/fill/draft-discard.guard';
 
 export const routes: Routes = [
   { path: 'signup', component: SignUp, canActivate: [redirectIfLoggedInGuard] },
@@ -77,7 +78,7 @@ export const routes: Routes = [
       { path: "home", loadComponent: () => import('./agreements/dashboard/dashboard').then(m => m.Dashboard) },
       { path: "list", loadComponent: () => import('./agreements/admin/list/list').then(m => m.List) },
       { path: "create", loadComponent: () => import('./agreements/admin/create/create').then(m => m.CreateAgreement) },
-      { path: "fill/:id", loadComponent: () => import('./agreements/fill/fill').then(m => m.AgreementFillComponent) },
+      { path: "fill/:id", loadComponent: () => import('./agreements/fill/fill').then(m => m.AgreementFillComponent), canDeactivate: [DraftDiscardGuard] },
       {
         path: "admin", loadComponent: () => import('./agreements/admin/admin').then(m => m.Admin),
         children: [

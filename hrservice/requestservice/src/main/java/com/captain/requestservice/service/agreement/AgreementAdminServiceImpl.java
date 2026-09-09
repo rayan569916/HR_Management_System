@@ -37,6 +37,10 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
     private final AgreementRepository agreementRepository;
     private final UserPermissionRepository userPermissionRepository;
 
+    private final AgreementFieldValueRepository fieldValueRepository;
+    private final AgreementAuditRepository auditRepository;
+    private final AgreementSectionDataRepository sectionDataRepository;
+
     @Override
     @Transactional
     public TemplateResponse createTemplate(TemplateRequest request, Long userId) {
@@ -431,6 +435,33 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
         return workflowRepository.findById(id).map(this::mapToWorkflowResponse).orElseThrow();
     }
 
+    @Override
+    @Transactional
+    public void deleteAgreement(Long agreementId, Long userId) {
+        Agreement agreement = agreementRepository.findById(agreementId)
+        .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Agreement not found"));
+        List<AgreementFieldValue> fieldValues = fieldValueRepository.findByAgreementId(agreementId);
+        fieldValueRepository.deleteAll(fieldValues);
+
+        List<AgreementSectionData> sectionDataList = sectionDataRepository.findByAgreementId(agreementId);
+        sectionDataRepository.deleteAll(sectionDataList);
+        List<AgreementAudit> audits = auditRepository.findByAgreementIdOrderByActionDateDesc(agreementId);
+        auditRepository.deleteAll(audits);
+        deleteFileIfExists(agreement.getGeneratedDocxPath());
+        deleteFileIfExists(agreement.getGeneratedPdfPath());
+        agreementRepository.delete(agreement);
+    }
+    
+    private void deleteFileIfExists(String filePath) {
+        if (filePath == null || filePath.isBlank()) return;
+        try {
+            Path path = Paths.get(filePath);
+            Files.deleteIfExists(path);
+        } catch (IOException e) {
+            // Log but do not fail the transaction; file may already be gone
+            System.err.println("Warning: could not delete file at path: " + filePath + " – " + e.getMessage());
+        }
+    } 
 
     // --- Mappers ---
     private void applyWorkflow(AgreementTemplate template, Long workflowId) {

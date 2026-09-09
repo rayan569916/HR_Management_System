@@ -39,4 +39,6 @@ public interface AgreementAdminService {
     WorkflowResponse updateWorkflow(Long id, WorkflowRequest request);
     List<WorkflowResponse> getAllWorkflows();
     WorkflowResponse getWorkflowById(Long id);
+
+    void deleteAgreement(Long agreementId, Long userId);
 }

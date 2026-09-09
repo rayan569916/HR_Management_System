@@ -6,617 +6,372 @@
       <div class="relative w-full sm:w-64">
         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
           <svg class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
-            <path
-              fill-rule="evenodd"
+            <path fill-rule="evenodd"
               d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
-              clip-rule="evenodd"
-            />
+              clip-rule="evenodd" />
           </svg>
         </div>
-        <input
-          [(ngModel)]="search"
-          (ngModelChange)="applyFilter()"
-          type="text"
-          placeholder="Search Templates..."
-          class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg leading-5 bg-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-purple-600 sm:text-sm transition duration-150 ease-in-out"
-        />
+        <input [(ngModel)]="search" (ngModelChange)="applyFilter()" type="text" placeholder="Search Templates..."
+          class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg leading-5 bg-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-purple-600 sm:text-sm transition duration-150 ease-in-out" />
       </div>
 
-      <button
-        (click)="openModal()"
-        class="w-full sm:w-auto inline-flex justify-center items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-lg text-white bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition-colors"
-      >
+      <button (click)="openModal()"
+        class="w-full sm:w-auto inline-flex justify-center items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-lg text-white bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition-colors">
         <svg class="-ml-1 mr-2 h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-          <path
-            fill-rule="evenodd"
+          <path fill-rule="evenodd"
             d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
-            clip-rule="evenodd"
-          />
+            clip-rule="evenodd" />
         </svg>
         Create Template
       </button>
     </div>
   </div>
 
-<!-- Desktop Template Table -->
-<div
-  class="hidden overflow-hidden rounded-[24px] border border-white/50 bg-white/20 shadow-[0_12px_40px_rgba(80,40,100,0.08)] backdrop-blur-2xl lg:block"
->
-  <table class="w-full table-fixed">
-    <!-- ===================================================== -->
-    <!-- HEADER -->
-    <!-- ===================================================== -->
-
-    <thead class="border-b border-white/40 bg-white/20">
-      <tr>
-        <th
-          class="w-[42%] px-5 py-3.5 text-left text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500 xl:px-6"
-        >
-          Template
-        </th>
-
-        <th
-          class="w-[33%] px-5 py-3.5 text-left text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500 xl:px-6"
-        >
-          Document
-        </th>
-
-        <th
-          class="w-[25%] px-5 py-3.5 text-center text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500 xl:px-6"
-        >
-          Actions
-        </th>
-      </tr>
-    </thead>
-
-    <tbody class="divide-y divide-white/30">
-
+  <!-- Desktop Template Table -->
+  <div
+    class="hidden overflow-hidden rounded-[24px] border border-white/50 bg-white/20 shadow-[0_12px_40px_rgba(80,40,100,0.08)] backdrop-blur-2xl lg:block">
+    <table class="w-full table-fixed">
       <!-- ===================================================== -->
-      <!-- LOADING -->
+      <!-- HEADER -->
       <!-- ===================================================== -->
 
-      <tr *ngIf="isLoading">
-        <td colspan="3" class="py-16 text-center">
-          <div class="flex items-center justify-center gap-3 text-violet-600">
+      <thead class="border-b border-white/40 bg-white/20">
+        <tr>
+          <th
+            class="w-[42%] px-5 py-3.5 text-left text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500 xl:px-6">
+            Template
+          </th>
 
-            <div
-              class="flex h-9 w-9 items-center justify-center rounded-xl border border-violet-200/60 bg-violet-100/40 shadow-sm backdrop-blur-md"
-            >
-              <svg
-                class="h-4.5 w-4.5 animate-spin"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="9"
-                  stroke-width="2"
-                  class="opacity-20"
-                />
+          <th
+            class="w-[33%] px-5 py-3.5 text-left text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500 xl:px-6">
+            Document
+          </th>
 
-                <path
-                  stroke-linecap="round"
-                  stroke-width="2"
-                  d="M21 12a9 9 0 0 1-9 9"
-                />
-              </svg>
+          <th
+            class="w-[25%] px-5 py-3.5 text-center text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500 xl:px-6">
+            Actions
+          </th>
+        </tr>
+      </thead>
+
+      <tbody class="divide-y divide-white/30">
+
+        <!-- ===================================================== -->
+        <!-- LOADING -->
+        <!-- ===================================================== -->
+
+        <tr *ngIf="isLoading">
+          <td colspan="3" class="py-16 text-center">
+            <div class="flex items-center justify-center gap-3 text-violet-600">
+
+              <div
+                class="flex h-9 w-9 items-center justify-center rounded-xl border border-violet-200/60 bg-violet-100/40 shadow-sm backdrop-blur-md">
+                <svg class="h-4.5 w-4.5 animate-spin" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <circle cx="12" cy="12" r="9" stroke-width="2" class="opacity-20" />
+
+                  <path stroke-linecap="round" stroke-width="2" d="M21 12a9 9 0 0 1-9 9" />
+                </svg>
+              </div>
+
+              <span class="text-xs font-medium text-slate-500">
+                Loading templates...
+              </span>
+
+            </div>
+          </td>
+        </tr>
+
+        <!-- ===================================================== -->
+        <!-- EMPTY -->
+        <!-- ===================================================== -->
+
+        <tr *ngIf="!isLoading && filtered.length === 0">
+          <td colspan="3" class="py-16 text-center">
+
+            <div class="flex flex-col items-center justify-center">
+
+              <div
+                class="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/60 bg-white/40 text-slate-400 shadow-sm backdrop-blur-md">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M7 3.75h7.5L19 8.25v12A1.75 1.75 0 0117.25 22h-10.5A1.75 1.75 0 015 20.25v-14.5A1.75 1.75 0 017 4Z" />
+
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 3.75v4.5h4.5" />
+
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6M9 15.5h4" />
+                </svg>
+              </div>
+
+              <p class="text-xs font-medium text-slate-500">
+                No templates found
+              </p>
+
             </div>
 
-            <span class="text-xs font-medium text-slate-500">
-              Loading templates...
-            </span>
+          </td>
+        </tr>
 
-          </div>
-        </td>
-      </tr>
+        <!-- ===================================================== -->
+        <!-- ROWS -->
+        <!-- ===================================================== -->
 
-      <!-- ===================================================== -->
-      <!-- EMPTY -->
-      <!-- ===================================================== -->
+        <tr *ngFor="let row of filtered" class="group transition-all duration-200 hover:bg-white/30">
 
-      <tr *ngIf="!isLoading && filtered.length === 0">
-        <td colspan="3" class="py-16 text-center">
+          <!-- =================================================== -->
+          <!-- TEMPLATE -->
+          <!-- =================================================== -->
 
-          <div class="flex flex-col items-center justify-center">
+          <td class="px-5 py-4 xl:px-6">
 
-            <div
-              class="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/60 bg-white/40 text-slate-400 shadow-sm backdrop-blur-md"
-            >
-              <svg
-                class="h-6 w-6"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="1.5"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M7 3.75h7.5L19 8.25v12A1.75 1.75 0 0117.25 22h-10.5A1.75 1.75 0 015 20.25v-14.5A1.75 1.75 0 017 4Z"
-                />
+            <div class="min-w-0">
 
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M14 3.75v4.5h4.5"
-                />
+              <div class="flex items-center gap-3">
 
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M9 12h6M9 15.5h4"
-                />
-              </svg>
+                <!-- Template icon -->
+
+                <div
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-purple-200/50 bg-purple-100/35 text-purple-600 shadow-sm backdrop-blur-md transition duration-200 group-hover:scale-105 group-hover:bg-purple-100/55">
+                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M7 3.75h7.5L19 8.25v12A1.75 1.75 0 0117.25 22h-10.5A1.75 1.75 0 015 20.25v-14.5A1.75 1.75 0 017 4Z" />
+
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 3.75v4.5h4.5" />
+
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6M9 15.5h4" />
+                  </svg>
+                </div>
+
+                <div class="min-w-0">
+
+                  <h3 class="truncate text-sm font-bold text-slate-800" [title]="row.name">
+                    {{ row.name }}
+                  </h3>
+
+                  <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
+
+                    <!-- Category -->
+
+                    <span
+                      class="rounded-full border border-violet-200/50 bg-violet-100/45 px-2.5 py-1 text-[9px] font-semibold text-violet-700 backdrop-blur-md">
+                      {{ row.category }}
+                    </span>
+
+                    <!-- Status -->
+
+                    <span class="rounded-full border px-2.5 py-1 text-[9px] font-semibold backdrop-blur-md" [ngClass]="
+                      row.active
+                        ? 'border-emerald-200/50 bg-emerald-100/45 text-emerald-700'
+                        : 'border-red-200/50 bg-red-100/45 text-red-700'
+                    ">
+                      <span class="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-current"></span>
+
+                      {{ row.active ? 'Active' : 'Archived' }}
+                    </span>
+
+                  </div>
+                </div>
+
+              </div>
+
             </div>
 
-            <p class="text-xs font-medium text-slate-500">
-              No templates found
-            </p>
+          </td>
 
-          </div>
+          <!-- =================================================== -->
+          <!-- DOCUMENT -->
+          <!-- =================================================== -->
 
-        </td>
-      </tr>
-
-      <!-- ===================================================== -->
-      <!-- ROWS -->
-      <!-- ===================================================== -->
-
-      <tr
-        *ngFor="let row of filtered"
-        class="group transition-all duration-200 hover:bg-white/30"
-      >
-
-        <!-- =================================================== -->
-        <!-- TEMPLATE -->
-        <!-- =================================================== -->
-
-        <td class="px-5 py-4 xl:px-6">
-
-          <div class="min-w-0">
+          <td class="px-5 py-4 xl:px-6">
 
             <div class="flex items-center gap-3">
 
-              <!-- Template icon -->
+              <!-- DOCX status -->
 
-              <div
-                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-purple-200/50 bg-purple-100/35 text-purple-600 shadow-sm backdrop-blur-md transition duration-200 group-hover:scale-105 group-hover:bg-purple-100/55"
-              >
-                <svg
-                  class="h-5 w-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M7 3.75h7.5L19 8.25v12A1.75 1.75 0 0117.25 22h-10.5A1.75 1.75 0 015 20.25v-14.5A1.75 1.75 0 017 4Z"
-                  />
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border backdrop-blur-md"
+                [ngClass]="
+                row.currentVersionId
+                  ? 'border-blue-200/50 bg-blue-100/40 text-blue-600'
+                  : 'border-slate-200/50 bg-slate-100/40 text-slate-400'
+              ">
+                <svg class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M7 3.75h7.5L19 8.25v12A1.75 1.75 0 0117.25 22h-10.5A1.75 1.75 0 015 20.25v-14.5A1.75 1.75 0 017 4Z" />
 
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M14 3.75v4.5h4.5"
-                  />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 3.75v4.5h4.5" />
 
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M9 12h6M9 15.5h4"
-                  />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6M9 15.5h3" />
                 </svg>
               </div>
 
               <div class="min-w-0">
 
-                <h3
-                  class="truncate text-sm font-bold text-slate-800"
-                  [title]="row.name"
-                >
-                  {{ row.name }}
-                </h3>
+                <div class="flex items-center gap-2">
 
-                <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
-
-                  <!-- Category -->
-
-                  <span
-                    class="rounded-full border border-violet-200/50 bg-violet-100/45 px-2.5 py-1 text-[9px] font-semibold text-violet-700 backdrop-blur-md"
-                  >
-                    {{ row.category }}
-                  </span>
-
-                  <!-- Status -->
-
-                  <span
-                    class="rounded-full border px-2.5 py-1 text-[9px] font-semibold backdrop-blur-md"
-                    [ngClass]="
-                      row.active
-                        ? 'border-emerald-200/50 bg-emerald-100/45 text-emerald-700'
-                        : 'border-red-200/50 bg-red-100/45 text-red-700'
-                    "
-                  >
-                    <span class="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-current"></span>
-
-                    {{ row.active ? 'Active' : 'Archived' }}
-                  </span>
-
-                </div>
-              </div>
-
-            </div>
-
-          </div>
-
-        </td>
-
-        <!-- =================================================== -->
-        <!-- DOCUMENT -->
-        <!-- =================================================== -->
-
-        <td class="px-5 py-4 xl:px-6">
-
-          <div class="flex items-center gap-3">
-
-            <!-- DOCX status -->
-
-            <div
-              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border backdrop-blur-md"
-              [ngClass]="
-                row.currentVersionId
-                  ? 'border-blue-200/50 bg-blue-100/40 text-blue-600'
-                  : 'border-slate-200/50 bg-slate-100/40 text-slate-400'
-              "
-            >
-              <svg
-                class="h-4.5 w-4.5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="1.6"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M7 3.75h7.5L19 8.25v12A1.75 1.75 0 0117.25 22h-10.5A1.75 1.75 0 015 20.25v-14.5A1.75 1.75 0 017 4Z"
-                />
-
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M14 3.75v4.5h4.5"
-                />
-
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M9 12h6M9 15.5h3"
-                />
-              </svg>
-            </div>
-
-            <div class="min-w-0">
-
-              <div class="flex items-center gap-2">
-
-                <span
-                  class="rounded-full border px-2.5 py-1 text-[9px] font-semibold backdrop-blur-md"
-                  [ngClass]="
+                  <span class="rounded-full border px-2.5 py-1 text-[9px] font-semibold backdrop-blur-md" [ngClass]="
                     row.currentVersionId
                       ? 'border-blue-200/50 bg-blue-100/45 text-blue-700'
                       : 'border-slate-200/50 bg-slate-100/45 text-slate-500'
-                  "
-                >
-                  {{
+                  ">
+                    {{
                     row.currentVersionId
-                      ? 'DOCX Uploaded'
-                      : 'No DOCX'
-                  }}
-                </span>
+                    ? 'DOCX Uploaded'
+                    : 'No DOCX'
+                    }}
+                  </span>
 
-                <!-- Download -->
+                  <!-- Download -->
 
-                <button
-                  *ngIf="row.currentVersionId"
-                  type="button"
-                  (click)="downloadTemplateDocx(row)"
-                  title="Download DOCX"
-                  class="flex h-7 w-7 items-center justify-center rounded-lg border border-blue-200/40 bg-blue-100/35 text-blue-600 transition-all duration-200 hover:scale-105 hover:bg-blue-100/70 hover:text-blue-700 hover:shadow-sm"
-                >
-                  <svg
-                    class="h-3.5 w-3.5"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M12 3v11"
-                    />
+                  <button *ngIf="row.currentVersionId" type="button" (click)="downloadTemplateDocx(row)"
+                    title="Download DOCX"
+                    class="flex h-7 w-7 items-center justify-center rounded-lg border border-blue-200/40 bg-blue-100/35 text-blue-600 transition-all duration-200 hover:scale-105 hover:bg-blue-100/70 hover:text-blue-700 hover:shadow-sm">
+                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v11" />
 
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="m7.5 9.5 4.5 4.5 4.5-4.5"
-                    />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m7.5 9.5 4.5 4.5 4.5-4.5" />
 
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M5 19.5h14"
-                    />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 19.5h14" />
+                    </svg>
+                  </button>
+
+                </div>
+
+                <!-- Upload -->
+
+                <label
+                  class="mt-2 inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-purple-200/40 bg-purple-100/45 px-3 py-1.5 text-[10px] font-semibold text-purple-700 shadow-sm backdrop-blur-md transition-all duration-200 hover:bg-purple-100/70 hover:shadow-md active:scale-[0.98]">
+
+                  <input type="file" class="hidden" accept=".docx" [disabled]="isUploading(row.id)"
+                    (change)="uploadTemplateDocx(row, $event)" />
+
+                  <!-- Upload icon -->
+
+                  <svg *ngIf="!isUploading(row.id)" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V5" />
+
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m7.5 9.5 4.5-4.5 4.5 4.5" />
+
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 19.5h14" />
                   </svg>
-                </button>
 
-              </div>
+                  <!-- Loading icon -->
 
-              <!-- Upload -->
+                  <svg *ngIf="isUploading(row.id)" class="h-3.5 w-3.5 animate-spin" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="8" class="opacity-25" />
 
-              <label
-                class="mt-2 inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-purple-200/40 bg-purple-100/45 px-3 py-1.5 text-[10px] font-semibold text-purple-700 shadow-sm backdrop-blur-md transition-all duration-200 hover:bg-purple-100/70 hover:shadow-md active:scale-[0.98]"
-              >
+                    <path stroke-linecap="round" d="M20 12a8 8 0 0 1-8 8" />
+                  </svg>
 
-                <input
-                  type="file"
-                  class="hidden"
-                  accept=".docx"
-                  [disabled]="isUploading(row.id)"
-                  (change)="uploadTemplateDocx(row, $event)"
-                />
-
-                <!-- Upload icon -->
-
-                <svg
-                  *ngIf="!isUploading(row.id)"
-                  class="h-3.5 w-3.5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M12 16V5"
-                  />
-
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="m7.5 9.5 4.5-4.5 4.5 4.5"
-                  />
-
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M5 19.5h14"
-                  />
-                </svg>
-
-                <!-- Loading icon -->
-
-                <svg
-                  *ngIf="isUploading(row.id)"
-                  class="h-3.5 w-3.5 animate-spin"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                >
-                  <circle
-                    cx="12"
-                    cy="12"
-                    r="8"
-                    class="opacity-25"
-                  />
-
-                  <path
-                    stroke-linecap="round"
-                    d="M20 12a8 8 0 0 1-8 8"
-                  />
-                </svg>
-
-                {{
+                  {{
                   isUploading(row.id)
-                    ? 'Uploading...'
-                    : row.currentVersionId
-                      ? 'Replace DOCX'
-                      : 'Upload DOCX'
-                }}
+                  ? 'Uploading...'
+                  : row.currentVersionId
+                  ? 'Replace DOCX'
+                  : 'Upload DOCX'
+                  }}
 
-              </label>
+                </label>
 
-              <!-- Upload message -->
+                <!-- Upload message -->
 
-              <p
-                *ngIf="uploadMessages[row.id]"
-                class="mt-1.5 text-[9px]"
-                [ngClass]="
+                <p *ngIf="uploadMessages[row.id]" class="mt-1.5 text-[9px]" [ngClass]="
                   uploadMessages[row.id].type === 'success'
                     ? 'text-emerald-600'
                     : 'text-red-600'
-                "
-              >
-                {{ uploadMessages[row.id].text }}
-              </p>
+                ">
+                  {{ uploadMessages[row.id].text }}
+                </p>
+
+              </div>
 
             </div>
 
-          </div>
+          </td>
 
-        </td>
+          <!-- =================================================== -->
+          <!-- ACTIONS -->
+          <!-- =================================================== -->
 
-        <!-- =================================================== -->
-        <!-- ACTIONS -->
-        <!-- =================================================== -->
+          <td class="px-5 py-4 xl:px-6">
 
-        <td class="px-5 py-4 xl:px-6">
+            <div class="flex items-center justify-center gap-1.5">
 
-          <div class="flex items-center justify-center gap-1.5">
+              <!-- Configure / Edit -->
 
-            <!-- Configure / Edit -->
+              <button type="button" (click)="goToConfigure(row.id, 'basic')" title="Configure template"
+                class="group/action flex h-9 w-9 items-center justify-center rounded-xl border border-purple-200/50 bg-purple-100/35 text-purple-600 shadow-sm backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-purple-300/60 hover:bg-purple-100/70 hover:text-purple-700 hover:shadow-[0_5px_16px_rgba(126,34,206,0.12)] active:scale-95">
+                <svg class="h-4 w-4 transition-transform duration-200 group-hover/action:rotate-[-8deg]" fill="none"
+                  viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9" />
 
-            <button
-              type="button"
-              (click)="goToConfigure(row.id, 'basic')"
-              title="Configure template"
-              class="group/action flex h-9 w-9 items-center justify-center rounded-xl border border-purple-200/50 bg-purple-100/35 text-purple-600 shadow-sm backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-purple-300/60 hover:bg-purple-100/70 hover:text-purple-700 hover:shadow-[0_5px_16px_rgba(126,34,206,0.12)] active:scale-95"
-            >
-              <svg
-                class="h-4 w-4 transition-transform duration-200 group-hover/action:rotate-[-8deg]"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="1.7"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M12 20h9"
-                />
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4L16.5 3.5Z" />
+                </svg>
+              </button>
 
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4L16.5 3.5Z"
-                />
-              </svg>
-            </button>
+              <!-- Sections -->
 
-            <!-- Sections -->
+              <!-- <button type="button" (click)="goToSections(row.id)" title="Sections"
+                class="group/action flex h-9 w-9 items-center justify-center rounded-xl border border-teal-200/50 bg-teal-100/35 text-teal-600 shadow-sm backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-teal-300/60 hover:bg-teal-100/70 hover:text-teal-700 hover:shadow-[0_5px_16px_rgba(13,148,136,0.12)] active:scale-95">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 5.5h14M5 10.5h14M5 15.5h9" />
 
-            <button
-              type="button"
-              (click)="goToSections(row.id)"
-              title="Sections"
-              class="group/action flex h-9 w-9 items-center justify-center rounded-xl border border-teal-200/50 bg-teal-100/35 text-teal-600 shadow-sm backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-teal-300/60 hover:bg-teal-100/70 hover:text-teal-700 hover:shadow-[0_5px_16px_rgba(13,148,136,0.12)] active:scale-95"
-            >
-              <svg
-                class="h-4 w-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="1.7"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M5 5.5h14M5 10.5h14M5 15.5h9"
-                />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M18 15.5v5M15.5 18H20.5" />
+                </svg>
+              </button> -->
 
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M18 15.5v5M15.5 18H20.5"
-                />
-              </svg>
-            </button>
+              <!-- Fields / Placeholders -->
 
-            <!-- Fields / Placeholders -->
+              <!-- <button type="button" (click)="goToPlaceholders(row.id)" title="Fields"
+                class="group/action flex h-9 w-9 items-center justify-center rounded-xl border border-blue-200/50 bg-blue-100/35 text-blue-600 shadow-sm backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-blue-300/60 hover:bg-blue-100/70 hover:text-blue-700 hover:shadow-[0_5px_16px_rgba(37,99,235,0.12)] active:scale-95">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 5h10M7 9h7M7 13h10M7 17h6" />
 
-            <button
-              type="button"
-              (click)="goToPlaceholders(row.id)"
-              title="Fields"
-              class="group/action flex h-9 w-9 items-center justify-center rounded-xl border border-blue-200/50 bg-blue-100/35 text-blue-600 shadow-sm backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-blue-300/60 hover:bg-blue-100/70 hover:text-blue-700 hover:shadow-[0_5px_16px_rgba(37,99,235,0.12)] active:scale-95"
-            >
-              <svg
-                class="h-4 w-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="1.7"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M7 5h10M7 9h7M7 13h10M7 17h6"
-                />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 3.5v17" />
+                </svg>
+              </button> -->
 
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M4 3.5v17"
-                />
-              </svg>
-            </button>
+              <!-- Archive -->
 
-            <!-- Archive -->
+              <!-- <button type="button" (click)="archive(row)" title="Archive"
+                class="group/action flex h-9 w-9 items-center justify-center rounded-xl border border-rose-200/50 bg-rose-100/35 text-rose-600 shadow-sm backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-rose-300/60 hover:bg-rose-100/70 hover:text-rose-700 hover:shadow-[0_5px_16px_rgba(225,29,72,0.12)] active:scale-95">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 7.5h16" />
 
-            <button
-              type="button"
-              (click)="archive(row)"
-              title="Archive"
-              class="group/action flex h-9 w-9 items-center justify-center rounded-xl border border-rose-200/50 bg-rose-100/35 text-rose-600 shadow-sm backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-rose-300/60 hover:bg-rose-100/70 hover:text-rose-700 hover:shadow-[0_5px_16px_rgba(225,29,72,0.12)] active:scale-95"
-            >
-              <svg
-                class="h-4 w-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="1.7"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M4 7.5h16"
-                />
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M6.5 7.5l.7 11a2 2 0 0 0 2 1.9h5.6a2 2 0 0 0 2-1.9l.7-11" />
 
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M6.5 7.5l.7 11a2 2 0 0 0 2 1.9h5.6a2 2 0 0 0 2-1.9l.7-11"
-                />
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M9 7.5V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2.5" />
 
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M9 7.5V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2.5"
-                />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 11v5M14 11v5" />
+                </svg>
+              </button> -->
 
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M10 11v5M14 11v5"
-                />
-              </svg>
-            </button>
+            </div>
 
-          </div>
+          </td>
 
-        </td>
+        </tr>
 
-      </tr>
-
-    </tbody>
-  </table>
-</div>
+      </tbody>
+    </table>
+  </div>
   <!-- Mobile View -->
   <div class="lg:hidden space-y-3">
-    <div
-      *ngIf="isLoading"
-      class="bg-gradient-to-r from-violet-500/10 via-fuchsia-500/5 to-violet-500/10 rounded-xl shadow-sm border border-gray-200 p-6 text-center text-gray-500"
-    >
+    <div *ngIf="isLoading"
+      class="bg-gradient-to-r from-violet-500/10 via-fuchsia-500/5 to-violet-500/10 rounded-xl shadow-sm border border-gray-200 p-6 text-center text-gray-500">
       Loading templates...
     </div>
 
-    <div
-      *ngIf="!isLoading && filtered.length === 0"
-      class="bg-gradient-to-r from-violet-500/10 via-fuchsia-500/5 to-violet-500/10 rounded-xl shadow-sm border border-gray-200 p-6 text-center text-gray-500"
-    >
+    <div *ngIf="!isLoading && filtered.length === 0"
+      class="bg-gradient-to-r from-violet-500/10 via-fuchsia-500/5 to-violet-500/10 rounded-xl shadow-sm border border-gray-200 p-6 text-center text-gray-500">
       No templates found.
     </div>
 
-    <div
-      *ngFor="let row of filtered"
-      class="bg-gradient-to-r from-violet-500/10 via-fuchsia-500/5 to-violet-500/10 rounded-2xl border border-gray-200 shadow-sm p-4"
-    >
+    <div *ngFor="let row of filtered"
+      class="bg-gradient-to-r from-violet-500/10 via-fuchsia-500/5 to-violet-500/10 rounded-2xl border border-gray-200 shadow-sm p-4">
       <!-- Header -->
       <div class="flex justify-between items-start">
         <div class="min-w-0 flex-1">
@@ -629,10 +384,8 @@
           </p>
         </div>
 
-        <span
-          class="ml-3 px-2 py-1 rounded-full text-[10px] font-semibold whitespace-nowrap"
-          [ngClass]="row.active ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'"
-        >
+        <span class="ml-3 px-2 py-1 rounded-full text-[10px] font-semibold whitespace-nowrap"
+          [ngClass]="row.active ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'">
           {{ row.active ? 'Active' : 'Archived' }}
         </span>
       </div>
@@ -647,12 +400,9 @@
         </div>
 
         <div class="text-right">
-          <span
-            class="inline-flex rounded-full px-2 py-1 text-[10px] font-semibold"
-            [ngClass]="
+          <span class="inline-flex rounded-full px-2 py-1 text-[10px] font-semibold" [ngClass]="
               row.currentVersionId ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-600'
-            "
-          >
+            ">
             {{ row.currentVersionId ? 'DOCX Uploaded' : 'No DOCX' }}
           </span>
         </div>
@@ -660,88 +410,57 @@
 
       <!-- Upload -->
       <div class="mt-3 flex items-center justify-between gap-2">
-        <button
-          *ngIf="row.currentVersionId"
-          (click)="downloadTemplateDocx(row)"
-          class="text-xs font-medium text-purple-600"
-        >
+        <button *ngIf="row.currentVersionId" (click)="downloadTemplateDocx(row)"
+          class="text-xs font-medium text-purple-600">
           Download
         </button>
 
-        <label
-          class="ml-auto cursor-pointer rounded-lg bg-purple-600 px-3 py-2 text-xs font-medium text-white"
-        >
-          <input
-            type="file"
-            class="hidden"
+        <label class="ml-auto cursor-pointer rounded-lg bg-purple-600 px-3 py-2 text-xs font-medium text-white">
+          <input type="file" class="hidden"
             accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-            [disabled]="isUploading(row.id)"
-            (change)="uploadTemplateDocx(row, $event)"
-          />
+            [disabled]="isUploading(row.id)" (change)="uploadTemplateDocx(row, $event)" />
 
           {{ isUploading(row.id) ? 'Uploading...' : row.currentVersionId ? 'Replace' : 'Upload' }}
         </label>
       </div>
 
-      <p
-        *ngIf="uploadMessages[row.id]"
-        class="mt-2 text-xs"
-        [ngClass]="uploadMessages[row.id].type === 'success' ? 'text-green-600' : 'text-red-600'"
-      >
+      <p *ngIf="uploadMessages[row.id]" class="mt-2 text-xs"
+        [ngClass]="uploadMessages[row.id].type === 'success' ? 'text-green-600' : 'text-red-600'">
         {{ uploadMessages[row.id].text }}
       </p>
 
       <!-- Footer -->
-      <div class="mt-4 grid grid-cols-2 gap-2">
-        <button
-          (click)="goToPlaceholders(row.id)"
-          class="rounded-lg border border-indigo-200 py-2 text-sm font-medium text-indigo-600 hover:bg-indigo-50"
-        >
-          Placeholders
+      <div class="mt-4 flex items-center justify-end border-t border-white/50 pt-3">
+
+        <button type="button" (click)="goToConfigure(row.id, 'basic')" title="Configure template" class="group/action flex h-9 w-9 items-center justify-center rounded-xl
+           border border-purple-200/50 bg-purple-100/35
+           text-purple-600 shadow-sm backdrop-blur-md
+           transition-all duration-200
+           hover:scale-105 hover:border-purple-300/60
+           hover:bg-purple-100/70 hover:text-purple-700
+           hover:shadow-[0_5px_16px_rgba(126,34,206,0.12)]
+           active:scale-95">
+
+          <svg class="h-4 w-4 transition-transform duration-200 group-hover/action:rotate-[-8deg]" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9" />
+
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4L16.5 3.5Z" />
+          </svg>
+
         </button>
 
-        <button
-          (click)="goToSections(row.id)"
-          class="rounded-lg border border-teal-200 py-2 text-sm font-medium text-teal-600 hover:bg-teal-50"
-        >
-          Sections
-        </button>
-
-        <button
-          (click)="goToConfigure(row.id)"
-          (click)="goToConfigure(row.id, 'basic')"
-          class="rounded-lg border border-blue-200 py-2 text-sm font-medium text-blue-600 hover:bg-blue-50"
-        >
-          Edit
-        </button>
-
-        <button
-          (click)="archive(row)"
-          class="rounded-lg border border-red-200 py-2 text-sm font-medium text-red-600 hover:bg-red-50"
-        >
-          Archive
-        </button>
       </div>
     </div>
   </div>
 </div>
 
 <!-- Modal -->
-<div
-  *ngIf="showModal"
-  class="fixed inset-0 z-[1000]"
-  aria-labelledby="modal-title"
-  role="dialog"
-  aria-modal="true"
->
-  <div
-    class="fixed inset-0 bg-gray-900/50 transition-opacity"
-    aria-hidden="true"
-    (click)="closeModal()"
-  ></div>
-  <div
-    class="fixed inset-0 z-[1001] flex items-start justify-center overflow-y-auto px-4 py-6 sm:items-center sm:p-6"
-  >
+<div *ngIf="showModal" class="fixed inset-0 z-[1000]" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+  <div class="fixed inset-0 bg-gray-900/50 transition-opacity" aria-hidden="true" (click)="closeModal()"></div>
+  <div class="fixed inset-0 z-[1001] flex items-start justify-center overflow-y-auto px-4 py-6 sm:items-center sm:p-6">
     <div class="relative w-full max-w-lg rounded-xl bg-white text-left shadow-xl">
       <form (ngSubmit)="save()">
         <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
@@ -753,21 +472,13 @@
               <div class="mt-4 space-y-4">
                 <div>
                   <label class="block text-sm font-medium text-gray-700">Template Name</label>
-                  <input
-                    type="text"
-                    [(ngModel)]="form.name"
-                    name="name"
-                    required
-                    class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm"
-                  />
+                  <input type="text" [(ngModel)]="form.name" name="name" required
+                    class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm" />
                 </div>
                 <div>
                   <label class="block text-sm font-medium text-gray-700">Category</label>
-                  <select
-                    [(ngModel)]="form.category"
-                    name="category"
-                    class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm"
-                  >
+                  <select [(ngModel)]="form.category" name="category"
+                    class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm">
                     <option *ngFor="let cat of categories()" [value]="cat.name">
                       {{ cat.name }}
                     </option>
@@ -775,52 +486,33 @@
                 </div>
                 <div>
                   <label class="block text-sm font-medium text-gray-700">Description</label>
-                  <textarea
-                    [(ngModel)]="form.description"
-                    name="description"
-                    rows="3"
-                    class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm"
-                  ></textarea>
+                  <textarea [(ngModel)]="form.description" name="description" rows="3"
+                    class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm"></textarea>
                 </div>
                 <div>
                   <label class="block text-sm font-medium text-gray-700">Template Image</label>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    (change)="onImageSelected($event)"
-                    class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100"
-                  />
+                  <input type="file" accept="image/*" (change)="onImageSelected($event)"
+                    class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100" />
                   <p *ngIf="selectedImageFile" class="mt-1 text-xs text-gray-500">
                     Selected: {{ selectedImageFile.name }}
                   </p>
                 </div>
                 <label class="flex items-center">
-                  <input
-                    type="checkbox"
-                    [(ngModel)]="form.active"
-                    name="active"
-                    class="rounded border-gray-300 text-purple-600 shadow-sm focus:border-purple-300 focus:ring focus:ring-purple-200 focus:ring-opacity-50 h-4 w-4"
-                  />
+                  <input type="checkbox" [(ngModel)]="form.active" name="active"
+                    class="rounded border-gray-300 text-purple-600 shadow-sm focus:border-purple-300 focus:ring focus:ring-purple-200 focus:ring-opacity-50 h-4 w-4" />
                   <span class="ml-2 text-sm text-gray-700 font-medium">Active</span>
                 </label>
               </div>
             </div>
           </div>
         </div>
-        <div
-          class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse border-t border-gray-200"
-        >
-          <button
-            type="submit"
-            class="w-full inline-flex justify-center rounded-lg border border-transparent shadow-sm px-4 py-2 bg-purple-600 text-base font-medium text-white hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 sm:ml-3 sm:w-auto sm:text-sm"
-          >
+        <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse border-t border-gray-200">
+          <button type="submit"
+            class="w-full inline-flex justify-center rounded-lg border border-transparent shadow-sm px-4 py-2 bg-purple-600 text-base font-medium text-white hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 sm:ml-3 sm:w-auto sm:text-sm">
             Save
           </button>
-          <button
-            type="button"
-            (click)="closeModal()"
-            class="mt-3 w-full inline-flex justify-center rounded-lg border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
-          >
+          <button type="button" (click)="closeModal()"
+            class="mt-3 w-full inline-flex justify-center rounded-lg border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">
             Cancel
           </button>
         </div>

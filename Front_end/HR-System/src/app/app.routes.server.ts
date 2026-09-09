@@ -25,4 +25,3 @@ export const serverRoutes: ServerRoute[] = [
   }
 ];
 
-// ✘ [ERROR] The 'agreements/admin/templates/:id/configure' route uses prerendering and includes parameters, but 'getPrerenderParams' is missing. Please define 'getPrerenderParams' function for this route in your server routing configuration or specify a different 'renderMode'.

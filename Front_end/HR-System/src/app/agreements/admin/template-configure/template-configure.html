@@ -1,11 +1,6 @@
 <div class="p-4 sm:p-6 w-full flex flex-col gap-5 font-sans">
   <div *ngIf="isLoading" class="py-16 flex items-center justify-center gap-3 text-violet-600">
-    <svg
-      class="h-6 w-6 animate-spin"
-      xmlns="http://www.w3.org/2000/svg"
-      fill="none"
-      viewBox="0 0 24 24"
-    >
+    <svg class="h-6 w-6 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
       <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" class="opacity-20" />
       <path fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
     </svg>
@@ -18,11 +13,8 @@
 
   <ng-container *ngIf="!isLoading && template">
     <div class="flex flex-col gap-4">
-      <button
-        type="button"
-        (click)="backToTemplates()"
-        class="self-start text-sm font-medium text-violet-700 hover:text-violet-900"
-      >
+      <button type="button" (click)="backToTemplates()"
+        class="self-start text-sm font-medium text-violet-700 hover:text-violet-900">
         ← Templates
       </button>
 
@@ -30,12 +22,9 @@
         <div class="min-w-0">
           <div class="flex items-center gap-3 flex-wrap">
             <h2 class="text-2xl font-bold text-gray-800 truncate">{{ template.name }}</h2>
-            <span
-              class="rounded-full px-3 py-1 text-[11px] font-semibold"
-              [ngClass]="
+            <span class="rounded-full px-3 py-1 text-[11px] font-semibold" [ngClass]="
                 template.active ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'
-              "
-            >
+              ">
               {{ template.active ? 'Active' : 'Draft' }}
             </span>
           </div>
@@ -44,32 +33,71 @@
           </p>
         </div>
 
-        <div class="flex flex-wrap gap-2">
-          <button
-            type="button"
-            (click)="saveDraft()"
-            [disabled]="isSaving"
-            class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
-          >
-            Save Draft
+        <div class="flex flex-wrap items-center gap-2">
+
+          <!-- Save Draft -->
+          <button type="button" (click)="saveDraft()" [disabled]="isSaving" title="Save template as draft" class="group flex items-center gap-2 rounded-xl border border-white/70
+                   bg-white/55 px-3.5 py-2 text-sm font-medium text-slate-700
+                   shadow-sm backdrop-blur-md transition-all duration-200
+                   hover:-translate-y-0.5 hover:border-slate-200/80
+                   hover:bg-white/80 hover:text-slate-900
+                   hover:shadow-[0_6px_18px_rgba(71,85,105,0.10)]
+                   active:translate-y-0 disabled:cursor-not-allowed
+                   disabled:opacity-50">
+
+            <svg class="h-4 w-4 text-slate-500 transition-transform duration-200
+                     group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 4h11l3 3v13H5V4Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 4v5h8V4M8 20v-5h8v5" />
+            </svg>
+
+            <span>Save Draft</span>
           </button>
-          <button
-            type="button"
-            (click)="publish()"
-            [disabled]="isSaving || !canPublish"
-            class="rounded-lg bg-purple-600 px-4 py-2 text-sm font-medium text-white hover:bg-purple-700 disabled:opacity-50"
-            [title]="canPublish ? 'Publish template' : publishBlockers.join(', ')"
-          >
-            Publish
+
+
+          <!-- Publish -->
+          <button type="button" (click)="publish()" [disabled]="isSaving || !canPublish"
+            [title]="canPublish ? 'Publish template' : publishBlockers.join(', ')" class="group flex items-center gap-2 rounded-xl border border-purple-300/40
+                   bg-gradient-to-r from-purple-600 to-fuchsia-600
+                   px-4 py-2 text-sm font-semibold text-white
+                   shadow-[0_6px_18px_rgba(126,34,206,0.18)]
+                   transition-all duration-200
+                   hover:-translate-y-0.5 hover:from-purple-700
+                   hover:to-fuchsia-700
+                   hover:shadow-[0_8px_24px_rgba(126,34,206,0.25)]
+                   active:translate-y-0 disabled:cursor-not-allowed
+                   disabled:opacity-50 disabled:hover:translate-y-0">
+
+            <svg class="h-4 w-4 transition-transform duration-200
+                     group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h13" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="m13 6 6 6-6 6" />
+            </svg>
+
+            <span>Publish</span>
           </button>
-          <button
-            type="button"
-            (click)="deleteTemplate()"
-            [disabled]="isSaving"
-            class="rounded-lg border border-red-200 bg-white px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50 disabled:opacity-50"
-          >
-            Delete Template
+
+
+          <!-- Delete -->
+          <button type="button" (click)="deleteTemplate()" [disabled]="isSaving" title="Delete template" class="group flex items-center gap-2 rounded-xl border border-rose-200/60
+                   bg-rose-50/45 px-3.5 py-2 text-sm font-medium text-rose-600
+                   shadow-sm backdrop-blur-md transition-all duration-200
+                   hover:-translate-y-0.5 hover:border-rose-300/70
+                   hover:bg-rose-50/75 hover:text-rose-700
+                   hover:shadow-[0_6px_18px_rgba(225,29,72,0.10)]
+                   active:translate-y-0 disabled:cursor-not-allowed
+                   disabled:opacity-50">
+
+            <svg class="h-4 w-4 transition-transform duration-200
+                     group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 11v6M14 11v6" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 7l1 13h10l1-13M9 7V4h6v3" />
+            </svg>
+
+            <span>Delete Template</span>
           </button>
+
         </div>
       </div>
 
@@ -79,23 +107,17 @@
           <span>{{ completionPercent }}% complete</span>
         </div>
         <div class="h-2 rounded-full bg-white/50 overflow-hidden">
-          <div
-            class="h-full bg-gradient-to-r from-purple-600 to-indigo-600 transition-all"
-            [style.width.%]="completionPercent"
-          ></div>
+          <div class="h-full bg-gradient-to-r from-purple-600 to-indigo-600 transition-all"
+            [style.width.%]="completionPercent"></div>
         </div>
         <div class="mt-3 flex flex-wrap gap-2 text-[11px]">
-          <span
-            *ngFor="let tab of tabs"
-            class="rounded-full px-2.5 py-1 font-semibold"
-            [ngClass]="
+          <span *ngFor="let tab of tabs" class="rounded-full px-2.5 py-1 font-semibold" [ngClass]="
               tabStatus(tab.id) === 'done'
                 ? 'bg-emerald-100 text-emerald-700'
                 : tabStatus(tab.id) === 'warn'
                   ? 'bg-amber-100 text-amber-800'
                   : 'bg-slate-100 text-slate-600'
-            "
-          >
+            ">
             {{ tabStatus(tab.id) === 'done' ? '✓' : tabStatus(tab.id) === 'warn' ? '⚠' : '○' }}
             {{ tab.label }}
           </span>
@@ -105,125 +127,83 @@
         </p>
       </div>
 
-      <p
-        *ngIf="saveMessage"
-        class="text-sm"
-        [ngClass]="saveMessage.type === 'success' ? 'text-emerald-700' : 'text-red-600'"
-      >
+      <p *ngIf="saveMessage" class="text-sm"
+        [ngClass]="saveMessage.type === 'success' ? 'text-emerald-700' : 'text-red-600'">
         {{ saveMessage.text }}
       </p>
     </div>
 
     <div class="workspace-tabs overflow-x-auto">
       <div class="flex min-w-max gap-1 rounded-xl bg-white/20 p-1">
-        <button
-          *ngFor="let tab of tabs"
-          type="button"
-          (click)="setTab(tab.id)"
-          class="whitespace-nowrap rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold transition"
-          [ngClass]="
+        <button *ngFor="let tab of tabs" type="button" (click)="setTab(tab.id)"
+          class="whitespace-nowrap rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold transition" [ngClass]="
             activeTab === tab.id
               ? 'bg-white text-purple-700 shadow'
               : 'text-gray-600 hover:bg-white/40'
-          "
-        >
+          ">
           {{ tab.label }}
         </button>
       </div>
     </div>
 
     <!-- BASIC -->
-    <section
-      *ngIf="activeTab === 'basic'"
-      class="rounded-2xl border border-white/20 bg-white/30 p-5 space-y-4"
-    >
+    <section *ngIf="activeTab === 'basic'" class="rounded-2xl border border-white/20 bg-white/30 p-5 space-y-4">
       <h3 class="text-lg font-bold text-gray-800">Template Information</h3>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label class="block text-sm font-medium text-gray-700">Name</label>
-          <input
-            [(ngModel)]="basicForm.name"
-            name="name"
-            class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
-          />
+          <input [(ngModel)]="basicForm.name" name="name"
+            class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm" />
         </div>
         <div>
           <label class="block text-sm font-medium text-gray-700">Category</label>
-          <select
-            [(ngModel)]="basicForm.category"
-            name="category"
-            class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm bg-white"
-          >
+          <select [(ngModel)]="basicForm.category" name="category"
+            class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm bg-white">
             <option value="">Select category</option>
             <option *ngFor="let cat of categoryOptions()" [value]="cat.name">{{ cat.name }}</option>
           </select>
         </div>
         <div class="sm:col-span-2">
           <label class="block text-sm font-medium text-gray-700">Description</label>
-          <textarea
-            [(ngModel)]="basicForm.description"
-            name="description"
-            rows="3"
-            class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
-          ></textarea>
+          <textarea [(ngModel)]="basicForm.description" name="description" rows="3"
+            class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"></textarea>
         </div>
       </div>
     </section>
 
     <!-- DOCUMENT -->
-    <section
-      *ngIf="activeTab === 'document'"
-      class="rounded-2xl border border-white/20 bg-white/30 p-5 space-y-4"
-    >
+    <section *ngIf="activeTab === 'document'" class="rounded-2xl border border-white/20 bg-white/30 p-5 space-y-4">
       <h3 class="text-lg font-bold text-gray-800">Document</h3>
       <div class="rounded-xl border border-dashed border-purple-200 bg-white/60 p-5">
         <p class="font-semibold text-gray-800">📄 {{ template.name }}.docx</p>
         <p class="text-sm text-gray-500 mt-1">
           {{
-            template.currentVersionId
-              ? 'DOCX uploaded and parsed into fields.'
-              : 'No document uploaded yet.'
+          template.currentVersionId
+          ? 'DOCX uploaded and parsed into fields.'
+          : 'No document uploaded yet.'
           }}
         </p>
         <div class="mt-4 flex flex-wrap gap-2">
-          <button
-            *ngIf="template.currentVersionId"
-            type="button"
-            (click)="downloadDocx()"
-            class="rounded-lg border border-blue-200 px-3 py-2 text-sm text-blue-700"
-          >
+          <button *ngIf="template.currentVersionId" type="button" (click)="downloadDocx()"
+            class="rounded-lg border border-blue-200 px-3 py-2 text-sm text-blue-700">
             Download
           </button>
-          <label
-            class="cursor-pointer rounded-lg bg-purple-600 px-3 py-2 text-sm font-medium text-white"
-          >
-            <input
-              type="file"
-              class="hidden"
-              accept=".docx"
-              [disabled]="isUploading"
-              (change)="uploadDocx($event)"
-            />
+          <label class="cursor-pointer rounded-lg bg-purple-600 px-3 py-2 text-sm font-medium text-white">
+            <input type="file" class="hidden" accept=".docx" [disabled]="isUploading" (change)="uploadDocx($event)" />
             {{
-              isUploading ? 'Uploading...' : template.currentVersionId ? 'Replace' : 'Upload DOCX'
+            isUploading ? 'Uploading...' : template.currentVersionId ? 'Replace' : 'Upload DOCX'
             }}
           </label>
         </div>
-        <p
-          *ngIf="uploadMessage"
-          class="mt-3 text-xs"
-          [ngClass]="uploadMessage.type === 'success' ? 'text-green-600' : 'text-red-600'"
-        >
+        <p *ngIf="uploadMessage" class="mt-3 text-xs"
+          [ngClass]="uploadMessage.type === 'success' ? 'text-green-600' : 'text-red-600'">
           {{ uploadMessage.text }}
         </p>
       </div>
     </section>
 
     <!-- FIELDS -->
-    <section
-      *ngIf="activeTab === 'fields'"
-      class="rounded-2xl border border-white/20 bg-white/30 p-5 space-y-4"
-    >
+    <section *ngIf="activeTab === 'fields'" class="rounded-2xl border border-white/20 bg-white/30 p-5 space-y-4">
       <div class="flex items-center justify-between gap-3">
         <div>
           <h3 class="text-lg font-bold text-gray-800">Fields</h3>
@@ -231,34 +211,21 @@
             {{ fields.length }} fields configured for this template
           </p>
         </div>
-        <button
-          type="button"
-          (click)="openFieldDrawer()"
-          class="rounded-lg bg-purple-600 px-3 py-2 text-sm font-medium text-white"
-        >
+        <button type="button" (click)="openFieldDrawer()"
+          class="rounded-lg bg-purple-600 px-3 py-2 text-sm font-medium text-white">
           + Add Field
         </button>
       </div>
 
-      <div
-        *ngIf="fields.length === 0"
-        class="rounded-xl border border-dashed border-gray-300 p-8 text-center text-sm text-gray-500"
-      >
+      <div *ngIf="fields.length === 0"
+        class="rounded-xl border border-dashed border-gray-300 p-8 text-center text-sm text-gray-500">
         No fields yet. Upload a DOCX or add a field manually.
       </div>
 
       <div cdkDropList (cdkDropListDropped)="dropField($event)" class="space-y-2">
-        <div
-          *ngFor="let field of fields"
-          cdkDrag
-          class="rounded-xl border border-white/40 bg-white/70 p-4 flex items-start gap-3"
-        >
-          <button
-            type="button"
-            cdkDragHandle
-            class="mt-1 cursor-grab text-gray-400"
-            title="Drag to reorder"
-          >
+        <div *ngFor="let field of fields" cdkDrag
+          class="rounded-xl border border-white/40 bg-white/70 p-4 flex items-start gap-3">
+          <button type="button" cdkDragHandle class="mt-1 cursor-grab text-gray-400" title="Drag to reorder">
             ☰
           </button>
           <div class="min-w-0 flex-1">
@@ -267,11 +234,8 @@
             </p>
             <p class="text-[11px] font-mono text-gray-500">{{ field.name }}</p>
             <p class="mt-1 text-xs text-gray-600">
-              <span
-                class="rounded px-2 py-0.5 font-semibold"
-                [ngClass]="inputTypeBadgeClass(field.inputType || 'TEXT')"
-                >{{ field.inputType || 'TEXT' }}</span
-              >
+              <span class="rounded px-2 py-0.5 font-semibold"
+                [ngClass]="inputTypeBadgeClass(field.inputType || 'TEXT')">{{ field.inputType || 'TEXT' }}</span>
               · {{ field.required ? 'Required' : 'Optional' }} · {{ sectionNameForField(field) }}
             </p>
           </div>
@@ -288,37 +252,26 @@
     </section>
 
     <!-- SECTIONS -->
-    <section
-      *ngIf="activeTab === 'sections'"
-      class="rounded-2xl border border-white/20 bg-white/30 p-5 space-y-4"
-    >
+    <section *ngIf="activeTab === 'sections'" class="rounded-2xl border border-white/20 bg-white/30 p-5 space-y-4">
       <div class="flex items-center justify-between gap-3">
         <div>
           <h3 class="text-lg font-bold text-gray-800">Sections</h3>
           <p class="text-sm text-gray-500">Drag to reorder the document structure</p>
         </div>
-        <button
-          type="button"
-          (click)="openSectionDrawer()"
-          class="rounded-lg bg-purple-600 px-3 py-2 text-sm font-medium text-white"
-        >
+        <button type="button" (click)="openSectionDrawer()"
+          class="rounded-lg bg-purple-600 px-3 py-2 text-sm font-medium text-white">
           + Add Section
         </button>
       </div>
 
-      <div
-        *ngIf="sections.length === 0"
-        class="rounded-xl border border-dashed border-gray-300 p-8 text-center text-sm text-gray-500"
-      >
+      <div *ngIf="sections.length === 0"
+        class="rounded-xl border border-dashed border-gray-300 p-8 text-center text-sm text-gray-500">
         No sections assigned yet. Create a section, then attach fields to it.
       </div>
 
       <div cdkDropList (cdkDropListDropped)="dropSection($event)" class="space-y-2">
-        <div
-          *ngFor="let section of sections; let i = index"
-          cdkDrag
-          class="rounded-xl border border-white/40 bg-white/70 p-4 flex items-center gap-3"
-        >
+        <div *ngFor="let section of sections; let i = index" cdkDrag
+          class="rounded-xl border border-white/40 bg-white/70 p-4 flex items-center gap-3">
           <span cdkDragHandle class="cursor-grab text-gray-400">☰</span>
           <span class="text-sm font-bold text-purple-700 w-6">{{ i + 1 }}</span>
           <div class="flex-1 min-w-0">
@@ -339,10 +292,7 @@
     </section>
 
     <!-- WORKFLOW -->
-    <section
-      *ngIf="activeTab === 'workflow'"
-      class="rounded-2xl border border-white/20 bg-white/30 p-5 space-y-5"
-    >
+    <section *ngIf="activeTab === 'workflow'" class="rounded-2xl border border-white/20 bg-white/30 p-5 space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h3 class="text-lg font-bold text-gray-800">Workflow</h3>
@@ -350,46 +300,32 @@
             Visual approval path for agreements created from this template
           </p>
         </div>
-        <button
-          type="button"
-          (click)="openStageDrawer()"
-          class="rounded-lg bg-purple-600 px-3 py-2 text-sm font-medium text-white"
-        >
+        <button type="button" (click)="openStageDrawer()"
+          class="rounded-lg bg-purple-600 px-3 py-2 text-sm font-medium text-white">
           + Add Stage
         </button>
       </div>
 
       <div class="flex flex-col sm:flex-row gap-2">
-        <select
-          [(ngModel)]="selectedWorkflowId"
-          name="selectedWorkflowId"
-          class="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm bg-white"
-        >
+        <select [(ngModel)]="selectedWorkflowId" name="selectedWorkflowId"
+          class="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm bg-white">
           <option [ngValue]="null">Create a new workflow for this template</option>
           <option *ngFor="let w of workflows" [ngValue]="w.id">{{ w.name }}</option>
         </select>
-        <button
-          type="button"
-          (click)="attachWorkflow()"
-          class="rounded-lg border border-purple-200 px-3 py-2 text-sm text-purple-700"
-        >
+        <button type="button" (click)="attachWorkflow()"
+          class="rounded-lg border border-purple-200 px-3 py-2 text-sm text-purple-700">
           Use selected
         </button>
       </div>
 
       <div class="flex flex-col items-stretch sm:items-center gap-2">
-        <div
-          class="rounded-xl bg-slate-100 px-4 py-3 text-center text-sm font-semibold text-slate-600"
-        >
+        <div class="rounded-xl bg-slate-100 px-4 py-3 text-center text-sm font-semibold text-slate-600">
           Draft
         </div>
         <div class="text-center text-gray-400">▼</div>
         <ng-container *ngFor="let stage of sortedStages; let i = index; let last = last">
-          <button
-            type="button"
-            (click)="openStageDrawer(stage, i)"
-            class="w-full max-w-md rounded-xl border border-purple-100 bg-white px-4 py-3 text-left shadow-sm"
-          >
+          <button type="button" (click)="openStageDrawer(stage, i)"
+            class="w-full max-w-md rounded-xl border border-purple-100 bg-white px-4 py-3 text-left shadow-sm">
             <p class="font-semibold text-gray-900">{{ stage.name }}</p>
             <p class="text-xs text-gray-500 mt-1">
               <span *ngIf="stage.canApprove">✓ Approve</span>
@@ -404,19 +340,14 @@
           </div>
           <div class="text-center text-gray-400">▼</div>
         </ng-container>
-        <div
-          class="rounded-xl bg-emerald-100 px-4 py-3 text-center text-sm font-semibold text-emerald-700"
-        >
+        <div class="rounded-xl bg-emerald-100 px-4 py-3 text-center text-sm font-semibold text-emerald-700">
           Completed
         </div>
       </div>
     </section>
 
     <!-- ACCESS -->
-    <section
-      *ngIf="activeTab === 'access'"
-      class="rounded-2xl border border-white/20 bg-white/30 p-5 space-y-4"
-    >
+    <section *ngIf="activeTab === 'access'" class="rounded-2xl border border-white/20 bg-white/30 p-5 space-y-4">
       <div class="flex items-center justify-between gap-3">
         <div>
           <h3 class="text-lg font-bold text-gray-800">Category Access</h3>
@@ -424,25 +355,19 @@
             Category: <span class="font-semibold">{{ template.category || 'Not set' }}</span>
           </p>
         </div>
-        <a routerLink="../../category-access" class="text-sm text-purple-700 font-medium"
-          >Manage Access →</a
-        >
+        <a routerLink="../../category-access" class="text-sm text-purple-700 font-medium">Manage Access →</a>
       </div>
 
       <p class="text-sm text-gray-600">{{ categoryAccess.length }} users have access</p>
 
-      <div
-        *ngIf="categoryAccess.length === 0"
-        class="rounded-xl border border-dashed border-gray-300 p-6 text-sm text-gray-500"
-      >
+      <div *ngIf="categoryAccess.length === 0"
+        class="rounded-xl border border-dashed border-gray-300 p-6 text-sm text-gray-500">
         No users can create agreements in this category yet.
       </div>
 
       <ul class="space-y-2">
-        <li
-          *ngFor="let access of categoryAccess"
-          class="flex items-center justify-between rounded-xl bg-white/70 px-4 py-3"
-        >
+        <li *ngFor="let access of categoryAccess"
+          class="flex items-center justify-between rounded-xl bg-white/70 px-4 py-3">
           <span class="text-sm font-medium text-gray-800">● {{ access.userName }}</span>
           <button type="button" (click)="revokeAccess(access)" class="text-xs text-red-600">
             Revoke
@@ -454,19 +379,12 @@
         <p class="text-sm font-semibold text-gray-700">Grant access</p>
         <p *ngIf="accessError" class="text-xs text-red-600">{{ accessError }}</p>
         <div class="flex flex-col sm:flex-row gap-2">
-          <select
-            [(ngModel)]="selectedUserId"
-            name="selectedUserId"
-            class="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm bg-white"
-          >
+          <select [(ngModel)]="selectedUserId" name="selectedUserId"
+            class="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm bg-white">
             <option [ngValue]="null">Select user</option>
             <option *ngFor="let u of users" [ngValue]="u.id">{{ u.fullName || u.name }}</option>
           </select>
-          <button
-            type="button"
-            (click)="grantAccess()"
-            class="rounded-lg bg-purple-600 px-4 py-2 text-sm text-white"
-          >
+          <button type="button" (click)="grantAccess()" class="rounded-lg bg-purple-600 px-4 py-2 text-sm text-white">
             Grant
           </button>
         </div>
@@ -476,42 +394,27 @@
 </div>
 
 <!-- Field Modal -->
-<div
-  *ngIf="showFieldDrawer"
-  class="fixed inset-0 z-[1100] flex items-center justify-center bg-slate-900/20 p-3 backdrop-blur-md sm:p-5"
->
+<div *ngIf="showFieldDrawer"
+  class="fixed inset-0 z-[1100] flex items-center justify-center bg-slate-900/20 p-3 backdrop-blur-md sm:p-5">
   <!-- Backdrop -->
   <div class="absolute inset-0" (click)="closeFieldDrawer()"></div>
 
   <!-- Modal -->
   <div
-    class="relative z-10 flex max-h-[calc(100vh-24px)] w-full max-w-xl flex-col overflow-hidden rounded-[26px] border border-white/70 bg-white/65 shadow-[0_24px_70px_rgba(70,30,90,0.18)] backdrop-blur-2xl sm:max-h-[calc(100vh-40px)]"
-  >
+    class="relative z-10 flex max-h-[calc(100vh-24px)] w-full max-w-xl flex-col overflow-hidden rounded-[26px] border border-white/70 bg-white/65 shadow-[0_24px_70px_rgba(70,30,90,0.18)] backdrop-blur-2xl sm:max-h-[calc(100vh-40px)]">
     <!-- Ambient glass glow -->
-    <div
-      class="pointer-events-none absolute -left-24 -top-24 h-56 w-56 rounded-full bg-purple-300/20 blur-3xl"
-    ></div>
+    <div class="pointer-events-none absolute -left-24 -top-24 h-56 w-56 rounded-full bg-purple-300/20 blur-3xl"></div>
 
-    <div
-      class="pointer-events-none absolute -bottom-24 -right-20 h-56 w-56 rounded-full bg-pink-300/20 blur-3xl"
-    ></div>
+    <div class="pointer-events-none absolute -bottom-24 -right-20 h-56 w-56 rounded-full bg-pink-300/20 blur-3xl"></div>
 
     <!-- Header -->
     <div
-      class="relative flex shrink-0 items-center justify-between border-b border-white/60 bg-white/30 px-4 py-4 sm:px-5"
-    >
+      class="relative flex shrink-0 items-center justify-between border-b border-white/60 bg-white/30 px-4 py-4 sm:px-5">
       <div class="flex min-w-0 items-center gap-3">
         <!-- Icon -->
         <div
-          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-purple-200/60 bg-purple-100/50 text-purple-700 shadow-sm backdrop-blur-md"
-        >
-          <svg
-            class="h-5 w-5"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            viewBox="0 0 24 24"
-          >
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-purple-200/60 bg-purple-100/50 text-purple-700 shadow-sm backdrop-blur-md">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m6-6H6" />
           </svg>
         </div>
@@ -528,12 +431,9 @@
       </div>
 
       <!-- Close -->
-      <button
-        type="button"
-        (click)="closeFieldDrawer()"
+      <button type="button" (click)="closeFieldDrawer()"
         class="ml-3 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/70 bg-white/45 text-slate-500 shadow-sm transition hover:bg-white/75 hover:text-slate-800"
-        aria-label="Close"
-      >
+        aria-label="Close">
         <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
         </svg>
@@ -549,12 +449,8 @@
           <div>
             <label class="text-[11px] font-semibold text-slate-600 sm:text-xs"> Field name </label>
 
-            <input
-              [(ngModel)]="fieldForm.name"
-              name="fieldName"
-              placeholder="employeeName"
-              class="mt-1.5 w-full rounded-xl border border-white/80 bg-white/55 px-3 py-2.5 text-xs font-mono text-slate-700 outline-none backdrop-blur-md transition placeholder:text-slate-400 focus:border-purple-300 focus:bg-white/75 focus:ring-2 focus:ring-purple-200/50"
-            />
+            <input [(ngModel)]="fieldForm.name" name="fieldName" placeholder="employeeName"
+              class="mt-1.5 w-full rounded-xl border border-white/80 bg-white/55 px-3 py-2.5 text-xs font-mono text-slate-700 outline-none backdrop-blur-md transition placeholder:text-slate-400 focus:border-purple-300 focus:bg-white/75 focus:ring-2 focus:ring-purple-200/50" />
 
             <p class="mt-1 text-[9px] text-slate-400">Internal field identifier</p>
           </div>
@@ -565,12 +461,8 @@
               Display name
             </label>
 
-            <input
-              [(ngModel)]="fieldForm.displayName"
-              name="displayName"
-              placeholder="Employee Name"
-              class="mt-1.5 w-full rounded-xl border border-white/80 bg-white/55 px-3 py-2.5 text-xs text-slate-700 outline-none backdrop-blur-md transition placeholder:text-slate-400 focus:border-purple-300 focus:bg-white/75 focus:ring-2 focus:ring-purple-200/50"
-            />
+            <input [(ngModel)]="fieldForm.displayName" name="displayName" placeholder="Employee Name"
+              class="mt-1.5 w-full rounded-xl border border-white/80 bg-white/55 px-3 py-2.5 text-xs text-slate-700 outline-none backdrop-blur-md transition placeholder:text-slate-400 focus:border-purple-300 focus:bg-white/75 focus:ring-2 focus:ring-purple-200/50" />
           </div>
         </div>
 
@@ -578,12 +470,8 @@
         <div>
           <label class="text-[11px] font-semibold text-slate-600 sm:text-xs"> Input type </label>
 
-          <select
-            [(ngModel)]="fieldForm.inputType"
-            name="inputType"
-            (ngModelChange)="onInputTypeChange()"
-            class="mt-1.5 w-full appearance-none rounded-xl border border-white/80 bg-white/55 px-3 py-2.5 text-xs text-slate-700 outline-none backdrop-blur-md transition focus:border-purple-300 focus:bg-white/75 focus:ring-2 focus:ring-purple-200/50"
-          >
+          <select [(ngModel)]="fieldForm.inputType" name="inputType" (ngModelChange)="onInputTypeChange()"
+            class="mt-1.5 w-full appearance-none rounded-xl border border-white/80 bg-white/55 px-3 py-2.5 text-xs text-slate-700 outline-none backdrop-blur-md transition focus:border-purple-300 focus:bg-white/75 focus:ring-2 focus:ring-purple-200/50">
             <option *ngFor="let type of inputTypes" [value]="type">
               {{ type }}
             </option>
@@ -591,17 +479,11 @@
         </div>
 
         <!-- Lookup -->
-        <div
-          *ngIf="isLookup"
-          class="rounded-2xl border border-purple-200/40 bg-purple-50/30 p-3 backdrop-blur-md"
-        >
+        <div *ngIf="isLookup" class="rounded-2xl border border-purple-200/40 bg-purple-50/30 p-3 backdrop-blur-md">
           <label class="text-[11px] font-semibold text-slate-600 sm:text-xs"> Lookup group </label>
 
-          <select
-            [(ngModel)]="fieldForm.lookupGroupCode"
-            name="lookupGroupCode"
-            class="mt-1.5 w-full rounded-xl border border-white/80 bg-white/60 px-3 py-2.5 text-xs font-mono text-slate-700 outline-none backdrop-blur-md focus:border-purple-300 focus:ring-2 focus:ring-purple-200/50"
-          >
+          <select [(ngModel)]="fieldForm.lookupGroupCode" name="lookupGroupCode"
+            class="mt-1.5 w-full rounded-xl border border-white/80 bg-white/60 px-3 py-2.5 text-xs font-mono text-slate-700 outline-none backdrop-blur-md focus:border-purple-300 focus:ring-2 focus:ring-purple-200/50">
             <option value="">Select lookup</option>
 
             <option *ngFor="let g of lookupGroups" [value]="g.code">
@@ -609,10 +491,8 @@
             </option>
           </select>
 
-          <a
-            routerLink="../../lookups"
-            class="mt-2 inline-flex items-center text-[10px] font-semibold text-purple-700 transition hover:text-purple-900 sm:text-xs"
-          >
+          <a routerLink="../../lookups"
+            class="mt-2 inline-flex items-center text-[10px] font-semibold text-purple-700 transition hover:text-purple-900 sm:text-xs">
             Manage lookups
             <span class="ml-1">→</span>
           </a>
@@ -622,12 +502,8 @@
         <div>
           <label class="text-[11px] font-semibold text-slate-600 sm:text-xs"> Section </label>
 
-          <select
-            [(ngModel)]="fieldForm.sectionIds"
-            name="sectionIds"
-            multiple
-            class="mt-1.5 min-h-[90px] w-full rounded-xl border border-white/80 bg-white/55 px-3 py-2 text-xs text-slate-700 outline-none backdrop-blur-md transition focus:border-purple-300 focus:bg-white/75 focus:ring-2 focus:ring-purple-200/50"
-          >
+          <select [(ngModel)]="fieldForm.sectionIds" name="sectionIds" multiple
+            class="mt-1.5 min-h-[90px] w-full rounded-xl border border-white/80 bg-white/55 px-3 py-2 text-xs text-slate-700 outline-none backdrop-blur-md transition focus:border-purple-300 focus:bg-white/75 focus:ring-2 focus:ring-purple-200/50">
             <option *ngFor="let s of sections" [ngValue]="s.id" class="rounded-lg">
               {{ s.name }}
             </option>
@@ -640,52 +516,47 @@
         <div>
           <label class="text-[11px] font-semibold text-slate-600 sm:text-xs"> Description </label>
 
-          <textarea
-            [(ngModel)]="fieldForm.description"
-            name="fieldDescription"
-            rows="3"
+          <textarea [(ngModel)]="fieldForm.description" name="fieldDescription" rows="3"
             placeholder="Describe what this field is used for..."
-            class="mt-1.5 w-full resize-none rounded-xl border border-white/80 bg-white/55 px-3 py-2.5 text-xs text-slate-700 outline-none backdrop-blur-md transition placeholder:text-slate-400 focus:border-purple-300 focus:bg-white/75 focus:ring-2 focus:ring-purple-200/50"
-          ></textarea>
+            class="mt-1.5 w-full resize-none rounded-xl border border-white/80 bg-white/55 px-3 py-2.5 text-xs text-slate-700 outline-none backdrop-blur-md transition placeholder:text-slate-400 focus:border-purple-300 focus:bg-white/75 focus:ring-2 focus:ring-purple-200/50"></textarea>
         </div>
+        <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
 
-        <!-- Required -->
-        <label
-          class="flex cursor-pointer items-center justify-between rounded-xl border border-white/70 bg-white/40 px-3 py-3 backdrop-blur-md transition hover:bg-white/60"
-        >
-          <div>
-            <p class="text-xs font-semibold text-slate-700">Required field</p>
 
-            <p class="text-[9px] text-slate-400 sm:text-[10px]">Users must provide a value</p>
-          </div>
+          <!-- Required -->
+          <label
+            class="flex cursor-pointer items-center justify-between rounded-xl border border-white/70 bg-white/40 px-3 py-3 backdrop-blur-md transition hover:bg-white/60">
+            <div>
+              <p class="text-xs font-semibold text-slate-700">Required field</p>
+            </div>
 
-          <input
-            type="checkbox"
-            [(ngModel)]="fieldForm.required"
-            name="required"
-            class="h-4 w-4 rounded border-slate-300 text-purple-600 accent-purple-600 focus:ring-purple-300"
-          />
-        </label>
+            <input type="checkbox" [(ngModel)]="fieldForm.required" name="required"
+              class="h-4 w-4 rounded border-slate-300 text-purple-600 accent-purple-600 focus:ring-purple-300" />
+          </label>
+
+          <!-- active -->
+          <label
+            class="flex cursor-pointer items-center justify-between rounded-xl border border-white/70 bg-white/40 px-3 py-3 backdrop-blur-md transition hover:bg-white/60">
+            <div>
+              <p class="text-xs font-semibold text-slate-700">Active</p>
+            </div>
+            <input type="checkbox" [(ngModel)]="fieldForm.active" name="active"
+              class="h-4 w-4 rounded border-slate-300 text-purple-600 accent-purple-600 focus:ring-purple-300" />
+          </label>
+        </div>
       </div>
     </div>
 
     <!-- Footer -->
     <div
-      class="relative flex shrink-0 items-center justify-end gap-2 border-t border-white/60 bg-white/30 px-4 py-3 sm:px-5"
-    >
-      <button
-        type="button"
-        (click)="closeFieldDrawer()"
-        class="rounded-xl border border-white/80 bg-white/55 px-4 py-2 text-xs font-semibold text-slate-600 shadow-sm backdrop-blur-md transition hover:bg-white/80 hover:text-slate-800"
-      >
+      class="relative flex shrink-0 items-center justify-end gap-2 border-t border-white/60 bg-white/30 px-4 py-3 sm:px-5">
+      <button type="button" (click)="closeFieldDrawer()"
+        class="rounded-xl border border-white/80 bg-white/55 px-4 py-2 text-xs font-semibold text-slate-600 shadow-sm backdrop-blur-md transition hover:bg-white/80 hover:text-slate-800">
         Cancel
       </button>
 
-      <button
-        type="button"
-        (click)="saveField()"
-        class="rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 px-4 py-2 text-xs font-semibold text-white shadow-[0_6px_18px_rgba(126,34,206,0.22)] transition hover:from-purple-700 hover:to-fuchsia-700 active:scale-[0.98]"
-      >
+      <button type="button" (click)="saveField()"
+        class="rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 px-4 py-2 text-xs font-semibold text-white shadow-[0_6px_18px_rgba(126,34,206,0.22)] transition hover:from-purple-700 hover:to-fuchsia-700 active:scale-[0.98]">
         {{ editingField ? 'Save Field' : 'Add Field' }}
       </button>
     </div>
@@ -693,42 +564,27 @@
 </div>
 
 <!-- Section Modal -->
-<div
-  *ngIf="showSectionDrawer"
-  class="fixed inset-0 z-[1100] flex items-center justify-center bg-slate-900/20 p-3 backdrop-blur-md sm:p-5"
->
+<div *ngIf="showSectionDrawer"
+  class="fixed inset-0 z-[1100] flex items-center justify-center bg-slate-900/20 p-3 backdrop-blur-md sm:p-5">
   <!-- Backdrop -->
   <div class="absolute inset-0" (click)="closeSectionDrawer()"></div>
 
   <!-- Modal -->
   <div
-    class="relative z-10 flex max-h-[calc(100vh-24px)] w-full max-w-xl flex-col overflow-hidden rounded-[26px] border border-white/70 bg-white/65 shadow-[0_24px_70px_rgba(70,30,90,0.18)] backdrop-blur-2xl sm:max-h-[calc(100vh-40px)]"
-  >
+    class="relative z-10 flex max-h-[calc(100vh-24px)] w-full max-w-xl flex-col overflow-hidden rounded-[26px] border border-white/70 bg-white/65 shadow-[0_24px_70px_rgba(70,30,90,0.18)] backdrop-blur-2xl sm:max-h-[calc(100vh-40px)]">
     <!-- Ambient glow -->
-    <div
-      class="pointer-events-none absolute -left-24 -top-24 h-56 w-56 rounded-full bg-purple-300/20 blur-3xl"
-    ></div>
+    <div class="pointer-events-none absolute -left-24 -top-24 h-56 w-56 rounded-full bg-purple-300/20 blur-3xl"></div>
 
-    <div
-      class="pointer-events-none absolute -bottom-24 -right-20 h-56 w-56 rounded-full bg-pink-300/20 blur-3xl"
-    ></div>
+    <div class="pointer-events-none absolute -bottom-24 -right-20 h-56 w-56 rounded-full bg-pink-300/20 blur-3xl"></div>
 
     <!-- Header -->
     <div
-      class="relative flex shrink-0 items-center justify-between border-b border-white/60 bg-white/30 px-4 py-4 sm:px-5"
-    >
+      class="relative flex shrink-0 items-center justify-between border-b border-white/60 bg-white/30 px-4 py-4 sm:px-5">
       <div class="flex min-w-0 items-center gap-3">
         <!-- Section icon -->
         <div
-          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-purple-200/60 bg-purple-100/50 text-purple-700 shadow-sm backdrop-blur-md"
-        >
-          <svg
-            class="h-5 w-5"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            viewBox="0 0 24 24"
-          >
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-purple-200/60 bg-purple-100/50 text-purple-700 shadow-sm backdrop-blur-md">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
           </svg>
         </div>
@@ -745,12 +601,9 @@
       </div>
 
       <!-- Close -->
-      <button
-        type="button"
-        (click)="closeSectionDrawer()"
+      <button type="button" (click)="closeSectionDrawer()"
         class="ml-3 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/70 bg-white/45 text-slate-500 shadow-sm transition hover:bg-white/75 hover:text-slate-800"
-        aria-label="Close"
-      >
+        aria-label="Close">
         <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
         </svg>
@@ -764,12 +617,8 @@
         <div>
           <label class="text-[11px] font-semibold text-slate-600 sm:text-xs"> Section name </label>
 
-          <input
-            [(ngModel)]="sectionForm.name"
-            name="sectionName"
-            placeholder="e.g. Personal Information"
-            class="mt-1.5 w-full rounded-xl border border-white/80 bg-white/55 px-3 py-2.5 text-xs text-slate-700 outline-none backdrop-blur-md transition placeholder:text-slate-400 focus:border-purple-300 focus:bg-white/75 focus:ring-2 focus:ring-purple-200/50"
-          />
+          <input [(ngModel)]="sectionForm.name" name="sectionName" placeholder="e.g. Personal Information"
+            class="mt-1.5 w-full rounded-xl border border-white/80 bg-white/55 px-3 py-2.5 text-xs text-slate-700 outline-none backdrop-blur-md transition placeholder:text-slate-400 focus:border-purple-300 focus:bg-white/75 focus:ring-2 focus:ring-purple-200/50" />
 
           <p class="mt-1 text-[9px] text-slate-400 sm:text-[10px]">
             A clear name helps users understand the purpose of this section.
@@ -780,11 +629,8 @@
         <div>
           <label class="text-[11px] font-semibold text-slate-600 sm:text-xs"> Permission </label>
 
-          <select
-            [(ngModel)]="sectionForm.permissionRequired"
-            name="sectionPermission"
-            class="mt-1.5 w-full appearance-none rounded-xl border border-white/80 bg-white/55 px-3 py-2.5 text-xs text-slate-700 outline-none backdrop-blur-md transition focus:border-purple-300 focus:bg-white/75 focus:ring-2 focus:ring-purple-200/50"
-          >
+          <select [(ngModel)]="sectionForm.permissionRequired" name="sectionPermission"
+            class="mt-1.5 w-full appearance-none rounded-xl border border-white/80 bg-white/55 px-3 py-2.5 text-xs text-slate-700 outline-none backdrop-blur-md transition focus:border-purple-300 focus:bg-white/75 focus:ring-2 focus:ring-purple-200/50">
             <option *ngFor="let p of permissions" [value]="p.value">
               {{ p.label }}
             </option>
@@ -797,24 +643,12 @@
 
         <!-- Visibility -->
         <label
-          class="flex cursor-pointer items-center justify-between rounded-xl border border-white/70 bg-white/40 px-3 py-3 backdrop-blur-md transition hover:bg-white/60"
-        >
+          class="flex cursor-pointer items-center justify-between rounded-xl border border-white/70 bg-white/40 px-3 py-3 backdrop-blur-md transition hover:bg-white/60">
           <div class="flex min-w-0 items-center gap-3">
-            <div
-              class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-purple-100/60 text-purple-600"
-            >
-              <svg
-                class="h-4 w-4"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"
-                />
+            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-purple-100/60 text-purple-600">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" />
                 <circle cx="12" cy="12" r="2.5" />
               </svg>
             </div>
@@ -828,35 +662,19 @@
             </div>
           </div>
 
-          <input
-            type="checkbox"
-            [(ngModel)]="sectionForm.visible"
-            name="visible"
-            class="h-4 w-4 shrink-0 rounded border-slate-300 text-purple-600 accent-purple-600 focus:ring-purple-300"
-          />
+          <input type="checkbox" [(ngModel)]="sectionForm.visible" name="visible"
+            class="h-4 w-4 shrink-0 rounded border-slate-300 text-purple-600 accent-purple-600 focus:ring-purple-300" />
         </label>
 
         <!-- Editable -->
         <label
-          class="flex cursor-pointer items-center justify-between rounded-xl border border-white/70 bg-white/40 px-3 py-3 backdrop-blur-md transition hover:bg-white/60"
-        >
+          class="flex cursor-pointer items-center justify-between rounded-xl border border-white/70 bg-white/40 px-3 py-3 backdrop-blur-md transition hover:bg-white/60">
           <div class="flex min-w-0 items-center gap-3">
-            <div
-              class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-pink-100/60 text-pink-600"
-            >
-              <svg
-                class="h-4 w-4"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                viewBox="0 0 24 24"
-              >
+            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-pink-100/60 text-pink-600">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9" />
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4L16.5 3.5Z"
-                />
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4L16.5 3.5Z" />
               </svg>
             </div>
 
@@ -869,33 +687,22 @@
             </div>
           </div>
 
-          <input
-            type="checkbox"
-            [(ngModel)]="sectionForm.editable"
-            name="editable"
-            class="h-4 w-4 shrink-0 rounded border-slate-300 text-pink-600 accent-pink-600 focus:ring-pink-300"
-          />
+          <input type="checkbox" [(ngModel)]="sectionForm.editable" name="editable"
+            class="h-4 w-4 shrink-0 rounded border-slate-300 text-pink-600 accent-pink-600 focus:ring-pink-300" />
         </label>
       </div>
     </div>
 
     <!-- Footer -->
     <div
-      class="relative flex shrink-0 items-center justify-end gap-2 border-t border-white/60 bg-white/30 px-4 py-3 sm:px-5"
-    >
-      <button
-        type="button"
-        (click)="closeSectionDrawer()"
-        class="rounded-xl border border-white/80 bg-white/55 px-4 py-2 text-xs font-semibold text-slate-600 shadow-sm backdrop-blur-md transition hover:bg-white/80 hover:text-slate-800"
-      >
+      class="relative flex shrink-0 items-center justify-end gap-2 border-t border-white/60 bg-white/30 px-4 py-3 sm:px-5">
+      <button type="button" (click)="closeSectionDrawer()"
+        class="rounded-xl border border-white/80 bg-white/55 px-4 py-2 text-xs font-semibold text-slate-600 shadow-sm backdrop-blur-md transition hover:bg-white/80 hover:text-slate-800">
         Cancel
       </button>
 
-      <button
-        type="button"
-        (click)="saveSection()"
-        class="rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 px-4 py-2 text-xs font-semibold text-white shadow-[0_6px_18px_rgba(126,34,206,0.22)] transition hover:from-purple-700 hover:to-fuchsia-700 active:scale-[0.98]"
-      >
+      <button type="button" (click)="saveSection()"
+        class="rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 px-4 py-2 text-xs font-semibold text-white shadow-[0_6px_18px_rgba(126,34,206,0.22)] transition hover:from-purple-700 hover:to-fuchsia-700 active:scale-[0.98]">
         {{ editingSection ? 'Save Section' : 'Add Section' }}
       </button>
     </div>
@@ -903,42 +710,27 @@
 </div>
 
 <!-- Stage Modal -->
-<div
-  *ngIf="showStageDrawer"
-  class="fixed inset-0 z-[1100] flex items-center justify-center bg-slate-900/20 p-3 backdrop-blur-md sm:p-5"
->
+<div *ngIf="showStageDrawer"
+  class="fixed inset-0 z-[1100] flex items-center justify-center bg-slate-900/20 p-3 backdrop-blur-md sm:p-5">
   <!-- Backdrop -->
   <div class="absolute inset-0" (click)="closeStageDrawer()"></div>
 
   <!-- Modal -->
   <div
-    class="relative z-10 flex max-h-[calc(100vh-24px)] w-full max-w-xl flex-col overflow-hidden rounded-[26px] border border-white/70 bg-white/65 shadow-[0_24px_70px_rgba(70,30,90,0.18)] backdrop-blur-2xl sm:max-h-[calc(100vh-40px)]"
-  >
+    class="relative z-10 flex max-h-[calc(100vh-24px)] w-full max-w-xl flex-col overflow-hidden rounded-[26px] border border-white/70 bg-white/65 shadow-[0_24px_70px_rgba(70,30,90,0.18)] backdrop-blur-2xl sm:max-h-[calc(100vh-40px)]">
     <!-- Ambient glass glow -->
-    <div
-      class="pointer-events-none absolute -left-24 -top-24 h-56 w-56 rounded-full bg-purple-300/20 blur-3xl"
-    ></div>
+    <div class="pointer-events-none absolute -left-24 -top-24 h-56 w-56 rounded-full bg-purple-300/20 blur-3xl"></div>
 
-    <div
-      class="pointer-events-none absolute -bottom-24 -right-20 h-56 w-56 rounded-full bg-pink-300/20 blur-3xl"
-    ></div>
+    <div class="pointer-events-none absolute -bottom-24 -right-20 h-56 w-56 rounded-full bg-pink-300/20 blur-3xl"></div>
 
     <!-- Header -->
     <div
-      class="relative flex shrink-0 items-center justify-between border-b border-white/60 bg-white/30 px-4 py-4 sm:px-5"
-    >
+      class="relative flex shrink-0 items-center justify-between border-b border-white/60 bg-white/30 px-4 py-4 sm:px-5">
       <div class="flex min-w-0 items-center gap-3">
         <!-- Workflow icon -->
         <div
-          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-purple-200/60 bg-purple-100/50 text-purple-700 shadow-sm backdrop-blur-md"
-        >
-          <svg
-            class="h-5 w-5"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            viewBox="0 0 24 24"
-          >
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-purple-200/60 bg-purple-100/50 text-purple-700 shadow-sm backdrop-blur-md">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14" />
             <path stroke-linecap="round" stroke-linejoin="round" d="m13 6 6 6-6 6" />
           </svg>
@@ -956,12 +748,9 @@
       </div>
 
       <!-- Close -->
-      <button
-        type="button"
-        (click)="closeStageDrawer()"
+      <button type="button" (click)="closeStageDrawer()"
         class="ml-3 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/70 bg-white/45 text-slate-500 shadow-sm transition hover:bg-white/75 hover:text-slate-800"
-        aria-label="Close"
-      >
+        aria-label="Close">
         <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
         </svg>
@@ -975,12 +764,8 @@
         <div>
           <label class="text-[11px] font-semibold text-slate-600 sm:text-xs"> Stage name </label>
 
-          <input
-            [(ngModel)]="stageForm.name"
-            name="stageName"
-            placeholder="e.g. HR Review"
-            class="mt-1.5 w-full rounded-xl border border-white/80 bg-white/55 px-3 py-2.5 text-xs text-slate-700 outline-none backdrop-blur-md transition placeholder:text-slate-400 focus:border-purple-300 focus:bg-white/75 focus:ring-2 focus:ring-purple-200/50"
-          />
+          <input [(ngModel)]="stageForm.name" name="stageName" placeholder="e.g. HR Review"
+            class="mt-1.5 w-full rounded-xl border border-white/80 bg-white/55 px-3 py-2.5 text-xs text-slate-700 outline-none backdrop-blur-md transition placeholder:text-slate-400 focus:border-purple-300 focus:bg-white/75 focus:ring-2 focus:ring-purple-200/50" />
 
           <p class="mt-1 text-[9px] text-slate-400 sm:text-[10px]">
             Give this workflow step a clear name.
@@ -993,11 +778,8 @@
             Required permission
           </label>
 
-          <select
-            [(ngModel)]="stageForm.permissionRequired"
-            name="stagePermission"
-            class="mt-1.5 w-full appearance-none rounded-xl border border-white/80 bg-white/55 px-3 py-2.5 text-xs text-slate-700 outline-none backdrop-blur-md transition focus:border-purple-300 focus:bg-white/75 focus:ring-2 focus:ring-purple-200/50"
-          >
+          <select [(ngModel)]="stageForm.permissionRequired" name="stagePermission"
+            class="mt-1.5 w-full appearance-none rounded-xl border border-white/80 bg-white/55 px-3 py-2.5 text-xs text-slate-700 outline-none backdrop-blur-md transition focus:border-purple-300 focus:bg-white/75 focus:ring-2 focus:ring-purple-200/50">
             <option *ngFor="let p of permissions" [value]="p.value">
               {{ p.label }}
             </option>
@@ -1021,19 +803,11 @@
           <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
             <!-- Approve -->
             <label
-              class="group flex cursor-pointer items-center justify-between rounded-xl border border-white/70 bg-white/40 px-3 py-3 backdrop-blur-md transition hover:bg-white/65 sm:flex-col sm:items-start sm:gap-3"
-            >
+              class="group flex cursor-pointer items-center justify-between rounded-xl border border-white/70 bg-white/40 px-3 py-3 backdrop-blur-md transition hover:bg-white/65 sm:flex-col sm:items-start sm:gap-3">
               <div class="flex min-w-0 items-center gap-2.5 sm:block">
                 <div
-                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-100/60 text-emerald-600 sm:mb-2"
-                >
-                  <svg
-                    class="h-4 w-4"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    viewBox="0 0 24 24"
-                  >
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-100/60 text-emerald-600 sm:mb-2">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6" />
                   </svg>
                 </div>
@@ -1045,35 +819,19 @@
                 </div>
               </div>
 
-              <input
-                type="checkbox"
-                [(ngModel)]="stageForm.canApprove"
-                name="canApprove"
-                class="h-4 w-4 shrink-0 rounded border-slate-300 text-emerald-600 accent-emerald-600 focus:ring-emerald-300"
-              />
+              <input type="checkbox" [(ngModel)]="stageForm.canApprove" name="canApprove"
+                class="h-4 w-4 shrink-0 rounded border-slate-300 text-emerald-600 accent-emerald-600 focus:ring-emerald-300" />
             </label>
 
             <!-- Return -->
             <label
-              class="group flex cursor-pointer items-center justify-between rounded-xl border border-white/70 bg-white/40 px-3 py-3 backdrop-blur-md transition hover:bg-white/65 sm:flex-col sm:items-start sm:gap-3"
-            >
+              class="group flex cursor-pointer items-center justify-between rounded-xl border border-white/70 bg-white/40 px-3 py-3 backdrop-blur-md transition hover:bg-white/65 sm:flex-col sm:items-start sm:gap-3">
               <div class="flex min-w-0 items-center gap-2.5 sm:block">
                 <div
-                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-100/60 text-amber-600 sm:mb-2"
-                >
-                  <svg
-                    class="h-4 w-4"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    viewBox="0 0 24 24"
-                  >
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-100/60 text-amber-600 sm:mb-2">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 14 4 9l5-5" />
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M4 9h10a6 6 0 0 1 6 6v1"
-                    />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 9h10a6 6 0 0 1 6 6v1" />
                   </svg>
                 </div>
 
@@ -1084,29 +842,17 @@
                 </div>
               </div>
 
-              <input
-                type="checkbox"
-                [(ngModel)]="stageForm.canReturn"
-                name="canReturn"
-                class="h-4 w-4 shrink-0 rounded border-slate-300 text-amber-600 accent-amber-600 focus:ring-amber-300"
-              />
+              <input type="checkbox" [(ngModel)]="stageForm.canReturn" name="canReturn"
+                class="h-4 w-4 shrink-0 rounded border-slate-300 text-amber-600 accent-amber-600 focus:ring-amber-300" />
             </label>
 
             <!-- Reject -->
             <label
-              class="group flex cursor-pointer items-center justify-between rounded-xl border border-white/70 bg-white/40 px-3 py-3 backdrop-blur-md transition hover:bg-white/65 sm:flex-col sm:items-start sm:gap-3"
-            >
+              class="group flex cursor-pointer items-center justify-between rounded-xl border border-white/70 bg-white/40 px-3 py-3 backdrop-blur-md transition hover:bg-white/65 sm:flex-col sm:items-start sm:gap-3">
               <div class="flex min-w-0 items-center gap-2.5 sm:block">
                 <div
-                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-rose-100/60 text-rose-600 sm:mb-2"
-                >
-                  <svg
-                    class="h-4 w-4"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    viewBox="0 0 24 24"
-                  >
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-rose-100/60 text-rose-600 sm:mb-2">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18" />
                   </svg>
                 </div>
@@ -1118,12 +864,8 @@
                 </div>
               </div>
 
-              <input
-                type="checkbox"
-                [(ngModel)]="stageForm.canReject"
-                name="canReject"
-                class="h-4 w-4 shrink-0 rounded border-slate-300 text-rose-600 accent-rose-600 focus:ring-rose-300"
-              />
+              <input type="checkbox" [(ngModel)]="stageForm.canReject" name="canReject"
+                class="h-4 w-4 shrink-0 rounded border-slate-300 text-rose-600 accent-rose-600 focus:ring-rose-300" />
             </label>
           </div>
         </div>
@@ -1132,21 +874,14 @@
 
     <!-- Footer -->
     <div
-      class="relative flex shrink-0 items-center justify-end gap-2 border-t border-white/60 bg-white/30 px-4 py-3 sm:px-5"
-    >
-      <button
-        type="button"
-        (click)="closeStageDrawer()"
-        class="rounded-xl border border-white/80 bg-white/55 px-4 py-2 text-xs font-semibold text-slate-600 shadow-sm backdrop-blur-md transition hover:bg-white/80 hover:text-slate-800"
-      >
+      class="relative flex shrink-0 items-center justify-end gap-2 border-t border-white/60 bg-white/30 px-4 py-3 sm:px-5">
+      <button type="button" (click)="closeStageDrawer()"
+        class="rounded-xl border border-white/80 bg-white/55 px-4 py-2 text-xs font-semibold text-slate-600 shadow-sm backdrop-blur-md transition hover:bg-white/80 hover:text-slate-800">
         Cancel
       </button>
 
-      <button
-        type="button"
-        (click)="saveStage()"
-        class="rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 px-4 py-2 text-xs font-semibold text-white shadow-[0_6px_18px_rgba(126,34,206,0.22)] transition hover:from-purple-700 hover:to-fuchsia-700 active:scale-[0.98]"
-      >
+      <button type="button" (click)="saveStage()"
+        class="rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 px-4 py-2 text-xs font-semibold text-white shadow-[0_6px_18px_rgba(126,34,206,0.22)] transition hover:from-purple-700 hover:to-fuchsia-700 active:scale-[0.98]">
         {{ editingStageIndex != null ? 'Save Stage' : 'Add Stage' }}
       </button>
     </div>

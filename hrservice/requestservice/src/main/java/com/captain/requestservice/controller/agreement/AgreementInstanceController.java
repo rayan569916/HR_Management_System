@@ -191,6 +191,12 @@ public class AgreementInstanceController {
         return ResponseEntity.ok(instanceService.getMyAccessibleAgreementIds(extractRequiredUserId()));
     }
 
+    @DeleteMapping("/{agreementId}/discard")
+    public ResponseEntity<Void> discardAgreement(@PathVariable Long agreementId) {
+        instanceService.discardAgreement(agreementId, extractUserId());
+        return ResponseEntity.ok().build();
+    }
+
     private Long extractUserId() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication != null && authentication.getDetails() instanceof Map) {

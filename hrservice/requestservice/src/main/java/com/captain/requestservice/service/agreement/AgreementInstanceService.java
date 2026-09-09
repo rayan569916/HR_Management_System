@@ -81,10 +81,12 @@ public class AgreementInstanceService {
     private final AgreementCategoryRepository categoryRepository;
     private final UserCategoryAccessRepository userCategoryAccessRepository;
     private final UserRepository userRepository;
+    private final AgreementSectionDataRepository sectionDataRepository;
 
     @Transactional(readOnly = true)
     public List<TemplateResponse> getAvailableTemplates(Long userId, String categoryFilter) {
         requireAnyPermission(userId, PayrollPermissionCode.AGREEMENT_CREATE, USER_SECTION_PERMISSION);
+
 
         // Determine which categories this user has been granted access to.
         // CEO/admin users with no specific category grants see all templates.
@@ -494,6 +496,43 @@ public class AgreementInstanceService {
                 .collect(Collectors.toList());
 
         return templateRepository.findByAgreementCategoryIn(categoryNames);
+    }
+
+
+
+    @Transactional
+    public void discardAgreement(Long agreementId, Long userId) {
+        Agreement agreement = findAgreement(agreementId);
+
+        if (!STATUS_DRAFT.equals(agreement.getStatus())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                "Only DRAFT agreements can be discarded.");
+        }
+        if (!userId.equals(agreement.getCreatedBy())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+                "You can only discard your own draft agreements.");
+        }
+
+            // 1. Delete field values
+        fieldValueRepository.deleteAll(fieldValueRepository.findByAgreementId(agreementId));
+        // 2. Delete section data
+        sectionDataRepository.deleteAll(sectionDataRepository.findByAgreementId(agreementId));
+        // 3. Delete audit entries
+        auditRepository.deleteAll(auditRepository.findByAgreementIdOrderByActionDateDesc(agreementId));
+        // 4. Delete files from disk (drafts usually have none)
+        deleteFileIfExists(agreement.getGeneratedDocxPath());
+        deleteFileIfExists(agreement.getGeneratedPdfPath());
+        // 5. Delete the agreement
+        agreementRepository.delete(agreement);
+    }
+    
+    private void deleteFileIfExists(String filePath) {
+        if (filePath == null || filePath.isBlank()) return;
+        try {
+            Files.deleteIfExists(Paths.get(filePath));
+        } catch (IOException e) {
+            System.err.println("Warning: could not delete file: " + filePath);
+        }
     }
 
     private CategoryAccessResponse mapToCategoryAccessResponse(UserCategoryAccess access) {

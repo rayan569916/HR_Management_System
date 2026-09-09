@@ -64,6 +64,12 @@ export class AgreementFillComponent implements OnInit {
   signatureDrawing = false;
   private cdr = inject(ChangeDetectorRef);
 
+  // --- New draft discard state ---
+  alreadyDiscarded = false;
+  showDiscardDialog = false;
+  isDiscarding = false;
+  private discardDialogResolve: ((value: boolean) => void) | null = null;
+
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -74,6 +80,7 @@ export class AgreementFillComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    window.addEventListener('beforeunload', this.onBeforeUnload);
     this.route.paramMap.subscribe(params => {
       const id = params.get('id');
       if (id) {
@@ -81,6 +88,64 @@ export class AgreementFillComponent implements OnInit {
         this.loadAgreement();
       }
     });
+  }
+  ngOnDestroy(): void {
+    window.removeEventListener('beforeunload', this.onBeforeUnload);
+  }
+  private onBeforeUnload = (event: BeforeUnloadEvent) => {
+    if (this.instance?.status === 'DRAFT' && !this.alreadyDiscarded) {
+      event.preventDefault();
+      event.returnValue = '';
+    }
+  };
+// Called by CanDeactivate guard — shows dialog, returns a Promise resolved by user choice:
+showDraftDiscardDialog(): Promise<boolean> {
+  this.showDiscardDialog = true;
+  this.cdr.detectChanges();
+  return new Promise<boolean>(resolve => {
+    this.discardDialogResolve = resolve;
+  });
+}
+  onSaveDraft(): void {
+    this.showDiscardDialog = false;
+    this.discardDialogResolve?.(true);
+    this.discardDialogResolve = null;
+  }
+  // User chose "Discard":
+  onDiscardDraft(): void {
+    this.isDiscarding = true;
+    this.http.delete(`${this.apiUrl}/agreements/${this.agreementId}/discard`).subscribe({
+      next: () => {
+        this.isDiscarding = false;
+        this.alreadyDiscarded = true;
+        this.showDiscardDialog = false;
+        this.discardDialogResolve?.(true);
+        this.discardDialogResolve = null;
+      },
+      error: (err) => {
+        this.isDiscarding = false;
+        this.showDiscardDialog = false;
+        this.discardDialogResolve?.(true); // navigate away even if delete fails
+        this.discardDialogResolve = null;
+        console.error('Discard failed', err);
+      }
+    });
+  }
+  // User chose "Stay on Page":
+  onStayOnPage(): void {
+    this.showDiscardDialog = false;
+    this.discardDialogResolve?.(false);
+    this.discardDialogResolve = null;
+  }
+  // Back button click handler:
+  onBackClicked(): void {
+    if (this.instance?.status === 'DRAFT' && !this.alreadyDiscarded) {
+      this.showDraftDiscardDialog().then(canLeave => {
+        if (canLeave) this.router.navigate(['/agreements']);
+      });
+    } else {
+      this.router.navigate(['/agreements']);
+    }
   }
 
   loadAgreement(): void {

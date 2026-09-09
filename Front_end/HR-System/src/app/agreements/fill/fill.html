@@ -1,207 +1,1404 @@
-<div class="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8">
+<!-- ========================================================= -->
+<!-- AGREEMENT FORM WORKSPACE -->
+<!-- ========================================================= -->
 
-  <!-- Agreement header card -->
-  <div class="bg-white rounded-xl shadow-md overflow-hidden mb-6 border border-gray-100">
-    <div class="px-6 py-4 border-b border-gray-200 bg-gradient-to-r from-gray-50 to-white flex flex-col sm:flex-row justify-between sm:items-center gap-4">
-      <div>
-        <h2 class="text-xl font-bold text-gray-900">{{ instance ? instance.templateName : 'Agreement' }}</h2>
-        <div class="flex items-center gap-3 mt-1" *ngIf="instance">
-          <span class="text-xs px-2 py-0.5 rounded-full font-medium"
-            [ngClass]="{
-              'bg-green-100 text-green-700': instance.status === 'COMPLETED',
-              'bg-yellow-100 text-yellow-700': instance.status === 'DRAFT',
-              'bg-blue-100 text-blue-700': instance.status === 'IN_PROGRESS',
-              'bg-red-100 text-red-700': instance.status === 'REJECTED',
-              'bg-gray-100 text-gray-700': !['COMPLETED','DRAFT','IN_PROGRESS','REJECTED'].includes(instance.status)
-            }">
-            {{instance.status}}
-          </span>
-          <span *ngIf="instance.currentStage" class="text-xs text-gray-500">Stage: <strong>{{instance.currentStage}}</strong></span>
-        </div>
-      </div>
-      <div class="flex gap-2">
-        <button *ngIf="hasPrimaryAction()" (click)="runPrimaryAction()" [disabled]="isSubmitting"
-                class="inline-flex items-center justify-center px-5 py-2 rounded-lg text-sm font-semibold text-white shadow-sm transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
-                [ngClass]="{
-                  'bg-green-600 hover:bg-green-700': instance?.canDownload,
-                  'bg-indigo-600 hover:bg-indigo-700': instance?.canApprove && !instance?.canDownload,
-                  'bg-blue-600 hover:bg-blue-700': instance?.canSubmit && !instance?.canApprove && !instance?.canDownload
-                }">
-          <svg *ngIf="instance?.canDownload" class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-          </svg>
-          {{isSubmitting ? 'Processing...' : instance?.primaryActionLabel}}
-        </button>
-        <!-- <button *ngIf="instance?.canDownload" (click)="downloadAgreementPdf()" [disabled]="isSubmitting"
-                class="inline-flex items-center justify-center px-5 py-2 rounded-lg text-sm font-semibold text-white shadow-sm transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed bg-red-600 hover:bg-red-700">
-          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-          </svg>
-          {{isSubmitting ? 'Processing...' : 'Download PDF'}}
-        </button> -->
-      </div>
+<div
+  class="relative min-h-dvh w-full overflow-x-hidden bg-gradient-to-br">
+
+  <!-- Ambient background -->
+  <div class="pointer-events-none fixed inset-0 -z-0 overflow-hidden">
+    <div
+      class="absolute -left-24 -top-24 h-80 w-80 rounded-full
+             bg-violet-300/20 blur-3xl">
+    </div>
+
+    <div
+      class="absolute right-[-100px] top-1/4 h-96 w-96 rounded-full
+             bg-fuchsia-300/15 blur-3xl">
+    </div>
+
+    <div
+      class="absolute bottom-[-120px] left-1/3 h-96 w-96 rounded-full
+             bg-blue-300/15 blur-3xl">
     </div>
   </div>
 
-  <!-- Error / Success banners -->
-  <div *ngIf="errorMessage" class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 flex items-start gap-2">
-    <svg class="w-4 h-4 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
-    </svg>
-    {{errorMessage}}
-  </div>
-  <div *ngIf="successMessage" class="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
-    ✓ {{successMessage}}
-  </div>
 
-  <!-- Loader -->
-  <div *ngIf="isLoading" class="flex flex-col justify-center items-center py-16 gap-3 text-gray-500">
-    <svg class="animate-spin h-10 w-10 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-    </svg>
-    Loading agreement...
-  </div>
+  <!-- ========================================================= -->
+  <!-- MAIN CONTENT -->
+  <!-- ========================================================= -->
 
-  <!-- Empty state -->
-  <div *ngIf="!isLoading && instance && instance.sections.length === 0" class="bg-white rounded-xl shadow border border-gray-200 px-6 py-12 text-center text-gray-500">
-    <svg class="mx-auto h-10 w-10 text-gray-300 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-    </svg>
-    No editable sections or placeholders are configured for this agreement template yet.
-  </div>
+  <div class="relative z-10 mx-auto w-full max-w-7xl">
 
-  <!-- Sections -->
-  <form *ngIf="!isLoading && instance" [formGroup]="formGroup" class="space-y-5">
-    <div *ngFor="let section of instance.sections" class="bg-gradient-to-r from-gray-50 to-gray-200 rounded-xl shadow-sm border overflow-hidden transition-all"
-         [ngClass]="section.canEdit ? 'border-blue-200' : 'border-gray-200'">
 
-      <!-- Section header -->
-      <div class="px-6 py-4 border-b flex justify-between items-center"
-           [ngClass]="section.canEdit ? 'bg-gradient-to-r from-blue-50 to-blue-200 border-blue-200' : 'bg-gradient-to-r from-gray-50 to-gray-200 border-gray-200'">
-        <div>
-          <h3 class="text-base font-semibold" [ngClass]="section.canEdit ? 'text-blue-900' : 'text-gray-700'">{{section.name}}</h3>
-          <p *ngIf="section.description" class="text-xs text-gray-500 mt-0.5">{{section.description}}</p>
+    <!-- ======================================================= -->
+    <!-- AGREEMENT HEADER -->
+    <!-- ======================================================= -->
+
+    <div
+      class="mb-4 overflow-hidden rounded-[24px]
+             border border-white/70
+             bg-white/55
+             shadow-[0_12px_40px_rgba(70,30,90,0.10)]
+             backdrop-blur-2xl
+             sm:mb-5">
+
+      <div
+        class="flex flex-col gap-4 border-b border-white/60
+               bg-gradient-to-r from-white/55 via-white/30 to-violet-50/35
+               px-4 py-4
+               sm:px-5 sm:py-4
+               lg:flex-row lg:items-center lg:justify-between">
+
+        <!-- Title -->
+        <div class="min-w-0">
+
+          <div class="flex min-w-0 items-center gap-3">
+
+            <!-- Document icon -->
+            <div
+              class="flex h-10 w-10 shrink-0 items-center justify-center
+                     rounded-xl border border-purple-200/60
+                     bg-purple-100/45 text-purple-600
+                     shadow-sm backdrop-blur-md">
+
+              <svg
+                class="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.7">
+
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
+
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M14 3v6h6" />
+
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M9 13h6M9 17h4" />
+
+              </svg>
+
+            </div>
+
+
+            <div class="min-w-0">
+
+              <h2
+                class="truncate text-base font-bold tracking-tight
+                       text-slate-900 sm:text-lg">
+
+                {{ instance ? instance.templateName : 'Agreement' }}
+
+              </h2>
+
+
+              <div
+                *ngIf="instance"
+                class="mt-1 flex flex-wrap items-center gap-2">
+
+                <!-- Status -->
+                <span
+                  class="inline-flex items-center gap-1 rounded-full
+                         border px-2 py-0.5 text-[10px] font-semibold
+                         backdrop-blur-md"
+                  [ngClass]="{
+                    'border-emerald-200/70 bg-emerald-100/55 text-emerald-700':
+                      instance.status === 'COMPLETED',
+
+                    'border-amber-200/70 bg-amber-100/55 text-amber-700':
+                      instance.status === 'DRAFT',
+
+                    'border-blue-200/70 bg-blue-100/55 text-blue-700':
+                      instance.status === 'IN_PROGRESS',
+
+                    'border-rose-200/70 bg-rose-100/55 text-rose-700':
+                      instance.status === 'REJECTED',
+
+                    'border-slate-200/70 bg-slate-100/55 text-slate-600':
+                      !['COMPLETED','DRAFT','IN_PROGRESS','REJECTED']
+                        .includes(instance.status)
+                  }">
+
+                  <span
+                    class="h-1.5 w-1.5 rounded-full bg-current">
+                  </span>
+
+                  {{ instance.status }}
+
+                </span>
+
+
+                <!-- Stage -->
+                <span
+                  *ngIf="instance.currentStage"
+                  class="inline-flex items-center gap-1 rounded-full
+                         border border-white/70 bg-white/45
+                         px-2 py-0.5 text-[10px] font-medium
+                         text-slate-500 backdrop-blur-md">
+
+                  <svg
+                    class="h-3 w-3"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="1.7">
+
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M9 5h6M9 12h6M9 19h6" />
+
+                  </svg>
+
+                  Stage:
+                  <strong class="text-slate-700">
+                    {{ instance.currentStage }}
+                  </strong>
+
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
         </div>
-        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium"
-              [ngClass]="section.canEdit ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-500'">
-          <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
-            <path *ngIf="section.canEdit" d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zm-2.207 2.207L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
-            <path *ngIf="!section.canEdit" fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
-          </svg>
-          {{section.canEdit ? 'Editable' : 'Read Only'}}
-        </span>
+
+
+        <!-- Actions -->
+        <div class="flex w-full items-center gap-2 sm:w-auto">
+
+          <!-- Back -->
+          <button
+            type="button"
+            (click)="onBackClicked()"
+            title="Go back"
+            class="group flex h-9 items-center gap-1.5 rounded-xl
+                   border border-white/70
+                   bg-white/55 px-3
+                   text-xs font-medium text-slate-700
+                   shadow-sm backdrop-blur-md
+                   transition-all duration-200
+                   hover:-translate-y-0.5
+                   hover:border-slate-200/80
+                   hover:bg-white/80
+                   hover:text-slate-900
+                   hover:shadow-[0_6px_18px_rgba(71,85,105,0.10)]
+                   active:translate-y-0">
+
+            <svg
+              class="h-4 w-4 transition-transform duration-200
+                     group-hover:-translate-x-0.5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.7">
+
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15 18l-6-6 6-6" />
+
+            </svg>
+
+            <span>Back</span>
+
+          </button>
+
+
+          <!-- Primary Action -->
+          <button
+            *ngIf="hasPrimaryAction()"
+            type="button"
+            (click)="runPrimaryAction()"
+            [disabled]="isSubmitting"
+            class="group flex h-9 flex-1 items-center justify-center
+                   gap-1.5 rounded-xl
+                   border border-purple-300/40
+                   bg-gradient-to-r from-purple-600 to-fuchsia-600
+                   px-4 text-xs font-semibold text-white
+                   shadow-[0_6px_18px_rgba(126,34,206,0.18)]
+                   transition-all duration-200
+                   hover:-translate-y-0.5
+                   hover:from-purple-700 hover:to-fuchsia-700
+                   hover:shadow-[0_8px_24px_rgba(126,34,206,0.25)]
+                   active:translate-y-0
+                   disabled:cursor-not-allowed
+                   disabled:opacity-50
+                   sm:flex-none">
+
+            <!-- Download -->
+            <svg
+              *ngIf="instance?.canDownload"
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.7">
+
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 4v11" />
+
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="m7 10 5 5 5-5" />
+
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 20h14" />
+
+            </svg>
+
+
+            <!-- Action -->
+            <svg
+              *ngIf="!instance?.canDownload"
+              class="h-4 w-4 transition-transform
+                     duration-200 group-hover:translate-x-0.5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.7">
+
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 12h13" />
+
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="m13 6 6 6-6 6" />
+
+            </svg>
+
+            {{ isSubmitting ? 'Processing...' : instance?.primaryActionLabel }}
+
+          </button>
+
+        </div>
+
       </div>
 
-      <!-- Placeholders grid -->
-      <div class="p-6">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div *ngFor="let ph of section.placeholders" class="flex flex-col">
-            <label [for]="'field-'+ph.name" class="block text-sm font-medium text-gray-700 mb-1">
-              {{ph.displayName}}
-              <span *ngIf="ph.required" class="text-red-500 ml-0.5">*</span>
-              <span *ngIf="isInputType(ph,'LOOKUP')" class="ml-2 text-xs text-pink-500 font-normal">(Select from list)</span>
-            </label>
+    </div>
 
-            <div class="relative">
 
+    <!-- ======================================================= -->
+    <!-- ERROR -->
+    <!-- ======================================================= -->
+
+    <div
+      *ngIf="errorMessage"
+      class="mb-4 flex items-start gap-2.5 rounded-2xl
+             border border-rose-200/70
+             bg-rose-50/55
+             px-4 py-3
+             text-xs text-rose-700
+             shadow-sm backdrop-blur-xl">
+
+      <div
+        class="flex h-7 w-7 shrink-0 items-center justify-center
+               rounded-lg bg-rose-100/70 text-rose-600">
+
+        <svg
+          class="h-4 w-4"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="1.8">
+
+          <circle cx="12" cy="12" r="9" />
+
+          <path
+            stroke-linecap="round"
+            d="M12 8v4M12 16h.01" />
+
+        </svg>
+
+      </div>
+
+      <div class="pt-1">
+        {{ errorMessage }}
+      </div>
+
+    </div>
+
+
+    <!-- ======================================================= -->
+    <!-- SUCCESS -->
+    <!-- ======================================================= -->
+
+    <div
+      *ngIf="successMessage"
+      class="mb-4 flex items-center gap-2.5 rounded-2xl
+             border border-emerald-200/70
+             bg-emerald-50/55
+             px-4 py-3
+             text-xs text-emerald-700
+             shadow-sm backdrop-blur-xl">
+
+      <div
+        class="flex h-7 w-7 shrink-0 items-center justify-center
+               rounded-lg bg-emerald-100/70 text-emerald-600">
+
+        <svg
+          class="h-4 w-4"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="1.8">
+
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="m5 12 4 4L19 6" />
+
+        </svg>
+
+      </div>
+
+      {{ successMessage }}
+
+    </div>
+
+
+    <!-- ======================================================= -->
+    <!-- LOADING -->
+    <!-- ======================================================= -->
+
+    <div
+      *ngIf="isLoading"
+      class="flex min-h-[300px] flex-col items-center
+             justify-center rounded-[24px]
+             border border-white/70
+             bg-white/45
+             text-slate-500
+             shadow-[0_12px_40px_rgba(70,30,90,0.08)]
+             backdrop-blur-2xl">
+
+      <div
+        class="flex h-12 w-12 items-center justify-center
+               rounded-2xl border border-purple-200/60
+               bg-purple-100/45 text-purple-600">
+
+        <svg
+          class="h-6 w-6 animate-spin"
+          fill="none"
+          viewBox="0 0 24 24">
+
+          <circle
+            class="opacity-25"
+            cx="12"
+            cy="12"
+            r="9"
+            stroke="currentColor"
+            stroke-width="2.5">
+          </circle>
+
+          <path
+            class="opacity-90"
+            fill="currentColor"
+            d="M12 3a9 9 0 019 9h-2a7 7 0 00-7-7V3z">
+          </path>
+
+        </svg>
+
+      </div>
+
+      <p class="mt-3 text-xs font-medium text-slate-500">
+        Loading agreement...
+      </p>
+
+    </div>
+
+
+    <!-- ======================================================= -->
+    <!-- EMPTY STATE -->
+    <!-- ======================================================= -->
+
+    <div
+      *ngIf="!isLoading && instance && instance.sections.length === 0"
+      class="rounded-[24px]
+             border border-white/70
+             bg-white/50
+             px-5 py-14 text-center
+             shadow-[0_12px_40px_rgba(70,30,90,0.08)]
+             backdrop-blur-2xl">
+
+      <div
+        class="mx-auto flex h-14 w-14 items-center justify-center
+               rounded-2xl border border-purple-200/60
+               bg-purple-100/45 text-purple-500">
+
+        <svg
+          class="h-7 w-7"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="1.6">
+
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M7 3h7l5 5v13H7a2 2 0 01-2-2V5a2 2 0 012-2Z" />
+
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M14 3v6h6" />
+
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M9 13h6M9 17h4" />
+
+        </svg>
+
+      </div>
+
+      <h3 class="mt-4 text-sm font-semibold text-slate-800">
+        No sections configured
+      </h3>
+
+      <p class="mx-auto mt-1 max-w-md text-xs leading-5 text-slate-500">
+        No editable sections or placeholders are configured for this
+        agreement template yet.
+      </p>
+
+    </div>
+
+
+    <!-- ======================================================= -->
+    <!-- AGREEMENT SECTIONS -->
+    <!-- ======================================================= -->
+
+    <form
+      *ngIf="!isLoading && instance"
+      [formGroup]="formGroup"
+      class="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
+
+
+      <!-- ===================================================== -->
+      <!-- SECTION CARD -->
+      <!-- ===================================================== -->
+
+      <div
+        *ngFor="let section of instance.sections"
+
+        class="group/section flex min-w-0 flex-col overflow-hidden
+               rounded-[24px]
+               border
+               shadow-[0_10px_35px_rgba(70,30,90,0.08)]
+               backdrop-blur-2xl
+               transition-all duration-300
+               hover:shadow-[0_14px_42px_rgba(70,30,90,0.12)]"
+
+        [ngClass]="section.canEdit
+          ? 'border-purple-200/60 bg-white/55'
+          : 'border-white/70 bg-white/40'">
+
+
+        <!-- ================================================= -->
+        <!-- SECTION HEADER -->
+        <!-- ================================================= -->
+
+        <div
+          class="flex min-h-[62px] items-center justify-between
+                 gap-3 border-b px-4 py-3
+                 sm:px-5"
+
+          [ngClass]="section.canEdit
+            ? 'border-purple-100/60 bg-gradient-to-r from-purple-100/35 via-white/20 to-blue-100/25'
+            : 'border-white/60 bg-white/30'">
+
+
+          <!-- Section title -->
+          <div class="min-w-0">
+
+            <div class="flex items-center gap-2">
+
+              <!-- Section icon -->
+              <div
+                class="flex h-8 w-8 shrink-0 items-center justify-center
+                       rounded-lg border backdrop-blur-md"
+
+                [ngClass]="section.canEdit
+                  ? 'border-purple-200/60 bg-purple-100/55 text-purple-600'
+                  : 'border-slate-200/70 bg-slate-100/55 text-slate-400'">
+
+                <svg
+                  class="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.7">
+
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M6 5h12M6 12h12M6 19h12" />
+
+                </svg>
+
+              </div>
+
+
+              <div class="min-w-0">
+
+                <h3
+                  class="truncate text-sm font-semibold"
+                  [ngClass]="section.canEdit
+                    ? 'text-slate-800'
+                    : 'text-slate-600'">
+
+                  {{ section.name }}
+
+                </h3>
+
+                <p
+                  *ngIf="section.description"
+                  class="mt-0.5 truncate text-[10px] text-slate-400">
+
+                  {{ section.description }}
+
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- Permission -->
+          <span
+            class="inline-flex shrink-0 items-center gap-1
+                   rounded-full border px-2 py-1
+                   text-[10px] font-semibold
+                   backdrop-blur-md"
+
+            [ngClass]="section.canEdit
+              ? 'border-purple-200/70 bg-purple-100/50 text-purple-600'
+              : 'border-slate-200/70 bg-slate-100/55 text-slate-500'">
+
+            <svg
+              class="h-3 w-3"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.7">
+
+              <path
+                *ngIf="section.canEdit"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="m15.5 5.5-9 9L5 19l4.5-1.5 9-9a2.12 2.12 0 0 0-3-3Z" />
+
+              <path
+                *ngIf="!section.canEdit"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M7 10V8a5 5 0 0110 0v2M6 10h12v10H6V10Z" />
+
+            </svg>
+
+            {{ section.canEdit ? 'Editable' : 'Read Only' }}
+
+          </span>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- FIELDS -->
+        <!-- ================================================= -->
+
+        <div class="flex-1 p-4 sm:p-5">
+
+          <!--
+            IMPORTANT:
+            Fields are also 2 columns only at LG.
+            Mobile/tablet = 1 column.
+          -->
+          <div class="grid grid-cols-1 gap-x-4 gap-y-4 lg:grid-cols-2">
+
+            <div
+              *ngFor="let ph of section.placeholders"
+              class="min-w-0">
+
+              <!-- ================================================= -->
+              <!-- FIELD LABEL -->
+              <!-- ================================================= -->
+
+              <label
+                [for]="'field-'+ph.name"
+                class="mb-1.5 block text-[11px] font-semibold
+                       text-slate-600">
+
+                {{ ph.displayName }}
+
+                <span
+                  *ngIf="ph.required"
+                  class="ml-0.5 text-rose-500">
+                  *
+                </span>
+
+                <span
+                  *ngIf="isInputType(ph,'LOOKUP')"
+                  class="ml-1.5 text-[10px] font-normal text-purple-500">
+
+                  Select from list
+
+                </span>
+
+              </label>
+
+
+              <!-- ================================================= -->
               <!-- TEXT / CURRENCY -->
-              <input *ngIf="isTextLike(ph)" type="text" [id]="'field-'+ph.name" [formControlName]="ph.name"
-                     [placeholder]="ph.displayName"
-                     class="block w-full border border-gray-300 rounded-lg py-2 px-3 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-50 disabled:text-gray-500 transition">
+              <!-- ================================================= -->
 
+              <input
+                *ngIf="isTextLike(ph)"
+                type="text"
+                [id]="'field-'+ph.name"
+                [formControlName]="ph.name"
+                [placeholder]="ph.displayName"
+
+                class="block w-full rounded-xl
+                       border border-white/80
+                       bg-white/55
+                       px-3 py-2.5
+                       text-xs text-slate-700
+                       shadow-sm
+                       outline-none
+                       backdrop-blur-md
+                       transition-all duration-200
+                       placeholder:text-slate-400
+                       focus:border-purple-300/80
+                       focus:bg-white/75
+                       focus:ring-2 focus:ring-purple-200/50
+                       disabled:cursor-not-allowed
+                       disabled:bg-slate-100/50
+                       disabled:text-slate-400" />
+
+
+              <!-- ================================================= -->
               <!-- EMAIL -->
-              <input *ngIf="isInputType(ph,'EMAIL')" type="email" [id]="'field-'+ph.name" [formControlName]="ph.name"
-                     [placeholder]="ph.displayName"
-                     class="block w-full border border-gray-300 rounded-lg py-2 px-3 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-50 disabled:text-gray-500 transition">
+              <!-- ================================================= -->
 
+              <input
+                *ngIf="isInputType(ph,'EMAIL')"
+                type="email"
+                [id]="'field-'+ph.name"
+                [formControlName]="ph.name"
+                [placeholder]="ph.displayName"
+
+                class="block w-full rounded-xl
+                       border border-white/80
+                       bg-white/55
+                       px-3 py-2.5
+                       text-xs text-slate-700
+                       shadow-sm
+                       outline-none
+                       backdrop-blur-md
+                       transition-all duration-200
+                       placeholder:text-slate-400
+                       focus:border-purple-300/80
+                       focus:bg-white/75
+                       focus:ring-2 focus:ring-purple-200/50
+                       disabled:cursor-not-allowed
+                       disabled:bg-slate-100/50
+                       disabled:text-slate-400" />
+
+
+              <!-- ================================================= -->
               <!-- NUMBER -->
-              <input *ngIf="isInputType(ph,'NUMBER')" type="number" [id]="'field-'+ph.name" [formControlName]="ph.name"
-                     class="block w-full border border-gray-300 rounded-lg py-2 px-3 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-50 disabled:text-gray-500 transition">
+              <!-- ================================================= -->
 
+              <input
+                *ngIf="isInputType(ph,'NUMBER')"
+                type="number"
+                [id]="'field-'+ph.name"
+                [formControlName]="ph.name"
+
+                class="block w-full rounded-xl
+                       border border-white/80
+                       bg-white/55
+                       px-3 py-2.5
+                       text-xs text-slate-700
+                       shadow-sm
+                       outline-none
+                       backdrop-blur-md
+                       transition-all duration-200
+                       focus:border-purple-300/80
+                       focus:bg-white/75
+                       focus:ring-2 focus:ring-purple-200/50
+                       disabled:cursor-not-allowed
+                       disabled:bg-slate-100/50
+                       disabled:text-slate-400" />
+
+
+              <!-- ================================================= -->
               <!-- DATE -->
-              <input *ngIf="isInputType(ph,'DATE')" type="date" [id]="'field-'+ph.name" [formControlName]="ph.name"
-                     class="block w-full border border-gray-300 rounded-lg py-2 px-3 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-50 disabled:text-gray-500 transition">
+              <!-- ================================================= -->
 
+              <input
+                *ngIf="isInputType(ph,'DATE')"
+                type="date"
+                [id]="'field-'+ph.name"
+                [formControlName]="ph.name"
+
+                class="block w-full rounded-xl
+                       border border-white/80
+                       bg-white/55
+                       px-3 py-2.5
+                       text-xs text-slate-700
+                       shadow-sm
+                       outline-none
+                       backdrop-blur-md
+                       transition-all duration-200
+                       focus:border-purple-300/80
+                       focus:bg-white/75
+                       focus:ring-2 focus:ring-purple-200/50
+                       disabled:cursor-not-allowed
+                       disabled:bg-slate-100/50
+                       disabled:text-slate-400" />
+
+
+              <!-- ================================================= -->
               <!-- BOOLEAN -->
-              <select *ngIf="isInputType(ph,'BOOLEAN')" [id]="'field-'+ph.name" [formControlName]="ph.name"
-                      class="block w-full border border-gray-300 rounded-lg py-2 px-3 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-50 disabled:text-gray-500 transition">
+              <!-- ================================================= -->
+
+              <select
+                *ngIf="isInputType(ph,'BOOLEAN')"
+                [id]="'field-'+ph.name"
+                [formControlName]="ph.name"
+
+                class="block w-full rounded-xl
+                       border border-white/80
+                       bg-white/55
+                       px-3 py-2.5
+                       text-xs text-slate-700
+                       shadow-sm
+                       outline-none
+                       backdrop-blur-md
+                       transition-all duration-200
+                       focus:border-purple-300/80
+                       focus:bg-white/75
+                       focus:ring-2 focus:ring-purple-200/50
+                       disabled:cursor-not-allowed
+                       disabled:bg-slate-100/50
+                       disabled:text-slate-400">
+
                 <option value="">Select</option>
                 <option value="true">Yes</option>
                 <option value="false">No</option>
+
               </select>
 
-              <!-- LOOKUP — dynamic dropdown from API -->
-              <select *ngIf="isInputType(ph,'LOOKUP')" [id]="'field-'+ph.name" [formControlName]="ph.name"
-                      class="block w-full border border-gray-300 rounded-lg py-2 px-3 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-500 disabled:bg-gray-50 disabled:text-gray-500 transition">
-                <option value="">— Select {{ph.displayName}} —</option>
-                <option *ngFor="let opt of getLookupValues(ph.lookupGroupCode)" [value]="opt.value">
-                  {{opt.label}}
+
+              <!-- ================================================= -->
+              <!-- LOOKUP -->
+              <!-- ================================================= -->
+
+              <select
+                *ngIf="isInputType(ph,'LOOKUP')"
+                [id]="'field-'+ph.name"
+                [formControlName]="ph.name"
+
+                class="block w-full rounded-xl
+                       border border-purple-200/60
+                       bg-purple-50/35
+                       px-3 py-2.5
+                       text-xs text-slate-700
+                       shadow-sm
+                       outline-none
+                       backdrop-blur-md
+                       transition-all duration-200
+                       focus:border-purple-300/80
+                       focus:bg-white/75
+                       focus:ring-2 focus:ring-purple-200/50
+                       disabled:cursor-not-allowed
+                       disabled:bg-slate-100/50
+                       disabled:text-slate-400">
+
+                <option value="">
+                  — Select {{ ph.displayName }} —
                 </option>
+
+                <option
+                  *ngFor="let opt of getLookupValues(ph.lookupGroupCode)"
+                  [value]="opt.value">
+
+                  {{ opt.label }}
+
+                </option>
+
               </select>
 
-              <!-- IMAGE / FILE UPLOAD -->
-              <div *ngIf="isInputType(ph,'FILE_UPLOAD') || (ph.dataType === 'IMAGE' && !isInputType(ph,'SIGNATURE_PAD'))" class="space-y-2">
-                <input #fileInput type="file" accept="image/*" [id]="'field-'+ph.name"
-                       [disabled]="!ph.canEdit || !section.canEdit"
-                       (change)="onImageSelected($event, ph)"
-                       class="block w-full text-sm text-gray-600 file:mr-3 file:rounded-lg file:border-0 file:bg-blue-50 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-blue-700 hover:file:bg-blue-100 disabled:opacity-60">
-                <div *ngIf="formGroup.get(ph.name)?.value" class="flex items-center gap-3 rounded-lg border border-gray-200 bg-gray-50 p-2">
-                  <img [src]="formGroup.get(ph.name)?.value" [alt]="ph.displayName" class="h-20 w-20 rounded-md border border-gray-200 object-contain bg-white">
-                  <button type="button" *ngIf="ph.canEdit && section.canEdit" (click)="clearMedia(ph, fileInput)"
-                          class="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-100">
+
+              <!-- ================================================= -->
+              <!-- IMAGE / FILE -->
+              <!-- ================================================= -->
+
+              <div
+                *ngIf="
+                  isInputType(ph,'FILE_UPLOAD') ||
+                  (ph.dataType === 'IMAGE' &&
+                   !isInputType(ph,'SIGNATURE_PAD'))
+                "
+                class="space-y-2">
+
+                <input
+                  #fileInput
+                  type="file"
+                  accept="image/*"
+                  [id]="'field-'+ph.name"
+                  [disabled]="!ph.canEdit || !section.canEdit"
+                  (change)="onImageSelected($event, ph)"
+
+                  class="block w-full rounded-xl
+                         border border-white/70
+                         bg-white/45
+                         px-2 py-1.5
+                         text-[11px] text-slate-500
+                         shadow-sm backdrop-blur-md
+                         file:mr-2
+                         file:rounded-lg
+                         file:border-0
+                         file:bg-purple-100/60
+                         file:px-3
+                         file:py-1.5
+                         file:text-[10px]
+                         file:font-semibold
+                         file:text-purple-700
+                         hover:file:bg-purple-100
+                         disabled:opacity-50" />
+
+
+                <!-- Image preview -->
+                <div
+                  *ngIf="formGroup.get(ph.name)?.value"
+                  class="flex items-center gap-3 rounded-xl
+                         border border-white/70
+                         bg-white/45 p-2.5
+                         shadow-sm backdrop-blur-md">
+
+                  <img
+                    [src]="formGroup.get(ph.name)?.value"
+                    [alt]="ph.displayName"
+                    class="h-16 w-16 shrink-0 rounded-lg
+                           border border-white/80
+                           bg-white object-contain" />
+
+                  <button
+                    type="button"
+                    *ngIf="ph.canEdit && section.canEdit"
+                    (click)="clearMedia(ph, fileInput)"
+                    class="rounded-lg border border-rose-200/60
+                           bg-rose-50/45 px-2.5 py-1.5
+                           text-[10px] font-semibold text-rose-600
+                           transition-all hover:bg-rose-50/80">
+
                     Clear
+
                   </button>
+
                 </div>
+
               </div>
 
-              <!-- SIGNATURE PAD -->
-              <div *ngIf="isInputType(ph,'SIGNATURE_PAD') || ph.dataType === 'SIGNATURE'" class="space-y-2">
-                <canvas width="420" height="160" [id]="'field-'+ph.name"
-                        (pointerdown)="startSignature($event, ph)"
-                        (pointermove)="drawSignature($event, ph)"
-                        (pointerup)="endSignature($event, ph)"
-                        (pointerleave)="endSignature($event, ph)"
-                        class="h-36 w-full rounded-lg border border-gray-300 bg-white shadow-sm touch-none"
-                        [class.opacity-60]="!ph.canEdit || !section.canEdit"></canvas>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs text-gray-500">Draw signature above</span>
-                  <button type="button" *ngIf="ph.canEdit && section.canEdit" (click)="clearMedia(ph)"
-                          class="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-100">
-                    Clear
-                  </button>
+
+              <!-- ================================================= -->
+              <!-- SIGNATURE -->
+              <!-- ================================================= -->
+
+              <div
+                *ngIf="
+                  isInputType(ph,'SIGNATURE_PAD') ||
+                  ph.dataType === 'SIGNATURE'
+                "
+                class="space-y-2">
+
+                <div
+                  class="overflow-hidden rounded-xl
+                         border border-white/80
+                         bg-white/50 shadow-sm
+                         backdrop-blur-md">
+
+                  <canvas
+                    width="420"
+                    height="160"
+                    [id]="'field-'+ph.name"
+                    (pointerdown)="startSignature($event, ph)"
+                    (pointermove)="drawSignature($event, ph)"
+                    (pointerup)="endSignature($event, ph)"
+                    (pointerleave)="endSignature($event, ph)"
+
+                    class="h-32 w-full touch-none
+                           bg-white/35 sm:h-36"
+
+                    [class.opacity-50]="
+                      !ph.canEdit || !section.canEdit
+                    ">
+                  </canvas>
+
                 </div>
-                <img *ngIf="formGroup.get(ph.name)?.value" [src]="formGroup.get(ph.name)?.value" [alt]="ph.displayName"
-                     class="h-16 max-w-full rounded-md border border-gray-200 bg-white object-contain">
+
+
+                <div
+                  class="flex items-center justify-between gap-2">
+
+                  <span
+                    class="text-[10px] italic text-slate-400">
+
+                    Draw signature above
+
+                  </span>
+
+                  <button
+                    type="button"
+                    *ngIf="ph.canEdit && section.canEdit"
+                    (click)="clearMedia(ph)"
+
+                    class="rounded-lg border border-white/80
+                           bg-white/55 px-2.5 py-1.5
+                           text-[10px] font-semibold
+                           text-slate-600 shadow-sm
+                           backdrop-blur-md
+                           transition-all
+                           hover:bg-white/80">
+
+                    Clear
+
+                  </button>
+
+                </div>
+
+
+                <img
+                  *ngIf="formGroup.get(ph.name)?.value"
+                  [src]="formGroup.get(ph.name)?.value"
+                  [alt]="ph.displayName"
+
+                  class="h-14 max-w-full rounded-lg
+                         border border-white/80
+                         bg-white object-contain" />
+
               </div>
 
-              <!-- Error -->
-              <p *ngIf="formGroup.get(ph.name)?.invalid && (formGroup.get(ph.name)?.dirty || formGroup.get(ph.name)?.touched)"
-                 class="mt-1 text-xs text-red-600">
+
+              <!-- ================================================= -->
+              <!-- VALIDATION -->
+              <!-- ================================================= -->
+
+              <p
+                *ngIf="
+                  formGroup.get(ph.name)?.invalid &&
+                  (
+                    formGroup.get(ph.name)?.dirty ||
+                    formGroup.get(ph.name)?.touched
+                  )
+                "
+                class="mt-1.5 flex items-center gap-1
+                       text-[10px] font-medium text-rose-500">
+
+                <svg
+                  class="h-3 w-3 shrink-0"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2">
+
+                  <circle cx="12" cy="12" r="9" />
+
+                  <path
+                    stroke-linecap="round"
+                    d="M12 8v4M12 16h.01" />
+
+                </svg>
+
                 This field is required.
+
               </p>
+
+
+              <!-- Permission message -->
+              <p
+                *ngIf="!ph.canEdit && section.canEdit"
+                class="mt-1.5 text-[10px] italic text-slate-400">
+
+                You do not have permission to edit this field.
+
+              </p>
+
             </div>
 
-            <p *ngIf="!ph.canEdit && section.canEdit" class="text-xs text-gray-400 mt-1 italic">You do not have permission to edit this field.</p>
           </div>
+
         </div>
+
+
+        <!-- ================================================= -->
+        <!-- SECTION FOOTER -->
+        <!-- ================================================= -->
+
+        <div
+          class="flex items-center justify-end
+                 border-t border-white/60
+                 bg-white/25 px-4 py-3 sm:px-5">
+
+          <button
+            type="button"
+            (click)="saveSection(section)"
+            [disabled]="
+              !section.canEdit ||
+              isSavingSection(section.id)
+            "
+
+            class="group flex items-center gap-1.5
+                   rounded-xl
+                   border border-purple-300/40
+                   px-3.5 py-2
+                   text-xs font-semibold
+                   shadow-sm backdrop-blur-md
+                   transition-all duration-200
+                   active:scale-95
+                   disabled:cursor-not-allowed
+                   disabled:opacity-45"
+
+            [ngClass]="section.canEdit
+              ? 'bg-purple-100/45 text-purple-700 hover:-translate-y-0.5 hover:bg-purple-100/70 hover:shadow-[0_6px_18px_rgba(126,34,206,0.12)]'
+              : 'border-slate-200/70 bg-slate-100/45 text-slate-400'">
+
+
+            <!-- Loading -->
+            <svg
+              *ngIf="isSavingSection(section.id)"
+              class="h-3.5 w-3.5 animate-spin"
+              fill="none"
+              viewBox="0 0 24 24">
+
+              <circle
+                class="opacity-25"
+                cx="12"
+                cy="12"
+                r="9"
+                stroke="currentColor"
+                stroke-width="2.5">
+              </circle>
+
+              <path
+                class="opacity-90"
+                fill="currentColor"
+                d="M12 3a9 9 0 019 9h-2a7 7 0 00-7-7V3z">
+              </path>
+
+            </svg>
+
+
+            <!-- Save icon -->
+            <svg
+              *ngIf="!isSavingSection(section.id)"
+              class="h-3.5 w-3.5 transition-transform
+                     duration-200 group-hover:scale-110"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.7">
+
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 4h11l3 3v13H5V4Z" />
+
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M8 4v5h8V4" />
+
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M8 20v-5h8v5" />
+
+            </svg>
+
+            {{ isSavingSection(section.id)
+              ? 'Saving...'
+              : 'Save Section' }}
+
+          </button>
+
+        </div>
+
       </div>
 
-      <!-- Section save footer -->
-      <div class="px-6 py-3 border-t border-gray-100 bg-gray-50 flex justify-end">
-        <button type="button" (click)="saveSection(section)"
-                [disabled]="!section.canEdit || isSavingSection(section.id)"
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-white shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                [ngClass]="section.canEdit ? 'bg-blue-600 hover:bg-blue-700' : 'bg-gray-400'">
-          <svg *ngIf="isSavingSection(section.id)" class="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
-          </svg>
-          {{isSavingSection(section.id) ? 'Saving...' : 'Save Section'}}
-        </button>
-      </div>
-    </div>
-  </form>
+    </form>
+
+  </div>
+
 </div>
 
 
+<!-- ============================================================= -->
+<!-- DRAFT DISCARD DIALOG -->
+<!-- ============================================================= -->
+
+<div
+  *ngIf="showDiscardDialog"
+  class="fixed inset-0 z-[1200] flex items-center
+         justify-center bg-slate-900/20 px-3
+         backdrop-blur-md sm:px-5">
+
+
+  <!-- Modal -->
+  <div
+    class="w-full max-w-sm overflow-hidden
+           rounded-[26px]
+           border border-white/70
+           bg-white/65
+           shadow-[0_24px_70px_rgba(70,30,90,0.20)]
+           backdrop-blur-2xl">
+
+
+    <!-- Header -->
+    <div
+      class="border-b border-white/60
+             bg-gradient-to-r from-amber-50/60
+             via-white/30 to-rose-50/40
+             px-5 py-5">
+
+      <div class="flex items-center gap-3">
+
+        <div
+          class="flex h-11 w-11 shrink-0 items-center
+                 justify-center rounded-xl
+                 border border-amber-200/70
+                 bg-amber-100/55
+                 text-amber-500">
+
+          <svg
+            class="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.7">
+
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 9v3m0 4h.01" />
+
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M10.3 4.2 2.7 17.5a2 2 0 001.73 3h15.14a2 2 0 001.73-3L13.7 4.2a2 2 0 00-3.4 0Z" />
+
+          </svg>
+
+        </div>
+
+
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">
+            Unsaved Draft
+          </h3>
+
+          <p class="mt-0.5 text-[10px] text-slate-400">
+            Changes have not been finalized.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Body -->
+    <div class="px-5 py-5">
+
+      <p
+        class="text-xs leading-5 text-slate-500">
+
+        This document is still a draft. Would you like to keep it
+        for later, or permanently discard it?
+
+      </p>
+
+
+      <!-- Actions -->
+      <div class="mt-5 space-y-2.5">
+
+
+        <!-- Save Draft -->
+        <button
+          type="button"
+          (click)="onSaveDraft()"
+          class="group flex w-full items-center
+                 justify-center gap-2 rounded-xl
+                 border border-purple-300/40
+                 bg-gradient-to-r from-purple-600
+                 to-fuchsia-600
+                 px-4 py-2.5
+                 text-xs font-semibold text-white
+                 shadow-[0_6px_18px_rgba(126,34,206,0.16)]
+                 transition-all duration-200
+                 hover:-translate-y-0.5
+                 hover:from-purple-700
+                 hover:to-fuchsia-700
+                 active:translate-y-0">
+
+          <svg
+            class="h-4 w-4 transition-transform
+                   group-hover:scale-110"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.7">
+
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M5 4h11l3 3v13H5V4Z" />
+
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M8 4v5h8V4" />
+
+          </svg>
+
+          Save Draft
+
+        </button>
+
+
+        <!-- Discard -->
+        <button
+          type="button"
+          (click)="onDiscardDraft()"
+          [disabled]="isDiscarding"
+
+          class="group flex w-full items-center
+                 justify-center gap-2 rounded-xl
+                 border border-rose-200/70
+                 bg-rose-50/45
+                 px-4 py-2.5
+                 text-xs font-semibold text-rose-600
+                 shadow-sm backdrop-blur-md
+                 transition-all duration-200
+                 hover:-translate-y-0.5
+                 hover:border-rose-300/80
+                 hover:bg-rose-50/75
+                 hover:shadow-[0_6px_18px_rgba(225,29,72,0.10)]
+                 active:translate-y-0
+                 disabled:cursor-not-allowed
+                 disabled:opacity-50">
+
+          <svg
+            *ngIf="!isDiscarding"
+            class="h-4 w-4 transition-transform
+                   group-hover:scale-110"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.7">
+
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5" />
+
+          </svg>
+
+          <svg
+            *ngIf="isDiscarding"
+            class="h-4 w-4 animate-spin"
+            fill="none"
+            viewBox="0 0 24 24">
+
+            <circle
+              class="opacity-25"
+              cx="12"
+              cy="12"
+              r="9"
+              stroke="currentColor"
+              stroke-width="2.5">
+            </circle>
+
+            <path
+              class="opacity-90"
+              fill="currentColor"
+              d="M12 3a9 9 0 019 9h-2a7 7 0 00-7-7V3z">
+            </path>
+
+          </svg>
+
+          {{ isDiscarding ? 'Discarding...' : 'Discard' }}
+
+        </button>
+
+
+        <!-- Stay -->
+        <button
+          type="button"
+          (click)="onStayOnPage()"
+
+          class="group flex w-full items-center
+                 justify-center gap-2 rounded-xl
+                 border border-white/80
+                 bg-white/50
+                 px-4 py-2.5
+                 text-xs font-medium text-slate-600
+                 shadow-sm backdrop-blur-md
+                 transition-all duration-200
+                 hover:-translate-y-0.5
+                 hover:bg-white/75
+                 hover:text-slate-800
+                 active:translate-y-0">
+
+          <svg
+            class="h-4 w-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.7">
+
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4" />
+
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M14 4h6v6M20 4l-9 9" />
+
+          </svg>
+
+          Stay on Page
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

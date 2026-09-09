@@ -222,6 +222,15 @@ public class AgreementAdminController {
         return ResponseEntity.ok(adminService.getWorkflowById(id));
     }
 
+    @DeleteMapping("/{id}")
+    @RequiresAgreementPermission(PayrollPermissionCode.AGREEMENT_DELETE)
+    public ResponseEntity<Void> deleteAgreement(@PathVariable Long id) {
+        adminService.deleteAgreement(id, getCurrentUserId());
+        return ResponseEntity.ok().build();
+    }
+
+
+
     private Long getCurrentUserId() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication != null && authentication.getDetails() instanceof Map) {

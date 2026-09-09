@@ -21,6 +21,11 @@ export class List implements OnInit {
 
   private cdr = inject(ChangeDetectorRef);
 
+  // --- new state for delete ---
+  showDeleteDialog = false;
+  agreementToDelete: any = null;
+  isDeleting = false;
+
   statusColors: Record<string, string> = {
     DRAFT: 'bg-gray-100 text-gray-700',
     ADMIN_REVIEW: 'bg-indigo-100 text-indigo-700',
@@ -31,7 +36,7 @@ export class List implements OnInit {
     ARCHIVED: 'bg-yellow-100 text-yellow-700',
   };
 
-  constructor(private http: HttpClient, private router: Router) {}
+  constructor(private http: HttpClient, private router: Router) { }
 
   ngOnInit() { this.loadAgreements(); }
 
@@ -91,5 +96,32 @@ export class List implements OnInit {
 
   getStatusClass(status: string) {
     return this.statusColors[status] || 'bg-gray-100 text-gray-600';
+  }
+
+  // Called when user clicks Delete on a row
+  deleteAgreement(row: any) {
+    this.agreementToDelete = row;
+    this.showDeleteDialog = true;
+  }
+  cancelDelete() {
+    this.showDeleteDialog = false;
+    this.agreementToDelete = null;
+  }
+  confirmDelete() {
+    if (!this.agreementToDelete) return;
+    this.isDeleting = true;
+    this.http.delete(`${this.apiUrl}/admin/agreements/${this.agreementToDelete.id}`).subscribe({
+      next: () => {
+        this.showDeleteDialog = false;
+        this.agreementToDelete = null;
+        this.isDeleting = false;
+        this.loadAgreements(); // refresh list
+      },
+      error: (err) => {
+        this.isDeleting = false;
+        console.error('Delete failed', err);
+        alert('Failed to delete agreement. ' + (err?.error?.message || 'Please try again.'));
+      }
+    });
   }
 }
