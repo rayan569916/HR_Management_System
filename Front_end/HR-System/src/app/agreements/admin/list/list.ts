@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
 import { environment } from '../../../environment/environment';
+import { PayrollService } from '../../../services/payroll.service';
 
 @Component({
   selector: 'app-list',
@@ -18,7 +19,8 @@ export class List implements OnInit {
   search = '';
   isLoading = true;
   apiUrl = environment.apiUrl;
-
+  canDelete = false;
+  payrollService = inject(PayrollService);
   private cdr = inject(ChangeDetectorRef);
 
   // --- new state for delete ---
@@ -38,7 +40,17 @@ export class List implements OnInit {
 
   constructor(private http: HttpClient, private router: Router) { }
 
-  ngOnInit() { this.loadAgreements(); }
+  ngOnInit() { 
+    this.payrollService.getMyPermissions().subscribe({
+      next: (response) => {
+        this.canDelete = response.permissions.includes('AGREEMENT_DELETE');
+      },
+      error: () => {
+        this.canDelete = false;
+      }
+    });
+    this.loadAgreements(); 
+  }
 
   loadAgreements() {
     this.isLoading = true;

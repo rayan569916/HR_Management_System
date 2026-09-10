@@ -50,6 +50,7 @@ public class AgreementDtos {
         private String currentStage;
         private String currentPermission;
         private Long createdBy;
+        private String createdByName;
         private LocalDateTime createdDate;
         private boolean canOpen;
         private boolean canDownload;

@@ -2,23 +2,19 @@
 <!-- AGREEMENT FORM WORKSPACE -->
 <!-- ========================================================= -->
 
-<div
-  class="relative min-h-dvh w-full overflow-x-hidden bg-gradient-to-br">
+<div class="relative min-h-dvh w-full overflow-x-hidden bg-gradient-to-br">
 
   <!-- Ambient background -->
   <div class="pointer-events-none fixed inset-0 -z-0 overflow-hidden">
-    <div
-      class="absolute -left-24 -top-24 h-80 w-80 rounded-full
+    <div class="absolute -left-24 -top-24 h-80 w-80 rounded-full
              bg-violet-300/20 blur-3xl">
     </div>
 
-    <div
-      class="absolute right-[-100px] top-1/4 h-96 w-96 rounded-full
+    <div class="absolute right-[-100px] top-1/4 h-96 w-96 rounded-full
              bg-fuchsia-300/15 blur-3xl">
     </div>
 
-    <div
-      class="absolute bottom-[-120px] left-1/3 h-96 w-96 rounded-full
+    <div class="absolute bottom-[-120px] left-1/3 h-96 w-96 rounded-full
              bg-blue-300/15 blur-3xl">
     </div>
   </div>
@@ -35,16 +31,14 @@
     <!-- AGREEMENT HEADER -->
     <!-- ======================================================= -->
 
-    <div
-      class="mb-4 overflow-hidden rounded-[24px]
+    <div class="mb-4 overflow-hidden rounded-[24px]
              border border-white/70
              bg-white/55
              shadow-[0_12px_40px_rgba(70,30,90,0.10)]
              backdrop-blur-2xl
              sm:mb-5">
 
-      <div
-        class="flex flex-col gap-4 border-b border-white/60
+      <div class="flex flex-col gap-4 border-b border-white/60
                bg-gradient-to-r from-white/55 via-white/30 to-violet-50/35
                px-4 py-4
                sm:px-5 sm:py-4
@@ -56,33 +50,19 @@
           <div class="flex min-w-0 items-center gap-3">
 
             <!-- Document icon -->
-            <div
-              class="flex h-10 w-10 shrink-0 items-center justify-center
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center
                      rounded-xl border border-purple-200/60
                      bg-purple-100/45 text-purple-600
                      shadow-sm backdrop-blur-md">
 
-              <svg
-                class="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="1.7">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
 
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                <path stroke-linecap="round" stroke-linejoin="round"
                   d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
 
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M14 3v6h6" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 3v6h6" />
 
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M9 13h6M9 17h4" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6M9 17h4" />
 
               </svg>
 
@@ -91,8 +71,7 @@
 
             <div class="min-w-0">
 
-              <h2
-                class="truncate text-base font-bold tracking-tight
+              <h2 class="truncate text-base font-bold tracking-tight
                        text-slate-900 sm:text-lg">
 
                 {{ instance ? instance.templateName : 'Agreement' }}
@@ -100,16 +79,12 @@
               </h2>
 
 
-              <div
-                *ngIf="instance"
-                class="mt-1 flex flex-wrap items-center gap-2">
+              <div *ngIf="instance" class="mt-1 flex flex-wrap items-center gap-2">
 
                 <!-- Status -->
-                <span
-                  class="inline-flex items-center gap-1 rounded-full
+                <span class="inline-flex items-center gap-1 rounded-full
                          border px-2 py-0.5 text-[10px] font-semibold
-                         backdrop-blur-md"
-                  [ngClass]="{
+                         backdrop-blur-md" [ngClass]="{
                     'border-emerald-200/70 bg-emerald-100/55 text-emerald-700':
                       instance.status === 'COMPLETED',
 
@@ -127,8 +102,7 @@
                         .includes(instance.status)
                   }">
 
-                  <span
-                    class="h-1.5 w-1.5 rounded-full bg-current">
+                  <span class="h-1.5 w-1.5 rounded-full bg-current">
                   </span>
 
                   {{ instance.status }}
@@ -137,24 +111,14 @@
 
 
                 <!-- Stage -->
-                <span
-                  *ngIf="instance.currentStage"
-                  class="inline-flex items-center gap-1 rounded-full
+                <span *ngIf="instance.currentStage" class="inline-flex items-center gap-1 rounded-full
                          border border-white/70 bg-white/45
                          px-2 py-0.5 text-[10px] font-medium
                          text-slate-500 backdrop-blur-md">
 
-                  <svg
-                    class="h-3 w-3"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="1.7">
+                  <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
 
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M9 5h6M9 12h6M9 19h6" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5h6M9 12h6M9 19h6" />
 
                   </svg>
 
@@ -178,11 +142,7 @@
         <div class="flex w-full items-center gap-2 sm:w-auto">
 
           <!-- Back -->
-          <button
-            type="button"
-            (click)="onBackClicked()"
-            title="Go back"
-            class="group flex h-9 items-center gap-1.5 rounded-xl
+          <button type="button" (click)="onBackClicked()" title="Go back" class="group flex h-9 items-center gap-1.5 rounded-xl
                    border border-white/70
                    bg-white/55 px-3
                    text-xs font-medium text-slate-700
@@ -195,18 +155,11 @@
                    hover:shadow-[0_6px_18px_rgba(71,85,105,0.10)]
                    active:translate-y-0">
 
-            <svg
-              class="h-4 w-4 transition-transform duration-200
-                     group-hover:-translate-x-0.5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
+            <svg class="h-4 w-4 transition-transform duration-200
+                     group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
               stroke-width="1.7">
 
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M15 18l-6-6 6-6" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6" />
 
             </svg>
 
@@ -216,12 +169,7 @@
 
 
           <!-- Primary Action -->
-          <button
-            *ngIf="hasPrimaryAction()"
-            type="button"
-            (click)="runPrimaryAction()"
-            [disabled]="isSubmitting"
-            class="group flex h-9 flex-1 items-center justify-center
+          <button *ngIf="hasPrimaryAction()" type="button" (click)="runPrimaryAction()" [disabled]="isSubmitting" class="group flex h-9 flex-1 items-center justify-center
                    gap-1.5 rounded-xl
                    border border-purple-300/40
                    bg-gradient-to-r from-purple-600 to-fuchsia-600
@@ -237,51 +185,26 @@
                    sm:flex-none">
 
             <!-- Download -->
-            <svg
-              *ngIf="instance?.canDownload"
-              class="h-4 w-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
+            <svg *ngIf="instance?.canDownload" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
               stroke-width="1.7">
 
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M12 4v11" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11" />
 
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="m7 10 5 5 5-5" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="m7 10 5 5 5-5" />
 
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M5 20h14" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 20h14" />
 
             </svg>
 
 
             <!-- Action -->
-            <svg
-              *ngIf="!instance?.canDownload"
-              class="h-4 w-4 transition-transform
-                     duration-200 group-hover:translate-x-0.5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
+            <svg *ngIf="!instance?.canDownload" class="h-4 w-4 transition-transform
+                     duration-200 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
               stroke-width="1.7">
 
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M5 12h13" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h13" />
 
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="m13 6 6 6-6 6" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="m13 6 6 6-6 6" />
 
             </svg>
 
@@ -300,31 +223,21 @@
     <!-- ERROR -->
     <!-- ======================================================= -->
 
-    <div
-      *ngIf="errorMessage"
-      class="mb-4 flex items-start gap-2.5 rounded-2xl
+    <div *ngIf="errorMessage" class="mb-4 flex items-start gap-2.5 rounded-2xl
              border border-rose-200/70
              bg-rose-50/55
              px-4 py-3
              text-xs text-rose-700
              shadow-sm backdrop-blur-xl">
 
-      <div
-        class="flex h-7 w-7 shrink-0 items-center justify-center
+      <div class="flex h-7 w-7 shrink-0 items-center justify-center
                rounded-lg bg-rose-100/70 text-rose-600">
 
-        <svg
-          class="h-4 w-4"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="1.8">
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
 
           <circle cx="12" cy="12" r="9" />
 
-          <path
-            stroke-linecap="round"
-            d="M12 8v4M12 16h.01" />
+          <path stroke-linecap="round" d="M12 8v4M12 16h.01" />
 
         </svg>
 
@@ -341,30 +254,19 @@
     <!-- SUCCESS -->
     <!-- ======================================================= -->
 
-    <div
-      *ngIf="successMessage"
-      class="mb-4 flex items-center gap-2.5 rounded-2xl
+    <div *ngIf="successMessage" class="mb-4 flex items-center gap-2.5 rounded-2xl
              border border-emerald-200/70
              bg-emerald-50/55
              px-4 py-3
              text-xs text-emerald-700
              shadow-sm backdrop-blur-xl">
 
-      <div
-        class="flex h-7 w-7 shrink-0 items-center justify-center
+      <div class="flex h-7 w-7 shrink-0 items-center justify-center
                rounded-lg bg-emerald-100/70 text-emerald-600">
 
-        <svg
-          class="h-4 w-4"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="1.8">
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
 
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="m5 12 4 4L19 6" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6" />
 
         </svg>
 
@@ -379,9 +281,7 @@
     <!-- LOADING -->
     <!-- ======================================================= -->
 
-    <div
-      *ngIf="isLoading"
-      class="flex min-h-[300px] flex-col items-center
+    <div *ngIf="isLoading" class="flex min-h-[300px] flex-col items-center
              justify-center rounded-[24px]
              border border-white/70
              bg-white/45
@@ -389,29 +289,16 @@
              shadow-[0_12px_40px_rgba(70,30,90,0.08)]
              backdrop-blur-2xl">
 
-      <div
-        class="flex h-12 w-12 items-center justify-center
+      <div class="flex h-12 w-12 items-center justify-center
                rounded-2xl border border-purple-200/60
                bg-purple-100/45 text-purple-600">
 
-        <svg
-          class="h-6 w-6 animate-spin"
-          fill="none"
-          viewBox="0 0 24 24">
+        <svg class="h-6 w-6 animate-spin" fill="none" viewBox="0 0 24 24">
 
-          <circle
-            class="opacity-25"
-            cx="12"
-            cy="12"
-            r="9"
-            stroke="currentColor"
-            stroke-width="2.5">
+          <circle class="opacity-25" cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.5">
           </circle>
 
-          <path
-            class="opacity-90"
-            fill="currentColor"
-            d="M12 3a9 9 0 019 9h-2a7 7 0 00-7-7V3z">
+          <path class="opacity-90" fill="currentColor" d="M12 3a9 9 0 019 9h-2a7 7 0 00-7-7V3z">
           </path>
 
         </svg>
@@ -429,41 +316,24 @@
     <!-- EMPTY STATE -->
     <!-- ======================================================= -->
 
-    <div
-      *ngIf="!isLoading && instance && instance.sections.length === 0"
-      class="rounded-[24px]
+    <div *ngIf="!isLoading && instance && instance.sections.length === 0" class="rounded-[24px]
              border border-white/70
              bg-white/50
              px-5 py-14 text-center
              shadow-[0_12px_40px_rgba(70,30,90,0.08)]
              backdrop-blur-2xl">
 
-      <div
-        class="mx-auto flex h-14 w-14 items-center justify-center
+      <div class="mx-auto flex h-14 w-14 items-center justify-center
                rounded-2xl border border-purple-200/60
                bg-purple-100/45 text-purple-500">
 
-        <svg
-          class="h-7 w-7"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="1.6">
+        <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
 
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M7 3h7l5 5v13H7a2 2 0 01-2-2V5a2 2 0 012-2Z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 3h7l5 5v13H7a2 2 0 01-2-2V5a2 2 0 012-2Z" />
 
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M14 3v6h6" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 3v6h6" />
 
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M9 13h6M9 17h4" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6M9 17h4" />
 
         </svg>
 
@@ -485,28 +355,20 @@
     <!-- AGREEMENT SECTIONS -->
     <!-- ======================================================= -->
 
-    <form
-      *ngIf="!isLoading && instance"
-      [formGroup]="formGroup"
-      class="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
+    <form *ngIf="!isLoading && instance" [formGroup]="formGroup" class="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
 
 
       <!-- ===================================================== -->
       <!-- SECTION CARD -->
       <!-- ===================================================== -->
 
-      <div
-        *ngFor="let section of instance.sections"
-
-        class="group/section flex min-w-0 flex-col overflow-hidden
+      <div *ngFor="let section of instance.sections" class="group/section flex min-w-0 flex-col overflow-hidden
                rounded-[24px]
                border
                shadow-[0_10px_35px_rgba(70,30,90,0.08)]
                backdrop-blur-2xl
                transition-all duration-300
-               hover:shadow-[0_14px_42px_rgba(70,30,90,0.12)]"
-
-        [ngClass]="section.canEdit
+               hover:shadow-[0_14px_42px_rgba(70,30,90,0.12)]" [ngClass]="section.canEdit
           ? 'border-purple-200/60 bg-white/55'
           : 'border-white/70 bg-white/40'">
 
@@ -515,12 +377,9 @@
         <!-- SECTION HEADER -->
         <!-- ================================================= -->
 
-        <div
-          class="flex min-h-[62px] items-center justify-between
+        <div class="flex min-h-[62px] items-center justify-between
                  gap-3 border-b px-4 py-3
-                 sm:px-5"
-
-          [ngClass]="section.canEdit
+                 sm:px-5" [ngClass]="section.canEdit
             ? 'border-purple-100/60 bg-gradient-to-r from-purple-100/35 via-white/20 to-blue-100/25'
             : 'border-white/60 bg-white/30'">
 
@@ -531,25 +390,14 @@
             <div class="flex items-center gap-2">
 
               <!-- Section icon -->
-              <div
-                class="flex h-8 w-8 shrink-0 items-center justify-center
-                       rounded-lg border backdrop-blur-md"
-
-                [ngClass]="section.canEdit
+              <div class="flex h-8 w-8 shrink-0 items-center justify-center
+                       rounded-lg border backdrop-blur-md" [ngClass]="section.canEdit
                   ? 'border-purple-200/60 bg-purple-100/55 text-purple-600'
                   : 'border-slate-200/70 bg-slate-100/55 text-slate-400'">
 
-                <svg
-                  class="h-4 w-4"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="1.7">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
 
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M6 5h12M6 12h12M6 19h12" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 5h12M6 12h12M6 19h12" />
 
                 </svg>
 
@@ -558,9 +406,7 @@
 
               <div class="min-w-0">
 
-                <h3
-                  class="truncate text-sm font-semibold"
-                  [ngClass]="section.canEdit
+                <h3 class="truncate text-sm font-semibold" [ngClass]="section.canEdit
                     ? 'text-slate-800'
                     : 'text-slate-600'">
 
@@ -568,9 +414,7 @@
 
                 </h3>
 
-                <p
-                  *ngIf="section.description"
-                  class="mt-0.5 truncate text-[10px] text-slate-400">
+                <p *ngIf="section.description" class="mt-0.5 truncate text-[10px] text-slate-400">
 
                   {{ section.description }}
 
@@ -584,33 +428,19 @@
 
 
           <!-- Permission -->
-          <span
-            class="inline-flex shrink-0 items-center gap-1
+          <span class="inline-flex shrink-0 items-center gap-1
                    rounded-full border px-2 py-1
                    text-[10px] font-semibold
-                   backdrop-blur-md"
-
-            [ngClass]="section.canEdit
+                   backdrop-blur-md" [ngClass]="section.canEdit
               ? 'border-purple-200/70 bg-purple-100/50 text-purple-600'
               : 'border-slate-200/70 bg-slate-100/55 text-slate-500'">
 
-            <svg
-              class="h-3 w-3"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              stroke-width="1.7">
+            <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
 
-              <path
-                *ngIf="section.canEdit"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+              <path *ngIf="section.canEdit" stroke-linecap="round" stroke-linejoin="round"
                 d="m15.5 5.5-9 9L5 19l4.5-1.5 9-9a2.12 2.12 0 0 0-3-3Z" />
 
-              <path
-                *ngIf="!section.canEdit"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+              <path *ngIf="!section.canEdit" stroke-linecap="round" stroke-linejoin="round"
                 d="M7 10V8a5 5 0 0110 0v2M6 10h12v10H6V10Z" />
 
             </svg>
@@ -635,30 +465,22 @@
           -->
           <div class="grid grid-cols-1 gap-x-4 gap-y-4 lg:grid-cols-2">
 
-            <div
-              *ngFor="let ph of section.placeholders"
-              class="min-w-0">
+            <div *ngFor="let ph of section.placeholders" class="min-w-0">
 
               <!-- ================================================= -->
               <!-- FIELD LABEL -->
               <!-- ================================================= -->
 
-              <label
-                [for]="'field-'+ph.name"
-                class="mb-1.5 block text-[11px] font-semibold
+              <label [for]="'field-'+ph.name" class="mb-1.5 block text-[11px] font-semibold
                        text-slate-600">
 
                 {{ ph.displayName }}
 
-                <span
-                  *ngIf="ph.required"
-                  class="ml-0.5 text-rose-500">
+                <span *ngIf="ph.required" class="ml-0.5 text-rose-500">
                   *
                 </span>
 
-                <span
-                  *ngIf="isInputType(ph,'LOOKUP')"
-                  class="ml-1.5 text-[10px] font-normal text-purple-500">
+                <span *ngIf="isInputType(ph,'LOOKUP')" class="ml-1.5 text-[10px] font-normal text-purple-500">
 
                   Select from list
 
@@ -671,14 +493,8 @@
               <!-- TEXT / CURRENCY -->
               <!-- ================================================= -->
 
-              <input
-                *ngIf="isTextLike(ph)"
-                type="text"
-                [id]="'field-'+ph.name"
-                [formControlName]="ph.name"
-                [placeholder]="ph.displayName"
-
-                class="block w-full rounded-xl
+              <input *ngIf="isTextLike(ph)" type="text" [id]="'field-'+ph.name" [formControlName]="ph.name"
+                [placeholder]="ph.displayName" class="block w-full rounded-xl
                        border border-white/80
                        bg-white/55
                        px-3 py-2.5
@@ -700,14 +516,8 @@
               <!-- EMAIL -->
               <!-- ================================================= -->
 
-              <input
-                *ngIf="isInputType(ph,'EMAIL')"
-                type="email"
-                [id]="'field-'+ph.name"
-                [formControlName]="ph.name"
-                [placeholder]="ph.displayName"
-
-                class="block w-full rounded-xl
+              <input *ngIf="isInputType(ph,'EMAIL')" type="email" [id]="'field-'+ph.name" [formControlName]="ph.name"
+                [placeholder]="ph.displayName" class="block w-full rounded-xl
                        border border-white/80
                        bg-white/55
                        px-3 py-2.5
@@ -729,12 +539,7 @@
               <!-- NUMBER -->
               <!-- ================================================= -->
 
-              <input
-                *ngIf="isInputType(ph,'NUMBER')"
-                type="number"
-                [id]="'field-'+ph.name"
-                [formControlName]="ph.name"
-
+              <input *ngIf="isInputType(ph,'NUMBER')" type="number" [id]="'field-'+ph.name" [formControlName]="ph.name"
                 class="block w-full rounded-xl
                        border border-white/80
                        bg-white/55
@@ -756,12 +561,7 @@
               <!-- DATE -->
               <!-- ================================================= -->
 
-              <input
-                *ngIf="isInputType(ph,'DATE')"
-                type="date"
-                [id]="'field-'+ph.name"
-                [formControlName]="ph.name"
-
+              <input *ngIf="isInputType(ph,'DATE')" type="date" [id]="'field-'+ph.name" [formControlName]="ph.name"
                 class="block w-full rounded-xl
                        border border-white/80
                        bg-white/55
@@ -783,12 +583,7 @@
               <!-- BOOLEAN -->
               <!-- ================================================= -->
 
-              <select
-                *ngIf="isInputType(ph,'BOOLEAN')"
-                [id]="'field-'+ph.name"
-                [formControlName]="ph.name"
-
-                class="block w-full rounded-xl
+              <select *ngIf="isInputType(ph,'BOOLEAN')" [id]="'field-'+ph.name" [formControlName]="ph.name" class="block w-full rounded-xl
                        border border-white/80
                        bg-white/55
                        px-3 py-2.5
@@ -815,12 +610,7 @@
               <!-- LOOKUP -->
               <!-- ================================================= -->
 
-              <select
-                *ngIf="isInputType(ph,'LOOKUP')"
-                [id]="'field-'+ph.name"
-                [formControlName]="ph.name"
-
-                class="block w-full rounded-xl
+              <select *ngIf="isInputType(ph,'LOOKUP')" [id]="'field-'+ph.name" [formControlName]="ph.name" class="block w-full rounded-xl
                        border border-purple-200/60
                        bg-purple-50/35
                        px-3 py-2.5
@@ -840,9 +630,7 @@
                   — Select {{ ph.displayName }} —
                 </option>
 
-                <option
-                  *ngFor="let opt of getLookupValues(ph.lookupGroupCode)"
-                  [value]="opt.value">
+                <option *ngFor="let opt of getLookupValues(ph.lookupGroupCode)" [value]="opt.value">
 
                   {{ opt.label }}
 
@@ -855,23 +643,14 @@
               <!-- IMAGE / FILE -->
               <!-- ================================================= -->
 
-              <div
-                *ngIf="
+              <div *ngIf="
                   isInputType(ph,'FILE_UPLOAD') ||
                   (ph.dataType === 'IMAGE' &&
                    !isInputType(ph,'SIGNATURE_PAD'))
-                "
-                class="space-y-2">
+                " class="space-y-2">
 
-                <input
-                  #fileInput
-                  type="file"
-                  accept="image/*"
-                  [id]="'field-'+ph.name"
-                  [disabled]="!ph.canEdit || !section.canEdit"
-                  (change)="onImageSelected($event, ph)"
-
-                  class="block w-full rounded-xl
+                <input #fileInput type="file" accept="image/*" [id]="'field-'+ph.name"
+                  [disabled]="!ph.canEdit || !section.canEdit" (change)="onImageSelected($event, ph)" class="block w-full rounded-xl
                          border border-white/70
                          bg-white/45
                          px-2 py-1.5
@@ -891,25 +670,16 @@
 
 
                 <!-- Image preview -->
-                <div
-                  *ngIf="formGroup.get(ph.name)?.value"
-                  class="flex items-center gap-3 rounded-xl
+                <div *ngIf="formGroup.get(ph.name)?.value" class="flex items-center gap-3 rounded-xl
                          border border-white/70
                          bg-white/45 p-2.5
                          shadow-sm backdrop-blur-md">
 
-                  <img
-                    [src]="formGroup.get(ph.name)?.value"
-                    [alt]="ph.displayName"
-                    class="h-16 w-16 shrink-0 rounded-lg
+                  <img [src]="formGroup.get(ph.name)?.value" [alt]="ph.displayName" class="h-16 w-16 shrink-0 rounded-lg
                            border border-white/80
                            bg-white object-contain" />
 
-                  <button
-                    type="button"
-                    *ngIf="ph.canEdit && section.canEdit"
-                    (click)="clearMedia(ph, fileInput)"
-                    class="rounded-lg border border-rose-200/60
+                  <button type="button" *ngIf="ph.canEdit && section.canEdit" (click)="clearMedia(ph, fileInput)" class="rounded-lg border border-rose-200/60
                            bg-rose-50/45 px-2.5 py-1.5
                            text-[10px] font-semibold text-rose-600
                            transition-all hover:bg-rose-50/80">
@@ -927,32 +697,20 @@
               <!-- SIGNATURE -->
               <!-- ================================================= -->
 
-              <div
-                *ngIf="
+              <div *ngIf="
                   isInputType(ph,'SIGNATURE_PAD') ||
                   ph.dataType === 'SIGNATURE'
-                "
-                class="space-y-2">
+                " class="space-y-2">
 
-                <div
-                  class="overflow-hidden rounded-xl
+                <div class="overflow-hidden rounded-xl
                          border border-white/80
                          bg-white/50 shadow-sm
                          backdrop-blur-md">
 
-                  <canvas
-                    width="420"
-                    height="160"
-                    [id]="'field-'+ph.name"
-                    (pointerdown)="startSignature($event, ph)"
-                    (pointermove)="drawSignature($event, ph)"
-                    (pointerup)="endSignature($event, ph)"
-                    (pointerleave)="endSignature($event, ph)"
-
-                    class="h-32 w-full touch-none
-                           bg-white/35 sm:h-36"
-
-                    [class.opacity-50]="
+                  <canvas width="420" height="160" [id]="'field-'+ph.name" (pointerdown)="startSignature($event, ph)"
+                    (pointermove)="drawSignature($event, ph)" (pointerup)="endSignature($event, ph)"
+                    (pointerleave)="endSignature($event, ph)" class="h-32 w-full touch-none
+                           bg-white/35 sm:h-36" [class.opacity-50]="
                       !ph.canEdit || !section.canEdit
                     ">
                   </canvas>
@@ -960,22 +718,15 @@
                 </div>
 
 
-                <div
-                  class="flex items-center justify-between gap-2">
+                <div class="flex items-center justify-between gap-2">
 
-                  <span
-                    class="text-[10px] italic text-slate-400">
+                  <span class="text-[10px] italic text-slate-400">
 
                     Draw signature above
 
                   </span>
 
-                  <button
-                    type="button"
-                    *ngIf="ph.canEdit && section.canEdit"
-                    (click)="clearMedia(ph)"
-
-                    class="rounded-lg border border-white/80
+                  <button type="button" *ngIf="ph.canEdit && section.canEdit" (click)="clearMedia(ph)" class="rounded-lg border border-white/80
                            bg-white/55 px-2.5 py-1.5
                            text-[10px] font-semibold
                            text-slate-600 shadow-sm
@@ -990,11 +741,7 @@
                 </div>
 
 
-                <img
-                  *ngIf="formGroup.get(ph.name)?.value"
-                  [src]="formGroup.get(ph.name)?.value"
-                  [alt]="ph.displayName"
-
+                <img *ngIf="formGroup.get(ph.name)?.value" [src]="formGroup.get(ph.name)?.value" [alt]="ph.displayName"
                   class="h-14 max-w-full rounded-lg
                          border border-white/80
                          bg-white object-contain" />
@@ -1006,29 +753,20 @@
               <!-- VALIDATION -->
               <!-- ================================================= -->
 
-              <p
-                *ngIf="
+              <p *ngIf="
                   formGroup.get(ph.name)?.invalid &&
                   (
                     formGroup.get(ph.name)?.dirty ||
                     formGroup.get(ph.name)?.touched
                   )
-                "
-                class="mt-1.5 flex items-center gap-1
+                " class="mt-1.5 flex items-center gap-1
                        text-[10px] font-medium text-rose-500">
 
-                <svg
-                  class="h-3 w-3 shrink-0"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2">
+                <svg class="h-3 w-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
 
                   <circle cx="12" cy="12" r="9" />
 
-                  <path
-                    stroke-linecap="round"
-                    d="M12 8v4M12 16h.01" />
+                  <path stroke-linecap="round" d="M12 8v4M12 16h.01" />
 
                 </svg>
 
@@ -1038,9 +776,7 @@
 
 
               <!-- Permission message -->
-              <p
-                *ngIf="!ph.canEdit && section.canEdit"
-                class="mt-1.5 text-[10px] italic text-slate-400">
+              <p *ngIf="!ph.canEdit && section.canEdit" class="mt-1.5 text-[10px] italic text-slate-400">
 
                 You do not have permission to edit this field.
 
@@ -1057,20 +793,14 @@
         <!-- SECTION FOOTER -->
         <!-- ================================================= -->
 
-        <div
-          class="flex items-center justify-end
+        <div class="flex items-center justify-end
                  border-t border-white/60
                  bg-white/25 px-4 py-3 sm:px-5">
 
-          <button
-            type="button"
-            (click)="saveSection(section)"
-            [disabled]="
+          <button type="button" (click)="saveSection(section)" [disabled]="
               !section.canEdit ||
               isSavingSection(section.id)
-            "
-
-            class="group flex items-center gap-1.5
+            " class="group flex items-center gap-1.5
                    rounded-xl
                    border border-purple-300/40
                    px-3.5 py-2
@@ -1079,68 +809,39 @@
                    transition-all duration-200
                    active:scale-95
                    disabled:cursor-not-allowed
-                   disabled:opacity-45"
-
-            [ngClass]="section.canEdit
+                   disabled:opacity-45" [ngClass]="section.canEdit
               ? 'bg-purple-100/45 text-purple-700 hover:-translate-y-0.5 hover:bg-purple-100/70 hover:shadow-[0_6px_18px_rgba(126,34,206,0.12)]'
               : 'border-slate-200/70 bg-slate-100/45 text-slate-400'">
 
 
             <!-- Loading -->
-            <svg
-              *ngIf="isSavingSection(section.id)"
-              class="h-3.5 w-3.5 animate-spin"
-              fill="none"
-              viewBox="0 0 24 24">
+            <svg *ngIf="isSavingSection(section.id)" class="h-3.5 w-3.5 animate-spin" fill="none" viewBox="0 0 24 24">
 
-              <circle
-                class="opacity-25"
-                cx="12"
-                cy="12"
-                r="9"
-                stroke="currentColor"
-                stroke-width="2.5">
+              <circle class="opacity-25" cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.5">
               </circle>
 
-              <path
-                class="opacity-90"
-                fill="currentColor"
-                d="M12 3a9 9 0 019 9h-2a7 7 0 00-7-7V3z">
+              <path class="opacity-90" fill="currentColor" d="M12 3a9 9 0 019 9h-2a7 7 0 00-7-7V3z">
               </path>
 
             </svg>
 
 
             <!-- Save icon -->
-            <svg
-              *ngIf="!isSavingSection(section.id)"
-              class="h-3.5 w-3.5 transition-transform
-                     duration-200 group-hover:scale-110"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
+            <svg *ngIf="!isSavingSection(section.id)" class="h-3.5 w-3.5 transition-transform
+                     duration-200 group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor"
               stroke-width="1.7">
 
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M5 4h11l3 3v13H5V4Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 4h11l3 3v13H5V4Z" />
 
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M8 4v5h8V4" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 4v5h8V4" />
 
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M8 20v-5h8v5" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 20v-5h8v5" />
 
             </svg>
 
             {{ isSavingSection(section.id)
-              ? 'Saving...'
-              : 'Save Section' }}
+            ? 'Saving...'
+            : 'Save Section' }}
 
           </button>
 
@@ -1159,16 +860,13 @@
 <!-- DRAFT DISCARD DIALOG -->
 <!-- ============================================================= -->
 
-<div
-  *ngIf="showDiscardDialog"
-  class="fixed inset-0 z-[1200] flex items-center
+<div *ngIf="showDiscardDialog" class="fixed inset-0 z-[1200] flex items-center
          justify-center bg-slate-900/20 px-3
          backdrop-blur-md sm:px-5">
 
 
   <!-- Modal -->
-  <div
-    class="w-full max-w-sm overflow-hidden
+  <div class="w-full max-w-sm overflow-hidden
            rounded-[26px]
            border border-white/70
            bg-white/65
@@ -1177,36 +875,24 @@
 
 
     <!-- Header -->
-    <div
-      class="border-b border-white/60
+    <div class="border-b border-white/60
              bg-gradient-to-r from-amber-50/60
              via-white/30 to-rose-50/40
              px-5 py-5">
 
       <div class="flex items-center gap-3">
 
-        <div
-          class="flex h-11 w-11 shrink-0 items-center
+        <div class="flex h-11 w-11 shrink-0 items-center
                  justify-center rounded-xl
                  border border-amber-200/70
                  bg-amber-100/55
                  text-amber-500">
 
-          <svg
-            class="h-6 w-6"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="1.7">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
 
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M12 9v3m0 4h.01" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 4h.01" />
 
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
+            <path stroke-linecap="round" stroke-linejoin="round"
               d="M10.3 4.2 2.7 17.5a2 2 0 001.73 3h15.14a2 2 0 001.73-3L13.7 4.2a2 2 0 00-3.4 0Z" />
 
           </svg>
@@ -1232,8 +918,7 @@
     <!-- Body -->
     <div class="px-5 py-5">
 
-      <p
-        class="text-xs leading-5 text-slate-500">
+      <p class="text-xs leading-5 text-slate-500">
 
         This document is still a draft. Would you like to keep it
         for later, or permanently discard it?
@@ -1246,10 +931,7 @@
 
 
         <!-- Save Draft -->
-        <button
-          type="button"
-          (click)="onSaveDraft()"
-          class="group flex w-full items-center
+        <button type="button" (click)="onSaveDraft()" class="group flex w-full items-center
                  justify-center gap-2 rounded-xl
                  border border-purple-300/40
                  bg-gradient-to-r from-purple-600
@@ -1263,23 +945,12 @@
                  hover:to-fuchsia-700
                  active:translate-y-0">
 
-          <svg
-            class="h-4 w-4 transition-transform
-                   group-hover:scale-110"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="1.7">
+          <svg class="h-4 w-4 transition-transform
+                   group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
 
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M5 4h11l3 3v13H5V4Z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 4h11l3 3v13H5V4Z" />
 
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M8 4v5h8V4" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 4v5h8V4" />
 
           </svg>
 
@@ -1289,12 +960,7 @@
 
 
         <!-- Discard -->
-        <button
-          type="button"
-          (click)="onDiscardDraft()"
-          [disabled]="isDiscarding"
-
-          class="group flex w-full items-center
+        <button type="button" (click)="onDiscardDraft()" [disabled]="isDiscarding" class="group flex w-full items-center
                  justify-center gap-2 rounded-xl
                  border border-rose-200/70
                  bg-rose-50/45
@@ -1310,41 +976,20 @@
                  disabled:cursor-not-allowed
                  disabled:opacity-50">
 
-          <svg
-            *ngIf="!isDiscarding"
-            class="h-4 w-4 transition-transform
-                   group-hover:scale-110"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="1.7">
+          <svg *ngIf="!isDiscarding" class="h-4 w-4 transition-transform
+                   group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
 
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
+            <path stroke-linecap="round" stroke-linejoin="round"
               d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5" />
 
           </svg>
 
-          <svg
-            *ngIf="isDiscarding"
-            class="h-4 w-4 animate-spin"
-            fill="none"
-            viewBox="0 0 24 24">
+          <svg *ngIf="isDiscarding" class="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
 
-            <circle
-              class="opacity-25"
-              cx="12"
-              cy="12"
-              r="9"
-              stroke="currentColor"
-              stroke-width="2.5">
+            <circle class="opacity-25" cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.5">
             </circle>
 
-            <path
-              class="opacity-90"
-              fill="currentColor"
-              d="M12 3a9 9 0 019 9h-2a7 7 0 00-7-7V3z">
+            <path class="opacity-90" fill="currentColor" d="M12 3a9 9 0 019 9h-2a7 7 0 00-7-7V3z">
             </path>
 
           </svg>
@@ -1355,11 +1000,7 @@
 
 
         <!-- Stay -->
-        <button
-          type="button"
-          (click)="onStayOnPage()"
-
-          class="group flex w-full items-center
+        <button type="button" (click)="onStayOnPage()" class="group flex w-full items-center
                  justify-center gap-2 rounded-xl
                  border border-white/80
                  bg-white/50
@@ -1372,22 +1013,12 @@
                  hover:text-slate-800
                  active:translate-y-0">
 
-          <svg
-            class="h-4 w-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="1.7">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
 
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
+            <path stroke-linecap="round" stroke-linejoin="round"
               d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4" />
 
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M14 4h6v6M20 4l-9 9" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9" />
 
           </svg>
 

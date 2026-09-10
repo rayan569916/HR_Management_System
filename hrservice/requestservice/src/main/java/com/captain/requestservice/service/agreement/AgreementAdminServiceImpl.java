@@ -4,6 +4,8 @@ import com.captain.requestservice.dto.agreement.AgreementDtos.*;
 import com.captain.requestservice.entity.agreement.*;
 import com.captain.requestservice.enums.PayrollPermissionCode;
 import com.captain.requestservice.repository.UserPermissionRepository;
+import com.captain.requestservice.repository.UserRepository;
+import com.captain.requestservice.entity.User;
 import com.captain.requestservice.repository.agreement.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -36,7 +38,7 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
     private final DocxParserService docxParserService;
     private final AgreementRepository agreementRepository;
     private final UserPermissionRepository userPermissionRepository;
-
+    private final UserRepository userRepository;
     private final AgreementFieldValueRepository fieldValueRepository;
     private final AgreementAuditRepository auditRepository;
     private final AgreementSectionDataRepository sectionDataRepository;
@@ -98,10 +100,33 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
     @Override
     @Transactional(readOnly = true)
     public List<AgreementListResponse> getAllAgreements(Long userId) {
-        return agreementRepository.findAll().stream()
-                .map(agreement -> mapToAgreementListResponse(agreement, userId))
-                .filter(agreement -> agreement.isCanOpen() || agreement.isCanDownload())
-                .collect(Collectors.toList());
+        boolean hasAdminAccess = userPermissionRepository.existsByUserIdAndPermissionCode(userId, PayrollPermissionCode.AGREEMENT_EDIT_ADMIN_SECTION)
+                || userPermissionRepository.existsByUserIdAndPermissionCode(userId, PayrollPermissionCode.AGREEMENT_EDIT_CEO_SECTION);
+        List<Agreement> agreements;
+        if (hasAdminAccess) {
+            agreements = agreementRepository.findAllByOrderByIdDesc();
+        } else {
+            agreements = agreementRepository.findByCreatedByOrderByIdDesc(userId);
+        }
+
+        Set<Long> createdByUserIds = agreements.stream()
+                .map(Agreement::getCreatedBy)
+                .collect(Collectors.toSet());
+        Map<Long, String> createdByUserNames = userRepository.findByIdIn(createdByUserIds).stream()
+                .collect(Collectors.toMap(User::getId, User::getFullName));
+        
+    return agreements.stream()
+            .map(agreement -> {
+                AgreementListResponse response =
+                        mapToAgreementListResponse(agreement, userId);
+
+                response.setCreatedByName(
+                        createdByUserNames.get(agreement.getCreatedBy())
+                );
+
+                return response;
+            })
+            .collect(Collectors.toList());
     }
 
     @Override

@@ -208,7 +208,7 @@ public class AgreementInstanceService {
 
         if (USER_SECTION_PERMISSION.equals(currentPermission)) {
             requirePermission(userId, USER_SECTION_PERMISSION);
-            advanceToPermissionStage(agreement, ADMIN_SECTION_PERMISSION, STATUS_ADMIN_REVIEW);
+            advanceToPermissionStage(agreement, CEO_SECTION_PERMISSION, STATUS_CEO_REVIEW);
             logAction(agreement, userId, "USER_SUBMITTED", null);
         } else if (ADMIN_SECTION_PERMISSION.equals(currentPermission)) {
             requirePermission(userId, ADMIN_SECTION_PERMISSION);
@@ -815,7 +815,7 @@ public class AgreementInstanceService {
     private String getPrimaryActionLabel(Agreement agreement, Long userId) {
         if (canDownloadAgreement(agreement, userId)) return "Download Document";
         PayrollPermissionCode permission = getEffectiveStagePermission(agreement);
-        if (USER_SECTION_PERMISSION.equals(permission) && hasPermission(userId, USER_SECTION_PERMISSION)) return "Submit to Admin";
+        if (USER_SECTION_PERMISSION.equals(permission) && hasPermission(userId, USER_SECTION_PERMISSION)) return "Submit to CEO";
         if (ADMIN_SECTION_PERMISSION.equals(permission) && hasPermission(userId, ADMIN_SECTION_PERMISSION)) return "Submit to CEO";
         if (CEO_SECTION_PERMISSION.equals(permission) && hasPermission(userId, CEO_SECTION_PERMISSION)) return "Approve Agreement";
         return null;

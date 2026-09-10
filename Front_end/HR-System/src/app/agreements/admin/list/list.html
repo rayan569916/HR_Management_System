@@ -29,7 +29,7 @@
             <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">ID
             </th>
             <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              Template Name</th>
+              Agreement Name</th>
             <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
               Status</th>
             <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
@@ -68,7 +68,7 @@
               </span>
             </td>
             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{row.currentStage || '-'}}</td>
-            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{row.createdBy}}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{row.createdByName}}</td>
             <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
               <button *ngIf="row.canDownload" type="button" (click)="downloadAgreement(row)"
                 class="text-green-600 hover:text-green-900 focus:outline-none mr-3">
@@ -160,11 +160,12 @@
           View
 
         </button>
+        @if(canDelete){
         <button (click)="deleteAgreement(row)"
           class="flex-1 rounded-xl bg-red-50 text-red-700 py-2 text-sm font-medium hover:bg-red-100 transition">
           Delete
         </button>
-
+        }
       </div>
 
     </div>
