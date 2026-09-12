@@ -503,97 +503,112 @@
         </div>
       </div>
     }
-    <div class="mt-6 md:mt-auto w-full md:grid hidden md:grid-cols-2 gap-4 pb-10">
-      <!-- Edit Profile -->
-      <button
-        (click)="openEditForm()"
-        class="group relative flex w-full overflow-hidden rounded-2xl border border-white/30 bg-gradient-to-br from-[#8B5CF6] to-[#5B21B6] p-2 text-white shadow-[0_25px_60px_-10px_rgba(139,122,224,0.55)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_30px_70px_-10px_rgba(139,122,224,0.65)] sm:w-auto active:scale-[0.98]"
+
+<div
+  class="mt-6 hidden w-full items-center justify-center gap-3 pb-6 md:flex md:mt-auto"
+>
+  <!-- Edit Profile -->
+  <button
+    type="button"
+    (click)="openEditForm()"
+    class="group relative flex h-10 w-auto min-w-[150px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-white/20 bg-gradient-to-br from-[#8B5CF6] to-[#5B21B6] px-3 text-white shadow-[0_10px_25px_-8px_rgba(139,122,224,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-8px_rgba(139,122,224,0.65)] active:translate-y-0 active:scale-[0.98]"
+  >
+    <!-- Glow -->
+    <div
+      class="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/15 via-transparent to-transparent opacity-70"
+    ></div>
+
+    <!-- Icon -->
+    <div
+      class="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/15 ring-1 ring-white/20"
+    >
+      <svg
+        class="h-3.5 w-3.5"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
       >
-        <!-- Glow -->
-        <div
-          class="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-transparent opacity-70"
-        ></div>
-
-        <!-- Icon -->
-        <div
-          class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/20 ring-1 ring-white/30"
-        >
-          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"
-            />
-          </svg>
-        </div>
-
-        <!-- Label -->
-        <div class="relative ml-3 flex flex-1 items-center justify-between">
-          <div class="text-left">
-            <p class="text-sm font-semibold tracking-wide">Edit Profile</p>
-
-            <p class="hidden md:block text-xs text-white/75">Update your personal information</p>
-          </div>
-
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="ml-4 h-4 w-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="2.5"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-          </svg>
-        </div>
-      </button>
-
-      <!-- Reports -->
-      <button
-        routerLink="/dashboard/reports/user/my"
-        class="group relative flex w-full overflow-hidden rounded-2xl border border-white/30 bg-gradient-to-br from-[#9333EA] to-[#581C87] p-2 text-white shadow-[0_25px_60px_-10px_rgba(139,122,224,0.55)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_30px_70px_-10px_rgba(139,122,224,0.65)] sm:w-auto active:scale-[0.98]"
-      >
-        <!-- Glow -->
-        <div
-          class="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-transparent opacity-70"
-        ></div>
-
-        <!-- Icon -->
-        <div
-          class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/20 ring-1 ring-white/30"
-        >
-          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-            />
-          </svg>
-        </div>
-
-        <!-- Label -->
-        <div class="relative ml-3 flex flex-1 items-center justify-between">
-          <div class="text-left">
-            <p class="text-sm font-semibold tracking-wide">Daily Reports</p>
-
-            <p class="hidden md:block text-xs text-white/75">View attendance & reports</p>
-          </div>
-
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="ml-4 h-4 w-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="2.5"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-          </svg>
-        </div>
-      </button>
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"
+        />
+      </svg>
     </div>
+
+    <!-- Label -->
+    <span class="relative text-xs font-semibold whitespace-nowrap">
+      Edit Profile
+    </span>
+
+    <!-- Arrow -->
+    <svg
+      class="relative h-3.5 w-3.5 shrink-0 opacity-70 transition-transform duration-200 group-hover:translate-x-0.5"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      stroke-width="2.5"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M9 5l7 7-7 7"
+      />
+    </svg>
+  </button>
+
+  <!-- Reports -->
+  <button
+    type="button"
+    routerLink="/dashboard/reports/user/my"
+    class="group relative flex h-10 w-auto min-w-[150px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-white/20 bg-gradient-to-br from-[#9333EA] to-[#581C87] px-3 text-white shadow-[0_10px_25px_-8px_rgba(139,122,224,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-8px_rgba(139,122,224,0.65)] active:translate-y-0 active:scale-[0.98]"
+  >
+    <!-- Glow -->
+    <div
+      class="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/15 via-transparent to-transparent opacity-70"
+    ></div>
+
+    <!-- Icon -->
+    <div
+      class="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/15 ring-1 ring-white/20"
+    >
+      <svg
+        class="h-3.5 w-3.5"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+        />
+      </svg>
+    </div>
+
+    <!-- Label -->
+    <span class="relative text-xs font-semibold whitespace-nowrap">
+      Daily Reports
+    </span>
+
+    <!-- Arrow -->
+    <svg
+      class="relative h-3.5 w-3.5 shrink-0 opacity-70 transition-transform duration-200 group-hover:translate-x-0.5"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      stroke-width="2.5"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M9 5l7 7-7 7"
+      />
+    </svg>
+  </button>
+</div>
 
     <!-- Edit Profile Form (Edit Mode) -->
     @if (isEditing()) {

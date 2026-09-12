@@ -1066,16 +1066,8 @@
         <!-- ================================================= -->
 
         <div
-          class="sticky top-0 z-[500] border-b border-white/[0.08] bg-[#160b2b]/[0.97] backdrop-blur-2xl shadow-[0_12px_32px_rgba(0,0,0,0.42),inset_0_1px_1px_rgba(255,255,255,0.07)]"
+          class="sticky top-0 z-[500] border-b border-violet-400/20 bg-gradient-to-br from-[#4B1F83] via-[#3D176F] to-[#32125E] shadow-[0_8px_24px_rgba(15,5,35,0.45)]"
         >
-          <!-- ================================================= -->
-          <!-- TOP GLASS REFLECTION                              -->
-          <!-- ================================================= -->
-
-          <div
-            class="pointer-events-none absolute left-[7%] right-[7%] top-0 z-20 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
-          ></div>
-
           <!-- ================================================= -->
           <!-- ACTION BUTTONS                                    -->
           <!-- ================================================= -->
@@ -1085,7 +1077,7 @@
             class="absolute right-3 top-3 z-[600] flex items-center gap-1.5 sm:right-4 sm:top-4"
           >
             <!-- ================================================= -->
-            <!-- REOPEN                                             -->
+            <!-- REOPEN                                            -->
             <!-- ================================================= -->
 
             <button
@@ -1093,10 +1085,10 @@
               (click)="openReopenModal(selectedRequest()!)"
               [disabled]="isSubmitting()"
               title="Reopen Request"
-              class="group/reopen relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-blue-300/35 bg-blue-500/[0.10] text-blue-200 shadow-[inset_0_1px_1px_rgba(255,255,255,0.10)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-[1px] hover:border-blue-300/70 hover:bg-blue-500/[0.18] hover:text-white hover:shadow-[0_0_18px_rgba(59,130,246,0.22)] active:scale-[0.94] disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto sm:px-2.5"
+              class="group/reopen flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-blue-300/20 bg-[#182F61] text-blue-200 transition-all duration-200 hover:-translate-y-[1px] hover:border-blue-200/50 hover:bg-[#20417E] hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto sm:px-2.5"
             >
               <svg
-                class="relative z-10 h-4 w-4 transition-transform duration-300 group-hover/reopen:-rotate-12"
+                class="h-4 w-4 transition-transform duration-200 group-hover/reopen:-rotate-12"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -1113,7 +1105,7 @@
             </button>
 
             <!-- ================================================= -->
-            <!-- CLOSE                                               -->
+            <!-- CLOSE                                             -->
             <!-- ================================================= -->
 
             <button
@@ -1121,10 +1113,10 @@
               (click)="openCloseModal(selectedRequest()!)"
               [disabled]="isSubmitting()"
               title="Close Request"
-              class="group/request-close relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-emerald-300/35 bg-emerald-500/[0.10] text-emerald-200 shadow-[inset_0_1px_1px_rgba(255,255,255,0.10)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-[1px] hover:border-emerald-300/70 hover:bg-emerald-500/[0.18] hover:text-white hover:shadow-[0_0_18px_rgba(16,185,129,0.22)] active:scale-[0.94] disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto sm:px-2.5"
+              class="group/request-close flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-300/20 bg-[#164936] text-emerald-200 transition-all duration-200 hover:-translate-y-[1px] hover:border-emerald-200/50 hover:bg-[#1D6047] hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto sm:px-2.5"
             >
               <svg
-                class="relative z-10 h-4 w-4 transition-transform duration-300 group-hover/request-close:scale-110"
+                class="h-4 w-4 transition-transform duration-200 group-hover/request-close:scale-110"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -1141,17 +1133,17 @@
             </button>
 
             <!-- ================================================= -->
-            <!-- DISMISS                                             -->
+            <!-- DISMISS                                           -->
             <!-- ================================================= -->
 
             <button
               type="button"
               (click)="closeDetails()"
               title="Dismiss"
-              class="group/dismiss flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.10] bg-white/[0.045] text-white/45 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] backdrop-blur-xl transition-all duration-300 hover:border-violet-300/35 hover:bg-violet-500/[0.10] hover:text-white hover:shadow-[0_0_18px_rgba(139,92,246,0.18)] active:scale-[0.94]"
+              class="group/dismiss flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-violet-200/15 bg-[#51218A] text-violet-100/65 transition-all duration-200 hover:-translate-y-[1px] hover:border-violet-100/30 hover:bg-[#63309D] hover:text-white active:scale-95"
             >
               <svg
-                class="h-4 w-4 transition-transform duration-300 group-hover/dismiss:rotate-90"
+                class="h-4 w-4 transition-transform duration-200 group-hover/dismiss:rotate-90"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -1167,7 +1159,7 @@
           </div>
 
           <!-- ================================================= -->
-          <!-- DEFAULT DISMISS                                    -->
+          <!-- DEFAULT DISMISS                                   -->
           <!-- ================================================= -->
 
           <button
@@ -1175,10 +1167,10 @@
             type="button"
             (click)="closeDetails()"
             title="Dismiss"
-            class="group/dismiss absolute right-3 top-3 z-[600] flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.10] bg-white/[0.045] text-white/45 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] backdrop-blur-xl transition-all duration-300 hover:border-violet-300/35 hover:bg-violet-500/[0.10] hover:text-white hover:shadow-[0_0_18px_rgba(139,92,246,0.18)] active:scale-[0.94] sm:right-4 sm:top-4"
+            class="group/dismiss absolute right-3 top-3 z-[600] flex h-9 w-9 items-center justify-center rounded-xl border border-violet-200/15 bg-[#51218A] text-violet-100/65 transition-all duration-200 hover:-translate-y-[1px] hover:border-violet-100/30 hover:bg-[#63309D] hover:text-white active:scale-95 sm:right-4 sm:top-4"
           >
             <svg
-              class="h-5 w-5 transition-transform duration-300 group-hover/dismiss:rotate-90"
+              class="h-5 w-5 transition-transform duration-200 group-hover/dismiss:rotate-90"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -1196,12 +1188,8 @@
           <!-- HEADER CONTENT                                    -->
           <!-- ================================================= -->
 
-          <div
-            class="relative z-10 px-4 pb-3 pt-3 pr-[125px] sm:px-5 sm:pb-4 sm:pt-4 sm:pr-[155px]"
-          >
-            <!-- ================================================= -->
-            <!-- REQUEST ID                                         -->
-            <!-- ================================================= -->
+          <div class="relative px-4 pb-3 pt-3 pr-[125px] sm:px-5 sm:pb-4 sm:pt-4 sm:pr-[155px]">
+            <!-- REQUEST ID -->
 
             <div
               class="font-mono text-[9px] font-bold tracking-[0.12em] text-violet-200/65 sm:text-[10px]"
@@ -1209,9 +1197,7 @@
               REQ-{{ selectedRequest()?.id }}
             </div>
 
-            <!-- ================================================= -->
-            <!-- TITLE                                              -->
-            <!-- ================================================= -->
+            <!-- TITLE -->
 
             <h3
               class="mt-0.5 max-w-full truncate text-base font-bold leading-tight text-white sm:text-lg"
@@ -1219,17 +1205,23 @@
             >
               {{ selectedRequest()?.title }}
             </h3>
+
             <!-- STATUS / DEPARTMENT -->
+
             <div class="mt-2 flex min-w-0 items-center gap-2">
+              <!-- STATUS -->
+
               <span
-                class="max-w-[220px] truncate rounded-full border border-violet-300/25 bg-violet-500/[0.10] px-2.5 py-1 text-[9px] font-bold uppercase tracking-wide text-violet-200 sm:max-w-[300px]"
+                class="max-w-[220px] truncate rounded-full border border-violet-200/20 bg-[#54258B] px-2.5 py-1 text-[9px] font-bold uppercase tracking-wide text-violet-100 sm:max-w-[300px]"
               >
                 {{ selectedRequest()?.status?.replaceAll('_', ' ') }}
               </span>
 
+              <!-- DEPARTMENT -->
+
               <span
                 *ngIf="selectedRequest()?.department"
-                class="max-w-[180px] truncate rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-1 text-[9px] font-medium text-white/55"
+                class="max-w-[180px] truncate rounded-full border border-white/[0.08] bg-[#291044] px-2.5 py-1 text-[9px] font-medium text-white/60"
               >
                 {{ selectedRequest()?.department }}
               </span>
@@ -1245,9 +1237,9 @@
               <!-- ================================================= -->
 
               <div
-                class="min-w-0 rounded-xl border border-white/[0.10] bg-white/[0.055] px-2.5 py-1.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)] backdrop-blur-xl transition-all duration-300 hover:border-violet-300/25 hover:bg-violet-500/[0.07]"
+                class="min-w-0 rounded-xl border border-violet-300/[0.12] bg-[#180B31] px-2.5 py-1.5 shadow-[0_4px_12px_rgba(10,3,25,0.22)] transition-colors duration-200 hover:border-violet-300/25 hover:bg-[#1D0D39]"
               >
-                <p class="text-[8px] font-bold uppercase tracking-[0.12em] text-white/40">
+                <p class="text-[8px] font-bold uppercase tracking-[0.12em] text-violet-200/45">
                   Assignee
                 </p>
 
@@ -1266,7 +1258,7 @@
                         (selectedRequest()?.assignee || 'U') +
                         '&background=0ea5e9&color=fff&size=64'
                     "
-                    class="h-6 w-6 shrink-0 rounded-full border border-white/30 object-cover shadow-[0_0_8px_rgba(14,165,233,0.25)]"
+                    class="h-6 w-6 shrink-0 rounded-full border border-violet-200/20 object-cover"
                     alt="Assignee"
                   />
 
@@ -1281,9 +1273,9 @@
               <!-- ================================================= -->
 
               <div
-                class="min-w-0 rounded-xl border border-white/[0.10] bg-white/[0.055] px-2.5 py-1.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.07)] backdrop-blur-xl transition-all duration-300 hover:border-violet-300/25 hover:bg-violet-500/[0.07]"
+                class="min-w-0 rounded-xl border border-violet-300/[0.12] bg-[#180B31] px-2.5 py-1.5 shadow-[0_4px_12px_rgba(10,3,25,0.22)] transition-colors duration-200 hover:border-violet-300/25 hover:bg-[#1D0D39]"
               >
-                <p class="text-[8px] font-bold uppercase tracking-[0.12em] text-white/40">
+                <p class="text-[8px] font-bold uppercase tracking-[0.12em] text-violet-200/45">
                   Department
                 </p>
 
@@ -1299,7 +1291,7 @@
 
             <div
               *ngIf="isWaitingRequesterApproval(selectedRequest())"
-              class="mt-2.5 flex items-start gap-2 rounded-xl border border-amber-300/25 bg-amber-500/[0.07] px-2.5 py-2 text-[9px] leading-relaxed text-amber-100/75 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)]"
+              class="mt-2.5 flex items-start gap-2 rounded-xl border border-amber-300/20 bg-[#5A3B16] px-2.5 py-2 text-[9px] leading-relaxed text-amber-100/80"
             >
               <svg
                 class="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300"
@@ -1327,7 +1319,7 @@
         <!-- DESCRIPTION + CHAT -->
         <!-- ================================================= -->
 
-        <div class="relative z-10 bg-black/[0.08] p-4 sm:p-6">
+        <div class="relative z-10 bg-black/[0.08] p-4 sm:p-6 mb-36">
           <!-- ================================================= -->
           <!-- DESCRIPTION -->
           <!-- ================================================= -->

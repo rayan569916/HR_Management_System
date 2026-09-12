@@ -528,7 +528,7 @@ export class Form implements OnInit, OnDestroy {
       this.stopCamera();
       this.humanVerificationOpen = false;
       this.showToast('Human verification completed.', 'success');
-      
+
       this.cdr.detectChanges();
       this.submitForm();
     }, 'image/jpeg', 0.92);
@@ -668,7 +668,7 @@ export class Form implements OnInit, OnDestroy {
       const reader = new FileReader();
       reader.onload = () => { this.iqamaPhotoPreview = reader.result; };
       reader.readAsDataURL(processedFile);
-          this.cdr.detectChanges();
+      this.cdr.detectChanges();
     };
 
     if (file.type.startsWith('image/')) {
@@ -848,7 +848,7 @@ export class Form implements OnInit, OnDestroy {
   private showToast(message: string, type: 'error' | 'success' | 'info'): void {
     this.toastMessage = message;
     this.toastType = type;
- 
+
     if (this.toastTimer) clearTimeout(this.toastTimer);
     this.toastTimer = setTimeout(() => {
       this.toastMessage = '';
@@ -889,9 +889,20 @@ export class Form implements OnInit, OnDestroy {
       state: v.state,
       realDob: v.realDob,
       legalDob: v.legalDob,
-      salaryExpectation: v.salaryExpectation ? Number(v.salaryExpectation) : null,
-      lastSalarySar: v.lastSalarySar ? Number(v.lastSalarySar) : null,
-      yearsExperienceSaudi: v.yearsExperienceSaudi ? Number(v.yearsExperienceSaudi) : null,
+      salaryExpectation:
+        v.salaryExpectation != null && v.salaryExpectation !== ''
+          ? Number(v.salaryExpectation)
+          : 0,
+
+      lastSalarySar:
+        v.lastSalarySar != null && v.lastSalarySar !== ''
+          ? Number(v.lastSalarySar)
+          : 0,
+
+      yearsExperienceSaudi:
+        v.yearsExperienceSaudi != null && v.yearsExperienceSaudi !== ''
+          ? Number(v.yearsExperienceSaudi)
+          : 0,
       carAvailable: v.carAvailable,
       carType: v.carType,
       gender: v.gender,
