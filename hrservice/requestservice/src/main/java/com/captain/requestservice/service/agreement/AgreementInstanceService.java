@@ -869,6 +869,10 @@ public class AgreementInstanceService {
         if (agreement.getCreatedBy() != null && agreement.getCreatedBy().equals(userId)) {
             return true;
         }
+        // CEO can access any agreement regardless of its current stage or status
+        if (hasPermission(userId, CEO_SECTION_PERMISSION)) {
+            return true;
+        }
         PayrollPermissionCode permission = getEffectiveStagePermission(agreement);
         return permission != null && hasPermission(userId, permission);
     }
