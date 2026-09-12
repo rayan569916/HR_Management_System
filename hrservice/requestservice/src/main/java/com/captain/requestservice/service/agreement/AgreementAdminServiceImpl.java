@@ -53,7 +53,7 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
         template.setActive(request.isActive());
         template.setCreatedBy(userId);
         applyWorkflow(template, request.getWorkflowId());
-        
+
         template = templateRepository.save(template);
         return mapToTemplateResponse(template);
     }
@@ -61,13 +61,14 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
     @Override
     @Transactional
     public TemplateResponse updateTemplate(Long id, TemplateRequest request) {
-        AgreementTemplate template = templateRepository.findById(id).orElseThrow(() -> new RuntimeException("Template not found"));
+        AgreementTemplate template = templateRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Template not found"));
         template.setName(request.getName());
         template.setDescription(request.getDescription());
         template.setCategory(request.getCategory());
         template.setActive(request.isActive());
         applyWorkflow(template, request.getWorkflowId());
-        
+
         template = templateRepository.save(template);
         return mapToTemplateResponse(template);
     }
@@ -81,7 +82,8 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
     @Override
     @Transactional(readOnly = true)
     public TemplateResponse getTemplateById(Long id) {
-        return templateRepository.findById(id).map(this::mapToTemplateResponse).orElseThrow(() -> new RuntimeException("Template not found"));
+        return templateRepository.findById(id).map(this::mapToTemplateResponse)
+                .orElseThrow(() -> new RuntimeException("Template not found"));
     }
 
     @Override
@@ -100,8 +102,10 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
     @Override
     @Transactional(readOnly = true)
     public List<AgreementListResponse> getAllAgreements(Long userId) {
-        boolean hasAdminAccess = userPermissionRepository.existsByUserIdAndPermissionCode(userId, PayrollPermissionCode.AGREEMENT_EDIT_ADMIN_SECTION)
-                || userPermissionRepository.existsByUserIdAndPermissionCode(userId, PayrollPermissionCode.AGREEMENT_EDIT_CEO_SECTION);
+        boolean hasAdminAccess = userPermissionRepository.existsByUserIdAndPermissionCode(userId,
+                PayrollPermissionCode.AGREEMENT_EDIT_ADMIN_SECTION)
+                || userPermissionRepository.existsByUserIdAndPermissionCode(userId,
+                        PayrollPermissionCode.AGREEMENT_EDIT_CEO_SECTION);
         List<Agreement> agreements;
         if (hasAdminAccess) {
             agreements = agreementRepository.findAllByOrderByIdDesc();
@@ -114,25 +118,24 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
                 .collect(Collectors.toSet());
         Map<Long, String> createdByUserNames = userRepository.findByIdIn(createdByUserIds).stream()
                 .collect(Collectors.toMap(User::getId, User::getFullName));
-        
-    return agreements.stream()
-            .map(agreement -> {
-                AgreementListResponse response =
-                        mapToAgreementListResponse(agreement, userId);
 
-                response.setCreatedByName(
-                        createdByUserNames.get(agreement.getCreatedBy())
-                );
+        return agreements.stream()
+                .map(agreement -> {
+                    AgreementListResponse response = mapToAgreementListResponse(agreement, userId);
 
-                return response;
-            })
-            .collect(Collectors.toList());
+                    response.setCreatedByName(
+                            createdByUserNames.get(agreement.getCreatedBy()));
+
+                    return response;
+                })
+                .collect(Collectors.toList());
     }
 
     @Override
     @Transactional
     public void archiveTemplate(Long id) {
-        AgreementTemplate template = templateRepository.findById(id).orElseThrow(() -> new RuntimeException("Template not found"));
+        AgreementTemplate template = templateRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Template not found"));
         template.setActive(false);
         templateRepository.save(template);
     }
@@ -146,8 +149,7 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
         if (agreementRepository.existsByTemplateVersion_Template_Id(id)) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
-                    "Cannot delete a template that is used by existing agreements. Archive it instead."
-            );
+                    "Cannot delete a template that is used by existing agreements. Archive it instead.");
         }
 
         List<AgreementPlaceholder> placeholders = placeholderRepository.findByTemplateId(id);
@@ -179,7 +181,7 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
         } catch (IOException e) {
             throw new RuntimeException("Could not create upload directory", e);
         }
-        
+
         String filename = UUID.randomUUID().toString() + "_" + file.getOriginalFilename();
         Path targetPath = Paths.get(uploadDir).resolve(filename);
         try {
@@ -187,7 +189,7 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
         } catch (IOException e) {
             throw new RuntimeException("Failed to store file", e);
         }
-        
+
         Set<String> parsedPlaceholders = docxParserService.extractPlaceholders(file);
 
         // Scope all placeholders to this specific template to avoid conflicts
@@ -200,7 +202,8 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
 
         for (String parsed : parsedPlaceholders) {
             if (existingByName.containsKey(parsed)) {
-                // Placeholder already exists for this template — keep existing config (section, inputType, etc.)
+                // Placeholder already exists for this template — keep existing config (section,
+                // inputType, etc.)
                 reusedPlaceholders.add(parsed);
             } else {
                 // Create new placeholder scoped to this template
@@ -216,7 +219,8 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
             }
         }
 
-        // Mark removed placeholders (were in template before but no longer in DOCX) as inactive
+        // Mark removed placeholders (were in template before but no longer in DOCX) as
+        // inactive
         Set<String> removedPlaceholders = new HashSet<>();
         for (Map.Entry<String, AgreementPlaceholder> entry : existingByName.entrySet()) {
             if (!parsedPlaceholders.contains(entry.getKey())) {
@@ -225,24 +229,25 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
                 placeholderRepository.save(entry.getValue());
             }
         }
-        
+
         AgreementTemplateVersion version = new AgreementTemplateVersion();
         version.setTemplate(template);
-        version.setVersionNumber(template.getCurrentVersion() != null ? template.getCurrentVersion().getVersionNumber() + 1 : 1);
+        version.setVersionNumber(
+                template.getCurrentVersion() != null ? template.getCurrentVersion().getVersionNumber() + 1 : 1);
         version.setDocxFilePath(targetPath.toString());
         version.setCreatedBy(userId);
         versionRepository.save(version);
-        
+
         template.setCurrentVersion(version);
         templateRepository.save(template);
-        
+
         DocxUploadResponse response = new DocxUploadResponse();
         response.setTemplateVersionId(version.getId());
         response.setNewPlaceholders(newPlaceholders);
         response.setExistingPlaceholders(reusedPlaceholders);
         response.setRemovedPlaceholders(removedPlaceholders);
         response.setMessage("DOCX uploaded and parsed successfully.");
-        
+
         return response;
     }
 
@@ -279,7 +284,7 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
         } catch (IOException e) {
             throw new RuntimeException("Could not create upload directory", e);
         }
-        
+
         String filename = UUID.randomUUID().toString() + "_" + file.getOriginalFilename();
         Path targetPath = Paths.get(uploadDir).resolve(filename);
         try {
@@ -346,7 +351,8 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
 
     @Override
     public List<SectionResponse> getTemplateSections(Long templateId) {
-        return sectionRepository.findByTemplateIdOrderByDisplayOrderAsc(templateId).stream().map(this::mapToSectionResponse).collect(Collectors.toList());
+        return sectionRepository.findByTemplateIdOrderByDisplayOrderAsc(templateId).stream()
+                .map(this::mapToSectionResponse).collect(Collectors.toList());
     }
 
     @Override
@@ -376,7 +382,8 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
 
     @Override
     public List<PlaceholderResponse> getAllPlaceholders() {
-        return placeholderRepository.findAll().stream().map(this::mapToPlaceholderResponse).collect(Collectors.toList());
+        return placeholderRepository.findAll().stream().map(this::mapToPlaceholderResponse)
+                .collect(Collectors.toList());
     }
 
     @Override
@@ -407,20 +414,21 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
         workflow.setName(request.getName());
         workflow.setDescription(request.getDescription());
         workflow.setActive(request.isActive());
-        
-        List<AgreementWorkflowStage> stages = (request.getStages() == null ? java.util.List.<WorkflowStageRequest>of() : request.getStages()).stream().map(s -> {
-            AgreementWorkflowStage stage = new AgreementWorkflowStage();
-            stage.setWorkflow(workflow);
-            stage.setName(s.getName());
-            stage.setStageOrder(s.getStageOrder());
-            stage.setPermissionRequired(s.getPermissionRequired());
-            stage.setCanReturn(s.isCanReturn());
-            stage.setCanApprove(s.isCanApprove());
-            stage.setCanReject(s.isCanReject());
-            return stage;
-        }).collect(Collectors.toList());
+
+        List<AgreementWorkflowStage> stages = (request.getStages() == null ? java.util.List.<WorkflowStageRequest>of()
+                : request.getStages()).stream().map(s -> {
+                    AgreementWorkflowStage stage = new AgreementWorkflowStage();
+                    stage.setWorkflow(workflow);
+                    stage.setName(s.getName());
+                    stage.setStageOrder(s.getStageOrder());
+                    stage.setPermissionRequired(s.getPermissionRequired());
+                    stage.setCanReturn(s.isCanReturn());
+                    stage.setCanApprove(s.isCanApprove());
+                    stage.setCanReject(s.isCanReject());
+                    return stage;
+                }).collect(Collectors.toList());
         workflow.setStages(stages);
-        
+
         AgreementWorkflow savedWorkflow = workflowRepository.save(workflow);
         return mapToWorkflowResponse(savedWorkflow);
     }
@@ -432,20 +440,21 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
         workflow.setName(request.getName());
         workflow.setDescription(request.getDescription());
         workflow.setActive(request.isActive());
-        
+
         workflow.getStages().clear();
-        if (request.getStages() != null) for (WorkflowStageRequest s : request.getStages()) {
-            AgreementWorkflowStage stage = new AgreementWorkflowStage();
-            stage.setWorkflow(workflow);
-            stage.setName(s.getName());
-            stage.setStageOrder(s.getStageOrder());
-            stage.setPermissionRequired(s.getPermissionRequired());
-            stage.setCanReturn(s.isCanReturn());
-            stage.setCanApprove(s.isCanApprove());
-            stage.setCanReject(s.isCanReject());
-            workflow.getStages().add(stage);
-        }
-        
+        if (request.getStages() != null)
+            for (WorkflowStageRequest s : request.getStages()) {
+                AgreementWorkflowStage stage = new AgreementWorkflowStage();
+                stage.setWorkflow(workflow);
+                stage.setName(s.getName());
+                stage.setStageOrder(s.getStageOrder());
+                stage.setPermissionRequired(s.getPermissionRequired());
+                stage.setCanReturn(s.isCanReturn());
+                stage.setCanApprove(s.isCanApprove());
+                stage.setCanReject(s.isCanReject());
+                workflow.getStages().add(stage);
+            }
+
         AgreementWorkflow savedWorkflow = workflowRepository.save(workflow);
         return mapToWorkflowResponse(savedWorkflow);
     }
@@ -464,7 +473,7 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
     @Transactional
     public void deleteAgreement(Long agreementId, Long userId) {
         Agreement agreement = agreementRepository.findById(agreementId)
-        .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Agreement not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Agreement not found"));
         List<AgreementFieldValue> fieldValues = fieldValueRepository.findByAgreementId(agreementId);
         fieldValueRepository.deleteAll(fieldValues);
 
@@ -476,9 +485,10 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
         deleteFileIfExists(agreement.getGeneratedPdfPath());
         agreementRepository.delete(agreement);
     }
-    
+
     private void deleteFileIfExists(String filePath) {
-        if (filePath == null || filePath.isBlank()) return;
+        if (filePath == null || filePath.isBlank())
+            return;
         try {
             Path path = Paths.get(filePath);
             Files.deleteIfExists(path);
@@ -486,7 +496,7 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
             // Log but do not fail the transaction; file may already be gone
             System.err.println("Warning: could not delete file at path: " + filePath + " – " + e.getMessage());
         }
-    } 
+    }
 
     // --- Mappers ---
     private void applyWorkflow(AgreementTemplate template, Long workflowId) {
@@ -545,8 +555,7 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
         response.setTemplateName(
                 entity.getTemplateVersion() != null && entity.getTemplateVersion().getTemplate() != null
                         ? entity.getTemplateVersion().getTemplate().getName()
-                        : null
-        );
+                        : null);
         return response;
     }
 
@@ -574,16 +583,25 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
             return agreement.getCurrentStage().getName();
         }
         PayrollPermissionCode permission = getAgreementStagePermission(agreement);
-        if (PayrollPermissionCode.AGREEMENT_EDIT_USER_SECTION.equals(permission)) return "User Section";
-        if (PayrollPermissionCode.AGREEMENT_EDIT_ADMIN_SECTION.equals(permission)) return "Admin Section";
-        if (PayrollPermissionCode.AGREEMENT_EDIT_CEO_SECTION.equals(permission)) return "CEO Approval";
-        if ("COMPLETED".equals(agreement.getStatus())) return "Completed";
-        if ("REJECTED".equals(agreement.getStatus())) return "Rejected";
+        if (PayrollPermissionCode.AGREEMENT_EDIT_USER_SECTION.equals(permission))
+            return "User Section";
+        if (PayrollPermissionCode.AGREEMENT_EDIT_ADMIN_SECTION.equals(permission))
+            return "Admin Section";
+        if (PayrollPermissionCode.AGREEMENT_EDIT_CEO_SECTION.equals(permission))
+            return "CEO Approval";
+        if ("COMPLETED".equals(agreement.getStatus()))
+            return "Completed";
+        if ("REJECTED".equals(agreement.getStatus()))
+            return "Rejected";
         return null;
     }
 
     private boolean canOpenAgreement(Agreement agreement, Long userId) {
         if (agreement.getCreatedBy() != null && agreement.getCreatedBy().equals(userId)) {
+            return true;
+        }
+        // CEO can access any agreement regardless of its current stage or status
+        if (hasPermission(userId, PayrollPermissionCode.AGREEMENT_EDIT_CEO_SECTION)) {
             return true;
         }
         PayrollPermissionCode permission = getAgreementStagePermission(agreement);
@@ -594,7 +612,8 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
         return "COMPLETED".equals(agreement.getStatus())
                 && agreement.getCreatedBy() != null
                 && agreement.getCreatedBy().equals(userId)
-                && userPermissionRepository.existsByUserIdAndPermissionCode(userId, PayrollPermissionCode.AGREEMENT_EDIT_USER_SECTION);
+                && userPermissionRepository.existsByUserIdAndPermissionCode(userId,
+                        PayrollPermissionCode.AGREEMENT_EDIT_USER_SECTION);
     }
 
     private PayrollPermissionCode parsePermission(String permission) {
@@ -607,7 +626,7 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
             return null;
         }
     }
-    
+
     private void updateSectionEntity(AgreementSection section, SectionRequest request) {
         section.setName(request.getName());
         section.setDisplayOrder(request.getDisplayOrder());
@@ -632,7 +651,7 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
         }
         return response;
     }
-    
+
     private void updatePlaceholderEntity(AgreementPlaceholder placeholder, PlaceholderRequest request) {
         placeholder.setName(request.getName());
         placeholder.setDisplayName(request.getDisplayName());
@@ -661,9 +680,12 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
         response.setDisplayName(entity.getDisplayName());
         response.setDescription(entity.getDescription());
         if (entity.getSections() != null && !entity.getSections().isEmpty()) {
-            response.setSections(entity.getSections().stream().map(this::mapToSectionResponse).collect(Collectors.toList()));
-            response.setSectionIds(entity.getSections().stream().map(AgreementSection::getId).collect(Collectors.toList()));
-            response.setSectionNames(entity.getSections().stream().map(AgreementSection::getName).collect(Collectors.toList()));
+            response.setSections(
+                    entity.getSections().stream().map(this::mapToSectionResponse).collect(Collectors.toList()));
+            response.setSectionIds(
+                    entity.getSections().stream().map(AgreementSection::getId).collect(Collectors.toList()));
+            response.setSectionNames(
+                    entity.getSections().stream().map(AgreementSection::getName).collect(Collectors.toList()));
         } else {
             response.setSections(new java.util.ArrayList<>());
             response.setSectionIds(new java.util.ArrayList<>());
@@ -683,17 +705,18 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
         }
         return response;
     }
-    
+
     private WorkflowResponse mapToWorkflowResponse(AgreementWorkflow entity) {
         WorkflowResponse response = new WorkflowResponse();
         response.setId(entity.getId());
         response.setName(entity.getName());
         response.setDescription(entity.getDescription());
         response.setActive(entity.isActive());
-        response.setStages(entity.getStages().stream().map(this::mapToWorkflowStageResponse).collect(Collectors.toList()));
+        response.setStages(
+                entity.getStages().stream().map(this::mapToWorkflowStageResponse).collect(Collectors.toList()));
         return response;
     }
-    
+
     private WorkflowStageResponse mapToWorkflowStageResponse(AgreementWorkflowStage entity) {
         WorkflowStageResponse response = new WorkflowStageResponse();
         response.setId(entity.getId());
@@ -704,5 +727,9 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
         response.setCanApprove(entity.isCanApprove());
         response.setCanReject(entity.isCanReject());
         return response;
+    }
+
+    private boolean hasPermission(Long userId, PayrollPermissionCode permission) {
+        return permission != null && userPermissionRepository.existsByUserIdAndPermissionCode(userId, permission);
     }
 }
