@@ -609,10 +609,24 @@ public class AgreementAdminServiceImpl implements AgreementAdminService {
     }
 
     private boolean canDownloadAgreement(Agreement agreement, Long userId) {
-        return "COMPLETED".equals(agreement.getStatus())
-                && agreement.getCreatedBy() != null
+
+        // Only completed agreements can be downloaded
+        if (!"COMPLETED".equals(agreement.getStatus())) {
+            return false;
+        }
+
+        // CEO can download any completed agreement
+        if (hasPermission(
+                userId,
+                PayrollPermissionCode.AGREEMENT_EDIT_CEO_SECTION)) {
+            return true;
+        }
+
+        // Normal user can download their own completed agreement
+        return agreement.getCreatedBy() != null
                 && agreement.getCreatedBy().equals(userId)
-                && userPermissionRepository.existsByUserIdAndPermissionCode(userId,
+                && hasPermission(
+                        userId,
                         PayrollPermissionCode.AGREEMENT_EDIT_USER_SECTION);
     }
 
