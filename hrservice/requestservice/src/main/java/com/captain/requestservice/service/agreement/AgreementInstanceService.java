@@ -9,14 +9,15 @@ import com.captain.requestservice.repository.UserRepository;
 import com.captain.requestservice.repository.agreement.*;
 import com.captain.requestservice.service.WebPushService;
 import lombok.RequiredArgsConstructor;
+
 import org.docx4j.Docx4J;
 import org.docx4j.XmlUtils;
 import org.docx4j.TraversalUtil;
-import org.docx4j.convert.out.ConversionFeatures;
-import org.docx4j.convert.out.FOSettings;
+// import org.docx4j.convert.out.ConversionFeatures;
+// import org.docx4j.convert.out.FOSettings;
 import org.docx4j.dml.CTBlip;
 import org.docx4j.dml.wordprocessingDrawing.Inline;
-import org.docx4j.fonts.BestMatchingMapper;
+// import org.docx4j.fonts.BestMatchingMapper;
 import org.docx4j.openpackaging.packages.WordprocessingMLPackage;
 import org.docx4j.openpackaging.parts.WordprocessingML.BinaryPartAbstractImage;
 import org.docx4j.relationships.Relationship;
@@ -37,14 +38,16 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
-
+import org.springframework.beans.factory.annotation.Value;
 import java.io.OutputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Base64;
 import java.util.Comparator;
@@ -83,10 +86,12 @@ public class AgreementInstanceService {
     private final UserRepository userRepository;
     private final AgreementSectionDataRepository sectionDataRepository;
 
+    @Value ("${document.libreoffice.path:libreoffice}")
+    private String libreOfficePath;
+
     @Transactional(readOnly = true)
     public List<TemplateResponse> getAvailableTemplates(Long userId, String categoryFilter) {
         requireAnyPermission(userId, PayrollPermissionCode.AGREEMENT_CREATE, USER_SECTION_PERMISSION);
-
 
         // Determine which categories this user has been granted access to.
         // CEO/admin users with no specific category grants see all templates.
@@ -95,18 +100,23 @@ public class AgreementInstanceService {
         return templateRepository.findAll().stream()
                 .filter(AgreementTemplate::isActive)
                 .filter(template -> template.getCurrentVersion() != null)
-                .filter(template -> categoryFilter == null || categoryFilter.isBlank() || categoryFilter.equals(template.getCategory()))
-                // If the user has specific category grants, only show templates from those categories.
-                // If no grants are recorded, fall back to showing nothing so the CEO must explicitly grant.
+                .filter(template -> categoryFilter == null || categoryFilter.isBlank()
+                        || categoryFilter.equals(template.getCategory()))
+                // If the user has specific category grants, only show templates from those
+                // categories.
+                // If no grants are recorded, fall back to showing nothing so the CEO must
+                // explicitly grant.
                 // Admins/CEOs who also have CEO_SECTION_PERMISSION bypass the filter entirely.
                 .filter(template -> {
-                    if (hasPermission(userId, CEO_SECTION_PERMISSION) || hasPermission(userId, ADMIN_SECTION_PERMISSION)) {
+                    if (hasPermission(userId, CEO_SECTION_PERMISSION)
+                            || hasPermission(userId, ADMIN_SECTION_PERMISSION)) {
                         return true; // admins and CEOs see everything
                     }
                     if (allowedCategoryIds.isEmpty()) {
                         return false; // regular users with no grants see nothing
                     }
-                    // Match by category name stored on the template against the allowed category ids
+                    // Match by category name stored on the template against the allowed category
+                    // ids
                     return categoryRepository.findAll().stream()
                             .filter(cat -> allowedCategoryIds.contains(cat.getId()))
                             .anyMatch(cat -> cat.getName().equals(template.getCategory()));
@@ -149,7 +159,8 @@ public class AgreementInstanceService {
         PayrollPermissionCode stagePermission = getEffectiveStagePermission(agreement);
         PayrollPermissionCode sectionPermission = parsePermission(section.getPermissionRequired());
         if (sectionPermission == null || !sectionPermission.equals(stagePermission)) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "This section is not editable in the current agreement stage");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+                    "This section is not editable in the current agreement stage");
         }
         requirePermission(userId, sectionPermission);
 
@@ -157,16 +168,21 @@ public class AgreementInstanceService {
             String placeholderName = entry.getKey();
             String value = entry.getValue();
 
-            Long templateId = agreement.getTemplateVersion() != null && agreement.getTemplateVersion().getTemplate() != null
-                    ? agreement.getTemplateVersion().getTemplate().getId() : null;
+            Long templateId = agreement.getTemplateVersion() != null
+                    && agreement.getTemplateVersion().getTemplate() != null
+                            ? agreement.getTemplateVersion().getTemplate().getId()
+                            : null;
             Optional<AgreementPlaceholder> placeholderOpt = templateId != null
                     ? placeholderRepository.findByNameAndTemplateId(placeholderName, templateId)
                     : java.util.Optional.empty();
-            if (placeholderOpt.isEmpty()) continue;
+            if (placeholderOpt.isEmpty())
+                continue;
 
             AgreementPlaceholder placeholder = placeholderOpt.get();
-            if (placeholder.getSections() == null || placeholder.getSections().stream().noneMatch(s -> s.getId().equals(section.getId()))) {
-                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Placeholder does not belong to the specified section");
+            if (placeholder.getSections() == null
+                    || placeholder.getSections().stream().noneMatch(s -> s.getId().equals(section.getId()))) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                        "Placeholder does not belong to the specified section");
             }
 
             PayrollPermissionCode fieldPermission = parsePermission(placeholder.getPermissionRequired());
@@ -279,7 +295,8 @@ public class AgreementInstanceService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Agreement is not completed");
         }
         if (!canDownloadAgreement(agreement, userId)) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "User does not have permission to download this agreement");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+                    "User does not have permission to download this agreement");
         }
         if (agreement.getGeneratedDocxPath() == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Generated document not found");
@@ -303,7 +320,8 @@ public class AgreementInstanceService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Agreement is not completed");
         }
         if (!canDownloadAgreement(agreement, userId)) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "User does not have permission to download this agreement");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+                    "User does not have permission to download this agreement");
         }
         if (agreement.getGeneratedDocxPath() == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Generated document not found");
@@ -320,11 +338,13 @@ public class AgreementInstanceService {
             }
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Generated PDF document not readable");
         } catch (MalformedURLException e) {
-            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Generated PDF document path is invalid");
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
+                    "Generated PDF document path is invalid");
         } catch (Exception e) {
             System.err.println("AgreementInstanceService: Failed to generate or read PDF for agreement " + agreementId);
             e.printStackTrace();
-            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to generate or read PDF: " + e.getMessage());
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
+                    "Failed to generate or read PDF: " + e.getMessage());
         }
     }
 
@@ -402,7 +422,7 @@ public class AgreementInstanceService {
         return "Category deactivated successfully";
     }
 
-    public String activateCategory(Long categoryId,Long userId) {
+    public String activateCategory(Long categoryId, Long userId) {
         requirePermission(userId, CEO_SECTION_PERMISSION);
         AgreementCategory category = categoryRepository.findById(categoryId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Category not found"));
@@ -475,6 +495,7 @@ public class AgreementInstanceService {
         }
         return userCategoryAccessRepository.findCategoryIdsByUserId(userId);
     }
+
     @Transactional(readOnly = true)
     public List<Long> getMyAccessibleAgreementIds(Long userId) {
         // CEO/admin bypass: return all template IDs directly, no category lookup needed
@@ -484,13 +505,15 @@ public class AgreementInstanceService {
                     .collect(Collectors.toList());
         }
 
-        // For regular users: get their allowed category IDs → resolve to names → find matching templates
+        // For regular users: get their allowed category IDs → resolve to names → find
+        // matching templates
         List<Long> categoryIds = getMyAccessibleCategoryIds(userId);
         if (categoryIds.isEmpty()) {
             return new ArrayList<>();
         }
 
-        // findAllById is built-in to JpaRepository — no custom query needed to resolve IDs → entities
+        // findAllById is built-in to JpaRepository — no custom query needed to resolve
+        // IDs → entities
         List<String> categoryNames = categoryRepository.findAllById(categoryIds).stream()
                 .map(AgreementCategory::getName)
                 .collect(Collectors.toList());
@@ -498,22 +521,20 @@ public class AgreementInstanceService {
         return templateRepository.findByAgreementCategoryIn(categoryNames);
     }
 
-
-
     @Transactional
     public void discardAgreement(Long agreementId, Long userId) {
         Agreement agreement = findAgreement(agreementId);
 
         if (!STATUS_DRAFT.equals(agreement.getStatus())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                "Only DRAFT agreements can be discarded.");
+                    "Only DRAFT agreements can be discarded.");
         }
         if (!userId.equals(agreement.getCreatedBy())) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN,
-                "You can only discard your own draft agreements.");
+                    "You can only discard your own draft agreements.");
         }
 
-            // 1. Delete field values
+        // 1. Delete field values
         fieldValueRepository.deleteAll(fieldValueRepository.findByAgreementId(agreementId));
         // 2. Delete section data
         sectionDataRepository.deleteAll(sectionDataRepository.findByAgreementId(agreementId));
@@ -525,9 +546,10 @@ public class AgreementInstanceService {
         // 5. Delete the agreement
         agreementRepository.delete(agreement);
     }
-    
+
     private void deleteFileIfExists(String filePath) {
-        if (filePath == null || filePath.isBlank()) return;
+        if (filePath == null || filePath.isBlank())
+            return;
         try {
             Files.deleteIfExists(Paths.get(filePath));
         } catch (IOException e) {
@@ -557,22 +579,50 @@ public class AgreementInstanceService {
     }
 
     private void ensurePdfGenerated(Path docxPath, Path pdfPath) throws Exception {
-        generatePdfFromDocx(docxPath, pdfPath);
+        if (!Files.exists(pdfPath)) {
+            generatePdfFromDocx(docxPath, pdfPath);
+        }
     }
 
     private void generatePdfFromDocx(Path docxPath, Path pdfPath) throws Exception {
-        WordprocessingMLPackage wordPackage = WordprocessingMLPackage.load(docxPath.toFile());
-        wordPackage.setFontMapper(new BestMatchingMapper());
-        flattenContentControls(wordPackage);
-
-        FOSettings foSettings = Docx4J.createFOSettings();
-        foSettings.setOpcPackage(wordPackage);
-        foSettings.setApacheFopMime(Docx4J.MIME_PDF);
-        foSettings.getFeatures().remove(ConversionFeatures.PP_COMMON_CONTAINERIZATION);
-
         Files.createDirectories(pdfPath.getParent());
-        try (OutputStream os = Files.newOutputStream(pdfPath)) {
-            Docx4J.toFO(foSettings, os, Docx4J.FLAG_EXPORT_PREFER_NONXSL);
+
+        Path outputDirectory = pdfPath.getParent();
+
+        ProcessBuilder processBuilder = new ProcessBuilder(
+                libreOfficePath,
+                "--headless",
+                "--convert-to", "pdf",
+                "--outdir", outputDirectory.toAbsolutePath().toString(),
+                docxPath.toAbsolutePath().toString());
+        processBuilder.redirectErrorStream(true);
+
+        Process process = processBuilder.start();
+        String output = new String(
+                process.getInputStream().readAllBytes(),
+                java.nio.charset.StandardCharsets.UTF_8);
+        int exitCode = process.waitFor();
+
+        if (exitCode != 0) {
+            throw new RuntimeException(
+                    "LibreOffice PDF conversion failed (exit " + exitCode + "). Output: " + output);
+        }
+
+        // LibreOffice names the output file after the input file stem, e.g.
+        // agreement_1_abc123.docx → agreement_1_abc123.pdf
+        String generatedFileName = docxPath.getFileName()
+                .toString()
+                .replaceFirst("(?i)\\.docx$", ".pdf");
+        Path generatedPdf = outputDirectory.resolve(generatedFileName);
+
+        if (!Files.exists(generatedPdf)) {
+            throw new FileNotFoundException(
+                    "LibreOffice did not create the expected PDF: " + generatedPdf
+                            + ". Process output: " + output);
+        }
+
+        if (!generatedPdf.equals(pdfPath)) {
+            Files.move(generatedPdf, pdfPath, StandardCopyOption.REPLACE_EXISTING);
         }
     }
 
@@ -636,17 +686,20 @@ public class AgreementInstanceService {
         response.setActive(template.isActive());
         response.setCreatedBy(template.getCreatedBy());
         response.setCreatedDate(template.getCreatedDate());
-        response.setCurrentVersionId(template.getCurrentVersion() != null ? template.getCurrentVersion().getId() : null);
+        response.setCurrentVersionId(
+                template.getCurrentVersion() != null ? template.getCurrentVersion().getId() : null);
         return response;
     }
 
-    private void advanceToPermissionStage(Agreement agreement, PayrollPermissionCode permission, String fallbackStatus) {
+    private void advanceToPermissionStage(Agreement agreement, PayrollPermissionCode permission,
+            String fallbackStatus) {
         AgreementWorkflowStage stage = findWorkflowStageByPermission(agreement, permission);
         agreement.setCurrentStage(stage);
         agreement.setStatus(stage != null ? "IN_PROGRESS" : fallbackStatus);
     }
 
-    private AgreementWorkflowStage findWorkflowStageByPermission(Agreement agreement, PayrollPermissionCode permission) {
+    private AgreementWorkflowStage findWorkflowStageByPermission(Agreement agreement,
+            PayrollPermissionCode permission) {
         if (agreement.getWorkflow() == null || agreement.getWorkflow().getStages() == null) {
             return null;
         }
@@ -680,11 +733,16 @@ public class AgreementInstanceService {
             return agreement.getCurrentStage().getName();
         }
         PayrollPermissionCode permission = getEffectiveStagePermission(agreement);
-        if (USER_SECTION_PERMISSION.equals(permission)) return "User Section";
-        if (ADMIN_SECTION_PERMISSION.equals(permission)) return "Admin Section";
-        if (CEO_SECTION_PERMISSION.equals(permission)) return "CEO Approval";
-        if (STATUS_COMPLETED.equals(agreement.getStatus())) return "Completed";
-        if (STATUS_REJECTED.equals(agreement.getStatus())) return "Rejected";
+        if (USER_SECTION_PERMISSION.equals(permission))
+            return "User Section";
+        if (ADMIN_SECTION_PERMISSION.equals(permission))
+            return "Admin Section";
+        if (CEO_SECTION_PERMISSION.equals(permission))
+            return "CEO Approval";
+        if (STATUS_COMPLETED.equals(agreement.getStatus()))
+            return "Completed";
+        if (STATUS_REJECTED.equals(agreement.getStatus()))
+            return "Rejected";
         return null;
     }
 
@@ -703,23 +761,27 @@ public class AgreementInstanceService {
         response.setTemplateName(
                 agreement.getTemplateVersion() != null && agreement.getTemplateVersion().getTemplate() != null
                         ? agreement.getTemplateVersion().getTemplate().getName()
-                        : null
-        );
+                        : null);
 
         Map<Long, String> valuesByPlaceholderId = fieldValueRepository.findByAgreementId(agreement.getId()).stream()
                 .filter(value -> value.getPlaceholder() != null)
-                .collect(Collectors.toMap(value -> value.getPlaceholder().getId(), AgreementFieldValue::getValue, (left, right) -> right));
+                .collect(Collectors.toMap(value -> value.getPlaceholder().getId(), AgreementFieldValue::getValue,
+                        (left, right) -> right));
 
-        Long templateId = (agreement.getTemplateVersion() != null && agreement.getTemplateVersion().getTemplate() != null)
-                ? agreement.getTemplateVersion().getTemplate().getId() : null;
+        Long templateId = (agreement.getTemplateVersion() != null
+                && agreement.getTemplateVersion().getTemplate() != null)
+                        ? agreement.getTemplateVersion().getTemplate().getId()
+                        : null;
 
         List<AgreementSection> templateSections = templateId != null
                 ? sectionRepository.findByTemplateIdOrderByDisplayOrderAsc(templateId)
                 : sectionRepository.findAll();
         List<AgreementFillSectionResponse> sections = templateSections.stream()
                 .filter(AgreementSection::isVisible)
-                .sorted(Comparator.comparing(section -> section.getDisplayOrder() != null ? section.getDisplayOrder() : Integer.MAX_VALUE))
-                .map(section -> mapToFillSectionResponse(section, stagePermission, userId, valuesByPlaceholderId, templateId))
+                .sorted(Comparator.comparing(
+                        section -> section.getDisplayOrder() != null ? section.getDisplayOrder() : Integer.MAX_VALUE))
+                .map(section -> mapToFillSectionResponse(section, stagePermission, userId, valuesByPlaceholderId,
+                        templateId))
                 .filter(section -> !section.getPlaceholders().isEmpty())
                 .collect(Collectors.toList());
 
@@ -732,8 +794,7 @@ public class AgreementInstanceService {
             PayrollPermissionCode stagePermission,
             Long userId,
             Map<Long, String> valuesByPlaceholderId,
-            Long templateId
-    ) {
+            Long templateId) {
         PayrollPermissionCode sectionPermission = parsePermission(section.getPermissionRequired());
 
         AgreementFillSectionResponse response = new AgreementFillSectionResponse();
@@ -746,11 +807,16 @@ public class AgreementInstanceService {
                 && sectionPermission.equals(stagePermission)
                 && hasPermission(userId, sectionPermission));
 
-        List<AgreementFillPlaceholderResponse> placeholders = placeholderRepository.findBySectionsId(section.getId()).stream()
+        List<AgreementFillPlaceholderResponse> placeholders = placeholderRepository.findBySectionsId(section.getId())
+                .stream()
                 .filter(AgreementPlaceholder::isActive)
-                .filter(p -> templateId == null || (p.getTemplate() != null && p.getTemplate().getId().equals(templateId)))
-                .sorted(Comparator.comparing(placeholder -> placeholder.getDisplayOrder() != null ? placeholder.getDisplayOrder() : Integer.MAX_VALUE))
-                .map(placeholder -> mapToFillPlaceholderResponse(placeholder, response.isCanEdit(), userId, valuesByPlaceholderId))
+                .filter(p -> templateId == null
+                        || (p.getTemplate() != null && p.getTemplate().getId().equals(templateId)))
+                .sorted(Comparator
+                        .comparing(placeholder -> placeholder.getDisplayOrder() != null ? placeholder.getDisplayOrder()
+                                : Integer.MAX_VALUE))
+                .map(placeholder -> mapToFillPlaceholderResponse(placeholder, response.isCanEdit(), userId,
+                        valuesByPlaceholderId))
                 .collect(Collectors.toList());
 
         response.setPlaceholders(placeholders);
@@ -761,8 +827,7 @@ public class AgreementInstanceService {
             AgreementPlaceholder placeholder,
             boolean sectionCanEdit,
             Long userId,
-            Map<Long, String> valuesByPlaceholderId
-    ) {
+            Map<Long, String> valuesByPlaceholderId) {
         AgreementFillPlaceholderResponse response = new AgreementFillPlaceholderResponse();
         response.setId(placeholder.getId());
         response.setName(placeholder.getName());
@@ -784,11 +849,13 @@ public class AgreementInstanceService {
 
     private boolean canSubmitAgreement(Agreement agreement, Long userId) {
         PayrollPermissionCode permission = getEffectiveStagePermission(agreement);
-        return (USER_SECTION_PERMISSION.equals(permission) || ADMIN_SECTION_PERMISSION.equals(permission)) && hasPermission(userId, permission);
+        return (USER_SECTION_PERMISSION.equals(permission) || ADMIN_SECTION_PERMISSION.equals(permission))
+                && hasPermission(userId, permission);
     }
 
     private boolean canApproveAgreement(Agreement agreement, Long userId) {
-        return CEO_SECTION_PERMISSION.equals(getEffectiveStagePermission(agreement)) && hasPermission(userId, CEO_SECTION_PERMISSION);
+        return CEO_SECTION_PERMISSION.equals(getEffectiveStagePermission(agreement))
+                && hasPermission(userId, CEO_SECTION_PERMISSION);
     }
 
     public boolean canDownloadAgreement(Agreement agreement, Long userId) {
@@ -813,11 +880,15 @@ public class AgreementInstanceService {
     }
 
     private String getPrimaryActionLabel(Agreement agreement, Long userId) {
-        if (canDownloadAgreement(agreement, userId)) return "Download Document";
+        if (canDownloadAgreement(agreement, userId))
+            return "Download Document";
         PayrollPermissionCode permission = getEffectiveStagePermission(agreement);
-        if (USER_SECTION_PERMISSION.equals(permission) && hasPermission(userId, USER_SECTION_PERMISSION)) return "Submit to CEO";
-        if (ADMIN_SECTION_PERMISSION.equals(permission) && hasPermission(userId, ADMIN_SECTION_PERMISSION)) return "Submit to CEO";
-        if (CEO_SECTION_PERMISSION.equals(permission) && hasPermission(userId, CEO_SECTION_PERMISSION)) return "Approve Agreement";
+        if (USER_SECTION_PERMISSION.equals(permission) && hasPermission(userId, USER_SECTION_PERMISSION))
+            return "Submit to CEO";
+        if (ADMIN_SECTION_PERMISSION.equals(permission) && hasPermission(userId, ADMIN_SECTION_PERMISSION))
+            return "Submit to CEO";
+        if (CEO_SECTION_PERMISSION.equals(permission) && hasPermission(userId, CEO_SECTION_PERMISSION))
+            return "Approve Agreement";
         return null;
     }
 
@@ -846,7 +917,8 @@ public class AgreementInstanceService {
             Files.createDirectories(outputDir);
             Path outputPath = outputDir.resolve("agreement_" + agreement.getId() + "_" + UUID.randomUUID() + ".docx");
 
-            WordprocessingMLPackage wordPackage = WordprocessingMLPackage.load(Paths.get(version.getDocxFilePath()).toFile());
+            WordprocessingMLPackage wordPackage = WordprocessingMLPackage
+                    .load(Paths.get(version.getDocxFilePath()).toFile());
             replaceTextPlaceholders(wordPackage, textValuesByName);
             replaceContentControlImages(wordPackage, mediaValuesByName);
             wordPackage.save(outputPath.toFile());
@@ -857,9 +929,11 @@ public class AgreementInstanceService {
             agreement.setGeneratedDocxPath(outputPath.toString());
             agreement.setGeneratedPdfPath(pdfPath.toString());
         } catch (Exception e) {
-            System.err.println("AgreementInstanceService: Failed to generate final document for agreement " + agreement.getId());
+            System.err.println(
+                    "AgreementInstanceService: Failed to generate final document for agreement " + agreement.getId());
             e.printStackTrace();
-            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to generate final agreement document: " + e.getMessage(), e);
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
+                    "Failed to generate final agreement document: " + e.getMessage(), e);
         }
     }
 
@@ -872,48 +946,282 @@ public class AgreementInstanceService {
                 || "SIGNATURE_PAD".equals(inputType);
     }
 
-    private void replaceTextPlaceholders(WordprocessingMLPackage wordPackage, Map<String, String> valuesByName) throws Exception {
+    private void replaceTextPlaceholders(
+            WordprocessingMLPackage wordPackage,
+            Map<String, String> valuesByName) throws Exception {
+
         @SuppressWarnings("unchecked")
-        List<Object> paragraphs = wordPackage.getMainDocumentPart().getJAXBNodesViaXPath("//w:p", true);
-        ObjectFactory factory = new ObjectFactory();
+        List<Object> paragraphs = wordPackage.getMainDocumentPart()
+                .getJAXBNodesViaXPath("//w:p", true);
 
         for (Object paragraphObject : paragraphs) {
+
             Object unwrapped = XmlUtils.unwrap(paragraphObject);
+
             if (!(unwrapped instanceof P paragraph)) {
                 continue;
             }
 
             List<Text> textNodes = new ArrayList<>();
             collectTextNodes(paragraph, textNodes);
+
             if (textNodes.isEmpty()) {
                 continue;
             }
 
+            /*
+             * Build the complete visible text of the paragraph.
+             *
+             * Word can split:
+             *
+             * {{employee_name}}
+             *
+             * into:
+             *
+             * Run 1 -> {{employee_
+             * Run 2 -> name}}
+             *
+             * so we first work with the combined text.
+             */
             String original = textNodes.stream()
-                    .map(text -> text.getValue() != null ? text.getValue() : "")
+                    .map(text -> text.getValue() != null
+                            ? text.getValue()
+                            : "")
                     .collect(Collectors.joining());
+
             if (!original.contains("{{")) {
                 continue;
             }
 
             String replaced = original;
+
             for (Map.Entry<String, String> entry : valuesByName.entrySet()) {
-                replaced = replaced.replace("{{" + entry.getKey() + "}}", entry.getValue());
+
+                String placeholder = "{{" + entry.getKey() + "}}";
+
+                String value = entry.getValue() != null
+                        ? entry.getValue()
+                        : "";
+
+                replaced = replaced.replace(placeholder, value);
             }
+
             if (original.equals(replaced)) {
                 continue;
             }
 
-            paragraph.getContent().clear();
-            R run = factory.createR();
-            Text text = factory.createText();
-            text.setValue(replaced);
-            run.getContent().add(text);
-            paragraph.getContent().add(run);
+            /*
+             * IMPORTANT:
+             *
+             * Do NOT clear paragraph.getContent().
+             *
+             * Instead, distribute the replaced text back into
+             * the existing Text nodes so their parent R/RPr
+             * formatting remains intact.
+             */
+            replaceTextNodesPreservingFormatting(
+                    textNodes,
+                    original,
+                    replaced);
         }
     }
 
-    private void replaceContentControlImages(WordprocessingMLPackage wordPackage, Map<String, String> mediaValuesByName) throws Exception {
+    private void replaceTextNodesPreservingFormatting(
+            List<Text> textNodes,
+            String original,
+            String replaced) {
+
+        if (textNodes.isEmpty()) {
+            return;
+        }
+
+        /*
+         * If the entire paragraph is represented by one Text node,
+         * this is the simplest and safest case.
+         *
+         * The existing R and RPr remain untouched.
+         */
+        if (textNodes.size() == 1) {
+
+            textNodes.get(0).setValue(replaced);
+
+            return;
+        }
+
+        /*
+         * We need to determine which original characters belong
+         * to which Text node.
+         */
+        int originalPosition = 0;
+        int replacementPosition = 0;
+
+        /*
+         * Find the first actual change between original and replaced.
+         */
+        int prefixLength = 0;
+
+        while (prefixLength < original.length()
+                && prefixLength < replaced.length()
+                && original.charAt(prefixLength) == replaced.charAt(prefixLength)) {
+            prefixLength++;
+        }
+
+        /*
+         * Find the common suffix.
+         */
+        int originalSuffix = original.length();
+        int replacedSuffix = replaced.length();
+
+        while (originalSuffix > prefixLength
+                && replacedSuffix > prefixLength
+                && original.charAt(originalSuffix - 1) == replaced.charAt(replacedSuffix - 1)) {
+            originalSuffix--;
+            replacedSuffix--;
+        }
+
+        String replacementMiddle = replaced.substring(prefixLength, replacedSuffix);
+
+        int changeStart = prefixLength;
+        int changeEnd = originalSuffix;
+
+        /*
+         * Find the Text node containing the beginning
+         * of the changed region.
+         */
+        int currentStart = 0;
+
+        Text startNode = null;
+        Text endNode = null;
+
+        for (Text textNode : textNodes) {
+
+            String value = textNode.getValue() != null
+                    ? textNode.getValue()
+                    : "";
+
+            int currentEnd = currentStart + value.length();
+
+            if (startNode == null
+                    && changeStart >= currentStart
+                    && changeStart <= currentEnd) {
+                startNode = textNode;
+            }
+
+            if (changeEnd >= currentStart
+                    && changeEnd <= currentEnd) {
+                endNode = textNode;
+                break;
+            }
+
+            currentStart = currentEnd;
+        }
+
+        /*
+         * Fallback.
+         *
+         * If something unusual happened, modify only the first
+         * Text node instead of destroying the paragraph.
+         */
+        if (startNode == null) {
+            textNodes.get(0).setValue(replaced);
+            return;
+        }
+
+        if (endNode == null) {
+            endNode = startNode;
+        }
+
+        /*
+         * Rebuild the text values while keeping their original
+         * runs and run properties.
+         */
+        currentStart = 0;
+
+        boolean insertedReplacement = false;
+
+        for (Text textNode : textNodes) {
+
+            String value = textNode.getValue() != null
+                    ? textNode.getValue()
+                    : "";
+
+            int currentEnd = currentStart + value.length();
+
+            /*
+             * Completely before changed area.
+             */
+            if (currentEnd <= changeStart) {
+                currentStart = currentEnd;
+                continue;
+            }
+
+            /*
+             * Completely after changed area.
+             */
+            if (currentStart >= changeEnd) {
+
+                if (!insertedReplacement) {
+                    textNode.setValue(replacementMiddle);
+                    insertedReplacement = true;
+                }
+
+                currentStart = currentEnd;
+                continue;
+            }
+
+            /*
+             * This node overlaps the changed region.
+             */
+
+            StringBuilder newValue = new StringBuilder();
+
+            /*
+             * Keep text before placeholder.
+             */
+            if (currentStart < changeStart) {
+
+                int localEnd = Math.min(
+                        changeStart - currentStart,
+                        value.length());
+
+                newValue.append(
+                        value.substring(0, localEnd));
+            }
+
+            /*
+             * Insert replacement exactly once.
+             */
+            if (!insertedReplacement) {
+
+                newValue.append(replacementMiddle);
+
+                insertedReplacement = true;
+            }
+
+            /*
+             * Keep text after placeholder.
+             */
+            if (currentEnd > changeEnd) {
+
+                int localStart = Math.max(
+                        changeEnd - currentStart,
+                        0);
+
+                if (localStart < value.length()) {
+
+                    newValue.append(
+                            value.substring(localStart));
+                }
+            }
+
+            textNode.setValue(newValue.toString());
+
+            currentStart = currentEnd;
+        }
+    }
+
+    private void replaceContentControlImages(WordprocessingMLPackage wordPackage, Map<String, String> mediaValuesByName)
+            throws Exception {
         if (mediaValuesByName.isEmpty()) {
             return;
         }
@@ -981,16 +1289,15 @@ public class AgreementInstanceService {
             WordprocessingMLPackage wordPackage,
             SdtElement sdt,
             String placeholderName,
-            byte[] imageBytes
-    ) throws Exception {
+            byte[] imageBytes) throws Exception {
         List<CTBlip> blips = findEmbeddedBlips(sdt);
 
         BinaryPartAbstractImage imagePart = BinaryPartAbstractImage.createImagePart(
                 wordPackage,
                 wordPackage.getMainDocumentPart(),
-                imageBytes
-        );
-        Relationship relationship = wordPackage.getMainDocumentPart().getRelationshipsPart().getRel(imagePart.getPartName());
+                imageBytes);
+        Relationship relationship = wordPackage.getMainDocumentPart().getRelationshipsPart()
+                .getRel(imagePart.getPartName());
         if (relationship == null) {
             relationship = wordPackage.getMainDocumentPart().addTargetPart(imagePart);
         }
@@ -1014,8 +1321,7 @@ public class AgreementInstanceService {
                 id1,
                 id2,
                 widthEmu,
-                true
-        );
+                true);
         if (inline.getExtent() != null) {
             inline.getExtent().setCy(heightEmu);
         }
@@ -1045,11 +1351,12 @@ public class AgreementInstanceService {
     }
 
     private long[] readContentControlImageExtent(SdtElement sdt) {
-        Matcher matcher = Pattern.compile("wp:extent cx=\"(\\d+)\" cy=\"(\\d+)\"").matcher(XmlUtils.marshaltoString(sdt));
+        Matcher matcher = Pattern.compile("wp:extent cx=\"(\\d+)\" cy=\"(\\d+)\"")
+                .matcher(XmlUtils.marshaltoString(sdt));
         if (matcher.find()) {
-            return new long[]{Long.parseLong(matcher.group(1)), Long.parseLong(matcher.group(2))};
+            return new long[] { Long.parseLong(matcher.group(1)), Long.parseLong(matcher.group(2)) };
         }
-        return new long[]{0, 0};
+        return new long[] { 0, 0 };
     }
 
     private void insertRunIntoContentControl(SdtElement sdt, R run, ObjectFactory factory) {
@@ -1119,7 +1426,8 @@ public class AgreementInstanceService {
 
     private void notifyUsersForCurrentStage(Agreement agreement) {
         PayrollPermissionCode permission = getEffectiveStagePermission(agreement);
-        if (permission == null) return;
+        if (permission == null)
+            return;
         List<UserPermission> userPermissions = userPermissionRepository.findByPermissionCode(permission);
         for (UserPermission userPermission : userPermissions) {
             try {
@@ -1127,8 +1435,7 @@ public class AgreementInstanceService {
                         userPermission.getUser().getId(),
                         "Agreement Action Required",
                         "An agreement requires your attention in stage: " + getEffectiveStageName(agreement),
-                        "/agreements/admin/list"
-                );
+                        "/agreements/admin/list");
             } catch (Exception ignored) {
                 // Notification failures should not block workflow transitions.
             }
@@ -1167,7 +1474,8 @@ public class AgreementInstanceService {
 
     private void requirePermission(Long userId, PayrollPermissionCode permission) {
         if (!hasPermission(userId, permission)) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Missing agreement permission: " + permission.name());
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+                    "Missing agreement permission: " + permission.name());
         }
     }
 

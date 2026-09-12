@@ -74,9 +74,9 @@
                 class="text-green-600 hover:text-green-900 focus:outline-none mr-3">
                 DOCX
               </button>
-              <!-- <button *ngIf="row.canDownload" type="button" (click)="downloadAgreementPdf(row)" class="text-red-600 hover:text-red-900 focus:outline-none mr-3">
+              <button *ngIf="row.canDownload" type="button" (click)="downloadAgreementPdf(row)" class="text-red-600 hover:text-red-900 focus:outline-none mr-3">
                                 PDF
-                            </button> -->
+                            </button>
               <button (click)="viewAgreement(row.id)"
                 class="text-purple-600 hover:text-purple-900 focus:outline-none inline-flex items-center justify-end gap-1">
                 <span>View</span>
@@ -146,13 +146,13 @@
           DOCX
 
         </button>
-        <!-- 
+        
         <button *ngIf="row.canDownload" (click)="downloadAgreementPdf(row)"
           class="flex-1 rounded-xl bg-red-50 text-red-700 py-2 text-sm font-medium hover:bg-red-100 transition">
 
           PDF
 
-        </button> -->
+        </button>
 
         <button (click)="viewAgreement(row.id)"
           class="flex-1 rounded-xl bg-purple-600 text-white py-2 text-sm font-medium hover:bg-purple-700 transition">
