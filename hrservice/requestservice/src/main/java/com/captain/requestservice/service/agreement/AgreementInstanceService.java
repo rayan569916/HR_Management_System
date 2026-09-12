@@ -858,11 +858,26 @@ public class AgreementInstanceService {
                 && hasPermission(userId, CEO_SECTION_PERMISSION);
     }
 
-    public boolean canDownloadAgreement(Agreement agreement, Long userId) {
-        return STATUS_COMPLETED.equals(agreement.getStatus())
-                && agreement.getCreatedBy() != null
+    private boolean canDownloadAgreement(Agreement agreement, Long userId) {
+
+        // Only completed agreements can be downloaded
+        if (!"COMPLETED".equals(agreement.getStatus())) {
+            return false;
+        }
+
+        // CEO can download any completed agreement
+        if (hasPermission(
+                userId,
+                PayrollPermissionCode.AGREEMENT_EDIT_CEO_SECTION)) {
+            return true;
+        }
+
+        // Normal user can download their own completed agreement
+        return agreement.getCreatedBy() != null
                 && agreement.getCreatedBy().equals(userId)
-                && hasPermission(userId, USER_SECTION_PERMISSION);
+                && hasPermission(
+                        userId,
+                        PayrollPermissionCode.AGREEMENT_EDIT_USER_SECTION);
     }
 
     public boolean canOpenAgreement(Agreement agreement, Long userId) {
