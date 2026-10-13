@@ -192,10 +192,10 @@ export class PortalComponent implements OnInit, OnDestroy {
       action: () => this.openRestrictedSection('IT Department'),
     },
     {
-      id: 'cargo-accounts', label: 'Cargo Accounts', icon: '/icons/cargo-accounts-icon.png',
+      id: 'cargo-tms', label: 'Cargo TMS', icon: '/icons/cargo-accounts-icon.png',
       bgGradient: 'from-orange-500 to-red-600', borderClass: 'border-orange-300/20',
       shadowClass: 'shadow-[0_12px_28px_rgba(249,115,22,.30)]', hasGlow: true, glowPos: '-right-5 -top-5',
-      action: () => this.openRestrictedSection('Cargo Accounts'),
+      action: () => this.openCargoDashboardCP(),
     },
     {
       id: 'construction', label: 'Construction', icon: '/icons/construction-accounts-icon.png',
@@ -545,6 +545,13 @@ export class PortalComponent implements OnInit, OnDestroy {
   }
 
   openCargoDashboard(): void {
+    if (this.userRole === 'SUPER_ADMIN') {
+    this.router.navigate(['/admin-portal/admin-gallery'])
+    } else {
+      this.openRestrictedSection('Cargo Dashboard');
+    }
+  }
+  openCargoDashboardCP(): void {
     window.open(
       'https://app.captaincargo.co/login',
       '_blank',
@@ -554,7 +561,7 @@ export class PortalComponent implements OnInit, OnDestroy {
 
   openCargoWeb(): void {
     window.open(
-      'https://www.captaincargo.co/',
+      'https://cargo.captainhabib.com/',
       '_blank',
       'noopener,noreferrer'
     );

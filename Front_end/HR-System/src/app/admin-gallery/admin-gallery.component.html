@@ -1,0 +1,98 @@
+<div class="admin-gallery">
+  <div class="admin-header">
+    <h2>Cargo Website Gallery Management</h2>
+    <p>Upload, reorder, or remove images displayed on the public cargo website.</p>
+  </div>
+
+  <!-- Upload Section -->
+  <div class="upload-card">
+    <h3>Add New Promotion Image</h3>
+    <div class="upload-grid">
+      <div class="file-dropzone" (click)="fileInput.click()">
+        <input #fileInput type="file" accept="image/*" (change)="onFileSelected($event)" hidden />
+        @if (previewUrl) {
+          <img [src]="previewUrl" alt="Preview" class="preview-img" />
+        } @else {
+          <div class="drop-prompt">
+            <span class="icon">📁</span>
+            <p>Click or drag image here</p>
+            <small>JPG, PNG, WebP supported</small>
+          </div>
+        }
+      </div>
+
+      <div class="form-inputs">
+        <label>Title *</label>
+        <input type="text" [(ngModel)]="uploadTitle" placeholder="e.g. Dubai Cargo Hub" />
+
+        <label>Description</label>
+        <textarea [(ngModel)]="uploadDescription" rows="2" placeholder="Brief caption"></textarea>
+
+        <label>Category</label>
+        <select [(ngModel)]="uploadCategory">
+          <option value="fleet">Fleet & Aircraft</option>
+          <option value="warehouse">Warehouse & Hubs</option>
+          <option value="operations">Cold Chain / Cargo Handling</option>
+        </select>
+
+        <button 
+          class="btn-upload" 
+          [disabled]="!selectedFile || !uploadTitle || isUploading()"
+          (click)="submitUpload()"
+        >
+          {{ isUploading() ? 'Processing & Optimizing...' : 'Upload & Publish' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Images Table / Grid -->
+  <div class="list-section">
+    <h3>Active Gallery Items ({{ images().length }})</h3>
+
+    <div class="table-container">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Order</th>
+            <th>Thumbnail</th>
+            <th>Title & Category</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (img of images(); track img.id; let idx = $index) {
+            <tr>
+              <td>
+                <div class="order-controls">
+                  <button (click)="moveUp(idx)" [disabled]="idx === 0">▲</button>
+                  <span>{{ img.displayOrder }}</span>
+                  <button (click)="moveDown(idx)" [disabled]="idx === images().length - 1">▼</button>
+                </div>
+              </td>
+              <td>
+                <img [src]="getImageUrl(img.thumbnailUrl)" class="table-thumb" alt="thumb" />
+              </td>
+              <td>
+                <strong>{{ img.title }}</strong>
+                <div class="category-badge">{{ img.category }}</div>
+              </td>
+              <td>
+                <button 
+                  [class]="img.isActive ? 'badge-active' : 'badge-inactive'" 
+                  (click)="toggleActive(img)"
+                >
+                  {{ img.isActive ? 'Active' : 'Hidden' }}
+                </button>
+              </td>
+              <td>
+                <button class="btn-delete" (click)="deleteImage(img.id)">Delete</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

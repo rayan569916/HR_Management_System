@@ -13,6 +13,16 @@ export const routes: Routes = [
   { path: 'login', component: Login, canActivate: [redirectIfLoggedInGuard] },
   { path: 'verify-otp', component: VerifyOtp, canActivate: [redirectIfLoggedInGuard] },
   { path: 'landing', loadComponent: () => import('./landing.page/landing.page').then(m => m.LandingPageComponent) },
+  { 
+    path: 'public-services', 
+    children: [
+      { path: '', loadComponent: () => import('./agreements/guest-services/guest-services').then(m => m.GuestServicesComponent) },
+      { path: ':id/fill', loadComponent: () => import('./agreements/guest-form/guest-form').then(m => m.GuestFormComponent) },
+      { path: 'track/:ticketId', loadComponent: () => import('./agreements/guest-track/guest-track').then(m => m.GuestTrackComponent) },
+      { path: 'payment-callback', loadComponent: () => import('./agreements/guest-services/payment-callback.component').then(m => m.PaymentCallbackComponent) },
+      { path: 'pay/:ticketId', loadComponent: () => import('./agreements/guest-services/payment-callback.component').then(m => m.PaymentCallbackComponent) },
+    ] 
+  },
   { path: 'portal', loadComponent: () => import('./portal/portal.component').then(m => m.PortalComponent), canActivate: [authGuard] },
   {path: 'profile', loadComponent: () => import('./dashboard/profile/profile.component').then(c => c.ProfileComponent), canActivate: [authGuard] },
   {
@@ -37,6 +47,7 @@ export const routes: Routes = [
       { path: 'notifications', loadComponent: () => import('./dashboard/notifications/notifications.component').then(c => c.NotificationsComponent) },
       { path: 'approval-screen', loadComponent: () => import('./dashboard/approval-screen/approval-screen').then(c => c.ApprovalScreen), canActivate: [roleGuard], data: { expectedRoles: ['DEPARTMENT_MANAGER', 'SUPER_ADMIN', 'ADMINISTRATOR'] } },
       { path: 'home', loadComponent: () => import('./dashboard/home/home.component').then(c => c.HomeComponent) },
+      { path: 'admin-gallery', loadComponent: () => import('./admin-gallery/admin-gallery.component').then(c => c.AdminGalleryComponent) },
     ]
   },
   {
